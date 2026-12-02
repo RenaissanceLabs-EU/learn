@@ -888,6 +888,11 @@ def recipe_page(r):
     if ve.get("figure"):
         fg = ve["figure"]
         vfig = f'<figure class="fig"><a href="{esc(fg["src"])}"><img src="{esc(fg["src"])}" alt="{esc(fg["alt"])}"{img_dims(fg["src"])} loading="lazy"></a><figcaption>{esc(fg["caption"])}</figcaption></figure>'
+    if ve.get("figures"):
+        vfig += "".join(
+            f'<figure class="fig"><a href="{esc(fg["src"])}"><img src="{esc(fg["src"])}" alt="{esc(fg["alt"])}"{img_dims(fg["src"])} loading="lazy"></a><figcaption>{esc(fg["caption"])}</figcaption></figure>'
+            for fg in ve["figures"]
+        )
     if ve.get("table"):
         tb = ve["table"]
         vtab = ('<div class="rtable"><table><thead><tr>' + "".join(f"<th>{esc(h)}</th>" for h in tb["head"]) + "</tr></thead><tbody>" +
