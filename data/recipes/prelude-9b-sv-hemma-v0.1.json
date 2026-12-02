@@ -33,7 +33,7 @@
   }
  ],
  "data": {
-  "sub": "A compact, zero-contamination Swedish SFT mixture built strictly from open-licensed (CC BY 4.0 / Apache 2.0) sources. Every example is filtered to ≤ 6,000 characters so sequences fit cleanly inside a 2,048-token laptop budget, and strictly disjoint from our held-out evaluation benchmarks (Tarnyd/sv-blimp and liu-nlp/swedish-facts-v1).",
+  "sub": "A compact, zero-contamination Swedish SFT mixture built strictly from open-licensed (CC BY 4.0 / Apache 2.0) sources and published directly as RenaissanceLabsEU/hemma-sv-sft-v0.1 on Hugging Face (https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.1). Every example is filtered to ≤ 6,000 characters so sequences fit cleanly inside a 2,048-token laptop budget, and strictly disjoint from our held-out evaluation benchmarks (Tarnyd/sv-blimp and liu-nlp/swedish-facts-v1).",
   "groups": [
    {
     "title": "Part 1 Swedish SFT mix (9,522 train + 501 stratified valid)",
@@ -100,6 +100,11 @@
    "Base model",
    "openeurollm/Prelude-SFT-Propella-Excellent-v0.2",
    "9.1B dense Qwen3-style model on prelude-anneal300b-256k-rope20m-cont (256k EU tokenizer, 2.08 SV tok/word)"
+  ],
+  [
+   "Published training dataset",
+   "RenaissanceLabsEU/hemma-sv-sft-v0.1",
+   "Exact 9,522 train + 501 valid Swedish MLX chat JSONL published under CC BY 4.0 (https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.1)"
   ],
   [
    "Local 4-bit base",
@@ -174,9 +179,9 @@
    "flag": "If you skip this line, mlx_lm.lora fails immediately on step 0 with Jinja TemplateError: A target without reasoning requires thinking_instruction=no_think."
   },
   {
-   "t": "Build a tight, high-signal Swedish dataset",
-   "d": "Combine 4,500 high-scored EuroMultiSynth-sv rows, 3,000 Swedish grammar-repair rows, 500 unchanged-correct control rows (so the model stops over-editing good Swedish), and 2,023 native Upphandlingsmyndigheten QA rows into MLX chat JSONL.",
-   "code": "python3 prepare_sv_sft_data.py  # -> 9,522 train.jsonl + 501 valid.jsonl"
+   "t": "Download (or rebuild) the curated Swedish dataset",
+   "d": "Pull the exact 9,522 train + 501 valid Swedish JSONL directly from RenaissanceLabsEU/hemma-sv-sft-v0.1 (CC BY 4.0), or rebuild it from the 3 upstream sources using prepare_sv_sft_data.py.",
+   "code": "huggingface-cli download RenaissanceLabsEU/hemma-sv-sft-v0.1 --repo-type dataset --local-dir ./data"
   },
   {
    "t": "Run a <40-second Swedish micro-eval before training",
