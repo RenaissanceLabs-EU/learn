@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 23:19 UTC",
+  "updated_at": "2026-12-04 23:29 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -160,7 +160,7 @@
       "status": "running",
       "slurm_job_id": "201862",
       "slurm_account": "berzelius-2026-377",
-      "slurm_state": "RUNNING",
+      "slurm_state": "FAILED",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
       "config": {
         "method": "BF16 LoRA (TRL SFTTrainer + Qwen4 tokenizer/mask patch)",
@@ -171,11 +171,11 @@
         "epochs": 1.0
       },
       "notes": "Stage 1 of 3-stage pipeline on ISO 2859-1 GMP RELEASED hemma-sv-sft-v0.4 (43,810 train / 1,354 valid: includes 3,559 verified Swedish reasoning traces, idioms, anti-translationese & tool use). Chains into DPO (#201753) and GRPO RLVR (#201754).",
-      "slurm_elapsed": "2:35",
+      "slurm_elapsed": "00:06:44",
       "slurm_node": "node103",
-      "live_log_tail": "Loading weights:  22%|██▏       | 282/1308 [01:05<03:39,  4.68it/s]\nLoading weights:  22%|██▏       | 285/1308 [01:07<04:42,  3.63it/s]\nLoading weights:  23%|██▎       | 300/1308 [01:07<02:34,  6.52it/s]\nLoading weights:  23%|██▎       | 305/1308 [01:07<02:10,  7.67it/s]\nLoading weights:  24%|██▍       | 311/1308 [01:07<01:46,  9.40it/s]\nLoading weights:  24%|██▍       | 317/1308 [01:09<02:08,  7.72it/s]\nLoading weights:  25%|██▍       | 321/1308 [01:11<03:27,  4.75it/s]\nLoading weights:  26%|██▌       | 337/1308 [01:11<01:43,  9.36it/s]\nLoading weights:  26%|██▌       | 341/1308 [01:15<04:10,  3.85it/s]\nLoading weights:  27%|██▋       | 358/1308 [01:15<02:10,  7.28it/s]\nLoading weights:  28%|██▊       | 364/1308 [01:16<01:47,  8.78it/s]\nLoading weights:  28%|██▊       | 370/1308 [01:19<03:23,  4.62it/s]\nLoading weights:  29%|██▉       | 380/1308 [01:20<02:58,  5.19it/s]\nLoading weights:  29%|██▉       | 383/1308 [01:23<04:17,  3.60it/s]\nLoading weights:  30%|██▉       | 392/1308 [01:23<02:47,  5.45it/s]\nLoading weights:  31%|███       | 402/1308 [01:23<01:49,  8.27it/s]\nLoading weights:  31%|███       | 408/1308 [01:23<01:27, 10.24it/s]\nLoading weights:  32%|███▏      | 414/1308 [01:28<03:41,  4.03it/s]\nLoading weights:  33%|███▎      | 433/1308 [01:28<01:48,  8.09it/s]\nLoading weights:  33%|███▎      | 438/1308 [01:33<03:51,  3.76it/s]\nLoading weights:  35%|███▍      | 457/1308 [01:33<02:02,  6.94it/s]\nLoading weights:  35%|███▌      | 463/1308 [01:37<03:20,  4.21it/s]",
-      "live_step": 463,
-      "max_steps": 1308
+      "live_log_tail": "File \"/proj/sellma/users/x_birmo/cache/uv/archive-v0/AZq15lV3S3aCQXMi/lib/python3.12/site-packages/transformers/trainer.py\", line 1954, in _run_epoch\ntr_loss_step = self.training_step(model, inputs, num_items_in_batch)\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"/proj/sellma/users/x_birmo/cache/uv/archive-v0/AZq15lV3S3aCQXMi/lib/python3.12/site-packages/trl/trainer/sft_trainer.py\", line 1788, in training_step\nreturn super().training_step(*args, **kwargs)\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"/proj/sellma/users/x_birmo/cache/uv/archive-v0/AZq15lV3S3aCQXMi/lib/python3.12/site-packages/transformers/trainer.py\", line 2127, in training_step\nloss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"/proj/sellma/users/x_birmo/experiments/hemma-pipeline/stage1_sft.py\", line 101, in compute_loss\nout = super().compute_loss(model, inputs, return_outputs=return_outputs, num_items_in_batch=num_items_in_batch)\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"/proj/sellma/users/x_birmo/cache/uv/archive-v0/AZq15lV3S3aCQXMi/lib/python3.12/site-packages/trl/trainer/sft_trainer.py\", line 1738, in compute_loss\nself._metrics[mode][\"entropy\"].append((entropy_sum / num_valid).item() if num_valid > 0 else 0.0)\n^^^^^^^^^^^^^\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamSynchronize\n0%|          | 0/2739 [00:22<?, ?it/s]",
+      "live_step": 0,
+      "max_steps": 2739
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s2-dpo",
@@ -195,7 +195,7 @@
       "status": "running",
       "slurm_job_id": "201863",
       "slurm_account": "berzelius-2026-377",
-      "slurm_state": "PENDING (Dependency)",
+      "slurm_state": "CANCELLED",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
       "config": {
         "method": "BF16 LoRA (TRL DPOTrainer, beta=0.1)",
@@ -206,7 +206,7 @@
         "epochs": 1.0
       },
       "notes": "Stage 2 Swedish preference alignment chained after Stage 1 SFT (#201752).",
-      "slurm_elapsed": "0:00",
+      "slurm_elapsed": "00:00:00",
       "slurm_node": "None assigned"
     },
     {
@@ -227,7 +227,7 @@
       "status": "running",
       "slurm_job_id": "201864",
       "slurm_account": "berzelius-2026-377",
-      "slurm_state": "PENDING (Dependency)",
+      "slurm_state": "CANCELLED",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
       "config": {
         "method": "BF16 LoRA (TRL GRPOTrainer, G=8, beta=0.04)",
@@ -238,7 +238,7 @@
         "iters": 400
       },
       "notes": "Stage 3 verifiable RL (GRPO) with deterministic verifiers + Swedish adherence bonus, chained after Stage 2 DPO (#201753).",
-      "slurm_elapsed": "0:00",
+      "slurm_elapsed": "00:00:00",
       "slurm_node": "None assigned"
     }
   ],
