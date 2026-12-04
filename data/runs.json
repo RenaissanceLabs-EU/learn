@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 13:51 UTC",
+  "updated_at": "2026-12-04 14:23 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -8,6 +8,7 @@
       "stage": "SFT",
       "hardware": "Apple M5 (32 GB)",
       "dataset": "hemma-sv-sft-v0.1",
+      "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.1",
       "tokens_k": 426.9,
       "val_start": 2.242,
       "val_best": 1.434,
@@ -26,6 +27,7 @@
       "stage": "SFT",
       "hardware": "Apple M5 (32 GB)",
       "dataset": "hemma-sv-sft-v0.2",
+      "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.2",
       "tokens_k": 679.9,
       "val_start": 4.319,
       "val_best": 1.059,
@@ -45,6 +47,7 @@
       "stage": "SFT",
       "hardware": "Apple M5 (32 GB)",
       "dataset": "hemma-sv-sft-v0.2",
+      "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.2",
       "tokens_k": 664.0,
       "val_start": 1.815,
       "val_best": 0.869,
@@ -64,6 +67,7 @@
       "stage": "SFT",
       "hardware": "Apple M5 (32 GB)",
       "dataset": "hemma-sv-sft-v0.2 (<=500 tok)",
+      "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.2",
       "tokens_k": 202.4,
       "val_start": 1.451,
       "val_best": 0.731,
@@ -82,6 +86,7 @@
       "stage": "SFT",
       "hardware": "Apple M5 (32 GB)",
       "dataset": "hemma-sv-sft-v0.2",
+      "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.2",
       "tokens_k": 1687.2,
       "val_start": 1.968,
       "val_best": 1.23,
@@ -99,6 +104,7 @@
       "stage": "SFT",
       "hardware": "Berzelius 2x H200",
       "dataset": "hemma-sv-sft-v0.2",
+      "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.2",
       "tokens_k": null,
       "val_start": null,
       "val_best": null,
@@ -107,7 +113,7 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_job_id": "201146",
+      "slurm_job_id": "pre-caching",
       "slurm_account": "berzelius-2026-377"
     }
   ],

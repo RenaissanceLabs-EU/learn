@@ -116,6 +116,8 @@
     .delta-pos { color: var(--green); font-weight: 600; }
     .links a { color: var(--falu); text-decoration: none; font-weight: 500; margin-right: 8px; }
     .links a:hover { text-decoration: underline; }
+    .ds-link { color: var(--blue); text-decoration: none; font-weight: 500; }
+    .ds-link:hover { text-decoration: underline; }
 
     .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--muted); }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
@@ -169,6 +171,7 @@
             <tr>
               <th>Run ID</th>
               <th>Stage</th>
+              <th>Dataset</th>
               <th>Hardware</th>
               <th>Tokens</th>
               <th>Val Loss (↓)</th>
@@ -273,11 +276,17 @@
         if (r.hf_url) links.push(`<a href="${r.hf_url}" target="_blank">Model</a>`);
         if (r.gguf_url) links.push(`<a href="${r.gguf_url}" target="_blank">GGUF</a>`);
         if (r.recipe_url) links.push(`<a href="${r.recipe_url}">Recipe</a>`);
-        const statusTxt = r.slurm_job_id ? `${r.status} (#${r.slurm_job_id})` : r.status;
+        const statusTxt = r.slurm_job_id
+          ? (/^\d+$/.test(String(r.slurm_job_id)) ? `${r.status} (#${r.slurm_job_id})` : `${r.status} (${r.slurm_job_id})`)
+          : r.status;
+        const datasetHtml = r.dataset
+          ? (r.dataset_url ? `<a class="ds-link" href="${r.dataset_url}" target="_blank">${r.dataset}</a>` : r.dataset)
+          : "—";
         return `
           <tr>
             <td><strong>${r.run_id}</strong><div style="font-size:11.5px;color:var(--muted);">${r.base_model}</div></td>
             <td><span class="pill stage">${r.stage || "SFT"}</span></td>
+            <td>${datasetHtml}</td>
             <td>${r.hardware || "—"}</td>
             <td>${r.tokens_k != null ? r.tokens_k.toFixed(1) + "k" : "—"}</td>
             <td>${r.val_start != null ? `${r.val_start.toFixed(3)} → <strong>${r.val_best.toFixed(3)}</strong>` : "—"}</td>
