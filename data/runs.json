@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 23:29 UTC",
+  "updated_at": "2026-12-04 23:37 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -131,7 +131,6 @@
       "sv_facts_before": 6.7,
       "sv_facts_after": 0.0,
       "status": "done",
-      "local_gguf": "/Users/birger/NAISS/train/exports_gguf/lfm3-1.7b-sv-hemma-v0.1-GGUF/",
       "config": {
         "method": "MLX LoRA (BF16)",
         "lr": "1e-5",
@@ -147,7 +146,7 @@
       "date": "2026-12-04",
       "base_model": "Qwen/Qwen4-35B-A3B",
       "stage": "SFT",
-      "hardware": "Berzelius 2x H200",
+      "hardware": "Berzelius 1x H200",
       "dataset": "hemma-sv-sft-v0.4 (QC RELEASED 94/100)",
       "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
       "tokens_k": null,
@@ -158,10 +157,7 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_job_id": "201862",
-      "slurm_account": "berzelius-2026-377",
-      "slurm_state": "FAILED",
-      "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
+      "slurm_state": "RUNNING",
       "config": {
         "method": "BF16 LoRA (TRL SFTTrainer + Qwen4 tokenizer/mask patch)",
         "lr": "1e-5",
@@ -170,11 +166,9 @@
         "max_seq": 2048,
         "epochs": 1.0
       },
-      "notes": "Stage 1 of 3-stage pipeline on ISO 2859-1 GMP RELEASED hemma-sv-sft-v0.4 (43,810 train / 1,354 valid: includes 3,559 verified Swedish reasoning traces, idioms, anti-translationese & tool use). Chains into DPO (#201753) and GRPO RLVR (#201754).",
-      "slurm_elapsed": "00:06:44",
-      "slurm_node": "node103",
-      "live_log_tail": "File \"/proj/sellma/users/x_birmo/cache/uv/archive-v0/AZq15lV3S3aCQXMi/lib/python3.12/site-packages/transformers/trainer.py\", line 1954, in _run_epoch\ntr_loss_step = self.training_step(model, inputs, num_items_in_batch)\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"/proj/sellma/users/x_birmo/cache/uv/archive-v0/AZq15lV3S3aCQXMi/lib/python3.12/site-packages/trl/trainer/sft_trainer.py\", line 1788, in training_step\nreturn super().training_step(*args, **kwargs)\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"/proj/sellma/users/x_birmo/cache/uv/archive-v0/AZq15lV3S3aCQXMi/lib/python3.12/site-packages/transformers/trainer.py\", line 2127, in training_step\nloss = self.compute_loss(model, inputs, num_items_in_batch=num_items_in_batch)\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"/proj/sellma/users/x_birmo/experiments/hemma-pipeline/stage1_sft.py\", line 101, in compute_loss\nout = super().compute_loss(model, inputs, return_outputs=return_outputs, num_items_in_batch=num_items_in_batch)\n^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFile \"/proj/sellma/users/x_birmo/cache/uv/archive-v0/AZq15lV3S3aCQXMi/lib/python3.12/site-packages/trl/trainer/sft_trainer.py\", line 1738, in compute_loss\nself._metrics[mode][\"entropy\"].append((entropy_sum / num_valid).item() if num_valid > 0 else 0.0)\n^^^^^^^^^^^^^\ntorch.AcceleratorError: CUDA error: an illegal memory access was encountered\nSearch for `cudaErrorIllegalAddress' in https://docs.nvidia.com/cuda/cuda-runtime-api/group__CUDART__TYPES.html for more information.\nCUDA kernel errors might be asynchronously reported at some other API call, so the stacktrace below might be incorrect.\nFor debugging consider passing CUDA_LAUNCH_BLOCKING=1\nThe CUDA driver logged these messages, which may provide useful details:\nReturning 700 (CUDA_ERROR_ILLEGAL_ADDRESS) from cuStreamSynchronize\n0%|          | 0/2739 [00:22<?, ?it/s]",
-      "live_step": 0,
+      "notes": "Stage 1 of 3-stage pipeline on ISO 2859-1 GMP RELEASED hemma-sv-sft-v0.4 (43,810 train / 1,354 valid: includes 3,559 verified Swedish reasoning traces, idioms, anti-translationese & tool use). Chains into DPO and GRPO RLVR .",
+      "slurm_elapsed": "4:39",
+      "live_step": 18,
       "max_steps": 2739
     },
     {
@@ -182,7 +176,7 @@
       "date": "2026-12-04",
       "base_model": "qwen4-35b-a3b-sv-hemma-v0.4-s1-sft",
       "stage": "DPO",
-      "hardware": "Berzelius 2x H200",
+      "hardware": "Berzelius 1x H200",
       "dataset": "dpo-swedish-interpreted + Dolci-DPO (sv) + DaLAJ",
       "dataset_url": "https://huggingface.co/datasets/jonasaise/dpo-swedish-interpreted",
       "tokens_k": null,
@@ -193,10 +187,7 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_job_id": "201863",
-      "slurm_account": "berzelius-2026-377",
-      "slurm_state": "CANCELLED",
-      "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
+      "slurm_state": "PENDING (Dependency)",
       "config": {
         "method": "BF16 LoRA (TRL DPOTrainer, beta=0.1)",
         "lr": "5e-6",
@@ -205,16 +196,15 @@
         "max_seq": 1536,
         "epochs": 1.0
       },
-      "notes": "Stage 2 Swedish preference alignment chained after Stage 1 SFT (#201752).",
-      "slurm_elapsed": "00:00:00",
-      "slurm_node": "None assigned"
+      "notes": "Stage 2 Swedish preference alignment chained after Stage 1 SFT .",
+      "slurm_elapsed": "0:00"
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s3-rlvr",
       "date": "2026-12-04",
       "base_model": "qwen4-35b-a3b-sv-hemma-v0.4-s2-dpo",
       "stage": "RLVR",
-      "hardware": "Berzelius 2x H200",
+      "hardware": "Berzelius 1x H200",
       "dataset": "svenska-rl + RenaissanceLabsEU/practice + oellm-math-rlvr",
       "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/practice",
       "tokens_k": null,
@@ -225,10 +215,7 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_job_id": "201864",
-      "slurm_account": "berzelius-2026-377",
-      "slurm_state": "CANCELLED",
-      "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
+      "slurm_state": "PENDING (Dependency)",
       "config": {
         "method": "BF16 LoRA (TRL GRPOTrainer, G=8, beta=0.04)",
         "lr": "2e-6",
@@ -237,9 +224,8 @@
         "max_seq": 1280,
         "iters": 400
       },
-      "notes": "Stage 3 verifiable RL (GRPO) with deterministic verifiers + Swedish adherence bonus, chained after Stage 2 DPO (#201753).",
-      "slurm_elapsed": "00:00:00",
-      "slurm_node": "None assigned"
+      "notes": "Stage 3 verifiable RL (GRPO) with deterministic verifiers + Swedish adherence bonus, chained after Stage 2 DPO .",
+      "slurm_elapsed": "0:00"
     }
   ],
   "val_curves": {

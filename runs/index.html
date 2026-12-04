@@ -301,7 +301,7 @@
         { label: "Total Runs", val: String(runs.length), sub: `${done.length} completed · ${running.length} active` },
         { label: "Best Sv-BLiMP", val: `${bestBlimp.toFixed(1)}%`, sub: bestBlimpRun ? bestBlimpRun.run_id : "—" },
         { label: "Best Swedish Facts", val: `${bestFacts.toFixed(1)}%`, sub: bestFactsRun ? bestFactsRun.run_id : "—" },
-        { label: "Active HPC Jobs", val: String(running.length), sub: running.map(r => `#${r.slurm_job_id || "local"} (${r.hardware})`).join(", ") || "None" },
+        { label: "Active HPC Jobs", val: String(running.length), sub: running.map(r => `${r.stage || "SFT"} (${r.hardware})`).join(", ") || "None" },
       ];
       document.getElementById("kpis").innerHTML = cards.map(c => `
         <div class="kpi">
@@ -368,9 +368,7 @@
         if (r.hf_url) links.push(`<a href="${r.hf_url}" target="_blank">Model</a>`);
         if (r.gguf_url) links.push(`<a href="${r.gguf_url}" target="_blank">GGUF</a>`);
         if (r.recipe_url) links.push(`<a href="${r.recipe_url}">Recipe</a>`);
-        const statusTxt = r.slurm_job_id
-          ? (/^\d+$/.test(String(r.slurm_job_id)) ? `${r.status} (#${r.slurm_job_id})` : `${r.status} (${r.slurm_job_id})`)
-          : r.status;
+        const statusTxt = r.slurm_state && r.status === "running" ? `${r.status} · ${r.slurm_state}` : r.status;
         const datasetHtml = r.dataset
           ? (r.dataset_url ? `<a class="ds-link" href="${r.dataset_url}" target="_blank">${r.dataset}</a>` : r.dataset)
           : "—";
@@ -421,13 +419,9 @@
         ["Sv-BLiMP / Facts", `${r.sv_blimp_after != null ? r.sv_blimp_after.toFixed(1) + "%" : "—"} / ${r.sv_facts_after != null ? r.sv_facts_after.toFixed(1) + "%" : "—"}`],
       ];
 
-      if (r.slurm_job_id) {
-        items.push(["SLURM Job", `#${r.slurm_job_id} (${r.slurm_account || "Berzelius"})`]);
-        if (r.slurm_node) items.push(["Node", r.slurm_node]);
-        if (r.slurm_elapsed) items.push(["Elapsed", r.slurm_elapsed]);
-        if (r.live_step != null) items.push(["Live Step", r.max_steps ? `${r.live_step} / ${r.max_steps}` : String(r.live_step)]);
-        if (r.live_train_loss != null) items.push(["Live Train Loss", String(r.live_train_loss)]);
-      }
+      if (r.slurm_elapsed) items.push(["Elapsed", r.slurm_elapsed]);
+      if (r.live_step != null) items.push(["Live Step", r.max_steps ? `${r.live_step} / ${r.max_steps}` : String(r.live_step)]);
+      if (r.live_train_loss != null) items.push(["Live Train Loss", String(r.live_train_loss)]);
 
       let html = `<div class="detail-grid">${items.map(([k, v]) => `<div class="detail-item"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
 
@@ -461,19 +455,6 @@
           + `<div style="display:flex;gap:8px;flex-wrap:wrap;">`
           + curve.map(([st, vl]) => `<span class="pill stage">step ${st}: ${vl.toFixed(3)}</span>`).join("")
           + `</div></div>`;
-      }
-
-      if (r.live_log_tail) {
-        const esc = String(r.live_log_tail).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-        html += `<div style="margin-top:14px;"><div style="font-size:12px;font-weight:600;color:var(--muted);">LIVE BERZELIUS LOG TAIL (SYNCED)</div>`
-          + `<div class="cmd-box">${esc}</div></div>`;
-      }
-
-      if (r.slurm_job_id && /^\d+$/.test(String(r.slurm_job_id))) {
-        const logDir = r.slurm_log_dir || "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs";
-        const prefix = ({ SFT: "hemma-s1-sft", DPO: "hemma-s2-dpo", RLVR: "hemma-s3-rlvr" }[r.stage] || "hemma-s1-sft");
-        html += `<div style="margin-top:10px;"><div style="font-size:11.5px;font-weight:600;color:var(--muted);">TAIL DIRECTLY VIA SSH</div>`
-          + `<div class="cmd-box">ssh berzelius "tail -f ${logDir}/${prefix}-${r.slurm_job_id}.{out,err}"</div></div>`;
       }
 
       const links = [];
