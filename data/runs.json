@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 21:39 UTC",
+  "updated_at": "2026-12-04 22:09 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -160,7 +160,7 @@
       "status": "running",
       "slurm_job_id": "201664",
       "slurm_account": "berzelius-2026-377",
-      "slurm_state": "PENDING ((Resources))",
+      "slurm_state": "RUNNING",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
       "config": {
         "method": "BF16 LoRA (TRL SFTTrainer + Qwen4 mask patch)",
@@ -171,7 +171,8 @@
         "epochs": 1.0
       },
       "notes": "Stage 1 of 3-stage pipeline on ISO 2859-1 GMP RELEASED hemma-sv-sft-v0.3 (39,524 train / 1,222 valid, 0 critical flags). Chains into DPO (#201665) and GRPO RLVR (#201666).",
-      "slurm_elapsed": "0:00"
+      "slurm_elapsed": "4:46",
+      "slurm_node": "node116"
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.3-s2-dpo",
