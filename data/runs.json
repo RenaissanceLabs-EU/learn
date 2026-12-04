@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 23:09 UTC",
+  "updated_at": "2026-12-04 23:17 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -158,9 +158,9 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_job_id": "201791",
+      "slurm_job_id": "201862",
       "slurm_account": "berzelius-2026-377",
-      "slurm_state": "FAILED",
+      "slurm_state": "RUNNING",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
       "config": {
         "method": "BF16 LoRA (TRL SFTTrainer + Qwen4 tokenizer/mask patch)",
@@ -171,8 +171,8 @@
         "epochs": 1.0
       },
       "notes": "Stage 1 of 3-stage pipeline on ISO 2859-1 GMP RELEASED hemma-sv-sft-v0.4 (43,810 train / 1,354 valid: includes 3,559 verified Swedish reasoning traces, idioms, anti-translationese & tool use). Chains into DPO (#201753) and GRPO RLVR (#201754).",
-      "slurm_elapsed": "00:06:30",
-      "slurm_node": "node107"
+      "slurm_elapsed": "0:27",
+      "slurm_node": "node103"
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s2-dpo",
@@ -190,9 +190,9 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_job_id": "201792",
+      "slurm_job_id": "201863",
       "slurm_account": "berzelius-2026-377",
-      "slurm_state": "CANCELLED",
+      "slurm_state": "PENDING ((Dependency))",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
       "config": {
         "method": "BF16 LoRA (TRL DPOTrainer, beta=0.1)",
@@ -203,7 +203,7 @@
         "epochs": 1.0
       },
       "notes": "Stage 2 Swedish preference alignment chained after Stage 1 SFT (#201752).",
-      "slurm_elapsed": "00:00:00",
+      "slurm_elapsed": "0:00",
       "slurm_node": "None assigned"
     },
     {
@@ -222,9 +222,9 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_job_id": "201793",
+      "slurm_job_id": "201864",
       "slurm_account": "berzelius-2026-377",
-      "slurm_state": "CANCELLED",
+      "slurm_state": "PENDING ((Dependency))",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
       "config": {
         "method": "BF16 LoRA (TRL GRPOTrainer, G=8, beta=0.04)",
@@ -235,7 +235,7 @@
         "iters": 400
       },
       "notes": "Stage 3 verifiable RL (GRPO) with deterministic verifiers + Swedish adherence bonus, chained after Stage 2 DPO (#201753).",
-      "slurm_elapsed": "00:00:00",
+      "slurm_elapsed": "0:00",
       "slurm_node": "None assigned"
     }
   ],
