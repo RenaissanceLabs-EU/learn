@@ -118,6 +118,73 @@
     .links a:hover { text-decoration: underline; }
     .ds-link { color: var(--blue); text-decoration: none; font-weight: 500; }
     .ds-link:hover { text-decoration: underline; }
+    tbody tr { cursor: pointer; transition: background 0.12s ease; }
+    tbody tr:hover { background: var(--subtle); }
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 24, 28, 0.55);
+      z-index: 60;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      max-width: 680px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: 22px 24px;
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.25);
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
+    .modal-head h3 { margin: 0; font-size: 18px; }
+    .close-btn {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .detail-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+    }
+    .detail-item .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+    .detail-item .v { font-size: 13.5px; font-weight: 600; margin-top: 2px; word-break: break-word; }
+    .detail-note {
+      background: var(--bg);
+      border-left: 3px solid var(--falu);
+      padding: 10px 12px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: var(--text);
+      margin: 12px 0;
+    }
+    .cmd-box {
+      background: #1B2024;
+      color: #F4F1EC;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      overflow-x: auto;
+      margin: 10px 0;
+    }
 
     .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--muted); }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
@@ -156,7 +223,10 @@
 
     <section class="card">
       <div class="card-head">
-        <h2>All Hemma Runs</h2>
+        <div>
+          <h2>All Hemma Runs</h2>
+          <span style="font-size:12px;color:var(--muted);">Click any row to inspect hyperparameters, SLURM status, loss curve, and logs</span>
+        </div>
         <div class="filters" id="filters">
           <button class="filter-btn active" data-filter="all">All</button>
           <button class="filter-btn" data-filter="done">Completed</button>
@@ -190,6 +260,19 @@
       <span>Backed by <code>runs/registry.jsonl</code> + Trackio (`project="hemma"`).</span>
       <span id="updatedAt"></span>
     </footer>
+  </div>
+
+  <div class="modal-backdrop" id="runModal">
+    <div class="modal">
+      <div class="modal-head">
+        <div>
+          <h3 id="mTitle"></h3>
+          <div id="mSub" style="font-size:12.5px;color:var(--muted);margin-top:2px;"></div>
+        </div>
+        <button class="close-btn" id="mClose">Close ✕</button>
+      </div>
+      <div id="mBody"></div>
+    </div>
   </div>
 
   <script>
@@ -283,7 +366,7 @@
           ? (r.dataset_url ? `<a class="ds-link" href="${r.dataset_url}" target="_blank">${r.dataset}</a>` : r.dataset)
           : "—";
         return `
-          <tr>
+          <tr data-run-id="${r.run_id}">
             <td><strong>${r.run_id}</strong><div style="font-size:11.5px;color:var(--muted);">${r.base_model}</div></td>
             <td><span class="pill stage">${r.stage || "SFT"}</span></td>
             <td>${datasetHtml}</td>
@@ -296,7 +379,79 @@
             <td class="links">${links.join("") || "—"}</td>
           </tr>`;
       }).join("");
+
+      document.querySelectorAll("#runsBody tr").forEach(tr => {
+        tr.onclick = (e) => {
+          if (e.target.closest("a")) return;
+          const run = (ALL_DATA.runs || []).find(x => x.run_id === tr.dataset.runId);
+          if (run) openRunModal(run);
+        };
+      });
     }
+
+    function openRunModal(r) {
+      document.getElementById("mTitle").textContent = r.run_id;
+      document.getElementById("mSub").textContent = `${r.base_model} · ${r.stage || "SFT"} · ${r.date || ""}`;
+      const cfg = r.config || {};
+      const dsHtml = r.dataset_url
+        ? `<a class="ds-link" href="${r.dataset_url}" target="_blank">${r.dataset}</a>`
+        : (r.dataset || "—");
+
+      const items = [
+        ["Status", r.slurm_state ? `${r.status} · ${r.slurm_state}` : r.status],
+        ["Hardware", r.hardware || "—"],
+        ["Dataset", dsHtml],
+        ["Method", cfg.method || "—"],
+        ["Learning Rate", cfg.lr || "—"],
+        ["LoRA r", cfg.lora_r != null ? String(cfg.lora_r) : "—"],
+        ["Batch × Accum", cfg.batch || "—"],
+        ["Max Seq Len", cfg.max_seq != null ? String(cfg.max_seq) : "—"],
+        ["Length", cfg.iters != null ? `${cfg.iters} steps` : (cfg.epochs != null ? `${cfg.epochs} epoch(s)` : "—")],
+        ["Tokens", r.tokens_k != null ? `${r.tokens_k.toFixed(1)}k` : "—"],
+        ["Val Loss", r.val_start != null ? `${r.val_start.toFixed(3)} → ${r.val_best.toFixed(3)}` : "—"],
+        ["Sv-BLiMP / Facts", `${r.sv_blimp_after != null ? r.sv_blimp_after.toFixed(1) + "%" : "—"} / ${r.sv_facts_after != null ? r.sv_facts_after.toFixed(1) + "%" : "—"}`],
+      ];
+
+      if (r.slurm_job_id) {
+        items.push(["SLURM Job", `#${r.slurm_job_id} (${r.slurm_account || "Berzelius"})`]);
+        if (r.slurm_node) items.push(["Node", r.slurm_node]);
+        if (r.slurm_elapsed) items.push(["Elapsed", r.slurm_elapsed]);
+        if (r.live_step != null) items.push(["Live Step", r.max_steps ? `${r.live_step} / ${r.max_steps}` : String(r.live_step)]);
+        if (r.live_train_loss != null) items.push(["Live Train Loss", String(r.live_train_loss)]);
+      }
+
+      let html = `<div class="detail-grid">${items.map(([k, v]) => `<div class="detail-item"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+      if (r.notes) html += `<div class="detail-note">${r.notes}</div>`;
+
+      const curve = (ALL_DATA.val_curves || {})[r.run_id];
+      if (curve && curve.length) {
+        html += `<div style="margin-top:12px;"><div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:6px;">VALIDATION LOSS CHECKPOINTS</div>`
+          + `<div style="display:flex;gap:8px;flex-wrap:wrap;">`
+          + curve.map(([st, vl]) => `<span class="pill stage">step ${st}: ${vl.toFixed(3)}</span>`).join("")
+          + `</div></div>`;
+      }
+
+      if (r.slurm_job_id && /^\d+$/.test(String(r.slurm_job_id))) {
+        const logDir = r.slurm_log_dir || "/proj/sellma/users/x_birmo/experiments/qwen4-hemma/logs";
+        html += `<div style="margin-top:14px;"><div style="font-size:12px;font-weight:600;color:var(--muted);">LIVE BERZELIUS LOGS</div>`
+          + `<div class="cmd-box">ssh berzelius "tail -f ${logDir}/qwen4-hemma-v01-${r.slurm_job_id}.{out,err}"</div></div>`;
+      }
+
+      const links = [];
+      if (r.hf_url) links.push(`<a href="${r.hf_url}" target="_blank">Model on Hugging Face →</a>`);
+      if (r.gguf_url) links.push(`<a href="${r.gguf_url}" target="_blank">GGUF Exports →</a>`);
+      if (r.dataset_url) links.push(`<a href="${r.dataset_url}" target="_blank">Dataset →</a>`);
+      if (r.recipe_url) links.push(`<a href="${r.recipe_url}">Full Recipe →</a>`);
+      if (links.length) html += `<div class="links" style="margin-top:14px;display:flex;gap:12px;flex-wrap:wrap;">${links.join("")}</div>`;
+
+      document.getElementById("mBody").innerHTML = html;
+      document.getElementById("runModal").classList.add("open");
+    }
+
+    document.getElementById("mClose").onclick = () => document.getElementById("runModal").classList.remove("open");
+    document.getElementById("runModal").onclick = (e) => {
+      if (e.target === document.getElementById("runModal")) document.getElementById("runModal").classList.remove("open");
+    };
 
     document.querySelectorAll(".filter-btn").forEach(btn => {
       btn.onclick = () => {
