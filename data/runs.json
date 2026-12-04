@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 13:45 UTC",
+  "updated_at": "2026-12-04 13:51 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -107,7 +107,7 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_job_id": "201086",
+      "slurm_job_id": "201146",
       "slurm_account": "berzelius-2026-377"
     }
   ],
