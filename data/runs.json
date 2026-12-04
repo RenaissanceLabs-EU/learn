@@ -1,0 +1,206 @@
+{
+  "updated_at": "2026-12-04 13:45 UTC",
+  "runs": [
+    {
+      "run_id": "prelude-9b-sv-hemma-v0.1",
+      "date": "2026-12-02",
+      "base_model": "openeurollm/Prelude-SFT-Propella-Excellent-v0.2",
+      "stage": "SFT",
+      "hardware": "Apple M5 (32 GB)",
+      "dataset": "hemma-sv-sft-v0.1",
+      "tokens_k": 426.9,
+      "val_start": 2.242,
+      "val_best": 1.434,
+      "sv_blimp_before": 50.0,
+      "sv_blimp_after": 50.0,
+      "sv_facts_before": 6.7,
+      "sv_facts_after": 6.7,
+      "status": "done",
+      "hf_url": "https://huggingface.co/RenaissanceLabsEU/prelude-9b-sv-hemma-v0.1",
+      "recipe_url": "https://learn.renaissancelabs.eu/recipes/prelude-9b-sv-hemma-v0.1/"
+    },
+    {
+      "run_id": "gemma-4-12b-sv-hemma-v0.1",
+      "date": "2026-12-03",
+      "base_model": "google/gemma-4-12B-it",
+      "stage": "SFT",
+      "hardware": "Apple M5 (32 GB)",
+      "dataset": "hemma-sv-sft-v0.2",
+      "tokens_k": 679.9,
+      "val_start": 4.319,
+      "val_best": 1.059,
+      "sv_blimp_before": 87.5,
+      "sv_blimp_after": 95.3,
+      "sv_facts_before": 6.7,
+      "sv_facts_after": 6.7,
+      "status": "done",
+      "hf_url": "https://huggingface.co/naiss-se/gemma-4-12b-sv-hemma-v0.1",
+      "gguf_url": "https://huggingface.co/naiss-se/gemma-4-12b-sv-hemma-v0.1-GGUF",
+      "recipe_url": "https://learn.renaissancelabs.eu/recipes/gemma-4-12b-sv-hemma-v0.1/"
+    },
+    {
+      "run_id": "prelude-9b-sv-hemma-v0.2",
+      "date": "2026-12-03",
+      "base_model": "openeurollm/Prelude-SFT-Propella-Excellent-v0.2",
+      "stage": "SFT",
+      "hardware": "Apple M5 (32 GB)",
+      "dataset": "hemma-sv-sft-v0.2",
+      "tokens_k": 664.0,
+      "val_start": 1.815,
+      "val_best": 0.869,
+      "sv_blimp_before": 51.6,
+      "sv_blimp_after": 50.0,
+      "sv_facts_before": 10.0,
+      "sv_facts_after": 13.3,
+      "status": "done",
+      "hf_url": "https://huggingface.co/naiss-se/prelude-9b-sv-hemma-v0.2",
+      "gguf_url": "https://huggingface.co/naiss-se/prelude-9b-sv-hemma-v0.2-GGUF",
+      "recipe_url": "https://learn.renaissancelabs.eu/recipes/prelude-9b-sv-hemma-v0.2/"
+    },
+    {
+      "run_id": "inkling-2-mini-sv-hemma-v0.1",
+      "date": "2026-12-03",
+      "base_model": "thinkingmachines/Inkling-2-Mini",
+      "stage": "SFT",
+      "hardware": "Apple M5 (32 GB)",
+      "dataset": "hemma-sv-sft-v0.2 (<=500 tok)",
+      "tokens_k": 202.4,
+      "val_start": 1.451,
+      "val_best": 0.731,
+      "sv_blimp_before": 89.1,
+      "sv_blimp_after": 92.2,
+      "sv_facts_before": 6.7,
+      "sv_facts_after": 6.7,
+      "status": "done",
+      "hf_url": "https://huggingface.co/RenaissanceLabsEU/inkling-2-mini-sv-hemma-v0.1",
+      "recipe_url": "https://learn.renaissancelabs.eu/recipes/inkling-2-mini-sv-hemma-v0.1/"
+    },
+    {
+      "run_id": "lfm3-1.7b-sv-hemma-v0.1",
+      "date": "2026-12-04",
+      "base_model": "LiquidAI/LFM3-1.7B",
+      "stage": "SFT",
+      "hardware": "Apple M5 (32 GB)",
+      "dataset": "hemma-sv-sft-v0.2",
+      "tokens_k": 1687.2,
+      "val_start": 1.968,
+      "val_best": 1.23,
+      "sv_blimp_before": 51.6,
+      "sv_blimp_after": 51.6,
+      "sv_facts_before": 6.7,
+      "sv_facts_after": 0.0,
+      "status": "done",
+      "local_gguf": "/Users/birger/NAISS/train/exports_gguf/lfm3-1.7b-sv-hemma-v0.1-GGUF/"
+    },
+    {
+      "run_id": "qwen4-35b-a3b-sv-hemma-v0.1",
+      "date": "2026-12-04",
+      "base_model": "Qwen/Qwen4-35B-A3B",
+      "stage": "SFT",
+      "hardware": "Berzelius 2x H200",
+      "dataset": "hemma-sv-sft-v0.2",
+      "tokens_k": null,
+      "val_start": null,
+      "val_best": null,
+      "sv_blimp_before": null,
+      "sv_blimp_after": null,
+      "sv_facts_before": null,
+      "sv_facts_after": null,
+      "status": "running",
+      "slurm_job_id": "201086",
+      "slurm_account": "berzelius-2026-377"
+    }
+  ],
+  "val_curves": {
+    "prelude-9b-sv-hemma-v0.1": [
+      [
+        1,
+        2.242
+      ],
+      [
+        800,
+        1.434
+      ],
+      [
+        1200,
+        1.565
+      ]
+    ],
+    "gemma-4-12b-sv-hemma-v0.1": [
+      [
+        1,
+        4.319
+      ],
+      [
+        2000,
+        1.059
+      ]
+    ],
+    "prelude-9b-sv-hemma-v0.2": [
+      [
+        1,
+        1.815
+      ],
+      [
+        1200,
+        0.869
+      ],
+      [
+        2000,
+        1.041
+      ]
+    ],
+    "inkling-2-mini-sv-hemma-v0.1": [
+      [
+        1,
+        1.451
+      ],
+      [
+        400,
+        0.731
+      ],
+      [
+        800,
+        1.058
+      ],
+      [
+        1200,
+        0.94
+      ],
+      [
+        1600,
+        0.968
+      ],
+      [
+        2000,
+        0.867
+      ]
+    ],
+    "lfm3-1.7b-sv-hemma-v0.1": [
+      [
+        1,
+        1.968
+      ],
+      [
+        500,
+        1.391
+      ],
+      [
+        1000,
+        1.387
+      ],
+      [
+        1500,
+        1.478
+      ],
+      [
+        2000,
+        1.34
+      ],
+      [
+        2500,
+        1.23
+      ]
+    ]
+  }
+}
