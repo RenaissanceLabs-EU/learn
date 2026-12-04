@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 22:09 UTC",
+  "updated_at": "2026-12-04 22:20 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -143,13 +143,13 @@
       "notes": "Fast edge experiment (1.7B). Fixed no-overedit hallucinations and simple Swedish email drafting, but too small for proofreading or Swedish facts — kept internal."
     },
     {
-      "run_id": "qwen4-35b-a3b-sv-hemma-v0.3-s1-sft",
+      "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s1-sft",
       "date": "2026-12-04",
       "base_model": "Qwen/Qwen4-35B-A3B",
       "stage": "SFT",
       "hardware": "Berzelius 2x H200",
-      "dataset": "hemma-sv-sft-v0.3 (QC RELEASED 94/100)",
-      "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.3",
+      "dataset": "hemma-sv-sft-v0.4 (QC RELEASED 94/100)",
+      "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
       "tokens_k": null,
       "val_start": null,
       "val_best": null,
@@ -158,26 +158,26 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_job_id": "201664",
+      "slurm_job_id": "201752",
       "slurm_account": "berzelius-2026-377",
       "slurm_state": "RUNNING",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
       "config": {
-        "method": "BF16 LoRA (TRL SFTTrainer + Qwen4 mask patch)",
+        "method": "BF16 LoRA (TRL SFTTrainer + Qwen4 tokenizer/mask patch)",
         "lr": "1e-5",
         "lora_r": 16,
         "batch": "1 × 16",
         "max_seq": 2048,
         "epochs": 1.0
       },
-      "notes": "Stage 1 of 3-stage pipeline on ISO 2859-1 GMP RELEASED hemma-sv-sft-v0.3 (39,524 train / 1,222 valid, 0 critical flags). Chains into DPO (#201665) and GRPO RLVR (#201666).",
-      "slurm_elapsed": "4:46",
-      "slurm_node": "node116"
+      "notes": "Stage 1 of 3-stage pipeline on ISO 2859-1 GMP RELEASED hemma-sv-sft-v0.4 (43,810 train / 1,354 valid: includes 3,559 verified Swedish reasoning traces, idioms, anti-translationese & tool use). Chains into DPO (#201753) and GRPO RLVR (#201754).",
+      "slurm_elapsed": "0:37",
+      "slurm_node": "node112"
     },
     {
-      "run_id": "qwen4-35b-a3b-sv-hemma-v0.3-s2-dpo",
+      "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s2-dpo",
       "date": "2026-12-04",
-      "base_model": "qwen4-35b-a3b-sv-hemma-v0.3-s1-sft",
+      "base_model": "qwen4-35b-a3b-sv-hemma-v0.4-s1-sft",
       "stage": "DPO",
       "hardware": "Berzelius 2x H200",
       "dataset": "dpo-swedish-interpreted + Dolci-DPO (sv) + DaLAJ",
@@ -190,7 +190,7 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_job_id": "201665",
+      "slurm_job_id": "201753",
       "slurm_account": "berzelius-2026-377",
       "slurm_state": "PENDING ((Dependency))",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
@@ -202,13 +202,13 @@
         "max_seq": 1536,
         "epochs": 1.0
       },
-      "notes": "Stage 2 Swedish preference alignment chained after Stage 1 SFT (#201664).",
+      "notes": "Stage 2 Swedish preference alignment chained after Stage 1 SFT (#201752).",
       "slurm_elapsed": "0:00"
     },
     {
-      "run_id": "qwen4-35b-a3b-sv-hemma-v0.3-s3-rlvr",
+      "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s3-rlvr",
       "date": "2026-12-04",
-      "base_model": "qwen4-35b-a3b-sv-hemma-v0.3-s2-dpo",
+      "base_model": "qwen4-35b-a3b-sv-hemma-v0.4-s2-dpo",
       "stage": "RLVR",
       "hardware": "Berzelius 2x H200",
       "dataset": "svenska-rl + RenaissanceLabsEU/practice + oellm-math-rlvr",
@@ -221,7 +221,7 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_job_id": "201666",
+      "slurm_job_id": "201754",
       "slurm_account": "berzelius-2026-377",
       "slurm_state": "PENDING ((Dependency))",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
@@ -233,7 +233,7 @@
         "max_seq": 1280,
         "iters": 400
       },
-      "notes": "Stage 3 verifiable RL (GRPO) with deterministic verifiers + Swedish adherence bonus, chained after Stage 2 DPO (#201665).",
+      "notes": "Stage 3 verifiable RL (GRPO) with deterministic verifiers + Swedish adherence bonus, chained after Stage 2 DPO (#201753).",
       "slurm_elapsed": "0:00"
     }
   ],
