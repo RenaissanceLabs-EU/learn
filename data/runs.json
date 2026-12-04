@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 23:37 UTC",
+  "updated_at": "2026-12-04 23:39 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -167,8 +167,8 @@
         "epochs": 1.0
       },
       "notes": "Stage 1 of 3-stage pipeline on ISO 2859-1 GMP RELEASED hemma-sv-sft-v0.4 (43,810 train / 1,354 valid: includes 3,559 verified Swedish reasoning traces, idioms, anti-translationese & tool use). Chains into DPO and GRPO RLVR .",
-      "slurm_elapsed": "4:39",
-      "live_step": 18,
+      "slurm_elapsed": "6:34",
+      "live_step": 30,
       "max_steps": 2739
     },
     {
