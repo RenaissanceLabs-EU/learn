@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 20:18 UTC",
+  "updated_at": "2026-12-04 20:52 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -160,7 +160,7 @@
       "status": "running",
       "slurm_job_id": "201609",
       "slurm_account": "berzelius-2026-377",
-      "slurm_state": "PENDING ((Resources))",
+      "slurm_state": "FAILED",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/qwen4-hemma/logs",
       "config": {
         "method": "BF16 LoRA (TRL SFTTrainer)",
@@ -171,7 +171,8 @@
         "epochs": 1.0
       },
       "notes": "56.8B total / 3B active MoE (256 experts, 8 active). 114 GB weights pre-cached on Berzelius /proj/sellma; queued on 2× NVIDIA H200 (287 GB VRAM) with Trackio logging.",
-      "slurm_elapsed": "0:00"
+      "slurm_elapsed": "00:05:24",
+      "slurm_node": "node112"
     }
   ],
   "val_curves": {
