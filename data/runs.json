@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-04 23:17 UTC",
+  "updated_at": "2026-12-04 23:19 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -171,8 +171,11 @@
         "epochs": 1.0
       },
       "notes": "Stage 1 of 3-stage pipeline on ISO 2859-1 GMP RELEASED hemma-sv-sft-v0.4 (43,810 train / 1,354 valid: includes 3,559 verified Swedish reasoning traces, idioms, anti-translationese & tool use). Chains into DPO (#201753) and GRPO RLVR (#201754).",
-      "slurm_elapsed": "0:27",
-      "slurm_node": "node103"
+      "slurm_elapsed": "2:35",
+      "slurm_node": "node103",
+      "live_log_tail": "Loading weights:  22%|██▏       | 282/1308 [01:05<03:39,  4.68it/s]\nLoading weights:  22%|██▏       | 285/1308 [01:07<04:42,  3.63it/s]\nLoading weights:  23%|██▎       | 300/1308 [01:07<02:34,  6.52it/s]\nLoading weights:  23%|██▎       | 305/1308 [01:07<02:10,  7.67it/s]\nLoading weights:  24%|██▍       | 311/1308 [01:07<01:46,  9.40it/s]\nLoading weights:  24%|██▍       | 317/1308 [01:09<02:08,  7.72it/s]\nLoading weights:  25%|██▍       | 321/1308 [01:11<03:27,  4.75it/s]\nLoading weights:  26%|██▌       | 337/1308 [01:11<01:43,  9.36it/s]\nLoading weights:  26%|██▌       | 341/1308 [01:15<04:10,  3.85it/s]\nLoading weights:  27%|██▋       | 358/1308 [01:15<02:10,  7.28it/s]\nLoading weights:  28%|██▊       | 364/1308 [01:16<01:47,  8.78it/s]\nLoading weights:  28%|██▊       | 370/1308 [01:19<03:23,  4.62it/s]\nLoading weights:  29%|██▉       | 380/1308 [01:20<02:58,  5.19it/s]\nLoading weights:  29%|██▉       | 383/1308 [01:23<04:17,  3.60it/s]\nLoading weights:  30%|██▉       | 392/1308 [01:23<02:47,  5.45it/s]\nLoading weights:  31%|███       | 402/1308 [01:23<01:49,  8.27it/s]\nLoading weights:  31%|███       | 408/1308 [01:23<01:27, 10.24it/s]\nLoading weights:  32%|███▏      | 414/1308 [01:28<03:41,  4.03it/s]\nLoading weights:  33%|███▎      | 433/1308 [01:28<01:48,  8.09it/s]\nLoading weights:  33%|███▎      | 438/1308 [01:33<03:51,  3.76it/s]\nLoading weights:  35%|███▍      | 457/1308 [01:33<02:02,  6.94it/s]\nLoading weights:  35%|███▌      | 463/1308 [01:37<03:20,  4.21it/s]",
+      "live_step": 463,
+      "max_steps": 1308
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s2-dpo",
@@ -192,7 +195,7 @@
       "status": "running",
       "slurm_job_id": "201863",
       "slurm_account": "berzelius-2026-377",
-      "slurm_state": "PENDING ((Dependency))",
+      "slurm_state": "PENDING (Dependency)",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
       "config": {
         "method": "BF16 LoRA (TRL DPOTrainer, beta=0.1)",
@@ -224,7 +227,7 @@
       "status": "running",
       "slurm_job_id": "201864",
       "slurm_account": "berzelius-2026-377",
-      "slurm_state": "PENDING ((Dependency))",
+      "slurm_state": "PENDING (Dependency)",
       "slurm_log_dir": "/proj/sellma/users/x_birmo/experiments/hemma-pipeline/logs",
       "config": {
         "method": "BF16 LoRA (TRL GRPOTrainer, G=8, beta=0.04)",
