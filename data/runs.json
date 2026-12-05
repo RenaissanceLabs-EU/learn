@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 22:06 UTC",
+  "updated_at": "2026-12-05 22:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 116.03,
-    "remaining_gpu_hours": 1883.97,
-    "pct_used": 5.8,
+    "used_gpu_hours": 126.27,
+    "remaining_gpu_hours": 1873.73,
+    "pct_used": 6.31,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 7,
-    "projected_remaining_run_gpu_hours": 38.8
+    "active_gpus": 6,
+    "projected_remaining_run_gpu_hours": 35.4
   },
   "runs": [
     {
@@ -1038,8 +1038,8 @@
       "what_numbers_mean": "GRPO trains directly on deterministic verifier rewards (exact JSON/money/rule answers + Swedish adherence). Mean correctness rising from ~0.30 means the model is actively learning to solve harder Swedish tasks.",
       "how_it_went": "Running smoothly on 1× H200 (approaching step 300/300): verifier mean correctness climbed steadily from 0.306 → 0.337 across 99 environments, with only 4 zero-signal envs. Auto-triggers held-out eval + EuroEval upon completion.",
       "euroeval_sv": {
-        "n_tasks": 21,
-        "avg_score": 51.06,
+        "n_tasks": 22,
+        "avg_score": 49.87,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -1187,6 +1187,13 @@
             "metric": "test_f1",
             "score": 73.41,
             "se": 2.07
+          },
+          {
+            "dataset": "swedn",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 24.81,
+            "se": 1.15
           }
         ]
       }
@@ -1965,17 +1972,17 @@
       ],
       "tokens_k": null,
       "val_start": 0.2605,
-      "val_best": 0.2605,
+      "val_best": 0.1195,
       "sv_blimp_before": null,
       "sv_blimp_after": null,
       "sv_facts_before": null,
       "sv_facts_after": null,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "COMPLETED",
       "gpu_count": 1,
-      "gpu_hours": 0.47,
-      "est_gpu_hours": 1.45,
-      "est_cost_eur": 5.22,
+      "gpu_hours": 0.84,
+      "est_gpu_hours": 0.84,
+      "est_cost_eur": 3.02,
       "config": {
         "method": "BF16 LoRA DPO (beta=0.1) on full-param SFT",
         "lr": "5e-6",
@@ -1988,35 +1995,11 @@
       "what_numbers_mean": "DPO loss measures preference separation (0.693 = random, <0.35 = strong alignment); EuroEval Swedish benchmarks general Swedish NLU/NLG performance (0–100, higher is better).",
       "how_it_went": "Queued behind Stage 1 SFT (pre-run estimate ~0.8 GPU-h / ~€3 cloud-equiv.), chaining straight into EuroEval Swedish.",
       "notes": "Stage 2 Swedish preference alignment chained after full-parameter Prelude-Long SFT.",
-      "slurm_elapsed": "28:11",
-      "live_step": 150,
+      "slurm_elapsed": "00:50:37",
+      "live_step": 464,
       "max_steps": 464,
-      "live_train_loss": 0.3,
+      "live_train_loss": 0.1358,
       "train_loss_curve": [
-        [
-          10,
-          0.6948
-        ],
-        [
-          20,
-          0.6957
-        ],
-        [
-          30,
-          0.6912
-        ],
-        [
-          40,
-          0.6764
-        ],
-        [
-          50,
-          0.6496
-        ],
-        [
-          60,
-          0.6064
-        ],
         [
           70,
           0.5685
@@ -2052,8 +2035,166 @@
         [
           150,
           0.3
+        ],
+        [
+          160,
+          0.236
+        ],
+        [
+          170,
+          0.2488
+        ],
+        [
+          180,
+          0.2338
+        ],
+        [
+          190,
+          0.2416
+        ],
+        [
+          200,
+          0.1988
+        ],
+        [
+          210,
+          0.2007
+        ],
+        [
+          220,
+          0.237
+        ],
+        [
+          230,
+          0.2023
+        ],
+        [
+          240,
+          0.1959
+        ],
+        [
+          250,
+          0.1979
+        ],
+        [
+          260,
+          0.1663
+        ],
+        [
+          270,
+          0.2047
+        ],
+        [
+          280,
+          0.1816
+        ],
+        [
+          290,
+          0.1313
+        ],
+        [
+          300,
+          0.1195
+        ],
+        [
+          310,
+          0.1425
+        ],
+        [
+          320,
+          0.1337
+        ],
+        [
+          330,
+          0.1433
+        ],
+        [
+          340,
+          0.1559
+        ],
+        [
+          350,
+          0.1484
+        ],
+        [
+          360,
+          0.1742
+        ],
+        [
+          370,
+          0.1508
+        ],
+        [
+          380,
+          0.1279
+        ],
+        [
+          390,
+          0.122
+        ],
+        [
+          400,
+          0.131
+        ],
+        [
+          410,
+          0.1435
+        ],
+        [
+          420,
+          0.1398
+        ],
+        [
+          430,
+          0.1476
+        ],
+        [
+          440,
+          0.1278
+        ],
+        [
+          450,
+          0.1356
+        ],
+        [
+          460,
+          0.1358
         ]
-      ]
+      ],
+      "euroeval_sv": {
+        "n_tasks": 4,
+        "avg_score": 50.03,
+        "tasks": [
+          {
+            "dataset": "wmt24pp-en-sv",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 55.0,
+            "se": 0.41
+          },
+          {
+            "dataset": "flores-en-sv",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 63.51,
+            "se": 0.29
+          },
+          {
+            "dataset": "swerec",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 73.82,
+            "se": 0.67
+          },
+          {
+            "dataset": "scala-sv",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 7.8,
+            "se": 0.78
+          }
+        ]
+      }
     },
     {
       "run_id": "sv-embed-v2-flagship-and-tiny",
@@ -2064,16 +2205,16 @@
       "dataset": "synth_sv_pairs_qc (214k) + DDSC Nordic (250k)",
       "tokens_k": 300000.0,
       "status": "running",
-      "slurm_state": "RUNNING",
+      "slurm_state": "FAILED",
       "config": {
         "method": "CachedMNRL + MRL [1024..64], ortho=0.0, 50% prompt-free + Tiny mmBERT Distillation",
         "lr": "5e-6 / 8e-6",
         "batch": "4x128"
       },
       "notes": "GOAL: Push past SagaEmbed (58.49) and Qwen3-8B (54.08) to #1 open Swedish embedding by fixing the v1 clustering dip (ortho_weight=0.0, 50/50 prompt-free mix, lower LR), training both SagaEmbed-v2 and 32k-ctx Qwen3-0.6B-v2, and distilling a 307M tiny multilingual sibling (mmBERT-base, 1,833 languages). WHAT THE NUMBERS MEAN: Target >60-62+ Swedish Core Mean with >95% MRL-512 retention and zero English/Nordic regression. HOW IT WENT: Just launched on 4x H200.",
-      "slurm_elapsed": "1:40:20",
+      "slurm_elapsed": "01:45:07",
       "gpu_count": 4,
-      "gpu_hours": 6.69,
+      "gpu_hours": 7.01,
       "est_gpu_hours": 24.0,
       "est_cost_eur": 86.4,
       "live_step": 317,
@@ -2178,9 +2319,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 2.03,
-      "est_gpu_hours": 16.0,
-      "est_cost_eur": 57.6,
+      "gpu_hours": 2.59,
+      "est_gpu_hours": 15.54,
+      "est_cost_eur": 55.94,
       "max_steps": 600,
       "config": {
         "method": "On-Policy Direct GRPO RLVR from Base Qwen4 (G=4, beta=0.04 + concise <think> bonus)",
@@ -2194,7 +2335,91 @@
       "what_numbers_mean": "Because GRPO generates on-policy rollouts using Qwen4's native <think> template, there is zero template mismatch; EuroEval Swedish runs automatically after step 600 to measure direct gains over Base Qwen4.",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), chained directly into EuroEval Swedish.",
       "notes": "On-policy Direct RLVR from Base Qwen/Qwen4-35B-A3B across 43 curated Swedish agency & office environments.",
-      "slurm_elapsed": "2:02:06"
+      "slurm_elapsed": "2:35:28",
+      "live_step": 100,
+      "live_train_loss": 0.0433,
+      "train_loss_curve": [
+        [
+          5,
+          0.0099
+        ],
+        [
+          10,
+          -0.0159
+        ],
+        [
+          15,
+          0.0239
+        ],
+        [
+          20,
+          0.011
+        ],
+        [
+          25,
+          0.0075
+        ],
+        [
+          30,
+          0.0148
+        ],
+        [
+          35,
+          0.0342
+        ],
+        [
+          40,
+          0.0235
+        ],
+        [
+          45,
+          0.0089
+        ],
+        [
+          50,
+          0.0237
+        ],
+        [
+          55,
+          0.0057
+        ],
+        [
+          60,
+          0.0094
+        ],
+        [
+          65,
+          0.0099
+        ],
+        [
+          70,
+          0.0068
+        ],
+        [
+          75,
+          0.0205
+        ],
+        [
+          80,
+          0.0501
+        ],
+        [
+          85,
+          0.0065
+        ],
+        [
+          90,
+          0.007
+        ],
+        [
+          95,
+          0.0363
+        ],
+        [
+          100,
+          0.0433
+        ]
+      ]
     },
     {
       "run_id": "sv-decision-tier2-gemma4-31b-v2",
@@ -2213,13 +2438,13 @@
         "max_seq": 2048
       },
       "notes": "GOAL: Fine-tune Gemma-4-31B-it as a calibrated Tier-2 frontier Swedish decision model (lifting zero-shot 54.68% on the hardest 6.6% escalated cases to 85-90%+) and evaluate both Tier-1 (Qwen3.5-4B) and Tier-2 on minimal-edit whatif.jsonl counterfactuals. WHAT THE NUMBERS MEAN: Target >96.5% held-out accuracy, ECE < 0.02, and >97% full 3-tier cascade accuracy at ~100ms avg latency. HOW IT WENT: Just launched on 1x H200 (~5-6 H200-h).",
-      "slurm_elapsed": "40:28",
+      "slurm_elapsed": "1:13:50",
       "gpu_count": 1,
-      "gpu_hours": 0.67,
-      "est_gpu_hours": 7.24,
-      "est_cost_eur": 26.06,
-      "live_step": 110,
-      "live_train_loss": 0.6806,
+      "gpu_hours": 1.23,
+      "est_gpu_hours": 6.64,
+      "est_cost_eur": 23.9,
+      "live_step": 220,
+      "live_train_loss": 0.2802,
       "train_loss_curve": [
         [
           10,
@@ -2264,6 +2489,50 @@
         [
           110,
           0.6806
+        ],
+        [
+          120,
+          0.3
+        ],
+        [
+          130,
+          0.4432
+        ],
+        [
+          140,
+          0.3393
+        ],
+        [
+          150,
+          0.4151
+        ],
+        [
+          160,
+          0.3228
+        ],
+        [
+          170,
+          0.4461
+        ],
+        [
+          180,
+          0.3433
+        ],
+        [
+          190,
+          0.4075
+        ],
+        [
+          200,
+          0.3096
+        ],
+        [
+          210,
+          0.2465
+        ],
+        [
+          220,
+          0.2802
         ]
       ],
       "max_steps": 1188
@@ -2602,6 +2871,18 @@
       [
         150,
         0.2605
+      ],
+      [
+        300,
+        0.1417
+      ],
+      [
+        450,
+        0.12
+      ],
+      [
+        464,
+        0.1195
       ]
     ]
   }
