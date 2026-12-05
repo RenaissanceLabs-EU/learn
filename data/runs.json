@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 06:11 UTC",
+  "updated_at": "2026-12-05 06:39 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -157,7 +157,7 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_state": "PENDING (Resources)",
+      "slurm_state": "RUNNING",
       "config": {
         "method": "BF16 LoRA (TRL SFTTrainer + Qwen4 tokenizer/mask patch)",
         "lr": "1e-5",
@@ -167,7 +167,7 @@
         "epochs": 1.0
       },
       "notes": "Stage 1 of 3-stage pipeline on ISO 2859-1 GMP RELEASED hemma-sv-sft-v0.4 (43,810 train / 1,354 valid: includes 3,559 verified Swedish reasoning traces, idioms, anti-translationese & tool use). Chains into DPO and GRPO RLVR .",
-      "slurm_elapsed": "0:00",
+      "slurm_elapsed": "25:48",
       "live_step": 2500,
       "max_steps": 2739,
       "live_train_loss": 1.0238,
