@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 16:09 UTC",
+  "updated_at": "2026-12-05 16:11 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 53.7,
-    "remaining_gpu_hours": 1946.3,
-    "pct_used": 2.69,
+    "used_gpu_hours": 53.94,
+    "remaining_gpu_hours": 1946.06,
+    "pct_used": 2.7,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
-    "projected_remaining_run_gpu_hours": 11.9
+    "projected_remaining_run_gpu_hours": 11.3
   },
   "runs": [
     {
@@ -743,7 +743,7 @@
         "iters": 300
       },
       "notes": "Stage 3 Swedish-society verifiable RL (GRPO) from Stage 2 DPO merged checkpoint across 121 typed_answer environments from naiss-se/svenska-rl with structured JSON/money/abstention verifier, Swedish adherence reward, and per-environment diagnostic logging.",
-      "slurm_elapsed": "5:55:40",
+      "slurm_elapsed": "5:57:27",
       "datasets": [
         {
           "name": "naiss-se/svenska-rl (121 typed_answer envs)",
@@ -919,9 +919,9 @@
         ]
       ],
       "gpu_count": 1,
-      "gpu_hours": 5.93,
-      "est_gpu_hours": 8.89,
-      "est_cost_eur": 32.0
+      "gpu_hours": 5.96,
+      "est_gpu_hours": 8.94,
+      "est_cost_eur": 32.18
     },
     {
       "run_id": "sv-embed-synth-250k-gemma4",
@@ -938,7 +938,7 @@
         "concurrency": 96,
         "max_pairs": 250000
       },
-      "notes": "Generates 250k dual-purpose Swedish embedding + grounded RAG QA triplets (retrieval_sv, retrieval_xling, sts_sv, clustering_sv) with klarspråk prompts and MTEB+EuroEval decontamination.",
+      "notes": "GOAL: Generate 250,000 dual-purpose Swedish embedding + grounded RAG QA triplets (retrieval, cross-lingual EN->SV, STS/idioms, clustering) using local Gemma-4-31B-it with Swedish klarspråk prompts. WHAT THE NUMBERS MEAN: 249,676 raw rows generated at 13.3 pairs/s (99.87% valid JSON) in 5h24m (~10.8 H200 GPU-h); 214,150 rows (85.77%) passed all 7 deterministic ISO 2859-1 QC gates (actively blocking 8,491 translationese/meta rows, 773 PII hits, and 449 JO/COURTS hits). HOW IT WENT: Completed cleanly (exit 0) and fed directly into the 3-way embedding ablation .",
       "slurm_elapsed": "05:24:07",
       "live_step": 228,
       "max_steps": 228,
@@ -963,13 +963,13 @@
         "max_seq": 1024,
         "epochs": 1.0
       },
-      "notes": "3-way head-to-head Swedish SOTA embedding ablation (warm-start Qwen3-0.6B vs Harrier-0.6B vs continued SagaEmbed) with ISO 2859-1 QC gate and MTEB Swedish + MRL + 1-bit binary evals.",
-      "slurm_elapsed": "1:39:09",
+      "notes": "GOAL: Head-to-head 3-way Stage-1 ablation on 4x H200 comparing warm-starting Qwen3-Embedding-0.6B, Harrier-OSS-0.6B, and continued training of SagaEmbed-0.4B on 214k QC-passed Swedish triplets + 250k DDSC Nordic pairs. WHAT THE NUMBERS MEAN: MTEB Swedish Core Mean averages SwednRetrieval, SwednClustering, SwednClusteringP2P, SwedishSentiment, and Dalaj (baselines: SagaEmbed 58.49, Qwen3-8B 54.08, Harrier-0.6B 53.19, KB-SBERT 52.61, Qwen3-0.6B 49.92). HOW IT WENT (LIVE): Candidate 1 (Qwen3-0.6B) improved STSBenchmark (84.63->85.54) and NorwegianCourts (+1.24) but dropped on prompt-free SwednClustering/Retrieval (40.62 SV mean), revealing that ortho_weight=0.02 + instruction-only training shifts prompt-free geometry — a key diagnostic for v2! Candidate 2 (Harrier-0.6B) is now training (loss 1.84), followed by SagaEmbed.",
+      "slurm_elapsed": "1:40:56",
       "gpu_count": 4,
-      "gpu_hours": 6.61,
-      "est_gpu_hours": 11.64,
-      "est_cost_eur": 41.9,
-      "live_step": 347,
+      "gpu_hours": 6.73,
+      "est_gpu_hours": 11.17,
+      "est_cost_eur": 40.21,
+      "live_step": 368,
       "max_steps": 611,
       "live_train_loss": 2.017,
       "train_loss_curve": [
@@ -1046,7 +1046,7 @@
         "lr": "1e-3",
         "epochs": 6
       },
-      "notes": "Open-weight compliant Tier-0 sub-10ms calibrated Swedish decision head for one-model-router-v2 cascade.",
+      "notes": "GOAL: Train a sub-10ms, open-weight-compliant Tier-0 Swedish public-administration decision head (3-seed residual bilinear+cosine + temperature scaling + conformal abstention) on clean myndighetsbeslut splits (strictly excluding JO/COURTS/PII). WHAT THE NUMBERS MEAN: On 5,949 held-out Swedish agency questions, ECE = 0.0225 (near-perfect calibration vs 0.24-0.30 in v1; <0.03 means confidence matches true accuracy). Overall accuracy is 79.41%, and at conformal threshold tau=0.85 it safely auto-handles 51.03% of all cases at 93.15% accuracy in <10ms, escalating the remaining 49% to Tier-1. HOW IT WENT: Completed cleanly in ~20 min (<0.4 H200-h) and triggered Tier-1 .",
       "slurm_elapsed": "00:24:12",
       "live_step": 170,
       "max_steps": 170,
@@ -1072,172 +1072,172 @@
         "batch": "1x16",
         "max_seq": 2048
       },
-      "notes": "Single-forward-pass calibrated Tier-1 Swedish decision SLM fixing v1 ECE 0.28 gap; feeds one-model-router-v2 cascade with gemma-4-31B-it Tier-2.",
-      "slurm_elapsed": "2:03:46",
+      "notes": "GOAL: Train a single-forward-pass calibrated Tier-1 Swedish decision SLM (Qwen3.5-4B LoRA with CE + Brier calibration loss + temperature/conformal scaling) to handle the ~49% harder cases escalated from Tier-0 and serve as a fast conformal-gated RL judge for svenska-rl. WHAT THE NUMBERS MEAN: Lower CE+Brier loss indicates sharper, better-calibrated legal decision probabilities across atomic q:noul checks and q:choice outcomes (target: heldout ECE < 0.05, selective accuracy > 95%). HOW IT WENT (LIVE): Running smoothly on node102 (~63% through Epoch 1); loss has dropped sharply from 0.38 down to 0.07-0.12 (well below Tier-0's 0.43).",
+      "slurm_elapsed": "2:05:34",
       "gpu_count": 1,
-      "gpu_hours": 2.06,
+      "gpu_hours": 2.09,
       "live_step": 1330,
-      "live_train_loss": 0.0889,
+      "live_train_loss": 0.0775,
       "train_loss_curve": [
         [
           940,
-          0.1461
-        ],
-        [
-          950,
-          0.147
-        ],
-        [
-          960,
           0.1309
         ],
         [
-          970,
+          950,
           0.0881
         ],
         [
-          980,
+          960,
           0.1598
         ],
         [
-          990,
+          970,
           0.1134
         ],
         [
-          1000,
+          980,
           0.0989
         ],
         [
-          1010,
+          990,
           0.0918
         ],
         [
-          1020,
+          1000,
           0.1373
         ],
         [
-          1030,
+          1010,
           0.1218
         ],
         [
-          1040,
+          1020,
           0.0863
         ],
         [
-          1050,
+          1030,
           0.0489
         ],
         [
-          1060,
+          1040,
           0.0994
         ],
         [
-          1070,
+          1050,
           0.1419
         ],
         [
-          1080,
+          1060,
           0.1044
         ],
         [
-          1090,
+          1070,
           0.1382
         ],
         [
-          1100,
+          1080,
           0.1788
         ],
         [
-          1110,
+          1090,
           0.0952
         ],
         [
-          1120,
+          1100,
           0.1292
         ],
         [
-          1130,
+          1110,
           0.0861
         ],
         [
-          1140,
+          1120,
           0.1285
         ],
         [
-          1150,
+          1130,
           0.1024
         ],
         [
-          1160,
+          1140,
           0.2481
         ],
         [
-          1170,
+          1150,
           0.1413
         ],
         [
-          1180,
+          1160,
           0.1498
         ],
         [
-          1190,
+          1170,
           0.1424
         ],
         [
-          1200,
+          1180,
           0.2629
         ],
         [
-          1210,
+          1190,
           0.1434
         ],
         [
-          1220,
+          1200,
           0.1943
         ],
         [
-          1230,
+          1210,
           0.1131
         ],
         [
-          1240,
+          1220,
           0.1024
         ],
         [
-          1250,
+          1230,
           0.1518
         ],
         [
-          1260,
+          1240,
           0.0971
         ],
         [
-          1270,
+          1250,
           0.076
         ],
         [
-          1280,
+          1260,
           0.1217
         ],
         [
-          1290,
+          1270,
           0.0765
         ],
         [
-          1300,
+          1280,
           0.1211
         ],
         [
-          1310,
+          1290,
           0.1298
         ],
         [
-          1320,
+          1300,
           0.1182
         ],
         [
-          1330,
+          1310,
           0.0889
+        ],
+        [
+          1320,
+          0.0932
+        ],
+        [
+          1330,
+          0.0775
         ]
       ],
       "max_steps": 335,
