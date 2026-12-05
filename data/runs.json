@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 20:09 UTC",
+  "updated_at": "2026-12-05 20:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 86.88,
-    "remaining_gpu_hours": 1913.12,
-    "pct_used": 4.34,
+    "used_gpu_hours": 91.92,
+    "remaining_gpu_hours": 1908.08,
+    "pct_used": 4.6,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 3,
-    "projected_remaining_run_gpu_hours": 64.2
+    "active_gpus": 6,
+    "projected_remaining_run_gpu_hours": 34.6
   },
   "runs": [
     {
@@ -411,8 +411,8 @@
         }
       ],
       "euroeval_sv": {
-        "n_tasks": 22,
-        "avg_score": 48.65,
+        "n_tasks": 26,
+        "avg_score": 48.22,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -567,6 +567,34 @@
             "metric": "test_chr_f3pp",
             "score": 23.71,
             "se": 1.09
+          },
+          {
+            "dataset": "zebra-puzzles-easy-sv",
+            "few_shot": true,
+            "metric": "test_cell_wise_accuracy",
+            "score": 64.15,
+            "se": 1.42
+          },
+          {
+            "dataset": "winogrande-sv",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 40.63,
+            "se": 3.22
+          },
+          {
+            "dataset": "skolprov",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 54.31,
+            "se": 1.75
+          },
+          {
+            "dataset": "swedish-facts",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 24.35,
+            "se": 1.7
           }
         ]
       },
@@ -1010,8 +1038,8 @@
       "what_numbers_mean": "GRPO trains directly on deterministic verifier rewards (exact JSON/money/rule answers + Swedish adherence). Mean correctness rising from ~0.30 means the model is actively learning to solve harder Swedish tasks.",
       "how_it_went": "Running smoothly on 1× H200 (approaching step 300/300): verifier mean correctness climbed steadily from 0.306 → 0.337 across 99 environments, with only 4 zero-signal envs. Auto-triggers held-out eval + EuroEval upon completion.",
       "euroeval_sv": {
-        "n_tasks": 15,
-        "avg_score": 46.26,
+        "n_tasks": 16,
+        "avg_score": 46.64,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -1117,6 +1145,13 @@
             "metric": "test_collection_success",
             "score": 100.0,
             "se": null
+          },
+          {
+            "dataset": "wmt24pp-en-sv",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 52.24,
+            "se": 0.88
           }
         ]
       }
@@ -1506,8 +1541,8 @@
       "sv_blimp_after": null,
       "sv_facts_before": null,
       "sv_facts_after": null,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "CANCELLED",
       "gpu_count": 1,
       "gpu_hours": 3.0,
       "est_gpu_hours": 16.0,
@@ -1523,7 +1558,7 @@
       },
       "goal": "Stage 3b focused Swedish government agency & office work RLVR: sharpen statute reading, case handling, OSL/GDPR redaction, klarspråk, LOU procurement, and clean abstention across 43 curated public-sector environments.",
       "what_numbers_mean": "Combines exact deterministic verifier accuracy across Swedish agency tasks with a Swedish adherence and concise-reasoning bonus (penalizing runaway <think> loops that fail to emit SVAR:).",
-      "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), continuing from Stage 3a RLVR with 11 newly added unseen agency environments and the 4 zero-signal S3a environments pruned.",
+      "how_it_went": "Stopped early at step ~146/600 (~3.5 GPU-h) to save ~10 GPU-h after v0.5-direct-rl (starting directly from Base Qwen4 without the <think>-clashing v0.4 S1 SFT) jumped to 89.4% accuracy on the exact same 43 Swedish agency environments vs. 34.7% here.",
       "notes": "Curated 43-environment Swedish government agency & office work curriculum from naiss-se/svenska-rl (train.jsonl only; dev/eval strictly held out).",
       "slurm_elapsed": "3:00:06",
       "live_step": 100,
@@ -1671,8 +1706,8 @@
         }
       ],
       "tokens_k": 29700.0,
-      "val_start": null,
-      "val_best": null,
+      "val_start": 0.8243,
+      "val_best": 0.7907,
       "sv_blimp_before": null,
       "sv_blimp_after": null,
       "sv_facts_before": null,
@@ -1680,10 +1715,10 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 0.73,
-      "est_gpu_hours": 6.0,
-      "est_cost_eur": 21.6,
-      "max_steps": 1369,
+      "gpu_hours": 1.23,
+      "est_gpu_hours": 4.21,
+      "est_cost_eur": 15.16,
+      "max_steps": 1370,
       "config": {
         "method": "Full-Parameter BF16 SFT (adamw_torch_fused)",
         "lr": "2e-5",
@@ -1696,7 +1731,171 @@
       "what_numbers_mean": "Held-out Swedish validation loss tracks how cleanly the base 9B model adapts to Swedish instruction following, klarspråk, idioms, and tool use (lower is better).",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~2.0–2.5 GPU-h / ~€8 cloud-equiv.) and chained directly into Stage 2 Swedish DPO and EuroEval Swedish.",
       "notes": "Full-parameter BF16 SFT on openeurollm/prelude-long using native <start_of_turn>/<end_of_turn> special tokens (IDs 3 & 4).",
-      "slurm_elapsed": "44:05"
+      "slurm_elapsed": "1:13:52",
+      "live_step": 400,
+      "live_train_loss": 0.7962,
+      "train_loss_curve": [
+        [
+          10,
+          1.0793
+        ],
+        [
+          20,
+          1.0665
+        ],
+        [
+          30,
+          0.9827
+        ],
+        [
+          40,
+          0.9715
+        ],
+        [
+          50,
+          0.9445
+        ],
+        [
+          60,
+          0.9379
+        ],
+        [
+          70,
+          0.8474
+        ],
+        [
+          80,
+          0.9062
+        ],
+        [
+          90,
+          0.8505
+        ],
+        [
+          100,
+          0.8759
+        ],
+        [
+          110,
+          0.8037
+        ],
+        [
+          120,
+          0.8732
+        ],
+        [
+          130,
+          0.8525
+        ],
+        [
+          140,
+          0.7923
+        ],
+        [
+          150,
+          0.8432
+        ],
+        [
+          160,
+          0.7888
+        ],
+        [
+          170,
+          0.8062
+        ],
+        [
+          180,
+          0.8391
+        ],
+        [
+          190,
+          0.787
+        ],
+        [
+          200,
+          0.788
+        ],
+        [
+          210,
+          0.8214
+        ],
+        [
+          220,
+          0.7925
+        ],
+        [
+          230,
+          0.8194
+        ],
+        [
+          240,
+          0.7744
+        ],
+        [
+          250,
+          0.8409
+        ],
+        [
+          260,
+          0.812
+        ],
+        [
+          270,
+          0.8263
+        ],
+        [
+          280,
+          0.8003
+        ],
+        [
+          290,
+          0.797
+        ],
+        [
+          300,
+          0.7808
+        ],
+        [
+          310,
+          0.7654
+        ],
+        [
+          320,
+          0.7835
+        ],
+        [
+          330,
+          0.7649
+        ],
+        [
+          340,
+          0.799
+        ],
+        [
+          350,
+          0.8038
+        ],
+        [
+          360,
+          0.8035
+        ],
+        [
+          370,
+          0.7552
+        ],
+        [
+          380,
+          0.8129
+        ],
+        [
+          390,
+          0.7744
+        ],
+        [
+          400,
+          0.7962
+        ]
+      ]
     },
     {
       "run_id": "prelude-long-9b-sv-hemma-v0.4-s2-dpo",
@@ -1765,18 +1964,43 @@
       "dataset": "synth_sv_pairs_qc (214k) + DDSC Nordic (250k)",
       "tokens_k": 300000.0,
       "status": "running",
-      "slurm_state": "PENDING (Resources)",
+      "slurm_state": "RUNNING",
       "config": {
         "method": "CachedMNRL + MRL [1024..64], ortho=0.0, 50% prompt-free + Tiny mmBERT Distillation",
         "lr": "5e-6 / 8e-6",
         "batch": "4x128"
       },
       "notes": "GOAL: Push past SagaEmbed (58.49) and Qwen3-8B (54.08) to #1 open Swedish embedding by fixing the v1 clustering dip (ortho_weight=0.0, 50/50 prompt-free mix, lower LR), training both SagaEmbed-v2 and 32k-ctx Qwen3-0.6B-v2, and distilling a 307M tiny multilingual sibling (mmBERT-base, 1,833 languages). WHAT THE NUMBERS MEAN: Target >60-62+ Swedish Core Mean with >95% MRL-512 retention and zero English/Nordic regression. HOW IT WENT: Just launched on 4x H200.",
-      "slurm_elapsed": "0:00",
+      "slurm_elapsed": "13:43",
       "gpu_count": 4,
-      "gpu_hours": 0.0,
-      "est_gpu_hours": 24.0,
-      "est_cost_eur": 86.4
+      "gpu_hours": 0.91,
+      "est_gpu_hours": 11.12,
+      "est_cost_eur": 40.03,
+      "live_step": 50,
+      "live_train_loss": 4.614,
+      "train_loss_curve": [
+        [
+          10,
+          10.26
+        ],
+        [
+          20,
+          8.114
+        ],
+        [
+          30,
+          6.297
+        ],
+        [
+          40,
+          5.223
+        ],
+        [
+          50,
+          4.614
+        ]
+      ],
+      "max_steps": 611
     },
     {
       "run_id": "sv-decision-3tier-gemma31b-cascade",
@@ -1854,7 +2078,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 0.1,
+      "gpu_hours": 0.59,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 600,
@@ -1870,7 +2094,7 @@
       "what_numbers_mean": "Because GRPO generates on-policy rollouts using Qwen4's native <think> template, there is zero template mismatch; EuroEval Swedish runs automatically after step 600 to measure direct gains over Base Qwen4.",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), chained directly into EuroEval Swedish.",
       "notes": "On-policy Direct RLVR from Base Qwen/Qwen4-35B-A3B across 43 curated Swedish agency & office environments.",
-      "slurm_elapsed": "5:42"
+      "slurm_elapsed": "35:29"
     }
   ],
   "val_curves": {
@@ -2026,6 +2250,16 @@
       [
         464,
         0.2553
+      ]
+    ],
+    "prelude-long-9b-sv-hemma-v0.4-s1-sft": [
+      [
+        200,
+        0.8243
+      ],
+      [
+        400,
+        0.7907
       ]
     ]
   }
