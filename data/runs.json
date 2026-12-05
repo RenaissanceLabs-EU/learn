@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 21:04 UTC",
+  "updated_at": "2026-12-05 21:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 96.55,
-    "remaining_gpu_hours": 1903.45,
-    "pct_used": 4.83,
+    "used_gpu_hours": 97.61,
+    "remaining_gpu_hours": 1902.39,
+    "pct_used": 4.88,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 7,
-    "projected_remaining_run_gpu_hours": 34.4
+    "projected_remaining_run_gpu_hours": 51.2
   },
   "runs": [
     {
@@ -1038,8 +1038,8 @@
       "what_numbers_mean": "GRPO trains directly on deterministic verifier rewards (exact JSON/money/rule answers + Swedish adherence). Mean correctness rising from ~0.30 means the model is actively learning to solve harder Swedish tasks.",
       "how_it_went": "Running smoothly on 1× H200 (approaching step 300/300): verifier mean correctness climbed steadily from 0.306 → 0.337 across 99 environments, with only 4 zero-signal envs. Auto-triggers held-out eval + EuroEval upon completion.",
       "euroeval_sv": {
-        "n_tasks": 18,
-        "avg_score": 48.93,
+        "n_tasks": 19,
+        "avg_score": 48.78,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -1166,6 +1166,13 @@
             "metric": "test_mcc",
             "score": 76.43,
             "se": 1.15
+          },
+          {
+            "dataset": "scala-sv",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 46.09,
+            "se": 4.29
           }
         ]
       }
@@ -1729,9 +1736,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 1.65,
-      "est_gpu_hours": 2.83,
-      "est_cost_eur": 10.19,
+      "gpu_hours": 1.74,
+      "est_gpu_hours": 2.98,
+      "est_cost_eur": 10.73,
       "max_steps": 1370,
       "config": {
         "method": "Full-Parameter BF16 SFT (adamw_torch_fused)",
@@ -1745,7 +1752,7 @@
       "what_numbers_mean": "Held-out Swedish validation loss tracks how cleanly the base 9B model adapts to Swedish instruction following, klarspråk, idioms, and tool use (lower is better).",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~2.0–2.5 GPU-h / ~€8 cloud-equiv.) and chained directly into Stage 2 Swedish DPO and EuroEval Swedish.",
       "notes": "Full-parameter BF16 SFT on openeurollm/prelude-long using native <start_of_turn>/<end_of_turn> special tokens (IDs 3 & 4).",
-      "slurm_elapsed": "1:38:44",
+      "slurm_elapsed": "1:44:15",
       "live_step": 800,
       "live_train_loss": 0.761,
       "train_loss_curve": [
@@ -1985,105 +1992,33 @@
         "batch": "4x128"
       },
       "notes": "GOAL: Push past SagaEmbed (58.49) and Qwen3-8B (54.08) to #1 open Swedish embedding by fixing the v1 clustering dip (ortho_weight=0.0, 50/50 prompt-free mix, lower LR), training both SagaEmbed-v2 and 32k-ctx Qwen3-0.6B-v2, and distilling a 307M tiny multilingual sibling (mmBERT-base, 1,833 languages). WHAT THE NUMBERS MEAN: Target >60-62+ Swedish Core Mean with >95% MRL-512 retention and zero English/Nordic regression. HOW IT WENT: Just launched on 4x H200.",
-      "slurm_elapsed": "38:33",
+      "slurm_elapsed": "44:04",
       "gpu_count": 4,
-      "gpu_hours": 2.57,
-      "est_gpu_hours": 6.83,
-      "est_cost_eur": 24.59,
-      "live_step": 230,
-      "live_train_loss": 3.193,
+      "gpu_hours": 2.94,
+      "est_gpu_hours": 24.0,
+      "est_cost_eur": 86.4,
+      "live_step": 50,
+      "live_train_loss": 3.211,
       "train_loss_curve": [
         [
           10,
-          10.26
-        ],
-        [
-          20,
-          8.114
-        ],
-        [
-          30,
-          6.297
-        ],
-        [
-          40,
-          5.223
-        ],
-        [
-          50,
-          4.614
-        ],
-        [
-          60,
-          4.072
-        ],
-        [
-          70,
-          3.949
-        ],
-        [
-          80,
-          3.66
-        ],
-        [
-          90,
-          3.538
-        ],
-        [
-          100,
-          3.482
-        ],
-        [
-          110,
-          3.435
-        ],
-        [
-          120,
-          3.436
-        ],
-        [
-          130,
-          3.362
-        ],
-        [
-          140,
-          3.325
-        ],
-        [
-          150,
-          3.242
-        ],
-        [
-          160,
-          3.249
-        ],
-        [
-          170,
-          3.333
-        ],
-        [
-          180,
-          3.244
-        ],
-        [
-          190,
-          3.32
-        ],
-        [
-          200,
           3.212
         ],
         [
-          210,
+          20,
           3.227
         ],
         [
-          220,
+          30,
           3.226
         ],
         [
-          230,
+          40,
           3.193
+        ],
+        [
+          50,
+          3.211
         ]
       ],
       "max_steps": 611
@@ -2164,7 +2099,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 1.01,
+      "gpu_hours": 1.1,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 600,
@@ -2180,7 +2115,7 @@
       "what_numbers_mean": "Because GRPO generates on-policy rollouts using Qwen4's native <think> template, there is zero template mismatch; EuroEval Swedish runs automatically after step 600 to measure direct gains over Base Qwen4.",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), chained directly into EuroEval Swedish.",
       "notes": "On-policy Direct RLVR from Base Qwen/Qwen4-35B-A3B across 43 curated Swedish agency & office environments.",
-      "slurm_elapsed": "1:00:19"
+      "slurm_elapsed": "1:05:50"
     },
     {
       "run_id": "sv-decision-tier2-gemma4-31b-v2",
@@ -2191,7 +2126,7 @@
       "dataset": "sven-myndighet clean_v2 (excl. JO/COURTS/PII) + whatif.jsonl eval",
       "tokens_k": 45000.0,
       "status": "running",
-      "slurm_state": "RUNNING",
+      "slurm_state": "FAILED",
       "config": {
         "method": "BF16 LoRA (r=16) + CE+Brier Calibration + Temp Scaling + whatif Counterfactual Eval",
         "lr": "5e-5",
@@ -2199,9 +2134,9 @@
         "max_seq": 2048
       },
       "notes": "GOAL: Fine-tune Gemma-4-31B-it as a calibrated Tier-2 frontier Swedish decision model (lifting zero-shot 54.68% on the hardest 6.6% escalated cases to 85-90%+) and evaluate both Tier-1 (Qwen3.5-4B) and Tier-2 on minimal-edit whatif.jsonl counterfactuals. WHAT THE NUMBERS MEAN: Target >96.5% held-out accuracy, ECE < 0.02, and >97% full 3-tier cascade accuracy at ~100ms avg latency. HOW IT WENT: Just launched on 1x H200 (~5-6 H200-h).",
-      "slurm_elapsed": "0:34",
+      "slurm_elapsed": "00:02:05",
       "gpu_count": 1,
-      "gpu_hours": 0.01,
+      "gpu_hours": 0.03,
       "est_gpu_hours": 8.0,
       "est_cost_eur": 28.8
     }
