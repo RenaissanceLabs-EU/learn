@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 14:39 UTC",
+  "updated_at": "2026-12-05 15:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 41.67,
-    "remaining_gpu_hours": 1958.33,
-    "pct_used": 2.08,
+    "used_gpu_hours": 45.67,
+    "remaining_gpu_hours": 1954.33,
+    "pct_used": 2.28,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
-    "projected_remaining_run_gpu_hours": 19.1
+    "projected_remaining_run_gpu_hours": 16.1
   },
   "runs": [
     {
@@ -708,7 +708,7 @@
         "iters": 300
       },
       "notes": "Stage 3 Swedish-society verifiable RL (GRPO) from Stage 2 DPO merged checkpoint across 121 typed_answer environments from naiss-se/svenska-rl with structured JSON/money/abstention verifier, Swedish adherence reward, and per-environment diagnostic logging.",
-      "slurm_elapsed": "4:25:30",
+      "slurm_elapsed": "4:55:26",
       "datasets": [
         {
           "name": "naiss-se/svenska-rl (121 typed_answer envs)",
@@ -884,9 +884,9 @@
         ]
       ],
       "gpu_count": 1,
-      "gpu_hours": 4.43,
-      "est_gpu_hours": 6.64,
-      "est_cost_eur": 23.9
+      "gpu_hours": 4.92,
+      "est_gpu_hours": 7.38,
+      "est_cost_eur": 26.57
     },
     {
       "run_id": "sv-embed-synth-250k-gemma4",
@@ -929,13 +929,72 @@
         "epochs": 1.0
       },
       "notes": "3-way head-to-head Swedish SOTA embedding ablation (warm-start Qwen3-0.6B vs Harrier-0.6B vs continued SagaEmbed) with ISO 2859-1 QC gate and MTEB Swedish + MRL + 1-bit binary evals.",
-      "slurm_elapsed": "8:57",
+      "slurm_elapsed": "38:54",
       "gpu_count": 4,
-      "gpu_hours": 0.6,
-      "est_gpu_hours": 17.46,
-      "est_cost_eur": 62.86,
-      "live_step": 21,
-      "max_steps": 611
+      "gpu_hours": 2.59,
+      "est_gpu_hours": 11.3,
+      "est_cost_eur": 40.68,
+      "live_step": 140,
+      "max_steps": 611,
+      "live_train_loss": 2.017,
+      "train_loss_curve": [
+        [
+          10,
+          8.174
+        ],
+        [
+          20,
+          3.671
+        ],
+        [
+          30,
+          3.065
+        ],
+        [
+          40,
+          2.795
+        ],
+        [
+          50,
+          2.619
+        ],
+        [
+          60,
+          2.321
+        ],
+        [
+          70,
+          2.319
+        ],
+        [
+          80,
+          2.212
+        ],
+        [
+          90,
+          2.174
+        ],
+        [
+          100,
+          2.131
+        ],
+        [
+          110,
+          2.086
+        ],
+        [
+          120,
+          2.034
+        ],
+        [
+          130,
+          1.959
+        ],
+        [
+          140,
+          2.017
+        ]
+      ]
     },
     {
       "run_id": "sv-decision-tier0-calibrated-v2",
@@ -979,112 +1038,12 @@
         "max_seq": 2048
       },
       "notes": "Single-forward-pass calibrated Tier-1 Swedish decision SLM fixing v1 ECE 0.28 gap; feeds one-model-router-v2 cascade with gemma-4-31B-it Tier-2.",
-      "slurm_elapsed": "33:35",
+      "slurm_elapsed": "1:03:32",
       "gpu_count": 1,
-      "gpu_hours": 0.56,
-      "live_step": 310,
-      "live_train_loss": 0.2093,
+      "gpu_hours": 1.06,
+      "live_step": 650,
+      "live_train_loss": 0.1401,
       "train_loss_curve": [
-        [
-          10,
-          0.5421
-        ],
-        [
-          20,
-          0.4955
-        ],
-        [
-          30,
-          0.445
-        ],
-        [
-          40,
-          0.4899
-        ],
-        [
-          50,
-          0.3356
-        ],
-        [
-          60,
-          0.402
-        ],
-        [
-          70,
-          0.4728
-        ],
-        [
-          80,
-          0.3549
-        ],
-        [
-          90,
-          0.3832
-        ],
-        [
-          100,
-          0.3321
-        ],
-        [
-          110,
-          0.318
-        ],
-        [
-          120,
-          0.2786
-        ],
-        [
-          130,
-          0.2765
-        ],
-        [
-          140,
-          0.2725
-        ],
-        [
-          150,
-          0.2509
-        ],
-        [
-          160,
-          0.2206
-        ],
-        [
-          170,
-          0.2638
-        ],
-        [
-          180,
-          0.2104
-        ],
-        [
-          190,
-          0.2221
-        ],
-        [
-          200,
-          0.2764
-        ],
-        [
-          210,
-          0.1584
-        ],
-        [
-          220,
-          0.2263
-        ],
-        [
-          230,
-          0.2689
-        ],
-        [
-          240,
-          0.2354
-        ],
-        [
-          250,
-          0.2219
-        ],
         [
           260,
           0.2765
@@ -1108,11 +1067,147 @@
         [
           310,
           0.2093
+        ],
+        [
+          320,
+          0.1861
+        ],
+        [
+          330,
+          0.2822
+        ],
+        [
+          340,
+          0.2133
+        ],
+        [
+          350,
+          0.2401
+        ],
+        [
+          360,
+          0.2331
+        ],
+        [
+          370,
+          0.2156
+        ],
+        [
+          380,
+          0.1535
+        ],
+        [
+          390,
+          0.2398
+        ],
+        [
+          400,
+          0.182
+        ],
+        [
+          410,
+          0.1777
+        ],
+        [
+          420,
+          0.1783
+        ],
+        [
+          430,
+          0.2359
+        ],
+        [
+          440,
+          0.2544
+        ],
+        [
+          450,
+          0.1044
+        ],
+        [
+          460,
+          0.218
+        ],
+        [
+          470,
+          0.1127
+        ],
+        [
+          480,
+          0.1919
+        ],
+        [
+          490,
+          0.0979
+        ],
+        [
+          500,
+          0.1164
+        ],
+        [
+          510,
+          0.1073
+        ],
+        [
+          520,
+          0.1523
+        ],
+        [
+          530,
+          0.1859
+        ],
+        [
+          540,
+          0.1133
+        ],
+        [
+          550,
+          0.1116
+        ],
+        [
+          560,
+          0.1428
+        ],
+        [
+          570,
+          0.1417
+        ],
+        [
+          580,
+          0.1449
+        ],
+        [
+          590,
+          0.2363
+        ],
+        [
+          600,
+          0.2284
+        ],
+        [
+          610,
+          0.1818
+        ],
+        [
+          620,
+          0.0797
+        ],
+        [
+          630,
+          0.0676
+        ],
+        [
+          640,
+          0.2751
+        ],
+        [
+          650,
+          0.1401
         ]
       ],
       "max_steps": 335,
-      "est_gpu_hours": 0.61,
-      "est_cost_eur": 2.2
+      "est_gpu_hours": 6.0,
+      "est_cost_eur": 21.6
     }
   ],
   "val_curves": {
