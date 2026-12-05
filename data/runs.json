@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 19:59 UTC",
+  "updated_at": "2026-12-05 20:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 85.34,
-    "remaining_gpu_hours": 1914.66,
-    "pct_used": 4.27,
+    "used_gpu_hours": 86.88,
+    "remaining_gpu_hours": 1913.12,
+    "pct_used": 4.34,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 4,
-    "projected_remaining_run_gpu_hours": 52.6
+    "active_gpus": 3,
+    "projected_remaining_run_gpu_hours": 64.2
   },
   "runs": [
     {
@@ -576,7 +576,7 @@
       "est_cost_eur": 23.83,
       "goal": "Stage 1 of our flagship 3-stage Swedish post-training pipeline on Qwen4-35B-A3B: teach fluent Swedish klarspråk, idioms, tool use, and 100%-Swedish <think> reasoning across 29.7M tokens.",
       "what_numbers_mean": "Held-out Swedish val loss measures language modeling quality (lower is better). EuroEval Swedish scores (0–100, higher is better) benchmark real Swedish sentiment, QA, NER, translation, and summarization.",
-      "how_it_went": "Completed 1 full epoch cleanly on 1× H200 (6.62 GPU-h, ~€24 cloud-equiv.), cutting val loss from 1.588 to 0.995. EuroEval Swedish is currently scoring strongly across 13+ tasks (70.8 MCC on SweReC, 68.2 F1 on Multi-Wiki-QA)."
+      "how_it_went": "Val loss dropped cleanly (1.588 → 0.995 in 6.62 GPU-h), but comparing against Base Qwen4-35B-A3B on EuroEval revealed a <think> template clash: ~92% of hemma-sv-sft-v0.4 rows had no <think> block while Qwen4Tokenizer injects <think> by default, hurting ScaLA-sv (69.3 → 23.6) and SUC 3.0 (75.9 → 48.7). Documented for v0.5+ and motivated our on-policy Direct RLVR run (v0.5-direct-rl)."
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s2-dpo",
@@ -1509,7 +1509,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 2.84,
+      "gpu_hours": 3.0,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 600,
@@ -1525,7 +1525,7 @@
       "what_numbers_mean": "Combines exact deterministic verifier accuracy across Swedish agency tasks with a Swedish adherence and concise-reasoning bonus (penalizing runaway <think> loops that fail to emit SVAR:).",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), continuing from Stage 3a RLVR with 11 newly added unseen agency environments and the 4 zero-signal S3a environments pruned.",
       "notes": "Curated 43-environment Swedish government agency & office work curriculum from naiss-se/svenska-rl (train.jsonl only; dev/eval strictly held out).",
-      "slurm_elapsed": "2:50:26",
+      "slurm_elapsed": "3:00:06",
       "live_step": 100,
       "live_train_loss": 0.1945,
       "train_loss_curve": [
@@ -1680,7 +1680,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 0.57,
+      "gpu_hours": 0.73,
       "est_gpu_hours": 6.0,
       "est_cost_eur": 21.6,
       "max_steps": 1369,
@@ -1696,7 +1696,7 @@
       "what_numbers_mean": "Held-out Swedish validation loss tracks how cleanly the base 9B model adapts to Swedish instruction following, klarspråk, idioms, and tool use (lower is better).",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~2.0–2.5 GPU-h / ~€8 cloud-equiv.) and chained directly into Stage 2 Swedish DPO and EuroEval Swedish.",
       "notes": "Full-parameter BF16 SFT on openeurollm/prelude-long using native <start_of_turn>/<end_of_turn> special tokens (IDs 3 & 4).",
-      "slurm_elapsed": "34:25"
+      "slurm_elapsed": "44:05"
     },
     {
       "run_id": "prelude-long-9b-sv-hemma-v0.4-s2-dpo",
@@ -1786,18 +1786,91 @@
       "hardware": "Berzelius 2x H200",
       "dataset": "sven-myndighet clean_v2 heldout (5,949 Qs, excl. JO/COURTS/PII)",
       "tokens_k": 12000.0,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "COMPLETED",
       "config": {
         "method": "3-Tier Calibrated Cascade (tau0=0.92, tau1=0.80, tau2=0.75) + FL §32 Swedish Motivation",
         "tier2": "gemma-4-31B-it vLLM TP=2"
       },
       "notes": "GOAL: Evaluate the full Divide-and-Conquer 3-Tier Swedish Decision Cascade — routing routine cases to Tier-0 (<10ms, ECE 0.0225), harder cases to Tier-1 Qwen3.5-4B (95.16% acc, ECE 0.0104), and escalating only the hardest uncertain cases to Gemma-4-31B-it with auditable FL §32 Swedish legal motivations. WHAT THE NUMBERS MEAN: Measures end-to-end automated accuracy, coverage, avg latency (ms), and conformal human-abstention rate across 5,949 clean held-out agency questions. HOW IT WENT: Just launched on 2x H200.",
-      "slurm_elapsed": "1:03",
+      "slurm_elapsed": "00:05:25",
       "gpu_count": 2,
-      "gpu_hours": 0.03,
-      "est_gpu_hours": 4.0,
-      "est_cost_eur": 14.4
+      "gpu_hours": 0.18,
+      "est_gpu_hours": 0.18,
+      "est_cost_eur": 0.65
+    },
+    {
+      "run_id": "qwen4-35b-a3b-sv-hemma-v0.5-direct-rl",
+      "date": "2026-12-05",
+      "base_model": "Qwen/Qwen4-35B-A3B",
+      "stage": "RLVR",
+      "hardware": "Berzelius 1x H200",
+      "dataset": "naiss-se/svenska-rl (43 Swedish government agency & office envs)",
+      "dataset_url": "https://huggingface.co/datasets/naiss-se/svenska-rl",
+      "datasets": [
+        {
+          "name": "Myndighetsutövning & Förvaltningslag (12 envs)",
+          "url": "https://huggingface.co/datasets/naiss-se/svenska-rl",
+          "count": 960,
+          "role": "Statutes, appeal deadlines, ekonomiskt bistånd, LSS, bygglov, polis, EU-stöd",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Offentlighet, Sekretess & Klarspråk (5 envs)",
+          "url": "https://huggingface.co/datasets/naiss-se/svenska-rl",
+          "count": 400,
+          "role": "OSL/GDPR redaction, klarspråk editing, remissvar, fact-checking, ICD-10-SE",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "LOU Upphandling, Skatt & Ekonomi (11 envs)",
+          "url": "https://huggingface.co/datasets/naiss-se/svenska-rl",
+          "count": 880,
+          "role": "Public procurement (LOU), Skatteverket moms/ROT/RUT, BAS accounting, budgets",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "HR, Arbetsrätt & Skola/Högskola (9 envs)",
+          "url": "https://huggingface.co/datasets/naiss-se/svenska-rl",
+          "count": 720,
+          "role": "Sjuklönelagen, Semesterlagen, dygnsvila, Skollagen, Skolverket, Ladok",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "Vård, Tillsyn & Statistik (6 envs)",
+          "url": "https://huggingface.co/datasets/naiss-se/svenska-rl",
+          "count": 480,
+          "role": "SVF triage, TLV generics, Livsmedelsverket SCADA, consumer SLA, statistics",
+          "license": "Apache-2.0"
+        }
+      ],
+      "tokens_k": null,
+      "val_start": null,
+      "val_best": null,
+      "sv_blimp_before": null,
+      "sv_blimp_after": null,
+      "sv_facts_before": null,
+      "sv_facts_after": null,
+      "status": "running",
+      "slurm_state": "RUNNING",
+      "gpu_count": 1,
+      "gpu_hours": 0.1,
+      "est_gpu_hours": 16.0,
+      "est_cost_eur": 57.6,
+      "max_steps": 600,
+      "config": {
+        "method": "On-Policy Direct GRPO RLVR from Base Qwen4 (G=4, beta=0.04 + concise <think> bonus)",
+        "lr": "1.5e-6",
+        "lora_r": 16,
+        "batch": "1 × 8",
+        "max_seq": 896,
+        "iters": 600
+      },
+      "goal": "On-policy Direct Swedish Agency RLVR straight from Base Qwen4-35B-A3B (skipping non-<think> SFT) to preserve Base's top-tier Swedish foundation (69.3 ScaLA, 75.9 SUC 3.0, 76.5 Multi-IFEval, 76.7 SweReC) while stacking Swedish government agency & office RL gains on top.",
+      "what_numbers_mean": "Because GRPO generates on-policy rollouts using Qwen4's native <think> template, there is zero template mismatch; EuroEval Swedish runs automatically after step 600 to measure direct gains over Base Qwen4.",
+      "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), chained directly into EuroEval Swedish.",
+      "notes": "On-policy Direct RLVR from Base Qwen/Qwen4-35B-A3B across 43 curated Swedish agency & office environments.",
+      "slurm_elapsed": "5:42"
     }
   ],
   "val_curves": {
