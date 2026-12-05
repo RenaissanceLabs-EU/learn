@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 06:39 UTC",
+  "updated_at": "2026-12-05 07:09 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -151,13 +151,13 @@
       "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
       "tokens_k": null,
       "val_start": 1.5875,
-      "val_best": 0.9955,
+      "val_best": 0.9954,
       "sv_blimp_before": null,
       "sv_blimp_after": null,
       "sv_facts_before": null,
       "sv_facts_after": null,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "COMPLETED",
       "config": {
         "method": "BF16 LoRA (TRL SFTTrainer + Qwen4 tokenizer/mask patch)",
         "lr": "1e-5",
@@ -167,103 +167,11 @@
         "epochs": 1.0
       },
       "notes": "Stage 1 of 3-stage pipeline on ISO 2859-1 GMP RELEASED hemma-sv-sft-v0.4 (43,810 train / 1,354 valid: includes 3,559 verified Swedish reasoning traces, idioms, anti-translationese & tool use). Chains into DPO and GRPO RLVR .",
-      "slurm_elapsed": "25:48",
-      "live_step": 2500,
+      "slurm_elapsed": "00:37:02",
+      "live_step": 2739,
       "max_steps": 2739,
-      "live_train_loss": 1.0238,
+      "live_train_loss": 0.9786,
       "train_loss_curve": [
-        [
-          2110,
-          1.0334
-        ],
-        [
-          2120,
-          1.0731
-        ],
-        [
-          2130,
-          0.9533
-        ],
-        [
-          2140,
-          0.9943
-        ],
-        [
-          2150,
-          0.9816
-        ],
-        [
-          2160,
-          0.9889
-        ],
-        [
-          2170,
-          0.9841
-        ],
-        [
-          2180,
-          0.9877
-        ],
-        [
-          2190,
-          1.0418
-        ],
-        [
-          2200,
-          0.9848
-        ],
-        [
-          2210,
-          0.9929
-        ],
-        [
-          2220,
-          0.9916
-        ],
-        [
-          2230,
-          0.9509
-        ],
-        [
-          2240,
-          0.9604
-        ],
-        [
-          2250,
-          1.0707
-        ],
-        [
-          2260,
-          0.9948
-        ],
-        [
-          2270,
-          1.0325
-        ],
-        [
-          2280,
-          1.0056
-        ],
-        [
-          2290,
-          1.0187
-        ],
-        [
-          2300,
-          0.9688
-        ],
-        [
-          2310,
-          1.0174
-        ],
-        [
-          2320,
-          0.9458
-        ],
-        [
-          2330,
-          1.0402
-        ],
         [
           2340,
           0.9945
@@ -331,6 +239,98 @@
         [
           2500,
           1.0238
+        ],
+        [
+          2510,
+          0.9824
+        ],
+        [
+          2520,
+          0.9718
+        ],
+        [
+          2530,
+          0.9888
+        ],
+        [
+          2540,
+          0.9571
+        ],
+        [
+          2550,
+          0.9915
+        ],
+        [
+          2560,
+          0.9912
+        ],
+        [
+          2570,
+          0.9458
+        ],
+        [
+          2580,
+          0.9479
+        ],
+        [
+          2590,
+          1.0413
+        ],
+        [
+          2600,
+          1.0238
+        ],
+        [
+          2610,
+          1.0
+        ],
+        [
+          2620,
+          1.0004
+        ],
+        [
+          2630,
+          0.9487
+        ],
+        [
+          2640,
+          1.0363
+        ],
+        [
+          2650,
+          0.9774
+        ],
+        [
+          2660,
+          0.9537
+        ],
+        [
+          2670,
+          1.0085
+        ],
+        [
+          2680,
+          1.0103
+        ],
+        [
+          2690,
+          0.994
+        ],
+        [
+          2700,
+          1.0083
+        ],
+        [
+          2710,
+          0.9637
+        ],
+        [
+          2720,
+          1.0044
+        ],
+        [
+          2730,
+          0.9786
         ]
       ]
     },
@@ -350,7 +350,7 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_state": "PENDING (Dependency)",
+      "slurm_state": "FAILED",
       "config": {
         "method": "BF16 LoRA (TRL DPOTrainer, beta=0.1)",
         "lr": "5e-6",
@@ -360,7 +360,7 @@
         "epochs": 1.0
       },
       "notes": "Stage 2 Swedish preference alignment chained after Stage 1 SFT .",
-      "slurm_elapsed": "0:00"
+      "slurm_elapsed": "00:01:11"
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s3-rlvr",
@@ -378,7 +378,7 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_state": "PENDING (Dependency)",
+      "slurm_state": "CANCELLED",
       "config": {
         "method": "BF16 LoRA (TRL GRPOTrainer, G=8, beta=0.04)",
         "lr": "2e-6",
@@ -388,7 +388,7 @@
         "iters": 400
       },
       "notes": "Stage 3 verifiable RL (GRPO) with deterministic verifiers + Swedish adherence bonus, chained after Stage 2 DPO .",
-      "slurm_elapsed": "0:00"
+      "slurm_elapsed": "00:00:00"
     }
   ],
   "val_curves": {
@@ -522,6 +522,10 @@
       [
         2500,
         0.9955
+      ],
+      [
+        2739,
+        0.9954
       ]
     ]
   }
