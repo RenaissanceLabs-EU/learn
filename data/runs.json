@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 08:09 UTC",
+  "updated_at": "2026-12-05 08:39 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -343,8 +343,8 @@
       "dataset": "dpo-swedish-interpreted + Dolci-DPO (sv) + DaLAJ + svensk-konstitution-dpo (96.5/100)",
       "dataset_url": "https://huggingface.co/datasets/jonasaise/dpo-swedish-interpreted",
       "tokens_k": null,
-      "val_start": null,
-      "val_best": null,
+      "val_start": 0.3624,
+      "val_best": 0.3624,
       "sv_blimp_before": null,
       "sv_blimp_after": null,
       "sv_facts_before": null,
@@ -360,9 +360,72 @@
         "epochs": 1.0
       },
       "notes": "Stage 2 Swedish preference alignment chained after Stage 1 SFT .",
-      "slurm_elapsed": "27:09",
-      "live_step": 105,
-      "max_steps": 464
+      "slurm_elapsed": "57:17",
+      "live_step": 150,
+      "max_steps": 464,
+      "live_train_loss": 0.3812,
+      "train_loss_curve": [
+        [
+          10,
+          0.7121
+        ],
+        [
+          20,
+          0.7005
+        ],
+        [
+          30,
+          0.7054
+        ],
+        [
+          40,
+          0.6767
+        ],
+        [
+          50,
+          0.6737
+        ],
+        [
+          60,
+          0.6154
+        ],
+        [
+          70,
+          0.5916
+        ],
+        [
+          80,
+          0.5354
+        ],
+        [
+          90,
+          0.5138
+        ],
+        [
+          100,
+          0.4876
+        ],
+        [
+          110,
+          0.4507
+        ],
+        [
+          120,
+          0.4488
+        ],
+        [
+          130,
+          0.3936
+        ],
+        [
+          140,
+          0.3721
+        ],
+        [
+          150,
+          0.3812
+        ]
+      ]
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s3-rlvr",
@@ -528,6 +591,12 @@
       [
         2739,
         0.9954
+      ]
+    ],
+    "qwen4-35b-a3b-sv-hemma-v0.4-s2-dpo": [
+      [
+        150,
+        0.3624
       ]
     ]
   }
