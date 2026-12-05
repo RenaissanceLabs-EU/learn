@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 19:09 UTC",
+  "updated_at": "2026-12-05 19:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 78.84,
-    "remaining_gpu_hours": 1921.16,
-    "pct_used": 3.94,
+    "used_gpu_hours": 82.58,
+    "remaining_gpu_hours": 1917.42,
+    "pct_used": 4.13,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 1,
-    "projected_remaining_run_gpu_hours": 14.0
+    "active_gpus": 2,
+    "projected_remaining_run_gpu_hours": 24.3
   },
   "runs": [
     {
@@ -1003,8 +1003,8 @@
       "what_numbers_mean": "GRPO trains directly on deterministic verifier rewards (exact JSON/money/rule answers + Swedish adherence). Mean correctness rising from ~0.30 means the model is actively learning to solve harder Swedish tasks.",
       "how_it_went": "Running smoothly on 1× H200 (approaching step 300/300): verifier mean correctness climbed steadily from 0.306 → 0.337 across 99 environments, with only 4 zero-signal envs. Auto-triggers held-out eval + EuroEval upon completion.",
       "euroeval_sv": {
-        "n_tasks": 9,
-        "avg_score": 50.7,
+        "n_tasks": 12,
+        "avg_score": 45.74,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -1068,6 +1068,27 @@
             "metric": "test_cell_wise_accuracy",
             "score": 42.85,
             "se": 1.04
+          },
+          {
+            "dataset": "ragtruth-sv",
+            "few_shot": false,
+            "metric": "test_hallucination_rate",
+            "score": 2.4,
+            "se": 0.28
+          },
+          {
+            "dataset": "winogrande-sv",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 27.87,
+            "se": 1.13
+          },
+          {
+            "dataset": "skolprov",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 62.29,
+            "se": 1.19
           }
         ]
       }
@@ -1460,9 +1481,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 2.0,
-      "est_gpu_hours": 16.0,
-      "est_cost_eur": 57.6,
+      "gpu_hours": 2.5,
+      "est_gpu_hours": 15.0,
+      "est_cost_eur": 54.0,
       "max_steps": 600,
       "config": {
         "method": "BF16 LoRA (TRL GRPOTrainer, G=4, beta=0.04 + concise <think> bonus)",
@@ -1476,7 +1497,236 @@
       "what_numbers_mean": "Combines exact deterministic verifier accuracy across Swedish agency tasks with a Swedish adherence and concise-reasoning bonus (penalizing runaway <think> loops that fail to emit SVAR:).",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), continuing from Stage 3a RLVR with 11 newly added unseen agency environments and the 4 zero-signal S3a environments pruned.",
       "notes": "Curated 43-environment Swedish government agency & office work curriculum from naiss-se/svenska-rl (train.jsonl only; dev/eval strictly held out).",
-      "slurm_elapsed": "2:00:07"
+      "slurm_elapsed": "2:30:07",
+      "live_step": 100,
+      "live_train_loss": 0.1945,
+      "train_loss_curve": [
+        [
+          5,
+          0.1629
+        ],
+        [
+          10,
+          0.1867
+        ],
+        [
+          15,
+          0.1245
+        ],
+        [
+          20,
+          0.2525
+        ],
+        [
+          25,
+          0.1874
+        ],
+        [
+          30,
+          0.2322
+        ],
+        [
+          35,
+          -0.0132
+        ],
+        [
+          40,
+          0.2329
+        ],
+        [
+          45,
+          0.3358
+        ],
+        [
+          50,
+          0.1385
+        ],
+        [
+          55,
+          0.1094
+        ],
+        [
+          60,
+          0.0773
+        ],
+        [
+          65,
+          0.1954
+        ],
+        [
+          70,
+          0.1425
+        ],
+        [
+          75,
+          0.2088
+        ],
+        [
+          80,
+          0.2449
+        ],
+        [
+          85,
+          0.3208
+        ],
+        [
+          90,
+          0.2784
+        ],
+        [
+          95,
+          0.1195
+        ],
+        [
+          100,
+          0.1945
+        ]
+      ]
+    },
+    {
+      "run_id": "prelude-long-9b-sv-hemma-v0.4-s1-sft",
+      "date": "2026-12-05",
+      "base_model": "openeurollm/prelude-long",
+      "stage": "SFT",
+      "hardware": "Berzelius 1x H200",
+      "dataset": "hemma-sv-sft-v0.4 (QC RELEASED 94/100)",
+      "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
+      "datasets": [
+        {
+          "name": "RenaissanceLabsEU/hemma-sv-sft-v0.2",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.2",
+          "count": 24576,
+          "role": "Core Swedish SFT & klarspråk",
+          "license": "Permissive"
+        },
+        {
+          "name": "swedish-reasoning-v0",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
+          "count": 3559,
+          "role": "Verified 100%-Swedish <think> reasoning",
+          "license": "Permissive"
+        },
+        {
+          "name": "openeurollm-tool-use-v1",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
+          "count": 3000,
+          "role": "Tool calling & structured replay",
+          "license": "Permissive"
+        },
+        {
+          "name": "aya-swedish",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
+          "count": 1137,
+          "role": "Swedish multilingual instruction",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "liu-nlp/swedish-idioms",
+          "url": "https://huggingface.co/datasets/liu-nlp/swedish-idioms",
+          "count": 448,
+          "role": "Swedish idioms & figurative language",
+          "license": "CC-BY-4.0"
+        },
+        {
+          "name": "liu-nlp/translationese-opensubtitles",
+          "url": "https://huggingface.co/datasets/liu-nlp/translationese-opensubtitles",
+          "count": 441,
+          "role": "Natural Swedish vs translationese",
+          "license": "CC-BY-4.0"
+        },
+        {
+          "name": "General Swedish & English replay",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
+          "count": 10649,
+          "role": "Curated QA, math & anti-forgetting replay",
+          "license": "Permissive"
+        }
+      ],
+      "tokens_k": 29700.0,
+      "val_start": null,
+      "val_best": null,
+      "sv_blimp_before": null,
+      "sv_blimp_after": null,
+      "sv_facts_before": null,
+      "sv_facts_after": null,
+      "status": "running",
+      "slurm_state": "RUNNING",
+      "gpu_count": 1,
+      "gpu_hours": 0.23,
+      "est_gpu_hours": 6.0,
+      "est_cost_eur": 21.6,
+      "max_steps": 1369,
+      "config": {
+        "method": "Full-Parameter BF16 SFT (adamw_torch_fused)",
+        "lr": "2e-5",
+        "lora_r": null,
+        "batch": "2 × 16",
+        "max_seq": 2048,
+        "epochs": 1.0
+      },
+      "goal": "Full-parameter BF16 Swedish instruction tuning of OpenEuroLLM Prelude-Long (9B dense, 262k context) on hemma-sv-sft-v0.4 with native <start_of_turn>/<end_of_turn> chat formatting.",
+      "what_numbers_mean": "Held-out Swedish validation loss tracks how cleanly the base 9B model adapts to Swedish instruction following, klarspråk, idioms, and tool use (lower is better).",
+      "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~2.0–2.5 GPU-h / ~€8 cloud-equiv.) and chained directly into Stage 2 Swedish DPO and EuroEval Swedish.",
+      "notes": "Full-parameter BF16 SFT on openeurollm/prelude-long using native <start_of_turn>/<end_of_turn> special tokens (IDs 3 & 4).",
+      "slurm_elapsed": "14:05"
+    },
+    {
+      "run_id": "prelude-long-9b-sv-hemma-v0.4-s2-dpo",
+      "date": "2026-12-05",
+      "base_model": "prelude-long-9b-sv-hemma-v0.4-s1-sft",
+      "stage": "DPO",
+      "hardware": "Berzelius 1x H200",
+      "dataset": "dpo-swedish-interpreted + grammaticality + svensk-konstitution",
+      "dataset_url": "https://huggingface.co/datasets/jonasaise/dpo-swedish-interpreted",
+      "datasets": [
+        {
+          "name": "jonasaise/dpo-swedish-interpreted",
+          "url": "https://huggingface.co/datasets/jonasaise/dpo-swedish-interpreted",
+          "count": 6000,
+          "role": "General Swedish preference pairs",
+          "license": "Permissive"
+        },
+        {
+          "name": "KeTuTu/swedish-grammaticality-pairs",
+          "url": "https://huggingface.co/datasets/KeTuTu/swedish-grammaticality-pairs",
+          "count": 1500,
+          "role": "DaLAJ Swedish grammaticality pairs",
+          "license": "CC-BY-4.0"
+        },
+        {
+          "name": "svensk-konstitution-dpo (QC 96.5/100)",
+          "url": "https://github.com/BirgerMoell/svensk-konstitution",
+          "count": 318,
+          "role": "Swedish constitutional & societal norms",
+          "license": "CC-BY-4.0"
+        }
+      ],
+      "tokens_k": null,
+      "val_start": null,
+      "val_best": null,
+      "sv_blimp_before": null,
+      "sv_blimp_after": null,
+      "sv_facts_before": null,
+      "sv_facts_after": null,
+      "status": "running",
+      "slurm_state": "PENDING (Dependency)",
+      "gpu_count": 1,
+      "gpu_hours": 0.0,
+      "est_gpu_hours": 6.0,
+      "est_cost_eur": 21.6,
+      "config": {
+        "method": "BF16 LoRA DPO (beta=0.1) on full-param SFT",
+        "lr": "5e-6",
+        "lora_r": 16,
+        "batch": "1 × 16",
+        "max_seq": 1536,
+        "epochs": 1.0
+      },
+      "goal": "Stage 2 Swedish preference & constitutional alignment on top of full-parameter Prelude-Long SFT, followed automatically by EuroEval Swedish.",
+      "what_numbers_mean": "DPO loss measures preference separation (0.693 = random, <0.35 = strong alignment); EuroEval Swedish benchmarks general Swedish NLU/NLG performance (0–100, higher is better).",
+      "how_it_went": "Queued behind Stage 1 SFT (pre-run estimate ~0.8 GPU-h / ~€3 cloud-equiv.), chaining straight into EuroEval Swedish.",
+      "notes": "Stage 2 Swedish preference alignment chained after full-parameter Prelude-Long SFT.",
+      "slurm_elapsed": "0:00"
     }
   ],
   "val_curves": {
