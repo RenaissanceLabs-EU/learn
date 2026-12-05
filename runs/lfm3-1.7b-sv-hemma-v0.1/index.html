@@ -273,6 +273,33 @@
         </svg>`;
     }
 
+    function renderEuroEvalSection(r) {
+      const ev = r.euroeval_sv;
+      if (!ev || !Array.isArray(ev.tasks) || !ev.tasks.length) return "";
+      const rows = ev.tasks.map(t => `
+        <tr>
+          <td><strong>${t.dataset}</strong></td>
+          <td>${t.few_shot ? "Few-shot" : "Zero-shot"}</td>
+          <td><code>${t.metric}</code></td>
+          <td><strong>${t.score.toFixed(2)}</strong>${t.se != null ? ` <span class="muted">± ${t.se.toFixed(2)}</span>` : ""}</td>
+        </tr>`).join("");
+      return `
+        <section class="card">
+          <div class="card-head">
+            <h2>EuroEval Swedish Benchmark Results</h2>
+            <span class="muted">${ev.n_tasks} task${ev.n_tasks > 1 ? "s" : ""} · Mean primary score: <strong>${ev.avg_score.toFixed(2)}</strong> · <a class="ds-link" href="https://euroeval.com/leaderboards/swedish" target="_blank">Leaderboard ↗</a></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Dataset</th><th>Mode</th><th>Primary Metric</th><th>Score</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </section>`;
+    }
+
     function renderDatasetsSection(r) {
       const list = Array.isArray(r.datasets) && r.datasets.length
         ? r.datasets
@@ -449,6 +476,7 @@
             ${progHtml}
           </section>
 
+          ${renderEuroEvalSection(r)}
           ${renderDatasetsSection(r)}
           ${chartsHtml}
 
