@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 08:48 UTC",
+  "updated_at": "2026-12-05 09:09 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -395,7 +395,7 @@
       "dataset_url": "https://huggingface.co/datasets/jonasaise/dpo-swedish-interpreted",
       "tokens_k": null,
       "val_start": 0.3624,
-      "val_best": 0.3624,
+      "val_best": 0.2668,
       "sv_blimp_before": null,
       "sv_blimp_after": null,
       "sv_facts_before": null,
@@ -411,10 +411,10 @@
         "epochs": 1.0
       },
       "notes": "Stage 2 Swedish preference alignment chained after Stage 1 SFT .",
-      "slurm_elapsed": "57:17",
-      "live_step": 150,
+      "slurm_elapsed": "1:27:13",
+      "live_step": 300,
       "max_steps": 464,
-      "live_train_loss": 0.3812,
+      "live_train_loss": 0.2255,
       "train_loss_curve": [
         [
           10,
@@ -475,6 +475,66 @@
         [
           150,
           0.3812
+        ],
+        [
+          160,
+          0.3476
+        ],
+        [
+          170,
+          0.34
+        ],
+        [
+          180,
+          0.3312
+        ],
+        [
+          190,
+          0.3455
+        ],
+        [
+          200,
+          0.3065
+        ],
+        [
+          210,
+          0.2933
+        ],
+        [
+          220,
+          0.3666
+        ],
+        [
+          230,
+          0.3154
+        ],
+        [
+          240,
+          0.303
+        ],
+        [
+          250,
+          0.2742
+        ],
+        [
+          260,
+          0.2795
+        ],
+        [
+          270,
+          0.2965
+        ],
+        [
+          280,
+          0.3012
+        ],
+        [
+          290,
+          0.266
+        ],
+        [
+          300,
+          0.2255
         ]
       ],
       "datasets": [
@@ -694,6 +754,10 @@
       [
         150,
         0.3624
+      ],
+      [
+        300,
+        0.2668
       ]
     ]
   }
