@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 15:09 UTC",
+  "updated_at": "2026-12-05 15:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 45.67,
-    "remaining_gpu_hours": 1954.33,
-    "pct_used": 2.28,
+    "used_gpu_hours": 49.68,
+    "remaining_gpu_hours": 1950.32,
+    "pct_used": 2.48,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
-    "projected_remaining_run_gpu_hours": 16.1
+    "projected_remaining_run_gpu_hours": 34.5
   },
   "runs": [
     {
@@ -396,8 +396,8 @@
         }
       ],
       "euroeval_sv": {
-        "n_tasks": 8,
-        "avg_score": 50.97,
+        "n_tasks": 9,
+        "avg_score": 49.33,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -454,6 +454,13 @@
             "metric": "test_instruction_accuracy",
             "score": 54.6,
             "se": 0.81
+          },
+          {
+            "dataset": "zebra-puzzles-easy-sv",
+            "few_shot": false,
+            "metric": "test_cell_wise_accuracy",
+            "score": 36.26,
+            "se": 0.63
           }
         ]
       },
@@ -708,7 +715,7 @@
         "iters": 300
       },
       "notes": "Stage 3 Swedish-society verifiable RL (GRPO) from Stage 2 DPO merged checkpoint across 121 typed_answer environments from naiss-se/svenska-rl with structured JSON/money/abstention verifier, Swedish adherence reward, and per-environment diagnostic logging.",
-      "slurm_elapsed": "4:55:26",
+      "slurm_elapsed": "5:25:28",
       "datasets": [
         {
           "name": "naiss-se/svenska-rl (121 typed_answer envs)",
@@ -884,9 +891,9 @@
         ]
       ],
       "gpu_count": 1,
-      "gpu_hours": 4.92,
-      "est_gpu_hours": 7.38,
-      "est_cost_eur": 26.57
+      "gpu_hours": 5.42,
+      "est_gpu_hours": 8.13,
+      "est_cost_eur": 29.27
     },
     {
       "run_id": "sv-embed-synth-250k-gemma4",
@@ -929,12 +936,12 @@
         "epochs": 1.0
       },
       "notes": "3-way head-to-head Swedish SOTA embedding ablation (warm-start Qwen3-0.6B vs Harrier-0.6B vs continued SagaEmbed) with ISO 2859-1 QC gate and MTEB Swedish + MRL + 1-bit binary evals.",
-      "slurm_elapsed": "38:54",
+      "slurm_elapsed": "1:08:58",
       "gpu_count": 4,
-      "gpu_hours": 2.59,
-      "est_gpu_hours": 11.3,
-      "est_cost_eur": 40.68,
-      "live_step": 140,
+      "gpu_hours": 4.6,
+      "est_gpu_hours": 32.0,
+      "est_cost_eur": 115.2,
+      "live_step": 8,
       "max_steps": 611,
       "live_train_loss": 2.017,
       "train_loss_curve": [
@@ -1038,160 +1045,12 @@
         "max_seq": 2048
       },
       "notes": "Single-forward-pass calibrated Tier-1 Swedish decision SLM fixing v1 ECE 0.28 gap; feeds one-model-router-v2 cascade with gemma-4-31B-it Tier-2.",
-      "slurm_elapsed": "1:03:32",
+      "slurm_elapsed": "1:33:35",
       "gpu_count": 1,
-      "gpu_hours": 1.06,
-      "live_step": 650,
-      "live_train_loss": 0.1401,
+      "gpu_hours": 1.56,
+      "live_step": 1020,
+      "live_train_loss": 0.0881,
       "train_loss_curve": [
-        [
-          260,
-          0.2765
-        ],
-        [
-          270,
-          0.2438
-        ],
-        [
-          280,
-          0.273
-        ],
-        [
-          290,
-          0.2297
-        ],
-        [
-          300,
-          0.1897
-        ],
-        [
-          310,
-          0.2093
-        ],
-        [
-          320,
-          0.1861
-        ],
-        [
-          330,
-          0.2822
-        ],
-        [
-          340,
-          0.2133
-        ],
-        [
-          350,
-          0.2401
-        ],
-        [
-          360,
-          0.2331
-        ],
-        [
-          370,
-          0.2156
-        ],
-        [
-          380,
-          0.1535
-        ],
-        [
-          390,
-          0.2398
-        ],
-        [
-          400,
-          0.182
-        ],
-        [
-          410,
-          0.1777
-        ],
-        [
-          420,
-          0.1783
-        ],
-        [
-          430,
-          0.2359
-        ],
-        [
-          440,
-          0.2544
-        ],
-        [
-          450,
-          0.1044
-        ],
-        [
-          460,
-          0.218
-        ],
-        [
-          470,
-          0.1127
-        ],
-        [
-          480,
-          0.1919
-        ],
-        [
-          490,
-          0.0979
-        ],
-        [
-          500,
-          0.1164
-        ],
-        [
-          510,
-          0.1073
-        ],
-        [
-          520,
-          0.1523
-        ],
-        [
-          530,
-          0.1859
-        ],
-        [
-          540,
-          0.1133
-        ],
-        [
-          550,
-          0.1116
-        ],
-        [
-          560,
-          0.1428
-        ],
-        [
-          570,
-          0.1417
-        ],
-        [
-          580,
-          0.1449
-        ],
-        [
-          590,
-          0.2363
-        ],
-        [
-          600,
-          0.2284
-        ],
-        [
-          610,
-          0.1818
-        ],
-        [
-          620,
-          0.0797
-        ],
         [
           630,
           0.0676
@@ -1203,6 +1062,154 @@
         [
           650,
           0.1401
+        ],
+        [
+          660,
+          0.1282
+        ],
+        [
+          670,
+          0.1142
+        ],
+        [
+          680,
+          0.1966
+        ],
+        [
+          690,
+          0.1326
+        ],
+        [
+          700,
+          0.0979
+        ],
+        [
+          710,
+          0.1869
+        ],
+        [
+          720,
+          0.1798
+        ],
+        [
+          730,
+          0.1267
+        ],
+        [
+          740,
+          0.13
+        ],
+        [
+          750,
+          0.145
+        ],
+        [
+          760,
+          0.1496
+        ],
+        [
+          770,
+          0.0585
+        ],
+        [
+          780,
+          0.1349
+        ],
+        [
+          790,
+          0.1193
+        ],
+        [
+          800,
+          0.1087
+        ],
+        [
+          810,
+          0.1876
+        ],
+        [
+          820,
+          0.1271
+        ],
+        [
+          830,
+          0.1604
+        ],
+        [
+          840,
+          0.0604
+        ],
+        [
+          850,
+          0.1147
+        ],
+        [
+          860,
+          0.19
+        ],
+        [
+          870,
+          0.1554
+        ],
+        [
+          880,
+          0.1211
+        ],
+        [
+          890,
+          0.1417
+        ],
+        [
+          900,
+          0.1087
+        ],
+        [
+          910,
+          0.1048
+        ],
+        [
+          920,
+          0.1343
+        ],
+        [
+          930,
+          0.0886
+        ],
+        [
+          940,
+          0.1521
+        ],
+        [
+          950,
+          0.1475
+        ],
+        [
+          960,
+          0.1665
+        ],
+        [
+          970,
+          0.1739
+        ],
+        [
+          980,
+          0.1661
+        ],
+        [
+          990,
+          0.1461
+        ],
+        [
+          1000,
+          0.147
+        ],
+        [
+          1010,
+          0.1309
+        ],
+        [
+          1020,
+          0.0881
         ]
       ],
       "max_steps": 335,
