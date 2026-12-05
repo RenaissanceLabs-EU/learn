@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 18:09 UTC",
+  "updated_at": "2026-12-05 18:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 71.86,
-    "remaining_gpu_hours": 1928.14,
-    "pct_used": 3.59,
+    "used_gpu_hours": 75.35,
+    "remaining_gpu_hours": 1924.65,
+    "pct_used": 3.77,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 1,
-    "projected_remaining_run_gpu_hours": 15.0
+    "projected_remaining_run_gpu_hours": 14.5
   },
   "runs": [
     {
@@ -411,8 +411,8 @@
         }
       ],
       "euroeval_sv": {
-        "n_tasks": 19,
-        "avg_score": 47.66,
+        "n_tasks": 21,
+        "avg_score": 49.84,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -546,6 +546,20 @@
             "metric": "test_mcc",
             "score": 41.36,
             "se": 4.2
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": true,
+            "metric": "test_micro_f1_no_misc",
+            "score": 68.55,
+            "se": 2.41
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": true,
+            "metric": "test_f1",
+            "score": 72.67,
+            "se": 2.01
           }
         ]
       },
@@ -989,8 +1003,8 @@
       "what_numbers_mean": "GRPO trains directly on deterministic verifier rewards (exact JSON/money/rule answers + Swedish adherence). Mean correctness rising from ~0.30 means the model is actively learning to solve harder Swedish tasks.",
       "how_it_went": "Running smoothly on 1× H200 (approaching step 300/300): verifier mean correctness climbed steadily from 0.306 → 0.337 across 99 environments, with only 4 zero-signal envs. Auto-triggers held-out eval + EuroEval upon completion.",
       "euroeval_sv": {
-        "n_tasks": 7,
-        "avg_score": 50.69,
+        "n_tasks": 8,
+        "avg_score": 51.68,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -1040,6 +1054,13 @@
             "metric": "test_chr_f3pp",
             "score": 34.57,
             "se": 0.12
+          },
+          {
+            "dataset": "multi-ifeval-sv",
+            "few_shot": false,
+            "metric": "test_instruction_accuracy",
+            "score": 58.59,
+            "se": 0.73
           }
         ]
       }
@@ -1432,7 +1453,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 1.0,
+      "gpu_hours": 1.5,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 600,
@@ -1448,7 +1469,7 @@
       "what_numbers_mean": "Combines exact deterministic verifier accuracy across Swedish agency tasks with a Swedish adherence and concise-reasoning bonus (penalizing runaway <think> loops that fail to emit SVAR:).",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), continuing from Stage 3a RLVR with 11 newly added unseen agency environments and the 4 zero-signal S3a environments pruned.",
       "notes": "Curated 43-environment Swedish government agency & office work curriculum from naiss-se/svenska-rl (train.jsonl only; dev/eval strictly held out).",
-      "slurm_elapsed": "1:00:16"
+      "slurm_elapsed": "1:30:13"
     }
   ],
   "val_curves": {
