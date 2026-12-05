@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 19:55 UTC",
+  "updated_at": "2026-12-05 19:59 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 84.68,
-    "remaining_gpu_hours": 1915.32,
-    "pct_used": 4.23,
+    "used_gpu_hours": 85.34,
+    "remaining_gpu_hours": 1914.66,
+    "pct_used": 4.27,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 2,
-    "projected_remaining_run_gpu_hours": 24.7
+    "active_gpus": 4,
+    "projected_remaining_run_gpu_hours": 52.6
   },
   "runs": [
     {
@@ -1509,7 +1509,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 2.76,
+      "gpu_hours": 2.84,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 600,
@@ -1525,7 +1525,7 @@
       "what_numbers_mean": "Combines exact deterministic verifier accuracy across Swedish agency tasks with a Swedish adherence and concise-reasoning bonus (penalizing runaway <think> loops that fail to emit SVAR:).",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), continuing from Stage 3a RLVR with 11 newly added unseen agency environments and the 4 zero-signal S3a environments pruned.",
       "notes": "Curated 43-environment Swedish government agency & office work curriculum from naiss-se/svenska-rl (train.jsonl only; dev/eval strictly held out).",
-      "slurm_elapsed": "2:45:50",
+      "slurm_elapsed": "2:50:26",
       "live_step": 100,
       "live_train_loss": 0.1945,
       "train_loss_curve": [
@@ -1680,7 +1680,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 0.5,
+      "gpu_hours": 0.57,
       "est_gpu_hours": 6.0,
       "est_cost_eur": 21.6,
       "max_steps": 1369,
@@ -1696,7 +1696,7 @@
       "what_numbers_mean": "Held-out Swedish validation loss tracks how cleanly the base 9B model adapts to Swedish instruction following, klarspråk, idioms, and tool use (lower is better).",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~2.0–2.5 GPU-h / ~€8 cloud-equiv.) and chained directly into Stage 2 Swedish DPO and EuroEval Swedish.",
       "notes": "Full-parameter BF16 SFT on openeurollm/prelude-long using native <start_of_turn>/<end_of_turn> special tokens (IDs 3 & 4).",
-      "slurm_elapsed": "29:49"
+      "slurm_elapsed": "34:25"
     },
     {
       "run_id": "prelude-long-9b-sv-hemma-v0.4-s2-dpo",
@@ -1755,6 +1755,49 @@
       "how_it_went": "Queued behind Stage 1 SFT (pre-run estimate ~0.8 GPU-h / ~€3 cloud-equiv.), chaining straight into EuroEval Swedish.",
       "notes": "Stage 2 Swedish preference alignment chained after full-parameter Prelude-Long SFT.",
       "slurm_elapsed": "0:00"
+    },
+    {
+      "run_id": "sv-embed-v2-flagship-and-tiny",
+      "date": "2026-12-05",
+      "base_model": "SagaEmbed-0.4B + Qwen3-0.6B + mmBERT-307M",
+      "stage": "Embed-v2",
+      "hardware": "Berzelius 4x H200",
+      "dataset": "synth_sv_pairs_qc (214k) + DDSC Nordic (250k)",
+      "tokens_k": 300000.0,
+      "status": "running",
+      "slurm_state": "PENDING (Resources)",
+      "config": {
+        "method": "CachedMNRL + MRL [1024..64], ortho=0.0, 50% prompt-free + Tiny mmBERT Distillation",
+        "lr": "5e-6 / 8e-6",
+        "batch": "4x128"
+      },
+      "notes": "GOAL: Push past SagaEmbed (58.49) and Qwen3-8B (54.08) to #1 open Swedish embedding by fixing the v1 clustering dip (ortho_weight=0.0, 50/50 prompt-free mix, lower LR), training both SagaEmbed-v2 and 32k-ctx Qwen3-0.6B-v2, and distilling a 307M tiny multilingual sibling (mmBERT-base, 1,833 languages). WHAT THE NUMBERS MEAN: Target >60-62+ Swedish Core Mean with >95% MRL-512 retention and zero English/Nordic regression. HOW IT WENT: Just launched on 4x H200.",
+      "slurm_elapsed": "0:00",
+      "gpu_count": 4,
+      "gpu_hours": 0.0,
+      "est_gpu_hours": 24.0,
+      "est_cost_eur": 86.4
+    },
+    {
+      "run_id": "sv-decision-3tier-gemma31b-cascade",
+      "date": "2026-12-05",
+      "base_model": "Tier0 (0.4B) -> Tier1 (Qwen3.5-4B) -> Tier2 (Gemma-4-31B-it)",
+      "stage": "Decision-T2",
+      "hardware": "Berzelius 2x H200",
+      "dataset": "sven-myndighet clean_v2 heldout (5,949 Qs, excl. JO/COURTS/PII)",
+      "tokens_k": 12000.0,
+      "status": "running",
+      "slurm_state": "RUNNING",
+      "config": {
+        "method": "3-Tier Calibrated Cascade (tau0=0.92, tau1=0.80, tau2=0.75) + FL §32 Swedish Motivation",
+        "tier2": "gemma-4-31B-it vLLM TP=2"
+      },
+      "notes": "GOAL: Evaluate the full Divide-and-Conquer 3-Tier Swedish Decision Cascade — routing routine cases to Tier-0 (<10ms, ECE 0.0225), harder cases to Tier-1 Qwen3.5-4B (95.16% acc, ECE 0.0104), and escalating only the hardest uncertain cases to Gemma-4-31B-it with auditable FL §32 Swedish legal motivations. WHAT THE NUMBERS MEAN: Measures end-to-end automated accuracy, coverage, avg latency (ms), and conformal human-abstention rate across 5,949 clean held-out agency questions. HOW IT WENT: Just launched on 2x H200.",
+      "slurm_elapsed": "1:03",
+      "gpu_count": 2,
+      "gpu_hours": 0.03,
+      "est_gpu_hours": 4.0,
+      "est_cost_eur": 14.4
     }
   ],
   "val_curves": {
