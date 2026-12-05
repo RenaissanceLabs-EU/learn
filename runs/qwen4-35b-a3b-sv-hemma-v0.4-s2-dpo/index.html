@@ -177,6 +177,30 @@
       border-radius: 0 10px 10px 0;
       font-size: 13.5px;
     }
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .story-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--falu);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .story-card.blue { border-top-color: var(--blue); }
+    .story-card.green { border-top-color: var(--green); }
+    .story-card h3 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
 
     .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
     .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
@@ -325,6 +349,38 @@
           <path d="${d}" fill="none" stroke="${color}" stroke-width="2.4"/>
           ${dots}
         </svg>`;
+    }
+
+    function renderStorySection(r) {
+      const stage = r.stage || "SFT";
+      const goal = r.goal || r.notes || `Train ${r.base_model} (${stage}) on curated Swedish data.`;
+      const meaning = r.what_numbers_mean || (
+        stage === "DPO"
+          ? "DPO loss measures preference separation between chosen and rejected Swedish responses (0.693 = random, lower is better)."
+          : stage === "RLVR"
+            ? "GRPO optimizes deterministic verifier rewards on real Swedish tasks; higher accuracy and format compliance mean stronger task execution."
+            : "Held-out Swedish validation loss measures response fluency (lower is better); benchmarks like Sv-BLiMP and EuroEval measure real Swedish task accuracy (higher is better)."
+      );
+      const outcome = r.how_it_went || (
+        r.status === "running"
+          ? `Currently ${r.slurm_state || "running"} on ${r.hardware || "Berzelius"}` + (r.live_step ? ` (step ${r.live_step}${r.max_steps ? ` / ${r.max_steps}` : ""}).` : ".")
+          : `Completed on ${r.hardware || "compute"}` + (r.val_best != null ? ` with best validation loss ${r.val_best.toFixed(3)}.` : ".")
+      );
+      return `
+        <section class="story-grid">
+          <div class="story-card">
+            <h3>🎯 Goal of the Run</h3>
+            <div>${goal}</div>
+          </div>
+          <div class="story-card blue">
+            <h3>📊 What the Numbers Mean</h3>
+            <div>${meaning}</div>
+          </div>
+          <div class="story-card green">
+            <h3>🧭 How It Went</h3>
+            <div>${outcome}</div>
+          </div>
+        </section>`;
     }
 
     function renderEuroEvalSection(r) {
@@ -542,6 +598,7 @@
             ${progHtml}
           </section>
 
+          ${renderStorySection(r)}
           ${renderEuroEvalSection(r)}
           ${renderDatasetsSection(r)}
           ${chartsHtml}

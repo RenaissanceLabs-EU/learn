@@ -269,6 +269,33 @@
     .alloc-meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 8px; }
     .alloc-dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 5px; vertical-align: middle; }
     .cost-sub { font-size: 11px; color: var(--muted); }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .guide-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .guide-card strong { display: block; color: var(--text); font-size: 13px; margin-bottom: 3px; }
+    .story-stack { display: grid; gap: 8px; margin: 10px 0 14px; }
+    .story-box {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--falu);
+      border-radius: 0 10px 10px 0;
+      padding: 9px 12px;
+      font-size: 13px;
+    }
+    .story-box.blue { border-left-color: var(--blue); }
+    .story-box.green { border-left-color: var(--green); }
+    .story-box .sk { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 2px; }
 
     .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--muted); }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
@@ -296,6 +323,21 @@
 
     <section class="kpi-grid" id="kpis"></section>
     <section id="allocBox"></section>
+
+    <section class="guide-grid">
+      <div class="guide-card">
+        <strong>📉 Val Loss (↓ lower is better)</strong>
+        Measures how well the model predicts held-out Swedish responses. For SFT, ~0.8–1.0 indicates fluent fit; for DPO, &lt;0.35 means strong preference separation (0.693 = random).
+      </div>
+      <div class="guide-card">
+        <strong>🇸🇪 Benchmarks (↑ higher is better)</strong>
+        <em>Sv-BLiMP</em> tests Swedish grammar minimal pairs (50% = chance). <em>EuroEval Swedish</em> (0–100) scores real sentiment, QA, NER, translation &amp; summarization tasks.
+      </div>
+      <div class="guide-card">
+        <strong>⚡ Stages &amp; GPU-h</strong>
+        Flagship runs follow <strong>SFT → DPO → RLVR</strong> on NAISS Berzelius H200s. Click any row or open its dedicated page for the run's goal, metric guide, and verdict.
+      </div>
+    </section>
 
     <section class="card">
       <div class="card-head">
@@ -590,7 +632,15 @@
       if (r.live_step != null) items.push(["Live Step", r.max_steps ? `${r.live_step} / ${r.max_steps}` : String(r.live_step)]);
       if (r.live_train_loss != null) items.push(["Live Train Loss", String(r.live_train_loss)]);
 
-      let html = `<div class="detail-grid">${items.map(([k, v]) => `<div class="detail-item"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+      let html = "";
+      if (r.goal || r.what_numbers_mean || r.how_it_went) {
+        html += `<div class="story-stack">`
+          + (r.goal ? `<div class="story-box"><div class="sk">Goal of the run</div>${r.goal}</div>` : "")
+          + (r.what_numbers_mean ? `<div class="story-box blue"><div class="sk">What the numbers mean</div>${r.what_numbers_mean}</div>` : "")
+          + (r.how_it_went ? `<div class="story-box green"><div class="sk">How it went</div>${r.how_it_went}</div>` : "")
+          + `</div>`;
+      }
+      html += `<div class="detail-grid">${items.map(([k, v]) => `<div class="detail-item"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
 
       if (dsList && dsList.length > 1) {
         html += `<div style="margin:10px 0 12px;"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Training Datasets (${dsList.length})</div>`

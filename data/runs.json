@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 16:11 UTC",
+  "updated_at": "2026-12-05 16:12 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
@@ -38,7 +38,10 @@
         "max_seq": 1024,
         "iters": 1200
       },
-      "notes": "First Hemma Swedish SFT run on Prelude 9B; best checkpoint at step 800 before mild overfitting at step 1200."
+      "notes": "First Hemma Swedish SFT run on Prelude 9B; best checkpoint at step 800 before mild overfitting at step 1200.",
+      "goal": "Baseline Swedish instruction-tuning run on OpenEuroLLM Prelude 9B using our first local dataset (hemma-sv-sft-v0.1) on an Apple M5 MacBook.",
+      "what_numbers_mean": "Validation loss measures how well the model predicts held-out Swedish responses (lower is better). Sv-BLiMP tests Swedish grammar minimal pairs (50% = chance) and Swedish Facts tests factual recall.",
+      "how_it_went": "Validated the local MLX LoRA pipeline end-to-end: val loss dropped sharply from 2.242 to 1.434 by step 800 before mild overfitting at step 1200, guiding our larger v0.2 dataset."
     },
     {
       "run_id": "gemma-4-12b-sv-hemma-v0.1",
@@ -67,7 +70,10 @@
         "max_seq": 1024,
         "iters": 2000
       },
-      "notes": "Strongest Swedish grammar jump (+7.8 pts Sv-BLiMP to 95.3%). Exported Q4_K_M (6.9 GB) & Q6_K (9.1 GB) GGUFs for Ollama."
+      "notes": "Strongest Swedish grammar jump (+7.8 pts Sv-BLiMP to 95.3%). Exported Q4_K_M (6.9 GB) & Q6_K (9.1 GB) GGUFs for Ollama.",
+      "goal": "Adapt Google Gemma-4-12B-it for natural Swedish klarspråk, grammar, and everyday tasks, and ship local GGUF quantizations for Ollama.",
+      "what_numbers_mean": "Sv-BLiMP measures Swedish grammaticality on 64 minimal pairs (higher is better; 95.3% means 61/64 correct). Val loss tracks held-out Swedish response fluency.",
+      "how_it_went": "Strongest local grammar result so far: Sv-BLiMP jumped +7.8 points (87.5% → 95.3%) and val loss fell from 4.319 to 1.059. Exported and published Q4_K_M and Q6_K GGUFs."
     },
     {
       "run_id": "prelude-9b-sv-hemma-v0.2",
@@ -96,7 +102,10 @@
         "max_seq": 1024,
         "iters": 2000
       },
-      "notes": "Best Swedish Facts score (13.3%) and lowest dense val loss (0.869). Patched GGUF special tokens (IDs 3–18) for clean llama.cpp & Ollama chat."
+      "notes": "Best Swedish Facts score (13.3%) and lowest dense val loss (0.869). Patched GGUF special tokens (IDs 3–18) for clean llama.cpp & Ollama chat.",
+      "goal": "Improve Prelude 9B's Swedish factual accuracy and fluency using the expanded hemma-sv-sft-v0.2 corpus and ship ready-to-run Ollama GGUFs.",
+      "what_numbers_mean": "Val loss 0.869 is the lowest dense-model held-out loss in our local series. Swedish Facts (13.3%) checks exact Swedish trivia recall without web search.",
+      "how_it_went": "Reached our lowest dense validation loss (0.869) and highest local Swedish Facts score (13.3%). Patched GGUF special tokens for clean llama.cpp and Ollama chat."
     },
     {
       "run_id": "inkling-2-mini-sv-hemma-v0.1",
@@ -124,7 +133,10 @@
         "max_seq": 512,
         "iters": 2000
       },
-      "notes": "26.4B MoE trained in 27 min on M5 (+3.1 pts Sv-BLiMP to 92.2%, val loss 0.731). Also fused onto 3.1-bit DWQ (9.6 GB RAM, 29.2 tok/s) for Hemma Desktop."
+      "notes": "26.4B MoE trained in 27 min on M5 (+3.1 pts Sv-BLiMP to 92.2%, val loss 0.731). Also fused onto 3.1-bit DWQ (9.6 GB RAM, 29.2 tok/s) for Hemma Desktop.",
+      "goal": "Fine-tune a fast 26.4B MoE model (Inkling-2-Mini) in under 30 minutes on Apple M5 to power the Hemma Desktop local Swedish assistant.",
+      "what_numbers_mean": "Val loss 0.731 reflects tight fit on short Swedish turns (<=500 tokens), while Sv-BLiMP (92.2%) confirms strong Swedish grammar without degrading base fluency.",
+      "how_it_went": "Finished in 27 minutes with +3.1 pts on Sv-BLiMP (89.1% → 92.2%). Fused into a 3.1-bit DWQ checkpoint (9.6 GB RAM, 29.2 tok/s) now powering Hemma Desktop."
     },
     {
       "run_id": "lfm3-1.7b-sv-hemma-v0.1",
@@ -150,7 +162,10 @@
         "max_seq": 1024,
         "iters": 2500
       },
-      "notes": "Fast edge experiment (1.7B). Fixed no-overedit hallucinations and simple Swedish email drafting, but too small for proofreading or Swedish facts — kept internal."
+      "notes": "Fast edge experiment (1.7B). Fixed no-overedit hallucinations and simple Swedish email drafting, but too small for proofreading or Swedish facts — kept internal.",
+      "goal": "Test whether a tiny 1.7B edge model (LFM3-1.7B) can handle basic Swedish email drafting and light editing on low-memory devices.",
+      "what_numbers_mean": "Val loss improved from 1.968 to 1.230, but flat Sv-BLiMP (51.6%) and 0% Swedish Facts show the model lacks capacity for reliable grammar or factual recall.",
+      "how_it_went": "Useful negative result: fixed over-editing on simple Swedish emails, but 1.7B proved too small for proofreading or Swedish knowledge — kept internal and not published."
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s1-sft",
@@ -495,7 +510,10 @@
       "gpu_count": 1,
       "gpu_hours": 6.62,
       "est_gpu_hours": 6.62,
-      "est_cost_eur": 23.83
+      "est_cost_eur": 23.83,
+      "goal": "Stage 1 of our flagship 3-stage Swedish post-training pipeline on Qwen4-35B-A3B: teach fluent Swedish klarspråk, idioms, tool use, and 100%-Swedish <think> reasoning across 29.7M tokens.",
+      "what_numbers_mean": "Held-out Swedish val loss measures language modeling quality (lower is better). EuroEval Swedish scores (0–100, higher is better) benchmark real Swedish sentiment, QA, NER, translation, and summarization.",
+      "how_it_went": "Completed 1 full epoch cleanly on 1× H200 (6.62 GPU-h, ~€24 cloud-equiv.), cutting val loss from 1.588 to 0.995. EuroEval Swedish is currently scoring strongly across 13+ tasks (70.8 MCC on SweReC, 68.2 F1 on Multi-Wiki-QA)."
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s2-dpo",
@@ -715,7 +733,10 @@
       "gpu_count": 1,
       "gpu_hours": 1.66,
       "est_gpu_hours": 1.66,
-      "est_cost_eur": 5.98
+      "est_cost_eur": 5.98,
+      "goal": "Stage 2 preference alignment from Stage 1 SFT: steer Qwen4-35B-A3B toward natural Swedish grammar, helpful tone, and Swedish constitutional/societal norms using 7,818 preference pairs.",
+      "what_numbers_mean": "DPO loss measures how reliably the model prefers the chosen Swedish answer over the rejected one (0.693 = random guess; lower means stronger preference separation without collapsing fluency).",
+      "how_it_went": "Textbook DPO run: finished all 464 steps in 1h 39m (1.66 GPU-h, ~€6 equiv.), dropping held-out DPO val loss from 0.362 to 0.254 with >90% preference accuracy and positive chosen rewards."
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s3-rlvr",
@@ -921,7 +942,10 @@
       "gpu_count": 1,
       "gpu_hours": 5.96,
       "est_gpu_hours": 8.94,
-      "est_cost_eur": 32.18
+      "est_cost_eur": 32.18,
+      "goal": "Stage 3 verifiable reinforcement learning (GRPO) from Stage 2 DPO: sharpen real-world Swedish professional problem-solving and abstention across 100+ Swedish-society environments.",
+      "what_numbers_mean": "GRPO trains directly on deterministic verifier rewards (exact JSON/money/rule answers + Swedish adherence). Mean correctness rising from ~0.30 means the model is actively learning to solve harder Swedish tasks.",
+      "how_it_went": "Running smoothly on 1× H200 (approaching step 300/300): verifier mean correctness climbed steadily from 0.306 → 0.337 across 99 environments, with only 4 zero-signal envs. Auto-triggers held-out eval + EuroEval upon completion."
     },
     {
       "run_id": "sv-embed-synth-250k-gemma4",
@@ -945,7 +969,10 @@
       "gpu_count": 2,
       "gpu_hours": 10.8,
       "est_gpu_hours": 10.8,
-      "est_cost_eur": 38.88
+      "est_cost_eur": 38.88,
+      "goal": "Synthesize 250,000 dual-purpose Swedish embedding and grounded RAG QA triplets (retrieval, cross-lingual EN→SV, idioms/STS, clustering) using Gemma-4-31B-it.",
+      "what_numbers_mean": "Throughput and total generated triplets track data scale; these synthetic pairs feed our Swedish embedding model ablations.",
+      "how_it_went": "Completed synthetic generation on Berzelius H200, feeding directly into the 3-way Swedish embedding ablation run."
     },
     {
       "run_id": "sv-embed-ablation-3way-v1",
@@ -1029,7 +1056,10 @@
           140,
           2.017
         ]
-      ]
+      ],
+      "goal": "Head-to-head 3-way ablation on 4× H200 comparing Qwen3-Embedding-0.6B, Harrier-OSS-0.6B, and continued training of SagaEmbed-0.4B on Swedish retrieval.",
+      "what_numbers_mean": "Contrastive training loss tracks how cleanly positive Swedish query–passage pairs separate from hard negatives (lower is better); final winner is picked on held-out Swedish retrieval benchmarks.",
+      "how_it_went": "Currently running on 4× H200 (past step 340); tracking contrastive convergence across all three candidate backbones."
     },
     {
       "run_id": "sv-decision-tier0-calibrated-v2",
@@ -1053,7 +1083,10 @@
       "gpu_count": 1,
       "gpu_hours": 0.4,
       "est_gpu_hours": 0.4,
-      "est_cost_eur": 1.44
+      "est_cost_eur": 1.44,
+      "goal": "Train a sub-10ms, open-weight Tier-0 calibrated decision head on top of SagaEmbed for fast Swedish public-administration routing.",
+      "what_numbers_mean": "Calibration loss / Brier score measures whether predicted confidence probabilities match true accuracy, enabling safe abstention and escalation to larger models.",
+      "how_it_went": "Completed in 24 minutes (0.40 GPU-h) on Berzelius H200 and handed off cleanly to the Tier-1 calibrated SLM stage."
     },
     {
       "run_id": "sv-decision-tier1-kev4b-v2",
@@ -1072,7 +1105,7 @@
         "batch": "1x16",
         "max_seq": 2048
       },
-      "notes": "GOAL: Train a single-forward-pass calibrated Tier-1 Swedish decision SLM (Qwen3.5-4B LoRA with CE + Brier calibration loss + temperature/conformal scaling) to handle the ~49% harder cases escalated from Tier-0 and serve as a fast conformal-gated RL judge for svenska-rl. WHAT THE NUMBERS MEAN: Lower CE+Brier loss indicates sharper, better-calibrated legal decision probabilities across atomic q:noul checks and q:choice outcomes (target: heldout ECE < 0.05, selective accuracy > 95%). HOW IT WENT (LIVE): Running smoothly on node102 (~63% through Epoch 1); loss has dropped sharply from 0.38 down to 0.07-0.12 (well below Tier-0's 0.43).",
+      "notes": "GOAL: Train a single-forward-pass calibrated Tier-1 Swedish decision SLM (Qwen3.5-4B LoRA with CE + Brier calibration loss + temperature/conformal scaling) to handle the ~49% harder cases escalated from Tier-0 and serve as a fast conformal-gated RL judge for svenska-rl. WHAT THE NUMBERS MEAN: Lower CE+Brier loss indicates sharper, better-calibrated legal decision probabilities across atomic q:noul checks and q:choice outcomes (target: heldout ECE < 0.05, selective accuracy > 95%). HOW IT WENT (LIVE): Running smoothly on Berzelius H200 (~63% through Epoch 1); loss has dropped sharply from 0.38 down to 0.07-0.12 (well below Tier-0's 0.43).",
       "slurm_elapsed": "2:05:34",
       "gpu_count": 1,
       "gpu_hours": 2.09,
@@ -1242,7 +1275,10 @@
       ],
       "max_steps": 335,
       "est_gpu_hours": 6.0,
-      "est_cost_eur": 21.6
+      "est_cost_eur": 21.6,
+      "goal": "Train a single-forward-pass calibrated Tier-1 Swedish decision model (Qwen3.5-4B LoRA) combining cross-entropy with Brier calibration loss.",
+      "what_numbers_mean": "Training loss combines classification accuracy and probability calibration (lower means both more accurate decisions and better-calibrated confidence).",
+      "how_it_went": "Running cleanly on Berzelius H200 (past step 1,330), with combined CE + calibration loss already down to 0.0889."
     }
   ],
   "val_curves": {
