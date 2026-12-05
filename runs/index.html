@@ -118,6 +118,32 @@
     .links a:hover { text-decoration: underline; }
     .ds-link { color: var(--blue); text-decoration: none; font-weight: 500; }
     .ds-link:hover { text-decoration: underline; }
+    .ds-more {
+      display: inline-block;
+      margin-left: 6px;
+      padding: 1px 7px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: rgba(27, 79, 114, 0.10);
+      color: var(--blue);
+      vertical-align: middle;
+    }
+    .ds-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .ds-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text);
+      text-decoration: none;
+    }
+    .ds-chip:hover { border-color: var(--blue); color: var(--blue); }
+    .ds-chip .cnt { font-size: 11px; color: var(--muted); font-weight: 600; }
     tbody tr { cursor: pointer; transition: background 0.12s ease; }
     tbody tr:hover { background: var(--subtle); }
     .modal-backdrop {
@@ -144,6 +170,24 @@
     }
     .modal-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 14px; }
     .modal-head h3 { margin: 0; font-size: 18px; }
+    .modal-actions { display: flex; gap: 8px; align-items: center; }
+    .primary-btn {
+      background: var(--falu);
+      color: #fff;
+      border: 1px solid var(--falu);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .primary-btn:hover { background: #7f221b; border-color: #7f221b; }
+    .run-id-link { color: var(--text); text-decoration: none; }
+    .run-id-link:hover { color: var(--falu); text-decoration: underline; }
     .close-btn {
       background: var(--subtle);
       border: 1px solid var(--border);
@@ -278,7 +322,10 @@
           <h3 id="mTitle"></h3>
           <div id="mSub" style="font-size:12.5px;color:var(--muted);margin-top:2px;"></div>
         </div>
-        <button class="close-btn" id="mClose">Close ✕</button>
+        <div class="modal-actions">
+          <a class="primary-btn" id="mGoPage" href="#">Open Run Page →</a>
+          <button class="close-btn" id="mClose">Close ✕</button>
+        </div>
       </div>
       <div id="mBody"></div>
     </div>
@@ -357,6 +404,31 @@
       return `${b.toFixed(1)} → <span class="${cls}">${a.toFixed(1)}% (${sign}${d.toFixed(1)})</span>`;
     }
 
+    function fmtTokens(k) {
+      if (k == null) return "—";
+      if (k >= 1000) return `${(k / 1000).toFixed(1)}M`;
+      return `${k.toFixed(1)}k`;
+    }
+
+    function renderDatasetCell(r) {
+      const list = Array.isArray(r.datasets) && r.datasets.length ? r.datasets : null;
+      if (list && list.length > 1) {
+        const primary = list[0];
+        const tip = list.map(d => d.count ? `${d.name} (${d.count.toLocaleString()})` : d.name).join(" · ");
+        const firstHtml = primary.url
+          ? `<a class="ds-link" href="${primary.url}" target="_blank" title="${tip}">${primary.name}</a>`
+          : `<span title="${tip}">${primary.name}</span>`;
+        return `${firstHtml}<span class="ds-more" title="${tip}">+${list.length - 1} more</span>`;
+      }
+      if (list && list.length === 1) {
+        const d = list[0];
+        return d.url ? `<a class="ds-link" href="${d.url}" target="_blank">${d.name}</a>` : d.name;
+      }
+      return r.dataset
+        ? (r.dataset_url ? `<a class="ds-link" href="${r.dataset_url}" target="_blank">${r.dataset}</a>` : r.dataset)
+        : "—";
+    }
+
     function renderTable() {
       const runs = (ALL_DATA.runs || []).filter(r => {
         if (FILTER === "all") return true;
@@ -369,16 +441,14 @@
         if (r.gguf_url) links.push(`<a href="${r.gguf_url}" target="_blank">GGUF</a>`);
         if (r.recipe_url) links.push(`<a href="${r.recipe_url}">Recipe</a>`);
         const statusTxt = r.slurm_state && r.status === "running" ? `${r.status} · ${r.slurm_state}` : r.status;
-        const datasetHtml = r.dataset
-          ? (r.dataset_url ? `<a class="ds-link" href="${r.dataset_url}" target="_blank">${r.dataset}</a>` : r.dataset)
-          : "—";
+        const datasetHtml = renderDatasetCell(r);
         return `
           <tr data-run-id="${r.run_id}">
-            <td><strong>${r.run_id}</strong><div style="font-size:11.5px;color:var(--muted);">${r.base_model}</div></td>
+            <td><strong><a class="run-id-link" href="/runs/${encodeURIComponent(r.run_id)}/">${r.run_id}</a></strong><div style="font-size:11.5px;color:var(--muted);">${r.base_model}</div></td>
             <td><span class="pill stage">${r.stage || "SFT"}</span></td>
             <td>${datasetHtml}</td>
             <td>${r.hardware || "—"}</td>
-            <td>${r.tokens_k != null ? r.tokens_k.toFixed(1) + "k" : "—"}</td>
+            <td>${fmtTokens(r.tokens_k)}</td>
             <td>${r.val_start != null ? `${r.val_start.toFixed(3)} → <strong>${r.val_best.toFixed(3)}</strong>` : "—"}</td>
             <td>${fmtDelta(r.sv_blimp_before, r.sv_blimp_after)}</td>
             <td>${fmtDelta(r.sv_facts_before, r.sv_facts_after)}</td>
@@ -397,24 +467,27 @@
     }
 
     function openRunModal(r) {
+      const pageUrl = `/runs/${encodeURIComponent(r.run_id)}/`;
       document.getElementById("mTitle").textContent = r.run_id;
       document.getElementById("mSub").textContent = `${r.base_model} · ${r.stage || "SFT"} · ${r.date || ""}`;
+      document.getElementById("mGoPage").href = pageUrl;
       const cfg = r.config || {};
-      const dsHtml = r.dataset_url
-        ? `<a class="ds-link" href="${r.dataset_url}" target="_blank">${r.dataset}</a>`
-        : (r.dataset || "—");
+      const dsList = Array.isArray(r.datasets) && r.datasets.length ? r.datasets : null;
+      const dsSummary = dsList && dsList.length > 1
+        ? `${dsList.length} datasets`
+        : (r.dataset_url ? `<a class="ds-link" href="${r.dataset_url}" target="_blank">${r.dataset}</a>` : (r.dataset || "—"));
 
       const items = [
         ["Status", r.slurm_state ? `${r.status} · ${r.slurm_state}` : r.status],
         ["Hardware", r.hardware || "—"],
-        ["Dataset", dsHtml],
+        ["Dataset(s)", dsSummary],
         ["Method", cfg.method || "—"],
         ["Learning Rate", cfg.lr || "—"],
         ["LoRA r", cfg.lora_r != null ? String(cfg.lora_r) : "—"],
         ["Batch × Accum", cfg.batch || "—"],
         ["Max Seq Len", cfg.max_seq != null ? String(cfg.max_seq) : "—"],
         ["Length", cfg.iters != null ? `${cfg.iters} steps` : (cfg.epochs != null ? `${cfg.epochs} epoch(s)` : "—")],
-        ["Tokens", r.tokens_k != null ? `${r.tokens_k.toFixed(1)}k` : "—"],
+        ["Tokens", fmtTokens(r.tokens_k)],
         ["Val Loss", r.val_start != null ? `${r.val_start.toFixed(3)} → ${r.val_best.toFixed(3)}` : "—"],
         ["Sv-BLiMP / Facts", `${r.sv_blimp_after != null ? r.sv_blimp_after.toFixed(1) + "%" : "—"} / ${r.sv_facts_after != null ? r.sv_facts_after.toFixed(1) + "%" : "—"}`],
       ];
@@ -424,6 +497,18 @@
       if (r.live_train_loss != null) items.push(["Live Train Loss", String(r.live_train_loss)]);
 
       let html = `<div class="detail-grid">${items.map(([k, v]) => `<div class="detail-item"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}</div>`;
+
+      if (dsList && dsList.length > 1) {
+        html += `<div style="margin:10px 0 12px;"><div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--muted);">Training Datasets (${dsList.length})</div>`
+          + `<div class="ds-chips">`
+          + dsList.map(d => {
+              const cnt = d.count != null ? `<span class="cnt">${d.count.toLocaleString()}</span>` : "";
+              return d.url
+                ? `<a class="ds-chip" href="${d.url}" target="_blank">${d.name}${cnt}</a>`
+                : `<span class="ds-chip">${d.name}${cnt}</span>`;
+            }).join("")
+          + `</div></div>`;
+      }
 
       if (r.live_step != null && r.max_steps) {
         const pct = Math.min(100, (r.live_step / r.max_steps) * 100);
@@ -457,7 +542,7 @@
           + `</div></div>`;
       }
 
-      const links = [];
+      const links = [`<a href="${pageUrl}" style="font-weight:700;">Open Full Run Page →</a>`];
       if (r.hf_url) links.push(`<a href="${r.hf_url}" target="_blank">Model on Hugging Face →</a>`);
       if (r.gguf_url) links.push(`<a href="${r.gguf_url}" target="_blank">GGUF Exports →</a>`);
       if (r.dataset_url) links.push(`<a href="${r.dataset_url}" target="_blank">Dataset →</a>`);

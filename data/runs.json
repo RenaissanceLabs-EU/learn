@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 08:39 UTC",
+  "updated_at": "2026-12-05 08:42 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -149,7 +149,7 @@
       "hardware": "Berzelius 1x H200",
       "dataset": "hemma-sv-sft-v0.4 (QC RELEASED 94/100)",
       "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
-      "tokens_k": null,
+      "tokens_k": 29700.0,
       "val_start": 1.5875,
       "val_best": 0.9954,
       "sv_blimp_before": null,
@@ -332,6 +332,57 @@
           2730,
           0.9786
         ]
+      ],
+      "datasets": [
+        {
+          "name": "RenaissanceLabsEU/hemma-sv-sft-v0.2",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.2",
+          "count": 24576,
+          "role": "Core Swedish SFT & klarspråk",
+          "license": "Permissive"
+        },
+        {
+          "name": "swedish-reasoning-v0",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
+          "count": 3559,
+          "role": "Verified 100%-Swedish <think> reasoning",
+          "license": "Permissive"
+        },
+        {
+          "name": "openeurollm-tool-use-v1",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
+          "count": 3000,
+          "role": "Tool calling & structured replay",
+          "license": "Permissive"
+        },
+        {
+          "name": "aya-swedish",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
+          "count": 1137,
+          "role": "Swedish multilingual instruction",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "liu-nlp/swedish-idioms",
+          "url": "https://huggingface.co/datasets/liu-nlp/swedish-idioms",
+          "count": 448,
+          "role": "Swedish idioms & figurative language",
+          "license": "CC-BY-4.0"
+        },
+        {
+          "name": "liu-nlp/translationese-opensubtitles",
+          "url": "https://huggingface.co/datasets/liu-nlp/translationese-opensubtitles",
+          "count": 441,
+          "role": "Natural Swedish vs translationese",
+          "license": "CC-BY-4.0"
+        },
+        {
+          "name": "General Swedish & English replay",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/hemma-sv-sft-v0.4",
+          "count": 10649,
+          "role": "Curated QA, math & anti-forgetting replay",
+          "license": "Permissive"
+        }
       ]
     },
     {
@@ -340,7 +391,7 @@
       "base_model": "qwen4-35b-a3b-sv-hemma-v0.4-s1-sft",
       "stage": "DPO",
       "hardware": "Berzelius 1x H200",
-      "dataset": "dpo-swedish-interpreted + Dolci-DPO (sv) + DaLAJ + svensk-konstitution-dpo (96.5/100)",
+      "dataset": "dpo-swedish-interpreted + grammaticality + svensk-konstitution",
       "dataset_url": "https://huggingface.co/datasets/jonasaise/dpo-swedish-interpreted",
       "tokens_k": null,
       "val_start": 0.3624,
@@ -425,6 +476,29 @@
           150,
           0.3812
         ]
+      ],
+      "datasets": [
+        {
+          "name": "jonasaise/dpo-swedish-interpreted",
+          "url": "https://huggingface.co/datasets/jonasaise/dpo-swedish-interpreted",
+          "count": 6000,
+          "role": "General Swedish preference pairs",
+          "license": "Permissive"
+        },
+        {
+          "name": "KeTuTu/swedish-grammaticality-pairs",
+          "url": "https://huggingface.co/datasets/KeTuTu/swedish-grammaticality-pairs",
+          "count": 1500,
+          "role": "DaLAJ Swedish grammaticality pairs",
+          "license": "CC-BY-4.0"
+        },
+        {
+          "name": "svensk-konstitution-dpo (QC 96.5/100)",
+          "url": "https://github.com/BirgerMoell/svensk-konstitution",
+          "count": 318,
+          "role": "Swedish constitutional & societal norms",
+          "license": "CC-BY-4.0"
+        }
       ]
     },
     {
@@ -453,7 +527,30 @@
         "iters": 400
       },
       "notes": "Stage 3 verifiable RL (GRPO) with deterministic verifiers + Swedish adherence bonus, chained after Stage 2 DPO .",
-      "slurm_elapsed": "0:00"
+      "slurm_elapsed": "0:00",
+      "datasets": [
+        {
+          "name": "naiss-se/svenska-rl",
+          "url": "https://huggingface.co/datasets/naiss-se/svenska-rl",
+          "count": null,
+          "role": "Swedish verifiable RL tasks",
+          "license": "Permissive"
+        },
+        {
+          "name": "RenaissanceLabsEU/practice",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/practice",
+          "count": null,
+          "role": "Verifiable practice environments",
+          "license": "Permissive"
+        },
+        {
+          "name": "RenaissanceLabsEU/math",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/math",
+          "count": null,
+          "role": "Verifiable math reasoning RLVR",
+          "license": "Permissive"
+        }
+      ]
     }
   ],
   "val_curves": {
