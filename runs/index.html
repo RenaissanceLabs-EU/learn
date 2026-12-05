@@ -128,6 +128,8 @@
     }
     .pill.done { background: rgba(34, 120, 72, 0.12); color: var(--green); }
     .pill.running { background: rgba(229, 162, 60, 0.22); color: #8A5A00; }
+    .pill.queued { background: rgba(27, 79, 114, 0.12); color: var(--blue); }
+    .pill.failed { background: rgba(155, 43, 34, 0.14); color: var(--falu); }
     .pill.stage { background: var(--subtle); color: var(--text); }
     .delta-pos { color: var(--green); font-weight: 600; }
     .links a { color: var(--falu); text-decoration: none; font-weight: 500; margin-right: 8px; }
@@ -297,9 +299,45 @@
     .story-box.green { border-left-color: var(--green); }
     .story-box .sk { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 2px; }
 
-    .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--muted); }
-    .legend-item { display: inline-flex; align-items: center; gap: 6px; }
-    .swatch { width: 12px; height: 4px; border-radius: 2px; display: inline-block; }
+    .chart-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .seg-group {
+      display: inline-flex;
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px;
+      gap: 2px;
+    }
+    .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .seg-btn.active { background: var(--card); color: var(--text); box-shadow: 0 1px 2px rgba(0,0,0,0.08); }
+    .chart-note { font-size: 12px; color: var(--muted); margin: -6px 0 10px; }
+    .legend { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; font-size: 12px; color: var(--text); }
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      cursor: pointer;
+      user-select: none;
+      transition: opacity 0.15s ease, border-color 0.15s ease;
+    }
+    .legend-item:hover { border-color: var(--text); }
+    .legend-item.muted { opacity: 0.35; }
+    .legend-item .lval { color: var(--muted); font-weight: 600; font-size: 11px; }
+    .swatch { width: 14px; height: 3px; border-radius: 2px; display: inline-block; }
+    .swatch.dashed { height: 0; border-top: 2px dashed; background: transparent !important; }
 
     footer { margin-top: 28px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
   </style>
@@ -341,8 +379,24 @@
 
     <section class="card">
       <div class="card-head">
-        <h2>Held-Out Swedish Validation Loss Curves (↓ lower is better)</h2>
-        <span style="font-size:12px;color:var(--muted);">Synced from Trackio + registry.jsonl</span>
+        <div>
+          <h2 id="chartTitle">Held-Out Swedish SFT Validation Loss (↓ lower is better)</h2>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;" id="chartSub">Cross-entropy loss on held-out Swedish validation splits · Solid = Berzelius H200 · Dashed = Local M5 · Click legend to toggle</div>
+        </div>
+        <div class="chart-controls">
+          <div class="seg-group" id="chartStageSeg">
+            <button class="seg-btn active" data-stage="SFT">SFT (CE)</button>
+            <button class="seg-btn" data-stage="DPO">DPO</button>
+          </div>
+          <div class="seg-group" id="chartXSeg">
+            <button class="seg-btn active" data-x="pct">% Progress</button>
+            <button class="seg-btn" data-x="steps">Raw Steps</button>
+          </div>
+          <div class="seg-group" id="chartYSeg">
+            <button class="seg-btn active" data-y="focus">Focus Y</button>
+            <button class="seg-btn" data-y="full">Full Y</button>
+          </div>
+        </div>
       </div>
       <div id="chartBox"></div>
       <div class="legend" id="chartLegend"></div>
@@ -373,8 +427,7 @@
               <th>GPU-h / Cost</th>
               <th>Tokens</th>
               <th>Val Loss (↓)</th>
-              <th>Sv-BLiMP (64)</th>
-              <th>Sv Facts (30)</th>
+              <th>Eval Score (↑)</th>
               <th>Status</th>
               <th>Artifacts</th>
             </tr>
@@ -407,23 +460,55 @@
   </div>
 
   <script>
-    const COLORS = ["#9B2B22", "#1B4F72", "#227848", "#D68910", "#7D3C98", "#2E86C1"];
+    const COLORS = ["#9B2B22", "#1B4F72", "#227848", "#D68910", "#7D3C98", "#0E8A8A", "#C0392B", "#4A5568"];
     let ALL_DATA = null;
     let FILTER = "all";
+    let CHART_STAGE = "SFT";
+    let CHART_X = "pct";
+    let CHART_Y = "focus";
+    const HIDDEN_CURVES = new Set();
+
+    function isActiveHpc(r) {
+      if (r.status !== "running") return false;
+      const st = String(r.slurm_state || "").toUpperCase();
+      if (st.includes("FAILED") || st.includes("CANCELLED") || st.includes("PENDING")) return false;
+      return true;
+    }
+
+    function isQueuedRun(r) {
+      if (r.status === "queued") return true;
+      return r.status === "running" && String(r.slurm_state || "").toUpperCase().includes("PENDING");
+    }
 
     function renderKpis(runs) {
       const done = runs.filter(r => r.status === "done");
-      const running = runs.filter(r => r.status === "running");
-      const bestBlimp = Math.max(...done.map(r => r.sv_blimp_after || 0));
-      const bestBlimpRun = done.find(r => r.sv_blimp_after === bestBlimp);
-      const bestFacts = Math.max(...done.map(r => r.sv_facts_after || 0));
-      const bestFactsRun = done.find(r => r.sv_facts_after === bestFacts);
+      const active = runs.filter(isActiveHpc);
+      const queued = runs.filter(isQueuedRun);
+
+      const withEuro = runs.filter(r => r.euroeval_sv && r.euroeval_sv.n_tasks > 0);
+      const bestEuro = withEuro.length ? withEuro.reduce((a, b) => (b.euroeval_sv.avg_score > a.euroeval_sv.avg_score ? b : a)) : null;
+
+      const sftWithVal = runs.filter(r => (r.stage || "SFT") === "SFT" && r.val_best != null);
+      const bestSft = sftWithVal.length ? sftWithVal.reduce((a, b) => (b.val_best < a.val_best ? b : a)) : null;
+      const bestBerzSft = sftWithVal.filter(r => (r.hardware || "").includes("Berzelius"))
+        .reduce((a, b) => (!a || b.val_best < a.val_best ? b : a), null);
+
+      const sftSub = bestSft
+        ? (bestBerzSft && bestBerzSft.run_id !== bestSft.run_id
+            ? `${bestBerzSft.val_best.toFixed(3)} Berzelius · ${bestSft.run_id}`
+            : bestSft.run_id)
+        : "—";
+
+      const stageCounts = {};
+      active.forEach(r => { const s = r.stage || "SFT"; stageCounts[s] = (stageCounts[s] || 0) + 1; });
+      const activeSub = Object.entries(stageCounts).map(([k, v]) => v > 1 ? `${v}× ${k}` : k).join(" · ")
+        + (queued.length ? ` (+${queued.length} queued)` : "");
 
       const cards = [
-        { label: "Total Runs", val: String(runs.length), sub: `${done.length} completed · ${running.length} active` },
-        { label: "Best Sv-BLiMP", val: `${bestBlimp.toFixed(1)}%`, sub: bestBlimpRun ? bestBlimpRun.run_id : "—" },
-        { label: "Best Swedish Facts", val: `${bestFacts.toFixed(1)}%`, sub: bestFactsRun ? bestFactsRun.run_id : "—" },
-        { label: "Active HPC Jobs", val: String(running.length), sub: running.map(r => `${r.stage || "SFT"} (${r.hardware})`).join(", ") || "None" },
+        { label: "Total Runs", val: String(runs.length), sub: `${done.length} completed · ${active.length} active${queued.length ? ` · ${queued.length} queued` : ""}` },
+        { label: "Best EuroEval SV", val: bestEuro ? bestEuro.euroeval_sv.avg_score.toFixed(1) : "—", sub: bestEuro ? `${bestEuro.run_id} (${bestEuro.euroeval_sv.n_tasks} tasks)` : "Running…" },
+        { label: "Lowest SFT Val Loss", val: bestSft ? bestSft.val_best.toFixed(3) : "—", sub: sftSub },
+        { label: "Active HPC Jobs", val: String(active.length), sub: activeSub || "None" },
       ];
       document.getElementById("kpis").innerHTML = cards.map(c => `
         <div class="kpi">
@@ -435,40 +520,161 @@
     }
 
     function renderChart(curves) {
-      const entries = Object.entries(curves || {});
-      const W = 980, H = 290, padL = 52, padR = 24, padT = 18, padB = 36;
-      const maxX = Math.max(...entries.flatMap(([, pts]) => pts.map(p => p[0])), 2500);
-      const maxY = 4.6, minY = 0.5;
-      const sx = x => padL + (x / maxX) * (W - padL - padR);
-      const sy = y => padT + ((maxY - y) / (maxY - minY)) * (H - padT - padB);
+      const runsById = Object.fromEntries((ALL_DATA?.runs || []).map(r => [r.run_id, r]));
+      const allEntries = Object.entries(curves || {}).filter(([name, pts]) => {
+        if (!pts || !pts.length) return false;
+        const r = runsById[name];
+        const stage = r ? (r.stage || "SFT") : (name.includes("dpo") ? "DPO" : "SFT");
+        return stage === CHART_STAGE;
+      });
 
-      let grid = "";
-      [1.0, 2.0, 3.0, 4.0].forEach(y => {
-        grid += `<line x1="${padL}" y1="${sy(y)}" x2="${W - padR}" y2="${sy(y)}" stroke="#E2DDD3" stroke-dasharray="4 4"/>`;
-        grid += `<text x="${padL - 8}" y="${sy(y) + 4}" text-anchor="end" font-size="11" fill="#626A72">${y.toFixed(1)}</text>`;
+      // Order: flagship Berzelius runs first, then local M5 runs by best val loss
+      allEntries.sort(([a, pa], [b, pb]) => {
+        const ba = ((runsById[a]?.hardware || "").includes("Berzelius")) ? 0 : 1;
+        const bb = ((runsById[b]?.hardware || "").includes("Berzelius")) ? 0 : 1;
+        if (ba !== bb) return ba - bb;
+        const mina = Math.min(...pa.map(p => p[1]));
+        const minb = Math.min(...pb.map(p => p[1]));
+        return mina - minb;
       });
-      [0, 500, 1000, 1500, 2000, 2500].forEach(x => {
-        grid += `<text x="${sx(x)}" y="${H - 10}" text-anchor="middle" font-size="11" fill="#626A72">${x}</text>`;
+
+      const titleEl = document.getElementById("chartTitle");
+      const subEl = document.getElementById("chartSub");
+      const ySeg = document.getElementById("chartYSeg");
+      if (CHART_STAGE === "DPO") {
+        titleEl.textContent = "Held-Out Swedish DPO Preference Loss (↓ lower is better)";
+        subEl.textContent = "Preference separation loss (0.693 = random guess, <0.25 = strong alignment) · Click legend to toggle";
+        ySeg.style.display = "none";
+      } else {
+        titleEl.textContent = "Held-Out Swedish SFT Validation Loss (↓ lower is better)";
+        subEl.textContent = "Cross-entropy loss on held-out Swedish validation splits · Solid = Berzelius H200 · Dashed = Local M5 · Click legend to toggle";
+        ySeg.style.display = "inline-flex";
+      }
+
+      const visible = allEntries.filter(([name]) => !HIDDEN_CURVES.has(name));
+      const W = 980, H = 310, padL = 54, padR = 96, padT = 20, padB = 38;
+
+      let minY, maxY, yTicks;
+      if (CHART_STAGE === "DPO") {
+        minY = 0.05; maxY = 0.42;
+        yTicks = [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40];
+      } else if (CHART_Y === "focus") {
+        minY = 0.65; maxY = 2.35;
+        yTicks = [0.75, 1.00, 1.25, 1.50, 1.75, 2.00, 2.25];
+      } else {
+        minY = 0.60; maxY = 4.50;
+        yTicks = [1.0, 2.0, 3.0, 4.0];
+      }
+
+      const maxStep = Math.max(...visible.flatMap(([, pts]) => pts.map(p => p[0])), 1000);
+      const sx = (step, runMax) => {
+        if (CHART_X === "pct") {
+          const pct = runMax > 0 ? Math.min(1, step / runMax) : 0;
+          return padL + pct * (W - padL - padR);
+        }
+        return padL + (step / maxStep) * (W - padL - padR);
+      };
+      const sy = y => padT + ((maxY - Math.max(minY, Math.min(maxY, y))) / (maxY - minY)) * (H - padT - padB);
+
+      let grid = `<defs><clipPath id="plotClip"><rect x="${padL - 4}" y="${padT - 4}" width="${W - padL - padR + 8}" height="${H - padT - padB + 8}"/></clipPath></defs>`;
+      yTicks.forEach(y => {
+        const yy = sy(y).toFixed(1);
+        grid += `<line x1="${padL}" y1="${yy}" x2="${W - padR}" y2="${yy}" stroke="#E7E2D8" stroke-dasharray="3 4"/>`;
+        grid += `<text x="${padL - 10}" y="${(sy(y) + 4).toFixed(1)}" text-anchor="end" font-size="11" fill="#626A72">${y.toFixed(2)}</text>`;
       });
+      // X-axis ticks
+      if (CHART_X === "pct") {
+        [0, 25, 50, 75, 100].forEach(p => {
+          const xx = (padL + (p / 100) * (W - padL - padR)).toFixed(1);
+          grid += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${H - padB}" stroke="#F0ECE4"/>`;
+          grid += `<text x="${xx}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#626A72">${p}%</text>`;
+        });
+      } else {
+        const tickStep = maxStep <= 600 ? 100 : (maxStep <= 1600 ? 400 : 500);
+        for (let x = 0; x <= maxStep; x += tickStep) {
+          const xx = sx(x, maxStep).toFixed(1);
+          grid += `<line x1="${xx}" y1="${padT}" x2="${xx}" y2="${H - padB}" stroke="#F0ECE4"/>`;
+          grid += `<text x="${xx}" y="${H - 12}" text-anchor="middle" font-size="11" fill="#626A72">${x}</text>`;
+        }
+      }
+      grid += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="#D5CFC3"/>`;
 
       let paths = "";
+      let endLabels = [];
+      let clippedNotes = [];
       let legend = "";
-      entries.forEach(([name, pts], idx) => {
+
+      allEntries.forEach(([name, pts], idx) => {
         const col = COLORS[idx % COLORS.length];
-        const d = pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(" ");
-        paths += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2.5"/>`;
-        pts.forEach(p => {
-          paths += `<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="4" fill="${col}"><title>${name} @ step ${p[0]}: ${p[1]}</title></circle>`;
+        const r = runsById[name];
+        const isBerz = (r?.hardware || "").includes("Berzelius");
+        const bestVal = Math.min(...pts.map(p => p[1]));
+        const isHidden = HIDDEN_CURVES.has(name);
+
+        legend += `<button type="button" class="legend-item${isHidden ? " muted" : ""}" data-curve="${name}">`
+          + `<span class="swatch${isBerz ? "" : " dashed"}" style="${isBerz ? `background:${col}` : `border-color:${col}`}"></span>`
+          + `<span>${name}</span><span class="lval">${bestVal.toFixed(3)}</span></button>`;
+
+        if (isHidden) return;
+
+        const runMax = r?.max_steps || Math.max(...pts.map(p => p[0]));
+        const coords = pts.map(p => [sx(p[0], runMax), padT + ((maxY - p[1]) / (maxY - minY)) * (H - padT - padB), p[0], p[1]]);
+        const d = coords.map((c, i) => `${i === 0 ? "M" : "L"}${c[0].toFixed(1)},${c[1].toFixed(1)}`).join(" ");
+        const dash = isBerz ? "" : ' stroke-dasharray="6 4"';
+        const sw = isBerz ? "3" : "1.9";
+        const op = isBerz ? "1" : "0.78";
+        paths += `<g clip-path="url(#plotClip)"><path d="${d}" fill="none" stroke="${col}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round" opacity="${op}"${dash}/></g>`;
+
+        coords.forEach(c => {
+          if (c[3] > maxY) {
+            clippedNotes.push({ x: c[0], name, val: c[3], col });
+            return;
+          }
+          const pctStr = runMax > 0 ? ` (${Math.round((c[2] / runMax) * 100)}%)` : "";
+          paths += `<circle cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="${isBerz ? 3.8 : 3.0}" fill="${col}" stroke="#fff" stroke-width="1.2">`
+            + `<title>${name} · step ${c[2]}${pctStr}: val_loss = ${c[3].toFixed(4)}</title></circle>`;
         });
-        legend += `<span class="legend-item"><span class="swatch" style="background:${col}"></span>${name}</span>`;
+
+        const last = coords[coords.length - 1];
+        if (last[3] <= maxY && last[3] >= minY) {
+          endLabels.push({ y: last[1], x: last[0], val: last[3], col, isBerz, name });
+        }
+      });
+
+      // Collision-avoid right-edge end labels
+      endLabels.sort((a, b) => a.y - b.y);
+      const minGap = 15;
+      for (let i = 1; i < endLabels.length; i++) {
+        if (endLabels[i].y - endLabels[i - 1].y < minGap) {
+          endLabels[i].y = endLabels[i - 1].y + minGap;
+        }
+      }
+      let labelsSvg = "";
+      endLabels.forEach(lbl => {
+        const lx = Math.min(W - padR + 8, Math.max(lbl.x + 8, W - padR + 6));
+        const ly = Math.min(H - padB - 2, Math.max(padT + 8, lbl.y));
+        const shortTag = lbl.isBerz ? " ★" : "";
+        labelsSvg += `<text x="${lx.toFixed(1)}" y="${(ly + 3.5).toFixed(1)}" font-size="${lbl.isBerz ? 11.5 : 10.5}" font-weight="${lbl.isBerz ? 700 : 600}" fill="${lbl.col}">${lbl.val.toFixed(3)}${shortTag}<title>${lbl.name}</title></text>`;
+      });
+
+      clippedNotes.forEach(cn => {
+        labelsSvg += `<text x="${(cn.x + 6).toFixed(1)}" y="${(padT + 11).toFixed(1)}" font-size="10" font-weight="600" fill="${cn.col}">↑ ${cn.val.toFixed(2)} (${cn.name.split("-")[0]} start)</text>`;
       });
 
       document.getElementById("chartBox").innerHTML = `
         <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;display:block;">
           ${grid}
           ${paths}
+          ${labelsSvg}
         </svg>`;
       document.getElementById("chartLegend").innerHTML = legend;
+      document.querySelectorAll("#chartLegend .legend-item").forEach(btn => {
+        btn.onclick = () => {
+          const k = btn.dataset.curve;
+          if (HIDDEN_CURVES.has(k)) HIDDEN_CURVES.delete(k); else HIDDEN_CURVES.add(k);
+          renderChart(ALL_DATA.val_curves || {});
+        };
+      });
     }
 
     function fmtDelta(b, a) {
@@ -571,6 +777,12 @@
         if (r.recipe_url) links.push(`<a href="${r.recipe_url}">Recipe</a>`);
         const statusTxt = r.slurm_state && r.status === "running" ? `${r.status} · ${r.slurm_state}` : r.status;
         const datasetHtml = renderDatasetCell(r);
+        const evalHtml = r.euroeval_sv && r.euroeval_sv.n_tasks
+          ? `<strong>EuroEval ${r.euroeval_sv.avg_score.toFixed(1)}</strong><div class="cost-sub">${r.euroeval_sv.n_tasks} SV tasks</div>`
+          : (r.sv_blimp_after != null
+              ? `<span>Sv-BLiMP ${r.sv_blimp_after.toFixed(1)}%</span><div class="cost-sub">local 64-pair check</div>`
+              : "—");
+        const pillCls = String(r.slurm_state || "").includes("FAILED") ? "failed" : (isQueuedRun(r) ? "queued" : r.status);
         return `
           <tr data-run-id="${r.run_id}">
             <td><strong><a class="run-id-link" href="/runs/${encodeURIComponent(r.run_id)}/">${r.run_id}</a></strong><div style="font-size:11.5px;color:var(--muted);">${r.base_model}</div></td>
@@ -580,9 +792,8 @@
             <td>${fmtGpuCost(r)}</td>
             <td>${fmtTokens(r.tokens_k)}</td>
             <td>${r.val_start != null ? `${r.val_start.toFixed(3)} → <strong>${r.val_best.toFixed(3)}</strong>` : "—"}</td>
-            <td>${fmtDelta(r.sv_blimp_before, r.sv_blimp_after)}</td>
-            <td>${fmtDelta(r.sv_facts_before, r.sv_facts_after)}</td>
-            <td><span class="pill ${r.status}">${statusTxt}</span></td>
+            <td>${evalHtml}</td>
+            <td><span class="pill ${pillCls}">${statusTxt}</span></td>
             <td class="links">${links.join("") || "—"}</td>
           </tr>`;
       }).join("");
@@ -716,7 +927,29 @@
       };
     });
 
-    fetch("/data/runs.json")
+    document.querySelectorAll("#chartStageSeg .seg-btn").forEach(btn => {
+      btn.onclick = () => {
+        CHART_STAGE = btn.dataset.stage;
+        document.querySelectorAll("#chartStageSeg .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderChart(ALL_DATA?.val_curves || {});
+      };
+    });
+    document.querySelectorAll("#chartXSeg .seg-btn").forEach(btn => {
+      btn.onclick = () => {
+        CHART_X = btn.dataset.x;
+        document.querySelectorAll("#chartXSeg .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderChart(ALL_DATA?.val_curves || {});
+      };
+    });
+    document.querySelectorAll("#chartYSeg .seg-btn").forEach(btn => {
+      btn.onclick = () => {
+        CHART_Y = btn.dataset.y;
+        document.querySelectorAll("#chartYSeg .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderChart(ALL_DATA?.val_curves || {});
+      };
+    });
+
+    fetch("/data/runs.json?v=" + Date.now())
       .then(r => r.json())
       .then(d => {
         ALL_DATA = d;
