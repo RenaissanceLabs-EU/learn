@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 18:39 UTC",
+  "updated_at": "2026-12-05 19:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 75.35,
-    "remaining_gpu_hours": 1924.65,
-    "pct_used": 3.77,
+    "used_gpu_hours": 78.84,
+    "remaining_gpu_hours": 1921.16,
+    "pct_used": 3.94,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 1,
-    "projected_remaining_run_gpu_hours": 14.5
+    "projected_remaining_run_gpu_hours": 14.0
   },
   "runs": [
     {
@@ -1003,8 +1003,8 @@
       "what_numbers_mean": "GRPO trains directly on deterministic verifier rewards (exact JSON/money/rule answers + Swedish adherence). Mean correctness rising from ~0.30 means the model is actively learning to solve harder Swedish tasks.",
       "how_it_went": "Running smoothly on 1× H200 (approaching step 300/300): verifier mean correctness climbed steadily from 0.306 → 0.337 across 99 environments, with only 4 zero-signal envs. Auto-triggers held-out eval + EuroEval upon completion.",
       "euroeval_sv": {
-        "n_tasks": 8,
-        "avg_score": 51.68,
+        "n_tasks": 9,
+        "avg_score": 50.7,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -1061,6 +1061,13 @@
             "metric": "test_instruction_accuracy",
             "score": 58.59,
             "se": 0.73
+          },
+          {
+            "dataset": "zebra-puzzles-easy-sv",
+            "few_shot": false,
+            "metric": "test_cell_wise_accuracy",
+            "score": 42.85,
+            "se": 1.04
           }
         ]
       }
@@ -1453,7 +1460,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 1.5,
+      "gpu_hours": 2.0,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 600,
@@ -1469,7 +1476,7 @@
       "what_numbers_mean": "Combines exact deterministic verifier accuracy across Swedish agency tasks with a Swedish adherence and concise-reasoning bonus (penalizing runaway <think> loops that fail to emit SVAR:).",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), continuing from Stage 3a RLVR with 11 newly added unseen agency environments and the 4 zero-signal S3a environments pruned.",
       "notes": "Curated 43-environment Swedish government agency & office work curriculum from naiss-se/svenska-rl (train.jsonl only; dev/eval strictly held out).",
-      "slurm_elapsed": "1:30:13"
+      "slurm_elapsed": "2:00:07"
     }
   ],
   "val_curves": {
