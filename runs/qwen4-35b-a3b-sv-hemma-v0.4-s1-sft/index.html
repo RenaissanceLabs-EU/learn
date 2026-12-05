@@ -96,6 +96,8 @@
     }
     .pill.done { background: rgba(34, 120, 72, 0.12); color: var(--green); }
     .pill.running { background: rgba(229, 162, 60, 0.22); color: #8A5A00; }
+    .pill.queued { background: rgba(27, 79, 114, 0.12); color: var(--blue); }
+    .pill.failed { background: rgba(155, 43, 34, 0.14); color: var(--falu); }
     .pill.stage { background: var(--subtle); color: var(--text); }
 
     .kpi-grid {
@@ -487,7 +489,29 @@
         </section>`;
     }
 
-    fetch("/data/runs.json")
+    document.querySelectorAll("#chartStageSeg .seg-btn").forEach(btn => {
+      btn.onclick = () => {
+        CHART_STAGE = btn.dataset.stage;
+        document.querySelectorAll("#chartStageSeg .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderChart(ALL_DATA?.val_curves || {});
+      };
+    });
+    document.querySelectorAll("#chartXSeg .seg-btn").forEach(btn => {
+      btn.onclick = () => {
+        CHART_X = btn.dataset.x;
+        document.querySelectorAll("#chartXSeg .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderChart(ALL_DATA?.val_curves || {});
+      };
+    });
+    document.querySelectorAll("#chartYSeg .seg-btn").forEach(btn => {
+      btn.onclick = () => {
+        CHART_Y = btn.dataset.y;
+        document.querySelectorAll("#chartYSeg .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderChart(ALL_DATA?.val_curves || {});
+      };
+    });
+
+    fetch("/data/runs.json?v=" + Date.now())
       .then(r => r.json())
       .then(d => {
         document.getElementById("updatedAt").textContent = `Last updated: ${d.updated_at}`;

@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 23:09 UTC",
+  "updated_at": "2026-12-05 23:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 135.28,
-    "remaining_gpu_hours": 1864.72,
-    "pct_used": 6.76,
+    "used_gpu_hours": 143.99,
+    "remaining_gpu_hours": 1856.01,
+    "pct_used": 7.2,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 7,
-    "projected_remaining_run_gpu_hours": 64.0
+    "projected_remaining_run_gpu_hours": 57.2
   },
   "runs": [
     {
@@ -1038,8 +1038,8 @@
       "what_numbers_mean": "GRPO trains directly on deterministic verifier rewards (exact JSON/money/rule answers + Swedish adherence). Mean correctness rising from ~0.30 means the model is actively learning to solve harder Swedish tasks.",
       "how_it_went": "Running smoothly on 1× H200 (approaching step 300/300): verifier mean correctness climbed steadily from 0.306 → 0.337 across 99 environments, with only 4 zero-signal envs. Auto-triggers held-out eval + EuroEval upon completion.",
       "euroeval_sv": {
-        "n_tasks": 24,
-        "avg_score": 50.33,
+        "n_tasks": 26,
+        "avg_score": 49.78,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -1208,6 +1208,20 @@
             "metric": "test_mcc",
             "score": 42.3,
             "se": 2.41
+          },
+          {
+            "dataset": "skolprov",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 59.43,
+            "se": 2.11
+          },
+          {
+            "dataset": "swedish-facts",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 26.87,
+            "se": 1.49
           }
         ]
       }
@@ -2176,8 +2190,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 18,
-        "avg_score": 43.22,
+        "n_tasks": 22,
+        "avg_score": 45.95,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -2304,6 +2318,34 @@
             "metric": "test_chr_f3pp",
             "score": 64.11,
             "se": 0.46
+          },
+          {
+            "dataset": "swerec",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 77.69,
+            "se": 0.79
+          },
+          {
+            "dataset": "scala-sv",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 19.3,
+            "se": 6.97
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": true,
+            "metric": "test_micro_f1_no_misc",
+            "score": 59.03,
+            "se": 1.7
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": true,
+            "metric": "test_f1",
+            "score": 76.88,
+            "se": 0.97
           }
         ]
       }
@@ -2431,7 +2473,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 3.09,
+      "gpu_hours": 3.59,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 600,
@@ -2447,7 +2489,7 @@
       "what_numbers_mean": "Because GRPO generates on-policy rollouts using Qwen4's native <think> template, there is zero template mismatch; EuroEval Swedish runs automatically after step 600 to measure direct gains over Base Qwen4.",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), chained directly into EuroEval Swedish.",
       "notes": "On-policy Direct RLVR from Base Qwen/Qwen4-35B-A3B across 43 curated Swedish agency & office environments.",
-      "slurm_elapsed": "3:05:24",
+      "slurm_elapsed": "3:35:26",
       "live_step": 100,
       "live_train_loss": 0.0433,
       "train_loss_curve": [
@@ -2550,104 +2592,52 @@
         "max_seq": 2048
       },
       "notes": "GOAL: Fine-tune Gemma-4-31B-it as a calibrated Tier-2 frontier Swedish decision model (lifting zero-shot 54.68% on the hardest 6.6% escalated cases to 85-90%+) and evaluate both Tier-1 (Qwen3.5-4B) and Tier-2 on minimal-edit whatif.jsonl counterfactuals. WHAT THE NUMBERS MEAN: Target >96.5% held-out accuracy, ECE < 0.02, and >97% full 3-tier cascade accuracy at ~100ms avg latency. HOW IT WENT: Just launched on 1x H200 (~5-6 H200-h).",
-      "slurm_elapsed": "1:37",
+      "slurm_elapsed": "31:39",
       "gpu_count": 1,
-      "gpu_hours": 0.03,
-      "est_gpu_hours": 12.0,
-      "est_cost_eur": 43.2,
-      "live_step": 426,
-      "live_train_loss": 0.2802,
+      "gpu_hours": 0.53,
+      "est_gpu_hours": 7.0,
+      "est_cost_eur": 25.2,
+      "live_step": 90,
+      "live_train_loss": 0.4677,
       "train_loss_curve": [
         [
           10,
-          1.1077
+          1.2732
         ],
         [
           20,
-          1.1946
+          0.9534
         ],
         [
           30,
-          0.9101
+          1.095
         ],
         [
           40,
-          0.8126
+          1.0978
         ],
         [
           50,
-          0.5524
+          0.9664
         ],
         [
           60,
-          0.7039
+          0.884
         ],
         [
           70,
-          0.6937
+          0.6038
         ],
         [
           80,
-          0.5245
+          0.5268
         ],
         [
           90,
-          0.5003
-        ],
-        [
-          100,
-          0.5851
-        ],
-        [
-          110,
-          0.6806
-        ],
-        [
-          120,
-          0.3
-        ],
-        [
-          130,
-          0.4432
-        ],
-        [
-          140,
-          0.3393
-        ],
-        [
-          150,
-          0.4151
-        ],
-        [
-          160,
-          0.3228
-        ],
-        [
-          170,
-          0.4461
-        ],
-        [
-          180,
-          0.3433
-        ],
-        [
-          190,
-          0.4075
-        ],
-        [
-          200,
-          0.3096
-        ],
-        [
-          210,
-          0.2465
-        ],
-        [
-          220,
-          0.2802
+          0.4677
         ]
       ],
-      "max_steps": 426
+      "max_steps": 1188
     },
     {
       "run_id": "prelude-long-9b-sv-hemma-v0.4-s3c-sota",
@@ -2704,9 +2694,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 0.68,
-      "est_gpu_hours": 6.8,
-      "est_cost_eur": 24.48,
+      "gpu_hours": 1.18,
+      "est_gpu_hours": 6.48,
+      "est_cost_eur": 23.33,
       "max_steps": 500,
       "config": {
         "method": "GRPO Unified SOTA RLVR (G=4, beta=0.04) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
@@ -2720,8 +2710,8 @@
       "what_numbers_mean": "Deterministic verifiers score exact citations, zero unsupported numbers, abstention, format rules, and safe tool calls; CascadeRLJudge adds a +0.35 conformal-gated Swedish agency rubric bonus only when its calibrated confidence clears threshold (ECE = 0.0104). EuroEval Swedish runs automatically right after step 500.",
       "how_it_went": "Queued behind Stage 2 DPO on Berzelius 1× H200 (pre-run estimate ~5 GPU-h / ~€18 cloud-equiv.), chaining automatically into full EuroEval Swedish.",
       "notes": "Stage 3c Unified SOTA Swedish RLVR on Prelude-Long 9B with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "40:54",
-      "live_step": 50
+      "slurm_elapsed": "1:10:57",
+      "live_step": 91
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.5-s3c-sota",
@@ -2795,6 +2785,79 @@
       "how_it_went": "Queued behind Qwen4 v0.5 Direct Agency RLVR on Berzelius 1× H200 (pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.), chaining automatically into full EuroEval Swedish.",
       "notes": "Stage 3c Unified SOTA Swedish RLVR on Qwen4-35B-A3B v0.5 with svenska-agency-rl-v1 + CascadeRLJudge.",
       "slurm_elapsed": "0:00"
+    },
+    {
+      "run_id": "inkling-2-mini-sv-hemma-v0.5-s3c-sota",
+      "date": "2026-12-06",
+      "base_model": "thinkingmachines/Inkling-2-Mini",
+      "stage": "RLVR",
+      "hardware": "Berzelius 1x H200",
+      "dataset": "svenska-agency-rl-v1 (5 envs + 1k Real-Doc RAG) + CascadeRLJudge",
+      "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+      "datasets": [
+        {
+          "name": "sv_grounded_rag (Real-Doc Swedish RAG)",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 1000,
+          "role": "Multi-doc [källa: Dokument X] citations, zero-hallucinated-number & abstention",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "sv_agency_constraints",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 400,
+          "role": "Deterministic myndighetsbrev formatting, word-count & JSON summary rules",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "sv_klarsprak_craft",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 400,
+          "role": "Svarta listan klarspråk rewrites & minimal-edit Swedish proofreading",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "sv_table_analysis",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 400,
+          "role": "Swedish municipal/agency budget & efficiency table reasoning",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "sv_agency_tool_use",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 400,
+          "role": "Tool selection, JSON arg schema & prompt-injection refusal",
+          "license": "Apache-2.0"
+        }
+      ],
+      "tokens_k": null,
+      "val_start": null,
+      "val_best": null,
+      "sv_blimp_before": null,
+      "sv_blimp_after": null,
+      "sv_facts_before": null,
+      "sv_facts_after": null,
+      "status": "queued",
+      "slurm_state": "FAILED",
+      "gpu_count": 1,
+      "gpu_hours": 0.02,
+      "est_gpu_hours": 16.0,
+      "est_cost_eur": 57.6,
+      "max_steps": 500,
+      "config": {
+        "method": "On-Policy Direct GRPO Unified SOTA RLVR (G=4, beta=0.04) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
+        "lr": "1.5e-6",
+        "lora_r": 16,
+        "batch": "1 × 8",
+        "max_seq": 1024,
+        "iters": 500
+      },
+      "goal": "On-policy Direct Stage 3c Unified SOTA Swedish RLVR straight from thinkingmachines/Inkling-2-Mini (26.4B MoE, skipping SFT) to test whether a fast, already-instruct-tuned MoE model jumps on Swedish agency tasks, grounded RAG, and klarspråk without template regression.",
+      "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, ECE = 0.0104). Paired with Base Inkling-2-Mini EuroEval SV and Post-RL EuroEval SV for a clean before/after delta.",
+      "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~7 GPU-h / ~€25 cloud-equiv.), paired with Base and Post-RL EuroEval Swedish.",
+      "notes": "Direct Stage 3c Unified SOTA Swedish RLVR on thinkingmachines/Inkling-2-Mini with svenska-agency-rl-v1 + CascadeRLJudge.",
+      "slurm_elapsed": "00:01:06"
     }
   ],
   "val_curves": {
