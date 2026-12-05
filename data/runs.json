@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 13:40 UTC",
+  "updated_at": "2026-12-05 13:57 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -385,8 +385,8 @@
         }
       ],
       "euroeval_sv": {
-        "n_tasks": 7,
-        "avg_score": 50.45,
+        "n_tasks": 8,
+        "avg_score": 50.97,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -436,6 +436,13 @@
             "metric": "test_chr_f3pp",
             "score": 34.13,
             "se": 0.14
+          },
+          {
+            "dataset": "multi-ifeval-sv",
+            "few_shot": false,
+            "metric": "test_instruction_accuracy",
+            "score": 54.6,
+            "se": 0.81
           }
         ]
       }
@@ -682,7 +689,7 @@
         "iters": 300
       },
       "notes": "Stage 3 Swedish-society verifiable RL (GRPO) from Stage 2 DPO merged checkpoint across 121 typed_answer environments from naiss-se/svenska-rl with structured JSON/money/abstention verifier, Swedish adherence reward, and per-environment diagnostic logging.",
-      "slurm_elapsed": "3:25:38",
+      "slurm_elapsed": "3:43:16",
       "datasets": [
         {
           "name": "naiss-se/svenska-rl (121 typed_answer envs)",
@@ -794,13 +801,9 @@
         "max_pairs": 250000
       },
       "notes": "Generates 250k dual-purpose Swedish embedding + grounded RAG QA triplets (retrieval_sv, retrieval_xling, sts_sv, clustering_sv) with klarspråk prompts and MTEB+EuroEval decontamination.",
-      "slurm_elapsed": "4:43:13",
-      "live_step": null,
-      "max_steps": null,
-      "live_train_loss": null,
-      "train_loss_curve": null,
-      "val_start": null,
-      "val_best": null
+      "slurm_elapsed": "5:00:51",
+      "live_step": 228,
+      "max_steps": 228
     },
     {
       "run_id": "sv-embed-ablation-3way-v1",
@@ -819,13 +822,7 @@
         "epochs": 1.0
       },
       "notes": "3-way head-to-head Swedish SOTA embedding ablation (warm-start Qwen3-0.6B vs Harrier-0.6B vs continued SagaEmbed) with ISO 2859-1 QC gate and MTEB Swedish + MRL + 1-bit binary evals.",
-      "slurm_elapsed": "0:00",
-      "live_step": null,
-      "max_steps": null,
-      "live_train_loss": null,
-      "train_loss_curve": null,
-      "val_start": null,
-      "val_best": null
+      "slurm_elapsed": "0:00"
     },
     {
       "run_id": "sv-decision-tier0-calibrated-v2",
@@ -836,20 +833,16 @@
       "dataset": "sven-myndighet clean_v2 (excl. JO/COURTS/PII)",
       "tokens_k": 45000.0,
       "status": "running",
-      "slurm_state": "PENDING (Priority)",
+      "slurm_state": "RUNNING",
       "config": {
         "method": "3-Seed Residual Bilinear+Cosine + Brier + Temp Scaling + Conformal",
         "lr": "1e-3",
         "epochs": 6
       },
       "notes": "Open-weight compliant Tier-0 sub-10ms calibrated Swedish decision head for one-model-router-v2 cascade.",
-      "slurm_elapsed": "0:00",
-      "live_step": null,
-      "max_steps": null,
-      "live_train_loss": null,
-      "train_loss_curve": null,
-      "val_start": null,
-      "val_best": null
+      "slurm_elapsed": "15:38",
+      "live_step": 170,
+      "max_steps": 170
     },
     {
       "run_id": "sv-decision-tier1-kev4b-v2",
@@ -869,13 +862,7 @@
         "max_seq": 2048
       },
       "notes": "Single-forward-pass calibrated Tier-1 Swedish decision SLM fixing v1 ECE 0.28 gap; feeds one-model-router-v2 cascade with gemma-4-31B-it Tier-2.",
-      "slurm_elapsed": "0:00",
-      "live_step": null,
-      "max_steps": null,
-      "live_train_loss": null,
-      "train_loss_curve": null,
-      "val_start": null,
-      "val_best": null
+      "slurm_elapsed": "0:00"
     }
   ],
   "val_curves": {
