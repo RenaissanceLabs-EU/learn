@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 12:09 UTC",
+  "updated_at": "2026-12-05 13:25 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -383,7 +383,62 @@
           "role": "Curated QA, math & anti-forgetting replay",
           "license": "Permissive"
         }
-      ]
+      ],
+      "euroeval_sv": {
+        "n_tasks": 7,
+        "avg_score": 50.45,
+        "tasks": [
+          {
+            "dataset": "wmt24pp-en-sv",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 51.21,
+            "se": 0.48
+          },
+          {
+            "dataset": "flores-en-sv",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 56.51,
+            "se": 0.23
+          },
+          {
+            "dataset": "swerec",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 70.77,
+            "se": 0.87
+          },
+          {
+            "dataset": "scala-sv",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 23.58,
+            "se": 1.09
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": false,
+            "metric": "test_micro_f1_no_misc",
+            "score": 48.74,
+            "se": 1.36
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": false,
+            "metric": "test_f1",
+            "score": 68.21,
+            "se": 0.68
+          },
+          {
+            "dataset": "swedn",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 34.13,
+            "se": 0.14
+          }
+        ]
+      }
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s2-dpo",
@@ -627,7 +682,7 @@
         "iters": 300
       },
       "notes": "Stage 3 Swedish-society verifiable RL (GRPO) from Stage 2 DPO merged checkpoint across 121 typed_answer environments from naiss-se/svenska-rl with structured JSON/money/abstention verifier, Swedish adherence reward, and per-environment diagnostic logging.",
-      "slurm_elapsed": "1:55:26",
+      "slurm_elapsed": "3:11:56",
       "datasets": [
         {
           "name": "naiss-se/svenska-rl (121 typed_answer envs)",
@@ -637,8 +692,91 @@
           "license": "Apache-2.0"
         }
       ],
-      "live_step": 95,
-      "max_steps": 300
+      "live_step": 100,
+      "max_steps": 300,
+      "live_train_loss": 0.2002,
+      "train_loss_curve": [
+        [
+          5,
+          0.235
+        ],
+        [
+          10,
+          0.1413
+        ],
+        [
+          15,
+          0.1981
+        ],
+        [
+          20,
+          0.1887
+        ],
+        [
+          25,
+          0.2348
+        ],
+        [
+          30,
+          0.1102
+        ],
+        [
+          35,
+          0.0112
+        ],
+        [
+          40,
+          0.1963
+        ],
+        [
+          45,
+          0.0963
+        ],
+        [
+          50,
+          0.122
+        ],
+        [
+          55,
+          0.1588
+        ],
+        [
+          60,
+          0.0343
+        ],
+        [
+          65,
+          0.2363
+        ],
+        [
+          70,
+          0.1345
+        ],
+        [
+          75,
+          0.1092
+        ],
+        [
+          80,
+          -0.0036
+        ],
+        [
+          85,
+          0.0374
+        ],
+        [
+          90,
+          0.1315
+        ],
+        [
+          95,
+          0.0056
+        ],
+        [
+          100,
+          0.2002
+        ]
+      ]
     }
   ],
   "val_curves": {
