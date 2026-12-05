@@ -682,7 +682,7 @@
         "iters": 300
       },
       "notes": "Stage 3 Swedish-society verifiable RL (GRPO) from Stage 2 DPO merged checkpoint across 121 typed_answer environments from naiss-se/svenska-rl with structured JSON/money/abstention verifier, Swedish adherence reward, and per-environment diagnostic logging.",
-      "slurm_elapsed": "3:25:30",
+      "slurm_elapsed": "3:25:38",
       "datasets": [
         {
           "name": "naiss-se/svenska-rl (121 typed_answer envs)",
@@ -794,7 +794,7 @@
         "max_pairs": 250000
       },
       "notes": "Generates 250k dual-purpose Swedish embedding + grounded RAG QA triplets (retrieval_sv, retrieval_xling, sts_sv, clustering_sv) with klarspråk prompts and MTEB+EuroEval decontamination.",
-      "slurm_elapsed": "4:43:05",
+      "slurm_elapsed": "4:43:13",
       "live_step": 2739,
       "max_steps": 2739,
       "live_train_loss": 0.9786,
