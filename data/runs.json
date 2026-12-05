@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 17:09 UTC",
+  "updated_at": "2026-12-05 17:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 63.28,
-    "remaining_gpu_hours": 1936.72,
-    "pct_used": 3.16,
+    "used_gpu_hours": 68.35,
+    "remaining_gpu_hours": 1931.65,
+    "pct_used": 3.42,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 6,
-    "projected_remaining_run_gpu_hours": 23.6
+    "active_gpus": 1,
+    "projected_remaining_run_gpu_hours": 15.5
   },
   "runs": [
     {
@@ -968,8 +968,8 @@
       "what_numbers_mean": "GRPO trains directly on deterministic verifier rewards (exact JSON/money/rule answers + Swedish adherence). Mean correctness rising from ~0.30 means the model is actively learning to solve harder Swedish tasks.",
       "how_it_went": "Running smoothly on 1× H200 (approaching step 300/300): verifier mean correctness climbed steadily from 0.306 → 0.337 across 99 environments, with only 4 zero-signal envs. Auto-triggers held-out eval + EuroEval upon completion.",
       "euroeval_sv": {
-        "n_tasks": 4,
-        "avg_score": 50.16,
+        "n_tasks": 6,
+        "avg_score": 53.38,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -998,6 +998,20 @@
             "metric": "test_mcc",
             "score": 23.23,
             "se": 1.3
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": false,
+            "metric": "test_micro_f1_no_misc",
+            "score": 53.29,
+            "se": 0.96
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": false,
+            "metric": "test_f1",
+            "score": 66.35,
+            "se": 0.56
           }
         ]
       }
@@ -1037,8 +1051,8 @@
       "hardware": "Berzelius 4x H200",
       "dataset": "synth_sv_pairs_qc (250k) + DDSC Nordic (250k)",
       "tokens_k": 250000.0,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "COMPLETED",
       "config": {
         "method": "CachedMNRL + MRL [1024..64] + Binary Ortho Reg",
         "batch": "4x128",
@@ -1046,11 +1060,11 @@
         "epochs": 1.0
       },
       "notes": "GOAL: Head-to-head 3-way Stage-1 ablation on 4x H200 comparing warm-starting Qwen3-Embedding-0.6B, Harrier-OSS-0.6B, and continued training of SagaEmbed-0.4B on 214k QC-passed Swedish triplets + 250k DDSC Nordic pairs. WHAT THE NUMBERS MEAN: MTEB Swedish Core Mean averages SwednRetrieval, SwednClustering, SwednClusteringP2P, SwedishSentiment, and Dalaj (baselines: SagaEmbed 58.49, Qwen3-8B 54.08, Harrier-0.6B 53.19, KB-SBERT 52.61, Qwen3-0.6B 49.92). HOW IT WENT (LIVE): Candidate 1 (Qwen3-0.6B) improved STSBenchmark (84.63->85.54) and NorwegianCourts (+1.24) but dropped on prompt-free SwednClustering/Retrieval (40.62 SV mean), revealing that ortho_weight=0.02 + instruction-only training shifts prompt-free geometry — a key diagnostic for v2! Candidate 2 (Harrier-0.6B) is now training (loss 1.84), followed by SagaEmbed.",
-      "slurm_elapsed": "2:38:55",
+      "slurm_elapsed": "02:57:04",
       "gpu_count": 4,
-      "gpu_hours": 10.59,
-      "est_gpu_hours": 15.3,
-      "est_cost_eur": 55.08,
+      "gpu_hours": 11.8,
+      "est_gpu_hours": 11.8,
+      "est_cost_eur": 42.48,
       "live_step": 423,
       "max_steps": 611,
       "live_train_loss": 2.017,
@@ -1151,8 +1165,8 @@
       "hardware": "Berzelius 1x H200",
       "dataset": "sven-myndighet clean_v2 (excl. JO/COURTS/PII)",
       "tokens_k": 45000.0,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "COMPLETED",
       "config": {
         "method": "BF16 LoRA + CE+Brier Calibration + Temp Scaling + Conformal",
         "lr": "1e-4",
@@ -1161,176 +1175,176 @@
         "max_seq": 2048
       },
       "notes": "GOAL: Train a single-forward-pass calibrated Tier-1 Swedish decision SLM (Qwen3.5-4B LoRA with CE + Brier calibration loss + temperature/conformal scaling) to handle the ~49% harder cases escalated from Tier-0 and serve as a fast conformal-gated RL judge for svenska-rl. WHAT THE NUMBERS MEAN: Lower CE+Brier loss indicates sharper, better-calibrated legal decision probabilities across atomic q:noul checks and q:choice outcomes (target: heldout ECE < 0.05, selective accuracy > 95%). HOW IT WENT (LIVE): Running smoothly on Berzelius H200 (~63% through Epoch 1); loss has dropped sharply from 0.38 down to 0.07-0.12 (well below Tier-0's 0.43).",
-      "slurm_elapsed": "3:03:33",
+      "slurm_elapsed": "03:23:35",
       "gpu_count": 1,
-      "gpu_hours": 3.06,
-      "live_step": 1330,
-      "live_train_loss": 0.0654,
+      "gpu_hours": 3.39,
+      "live_step": 1160,
+      "live_train_loss": 0.1115,
       "train_loss_curve": [
         [
-          940,
-          0.0678
-        ],
-        [
-          950,
-          0.0726
-        ],
-        [
-          960,
-          0.0855
-        ],
-        [
-          970,
-          0.0824
-        ],
-        [
-          980,
-          0.1572
-        ],
-        [
-          990,
-          0.0902
-        ],
-        [
-          1000,
-          0.0286
-        ],
-        [
-          1010,
+          770,
           0.1322
         ],
         [
-          1020,
+          780,
           0.1125
         ],
         [
-          1030,
+          790,
           0.1056
         ],
         [
-          1040,
+          800,
           0.0932
         ],
         [
-          1050,
+          810,
           0.1176
         ],
         [
-          1060,
+          820,
           0.1279
         ],
         [
-          1070,
+          830,
           0.1192
         ],
         [
-          1080,
+          840,
           0.0959
         ],
         [
-          1090,
+          850,
           0.1164
         ],
         [
-          1100,
+          860,
           0.1175
         ],
         [
-          1110,
+          870,
           0.0158
         ],
         [
-          1120,
+          880,
           0.077
         ],
         [
-          1130,
+          890,
           0.0697
         ],
         [
-          1140,
+          900,
           0.0416
         ],
         [
-          1150,
+          910,
           0.1502
         ],
         [
-          1160,
+          920,
           0.0407
         ],
         [
-          1170,
+          930,
           0.1211
         ],
         [
-          1180,
+          940,
           0.1277
         ],
         [
-          1190,
+          950,
           0.0589
         ],
         [
-          1200,
+          960,
           0.0407
         ],
         [
-          1210,
+          970,
           0.0652
         ],
         [
-          1220,
+          980,
           0.0735
         ],
         [
-          1230,
+          990,
           0.0346
         ],
         [
-          1240,
+          1000,
           0.0908
         ],
         [
-          1250,
+          1010,
           0.0403
         ],
         [
-          1260,
+          1020,
           0.05
         ],
         [
-          1270,
+          1030,
           0.1565
         ],
         [
-          1280,
+          1040,
           0.0539
         ],
         [
-          1290,
+          1050,
           0.0561
         ],
         [
-          1300,
+          1060,
           0.0852
         ],
         [
-          1310,
+          1070,
           0.0369
         ],
         [
-          1320,
+          1080,
           0.0717
         ],
         [
-          1330,
+          1090,
           0.0654
+        ],
+        [
+          1100,
+          0.0822
+        ],
+        [
+          1110,
+          0.0409
+        ],
+        [
+          1120,
+          0.1728
+        ],
+        [
+          1130,
+          0.0627
+        ],
+        [
+          1140,
+          0.1482
+        ],
+        [
+          1150,
+          0.0938
+        ],
+        [
+          1160,
+          0.1115
         ]
       ],
       "max_steps": 335,
-      "est_gpu_hours": 6.0,
-      "est_cost_eur": 21.6,
+      "est_gpu_hours": 3.39,
+      "est_cost_eur": 12.2,
       "goal": "Train a single-forward-pass calibrated Tier-1 Swedish decision model (Qwen3.5-4B LoRA) combining cross-entropy with Brier calibration loss.",
       "what_numbers_mean": "Training loss combines classification accuracy and probability calibration (lower means both more accurate decisions and better-calibrated confidence).",
       "how_it_went": "Running cleanly on Berzelius H200 (past step 1,330), with combined CE + calibration loss already down to 0.0889."
@@ -1390,7 +1404,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 0.0,
+      "gpu_hours": 0.5,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 600,
@@ -1406,7 +1420,7 @@
       "what_numbers_mean": "Combines exact deterministic verifier accuracy across Swedish agency tasks with a Swedish adherence and concise-reasoning bonus (penalizing runaway <think> loops that fail to emit SVAR:).",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), continuing from Stage 3a RLVR with 11 newly added unseen agency environments and the 4 zero-signal S3a environments pruned.",
       "notes": "Curated 43-environment Swedish government agency & office work curriculum from naiss-se/svenska-rl (train.jsonl only; dev/eval strictly held out).",
-      "slurm_elapsed": "0:12"
+      "slurm_elapsed": "30:11"
     }
   ],
   "val_curves": {
