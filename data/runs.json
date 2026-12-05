@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 21:09 UTC",
+  "updated_at": "2026-12-05 21:41 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 97.61,
-    "remaining_gpu_hours": 1902.39,
-    "pct_used": 4.88,
+    "used_gpu_hours": 107.12,
+    "remaining_gpu_hours": 1892.88,
+    "pct_used": 5.36,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 7,
-    "projected_remaining_run_gpu_hours": 51.2
+    "projected_remaining_run_gpu_hours": 29.5
   },
   "runs": [
     {
@@ -1038,8 +1038,8 @@
       "what_numbers_mean": "GRPO trains directly on deterministic verifier rewards (exact JSON/money/rule answers + Swedish adherence). Mean correctness rising from ~0.30 means the model is actively learning to solve harder Swedish tasks.",
       "how_it_went": "Running smoothly on 1× H200 (approaching step 300/300): verifier mean correctness climbed steadily from 0.306 → 0.337 across 99 environments, with only 4 zero-signal envs. Auto-triggers held-out eval + EuroEval upon completion.",
       "euroeval_sv": {
-        "n_tasks": 19,
-        "avg_score": 48.78,
+        "n_tasks": 21,
+        "avg_score": 51.06,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -1173,6 +1173,20 @@
             "metric": "test_mcc",
             "score": 46.09,
             "se": 4.29
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": true,
+            "metric": "test_micro_f1_no_misc",
+            "score": 72.03,
+            "se": 1.83
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": true,
+            "metric": "test_f1",
+            "score": 73.41,
+            "se": 2.07
           }
         ]
       }
@@ -1728,17 +1742,17 @@
       ],
       "tokens_k": 29700.0,
       "val_start": 0.8243,
-      "val_best": 0.7644,
+      "val_best": 0.7612,
       "sv_blimp_before": null,
       "sv_blimp_after": null,
       "sv_facts_before": null,
       "sv_facts_after": null,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "COMPLETED",
       "gpu_count": 1,
-      "gpu_hours": 1.74,
-      "est_gpu_hours": 2.98,
-      "est_cost_eur": 10.73,
+      "gpu_hours": 2.21,
+      "est_gpu_hours": 2.21,
+      "est_cost_eur": 7.96,
       "max_steps": 1370,
       "config": {
         "method": "Full-Parameter BF16 SFT (adamw_torch_fused)",
@@ -1752,169 +1766,169 @@
       "what_numbers_mean": "Held-out Swedish validation loss tracks how cleanly the base 9B model adapts to Swedish instruction following, klarspråk, idioms, and tool use (lower is better).",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~2.0–2.5 GPU-h / ~€8 cloud-equiv.) and chained directly into Stage 2 Swedish DPO and EuroEval Swedish.",
       "notes": "Full-parameter BF16 SFT on openeurollm/prelude-long using native <start_of_turn>/<end_of_turn> special tokens (IDs 3 & 4).",
-      "slurm_elapsed": "1:44:15",
-      "live_step": 800,
-      "live_train_loss": 0.761,
+      "slurm_elapsed": "02:12:18",
+      "live_step": 1370,
+      "live_train_loss": 0.7479,
       "train_loss_curve": [
         [
-          410,
-          0.7628
+          980,
+          0.7835
         ],
         [
-          420,
-          0.7715
-        ],
-        [
-          430,
-          0.774
-        ],
-        [
-          440,
-          0.7442
-        ],
-        [
-          450,
-          0.7968
-        ],
-        [
-          460,
-          0.7933
-        ],
-        [
-          470,
-          0.7763
-        ],
-        [
-          480,
-          0.7408
-        ],
-        [
-          490,
-          0.7792
-        ],
-        [
-          500,
-          0.8018
-        ],
-        [
-          510,
-          0.7621
-        ],
-        [
-          520,
-          0.7364
-        ],
-        [
-          530,
-          0.7871
-        ],
-        [
-          540,
-          0.7426
-        ],
-        [
-          550,
-          0.7578
-        ],
-        [
-          560,
-          0.7549
-        ],
-        [
-          570,
-          0.746
-        ],
-        [
-          580,
-          0.7456
-        ],
-        [
-          590,
-          0.7862
-        ],
-        [
-          600,
-          0.7693
-        ],
-        [
-          610,
-          0.7044
-        ],
-        [
-          620,
-          0.7486
-        ],
-        [
-          630,
-          0.7389
-        ],
-        [
-          640,
-          0.7779
-        ],
-        [
-          650,
-          0.7498
-        ],
-        [
-          660,
-          0.7961
-        ],
-        [
-          670,
-          0.7651
-        ],
-        [
-          680,
-          0.8143
-        ],
-        [
-          690,
-          0.7546
-        ],
-        [
-          700,
-          0.7333
-        ],
-        [
-          710,
-          0.7756
-        ],
-        [
-          720,
-          0.7725
-        ],
-        [
-          730,
+          990,
           0.7638
         ],
         [
-          740,
-          0.7593
+          1000,
+          0.794
         ],
         [
-          750,
-          0.7757
+          1010,
+          0.7691
         ],
         [
-          760,
-          0.6922
+          1020,
+          0.7633
         ],
         [
-          770,
-          0.7739
+          1030,
+          0.7732
         ],
         [
-          780,
-          0.7548
+          1040,
+          0.7982
         ],
         [
-          790,
-          0.7827
+          1050,
+          0.7412
         ],
         [
-          800,
-          0.761
+          1060,
+          0.7693
+        ],
+        [
+          1070,
+          0.7445
+        ],
+        [
+          1080,
+          0.7693
+        ],
+        [
+          1090,
+          0.7562
+        ],
+        [
+          1100,
+          0.8041
+        ],
+        [
+          1110,
+          0.7882
+        ],
+        [
+          1120,
+          0.7447
+        ],
+        [
+          1130,
+          0.7734
+        ],
+        [
+          1140,
+          0.7731
+        ],
+        [
+          1150,
+          0.7844
+        ],
+        [
+          1160,
+          0.7114
+        ],
+        [
+          1170,
+          0.8245
+        ],
+        [
+          1180,
+          0.7522
+        ],
+        [
+          1190,
+          0.7847
+        ],
+        [
+          1200,
+          0.7705
+        ],
+        [
+          1210,
+          0.7298
+        ],
+        [
+          1220,
+          0.7653
+        ],
+        [
+          1230,
+          0.7915
+        ],
+        [
+          1240,
+          0.7974
+        ],
+        [
+          1250,
+          0.788
+        ],
+        [
+          1260,
+          0.7496
+        ],
+        [
+          1270,
+          0.7441
+        ],
+        [
+          1280,
+          0.7831
+        ],
+        [
+          1290,
+          0.7559
+        ],
+        [
+          1300,
+          0.7738
+        ],
+        [
+          1310,
+          0.7707
+        ],
+        [
+          1320,
+          0.7841
+        ],
+        [
+          1330,
+          0.7083
+        ],
+        [
+          1340,
+          0.7796
+        ],
+        [
+          1350,
+          0.7706
+        ],
+        [
+          1360,
+          0.7333
+        ],
+        [
+          1370,
+          0.7479
         ]
       ]
     },
@@ -1957,11 +1971,11 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_state": "PENDING (Dependency)",
+      "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 0.0,
-      "est_gpu_hours": 6.0,
-      "est_cost_eur": 21.6,
+      "gpu_hours": 0.06,
+      "est_gpu_hours": 2.78,
+      "est_cost_eur": 10.01,
       "config": {
         "method": "BF16 LoRA DPO (beta=0.1) on full-param SFT",
         "lr": "5e-6",
@@ -1974,7 +1988,9 @@
       "what_numbers_mean": "DPO loss measures preference separation (0.693 = random, <0.35 = strong alignment); EuroEval Swedish benchmarks general Swedish NLU/NLG performance (0–100, higher is better).",
       "how_it_went": "Queued behind Stage 1 SFT (pre-run estimate ~0.8 GPU-h / ~€3 cloud-equiv.), chaining straight into EuroEval Swedish.",
       "notes": "Stage 2 Swedish preference alignment chained after full-parameter Prelude-Long SFT.",
-      "slurm_elapsed": "0:00"
+      "slurm_elapsed": "3:46",
+      "live_step": 10,
+      "max_steps": 464
     },
     {
       "run_id": "sv-embed-v2-flagship-and-tiny",
@@ -1992,12 +2008,12 @@
         "batch": "4x128"
       },
       "notes": "GOAL: Push past SagaEmbed (58.49) and Qwen3-8B (54.08) to #1 open Swedish embedding by fixing the v1 clustering dip (ortho_weight=0.0, 50/50 prompt-free mix, lower LR), training both SagaEmbed-v2 and 32k-ctx Qwen3-0.6B-v2, and distilling a 307M tiny multilingual sibling (mmBERT-base, 1,833 languages). WHAT THE NUMBERS MEAN: Target >60-62+ Swedish Core Mean with >95% MRL-512 retention and zero English/Nordic regression. HOW IT WENT: Just launched on 4x H200.",
-      "slurm_elapsed": "44:04",
+      "slurm_elapsed": "1:15:55",
       "gpu_count": 4,
-      "gpu_hours": 2.94,
-      "est_gpu_hours": 24.0,
-      "est_cost_eur": 86.4,
-      "live_step": 50,
+      "gpu_hours": 5.06,
+      "est_gpu_hours": 9.75,
+      "est_cost_eur": 35.1,
+      "live_step": 317,
       "live_train_loss": 3.211,
       "train_loss_curve": [
         [
@@ -2099,7 +2115,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 1.1,
+      "gpu_hours": 1.63,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 600,
@@ -2115,7 +2131,7 @@
       "what_numbers_mean": "Because GRPO generates on-policy rollouts using Qwen4's native <think> template, there is zero template mismatch; EuroEval Swedish runs automatically after step 600 to measure direct gains over Base Qwen4.",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), chained directly into EuroEval Swedish.",
       "notes": "On-policy Direct RLVR from Base Qwen/Qwen4-35B-A3B across 43 curated Swedish agency & office environments.",
-      "slurm_elapsed": "1:05:50"
+      "slurm_elapsed": "1:37:41"
     },
     {
       "run_id": "sv-decision-tier2-gemma4-31b-v2",
@@ -2126,7 +2142,7 @@
       "dataset": "sven-myndighet clean_v2 (excl. JO/COURTS/PII) + whatif.jsonl eval",
       "tokens_k": 45000.0,
       "status": "running",
-      "slurm_state": "FAILED",
+      "slurm_state": "RUNNING",
       "config": {
         "method": "BF16 LoRA (r=16) + CE+Brier Calibration + Temp Scaling + whatif Counterfactual Eval",
         "lr": "5e-5",
@@ -2134,11 +2150,28 @@
         "max_seq": 2048
       },
       "notes": "GOAL: Fine-tune Gemma-4-31B-it as a calibrated Tier-2 frontier Swedish decision model (lifting zero-shot 54.68% on the hardest 6.6% escalated cases to 85-90%+) and evaluate both Tier-1 (Qwen3.5-4B) and Tier-2 on minimal-edit whatif.jsonl counterfactuals. WHAT THE NUMBERS MEAN: Target >96.5% held-out accuracy, ECE < 0.02, and >97% full 3-tier cascade accuracy at ~100ms avg latency. HOW IT WENT: Just launched on 1x H200 (~5-6 H200-h).",
-      "slurm_elapsed": "00:02:05",
+      "slurm_elapsed": "16:03",
       "gpu_count": 1,
-      "gpu_hours": 0.03,
+      "gpu_hours": 0.27,
       "est_gpu_hours": 8.0,
-      "est_cost_eur": 28.8
+      "est_cost_eur": 28.8,
+      "live_step": 30,
+      "live_train_loss": 0.9101,
+      "train_loss_curve": [
+        [
+          10,
+          1.1077
+        ],
+        [
+          20,
+          1.1946
+        ],
+        [
+          30,
+          0.9101
+        ]
+      ],
+      "max_steps": 1188
     }
   ],
   "val_curves": {
@@ -2312,6 +2345,18 @@
       [
         800,
         0.7644
+      ],
+      [
+        1000,
+        0.7617
+      ],
+      [
+        1200,
+        0.7612
+      ],
+      [
+        1370,
+        0.7613
       ]
     ]
   }
