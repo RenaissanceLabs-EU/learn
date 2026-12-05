@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-05 10:39 UTC",
+  "updated_at": "2026-12-05 11:09 UTC",
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -627,7 +627,7 @@
         "iters": 300
       },
       "notes": "Stage 3 Swedish-society verifiable RL (GRPO) from Stage 2 DPO merged checkpoint across 121 typed_answer environments from naiss-se/svenska-rl with structured JSON/money/abstention verifier, Swedish adherence reward, and per-environment diagnostic logging.",
-      "slurm_elapsed": "25:20",
+      "slurm_elapsed": "55:33",
       "datasets": [
         {
           "name": "naiss-se/svenska-rl (121 typed_answer envs)",
@@ -637,7 +637,7 @@
           "license": "Apache-2.0"
         }
       ],
-      "live_step": 18,
+      "live_step": 44,
       "max_steps": 300
     }
   ],
