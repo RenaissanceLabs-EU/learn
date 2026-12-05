@@ -1,5 +1,16 @@
 {
-  "updated_at": "2026-12-05 13:57 UTC",
+  "updated_at": "2026-12-05 14:12 UTC",
+  "allocation": {
+    "cluster": "Berzelius Hopper (H200)",
+    "allocated_gpu_hours": 2000.0,
+    "used_gpu_hours": 39.3,
+    "remaining_gpu_hours": 1960.7,
+    "pct_used": 1.96,
+    "period": "30-day rolling",
+    "eur_per_gpu_hour": 3.6,
+    "active_gpus": 4,
+    "projected_remaining_run_gpu_hours": 79.3
+  },
   "runs": [
     {
       "run_id": "prelude-9b-sv-hemma-v0.1",
@@ -445,7 +456,11 @@
             "se": 0.81
           }
         ]
-      }
+      },
+      "gpu_count": 1,
+      "gpu_hours": 6.62,
+      "est_gpu_hours": 6.62,
+      "est_cost_eur": 23.83
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s2-dpo",
@@ -661,7 +676,11 @@
           "role": "Swedish constitutional & societal norms",
           "license": "CC-BY-4.0"
         }
-      ]
+      ],
+      "gpu_count": 1,
+      "gpu_hours": 1.66,
+      "est_gpu_hours": 1.66,
+      "est_cost_eur": 5.98
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.4-s3-rlvr",
@@ -689,7 +708,7 @@
         "iters": 300
       },
       "notes": "Stage 3 Swedish-society verifiable RL (GRPO) from Stage 2 DPO merged checkpoint across 121 typed_answer environments from naiss-se/svenska-rl with structured JSON/money/abstention verifier, Swedish adherence reward, and per-environment diagnostic logging.",
-      "slurm_elapsed": "3:43:16",
+      "slurm_elapsed": "3:58:49",
       "datasets": [
         {
           "name": "naiss-se/svenska-rl (121 typed_answer envs)",
@@ -783,7 +802,11 @@
           100,
           0.2002
         ]
-      ]
+      ],
+      "gpu_count": 1,
+      "gpu_hours": 3.98,
+      "est_gpu_hours": 11.94,
+      "est_cost_eur": 42.98
     },
     {
       "run_id": "sv-embed-synth-250k-gemma4",
@@ -801,9 +824,13 @@
         "max_pairs": 250000
       },
       "notes": "Generates 250k dual-purpose Swedish embedding + grounded RAG QA triplets (retrieval_sv, retrieval_xling, sts_sv, clustering_sv) with klarspråk prompts and MTEB+EuroEval decontamination.",
-      "slurm_elapsed": "5:00:51",
+      "slurm_elapsed": "5:16:25",
       "live_step": 228,
-      "max_steps": 228
+      "max_steps": 228,
+      "gpu_count": 2,
+      "gpu_hours": 10.55,
+      "est_gpu_hours": 48.0,
+      "est_cost_eur": 172.8
     },
     {
       "run_id": "sv-embed-ablation-3way-v1",
@@ -822,7 +849,11 @@
         "epochs": 1.0
       },
       "notes": "3-way head-to-head Swedish SOTA embedding ablation (warm-start Qwen3-0.6B vs Harrier-0.6B vs continued SagaEmbed) with ISO 2859-1 QC gate and MTEB Swedish + MRL + 1-bit binary evals.",
-      "slurm_elapsed": "0:00"
+      "slurm_elapsed": "0:00",
+      "gpu_count": 4,
+      "gpu_hours": 0.0,
+      "est_gpu_hours": 32.0,
+      "est_cost_eur": 115.2
     },
     {
       "run_id": "sv-decision-tier0-calibrated-v2",
@@ -832,17 +863,21 @@
       "hardware": "Berzelius 1x H200",
       "dataset": "sven-myndighet clean_v2 (excl. JO/COURTS/PII)",
       "tokens_k": 45000.0,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "COMPLETED",
       "config": {
         "method": "3-Seed Residual Bilinear+Cosine + Brier + Temp Scaling + Conformal",
         "lr": "1e-3",
         "epochs": 6
       },
       "notes": "Open-weight compliant Tier-0 sub-10ms calibrated Swedish decision head for one-model-router-v2 cascade.",
-      "slurm_elapsed": "15:38",
+      "slurm_elapsed": "00:24:12",
       "live_step": 170,
-      "max_steps": 170
+      "max_steps": 170,
+      "gpu_count": 1,
+      "gpu_hours": 0.4,
+      "est_gpu_hours": 0.4,
+      "est_cost_eur": 1.44
     },
     {
       "run_id": "sv-decision-tier1-kev4b-v2",
@@ -853,7 +888,7 @@
       "dataset": "sven-myndighet clean_v2 (excl. JO/COURTS/PII)",
       "tokens_k": 45000.0,
       "status": "running",
-      "slurm_state": "PENDING (Dependency)",
+      "slurm_state": "RUNNING",
       "config": {
         "method": "BF16 LoRA + CE+Brier Calibration + Temp Scaling + Conformal",
         "lr": "1e-4",
@@ -862,7 +897,24 @@
         "max_seq": 2048
       },
       "notes": "Single-forward-pass calibrated Tier-1 Swedish decision SLM fixing v1 ECE 0.28 gap; feeds one-model-router-v2 cascade with gemma-4-31B-it Tier-2.",
-      "slurm_elapsed": "0:00"
+      "slurm_elapsed": "6:59",
+      "gpu_count": 1,
+      "gpu_hours": 0.12,
+      "live_step": 20,
+      "live_train_loss": 0.4955,
+      "train_loss_curve": [
+        [
+          10,
+          0.5421
+        ],
+        [
+          20,
+          0.4955
+        ]
+      ],
+      "max_steps": 335,
+      "est_gpu_hours": 2.01,
+      "est_cost_eur": 7.24
     }
   ],
   "val_curves": {

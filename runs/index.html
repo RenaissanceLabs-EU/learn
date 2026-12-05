@@ -252,8 +252,23 @@
     }
     .prog-wrap { margin: 12px 0; }
     .prog-meta { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
-    .prog-track { height: 8px; background: var(--subtle); border-radius: 999px; overflow: hidden; }
-    .prog-fill { height: 100%; background: var(--falu); border-radius: 999px; }
+    .prog-track { height: 8px; background: var(--subtle); border-radius: 999px; overflow: hidden; display: flex; }
+    .prog-fill { height: 100%; background: var(--falu); }
+    .prog-proj { height: 100%; background: var(--hearth); opacity: 0.85; }
+    .alloc-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 22px;
+    }
+    .alloc-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 10px; margin-bottom: 8px; }
+    .alloc-title { font-size: 14.5px; font-weight: 700; display: flex; align-items: center; gap: 8px; }
+    .alloc-nums { font-size: 13px; color: var(--muted); }
+    .alloc-nums strong { color: var(--text); }
+    .alloc-meta { display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; color: var(--muted); margin-top: 8px; }
+    .alloc-dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 5px; vertical-align: middle; }
+    .cost-sub { font-size: 11px; color: var(--muted); }
 
     .legend { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 10px; font-size: 12px; color: var(--muted); }
     .legend-item { display: inline-flex; align-items: center; gap: 6px; }
@@ -280,6 +295,7 @@
     </header>
 
     <section class="kpi-grid" id="kpis"></section>
+    <section id="allocBox"></section>
 
     <section class="card">
       <div class="card-head">
@@ -312,6 +328,7 @@
               <th>Stage</th>
               <th>Dataset</th>
               <th>Hardware</th>
+              <th>GPU-h / Cost</th>
               <th>Tokens</th>
               <th>Val Loss (↓)</th>
               <th>Sv-BLiMP (64)</th>
@@ -420,6 +437,60 @@
       return `${b.toFixed(1)} → <span class="${cls}">${a.toFixed(1)}% (${sign}${d.toFixed(1)})</span>`;
     }
 
+    function renderAllocation(alloc) {
+      const box = document.getElementById("allocBox");
+      if (!alloc || !alloc.allocated_gpu_hours) { box.innerHTML = ""; return; }
+      const usedPct = Math.min(100, (alloc.used_gpu_hours / alloc.allocated_gpu_hours) * 100);
+      const projH = alloc.projected_remaining_run_gpu_hours || 0;
+      const projPct = Math.min(100 - usedPct, (projH / alloc.allocated_gpu_hours) * 100);
+      const rate = alloc.eur_per_gpu_hour || 3.6;
+      const usedEur = Math.round(alloc.used_gpu_hours * rate);
+      const remEur = Math.round(alloc.remaining_gpu_hours * rate);
+      box.innerHTML = `
+        <div class="alloc-card">
+          <div class="alloc-top">
+            <div class="alloc-title">
+              <span>${alloc.cluster || "Berzelius Hopper (H200)"} Allocation</span>
+              <span class="pill stage">${alloc.period || "30-day rolling"}</span>
+              ${alloc.active_gpus ? `<span class="pill running">${alloc.active_gpus} H200 active now</span>` : ""}
+            </div>
+            <div class="alloc-nums">
+              <strong>${alloc.remaining_gpu_hours.toLocaleString(undefined, {maximumFractionDigits: 1})} GPU-h left</strong>
+              of ${alloc.allocated_gpu_hours.toLocaleString()} GPU-h (${alloc.pct_used.toFixed(1)}% used)
+            </div>
+          </div>
+          <div class="prog-track" style="height:10px;">
+            <div class="prog-fill" style="width:${Math.max(usedPct, 0.4).toFixed(2)}%" title="Used: ${alloc.used_gpu_hours} GPU-h"></div>
+            ${projH > 0 ? `<div class="prog-proj" style="width:${Math.max(projPct, 0.4).toFixed(2)}%" title="Projected active & queued runs: +${projH} GPU-h"></div>` : ""}
+          </div>
+          <div class="alloc-meta">
+            <span><span class="alloc-dot" style="background:var(--falu)"></span>Used (30d): <strong>${alloc.used_gpu_hours.toFixed(1)} GPU-h</strong> (~€${usedEur.toLocaleString()} cloud-equiv.)</span>
+            ${projH > 0 ? `<span><span class="alloc-dot" style="background:var(--hearth)"></span>Active &amp; queued est.: <strong>+${projH.toFixed(1)} GPU-h</strong> (~€${Math.round(projH * rate).toLocaleString()})</span>` : ""}
+            <span><span class="alloc-dot" style="background:var(--subtle);border:1px solid var(--border)"></span>Available: <strong>${alloc.remaining_gpu_hours.toFixed(1)} GPU-h</strong> (~€${remEur.toLocaleString()} cloud-equiv. @ €${rate.toFixed(2)}/H200-h)</span>
+          </div>
+        </div>`;
+    }
+
+    function fmtGpuCost(r) {
+      const hw = r.hardware || "";
+      if (hw.includes("Apple")) return `<span style="color:var(--muted);">Local M5</span><div class="cost-sub">0 HPC GPU-h</div>`;
+      const isPending = r.status === "running" && String(r.slurm_state || "").includes("PENDING");
+      if (isPending && r.est_gpu_hours != null) {
+        return `<span>est. ~${r.est_gpu_hours.toFixed(1)} h</span><div class="cost-sub">~€${Math.round(r.est_cost_eur || r.est_gpu_hours * 3.6)} pre-run</div>`;
+      }
+      if (r.status === "running" && r.gpu_hours != null) {
+        const proj = r.est_gpu_hours != null ? ` / ~${r.est_gpu_hours.toFixed(1)} h` : " h";
+        return `<strong>${r.gpu_hours.toFixed(1)}</strong>${proj}<div class="cost-sub">~€${Math.round(r.est_cost_eur || r.gpu_hours * 3.6)} est.</div>`;
+      }
+      if (r.gpu_hours != null) {
+        return `<strong>${r.gpu_hours.toFixed(2)} h</strong><div class="cost-sub">~€${Math.round(r.est_cost_eur || r.gpu_hours * 3.6)} equiv.</div>`;
+      }
+      if (r.est_gpu_hours != null) {
+        return `<span>est. ~${r.est_gpu_hours.toFixed(1)} h</span><div class="cost-sub">~€${Math.round(r.est_cost_eur || r.est_gpu_hours * 3.6)}</div>`;
+      }
+      return "—";
+    }
+
     function fmtTokens(k) {
       if (k == null) return "—";
       if (k >= 1000) return `${(k / 1000).toFixed(1)}M`;
@@ -464,6 +535,7 @@
             <td><span class="pill stage">${r.stage || "SFT"}</span></td>
             <td>${datasetHtml}</td>
             <td>${r.hardware || "—"}</td>
+            <td>${fmtGpuCost(r)}</td>
             <td>${fmtTokens(r.tokens_k)}</td>
             <td>${r.val_start != null ? `${r.val_start.toFixed(3)} → <strong>${r.val_best.toFixed(3)}</strong>` : "—"}</td>
             <td>${fmtDelta(r.sv_blimp_before, r.sv_blimp_after)}</td>
@@ -509,6 +581,12 @@
       ];
 
       if (r.slurm_elapsed) items.push(["Elapsed", r.slurm_elapsed]);
+      if (r.gpu_hours != null || r.est_gpu_hours != null) {
+        const gh = r.status === "done"
+          ? `${(r.gpu_hours || 0).toFixed(2)} GPU-h (~€${Math.round(r.est_cost_eur || 0)})`
+          : (r.gpu_hours ? `${r.gpu_hours.toFixed(1)} / ~${(r.est_gpu_hours || r.gpu_hours).toFixed(1)} GPU-h` : `est. ~${(r.est_gpu_hours || 0).toFixed(1)} GPU-h (~€${Math.round(r.est_cost_eur || 0)})`);
+        items.push(["GPU Cost", gh]);
+      }
       if (r.live_step != null) items.push(["Live Step", r.max_steps ? `${r.live_step} / ${r.max_steps}` : String(r.live_step)]);
       if (r.live_train_loss != null) items.push(["Live Train Loss", String(r.live_train_loss)]);
 
@@ -594,6 +672,7 @@
         ALL_DATA = d;
         document.getElementById("updatedAt").textContent = `Last updated: ${d.updated_at}`;
         renderKpis(d.runs || []);
+        renderAllocation(d.allocation || null);
         renderChart(d.val_curves || {});
         renderTable();
       });

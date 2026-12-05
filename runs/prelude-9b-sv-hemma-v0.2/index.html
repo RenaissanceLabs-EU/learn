@@ -232,6 +232,60 @@
       });
     };
 
+    function renderAllocation(alloc) {
+      const box = document.getElementById("allocBox");
+      if (!alloc || !alloc.allocated_gpu_hours) { box.innerHTML = ""; return; }
+      const usedPct = Math.min(100, (alloc.used_gpu_hours / alloc.allocated_gpu_hours) * 100);
+      const projH = alloc.projected_remaining_run_gpu_hours || 0;
+      const projPct = Math.min(100 - usedPct, (projH / alloc.allocated_gpu_hours) * 100);
+      const rate = alloc.eur_per_gpu_hour || 3.6;
+      const usedEur = Math.round(alloc.used_gpu_hours * rate);
+      const remEur = Math.round(alloc.remaining_gpu_hours * rate);
+      box.innerHTML = `
+        <div class="alloc-card">
+          <div class="alloc-top">
+            <div class="alloc-title">
+              <span>${alloc.cluster || "Berzelius Hopper (H200)"} Allocation</span>
+              <span class="pill stage">${alloc.period || "30-day rolling"}</span>
+              ${alloc.active_gpus ? `<span class="pill running">${alloc.active_gpus} H200 active now</span>` : ""}
+            </div>
+            <div class="alloc-nums">
+              <strong>${alloc.remaining_gpu_hours.toLocaleString(undefined, {maximumFractionDigits: 1})} GPU-h left</strong>
+              of ${alloc.allocated_gpu_hours.toLocaleString()} GPU-h (${alloc.pct_used.toFixed(1)}% used)
+            </div>
+          </div>
+          <div class="prog-track" style="height:10px;">
+            <div class="prog-fill" style="width:${Math.max(usedPct, 0.4).toFixed(2)}%" title="Used: ${alloc.used_gpu_hours} GPU-h"></div>
+            ${projH > 0 ? `<div class="prog-proj" style="width:${Math.max(projPct, 0.4).toFixed(2)}%" title="Projected active & queued runs: +${projH} GPU-h"></div>` : ""}
+          </div>
+          <div class="alloc-meta">
+            <span><span class="alloc-dot" style="background:var(--falu)"></span>Used (30d): <strong>${alloc.used_gpu_hours.toFixed(1)} GPU-h</strong> (~€${usedEur.toLocaleString()} cloud-equiv.)</span>
+            ${projH > 0 ? `<span><span class="alloc-dot" style="background:var(--hearth)"></span>Active &amp; queued est.: <strong>+${projH.toFixed(1)} GPU-h</strong> (~€${Math.round(projH * rate).toLocaleString()})</span>` : ""}
+            <span><span class="alloc-dot" style="background:var(--subtle);border:1px solid var(--border)"></span>Available: <strong>${alloc.remaining_gpu_hours.toFixed(1)} GPU-h</strong> (~€${remEur.toLocaleString()} cloud-equiv. @ €${rate.toFixed(2)}/H200-h)</span>
+          </div>
+        </div>`;
+    }
+
+    function fmtGpuCost(r) {
+      const hw = r.hardware || "";
+      if (hw.includes("Apple")) return `<span style="color:var(--muted);">Local M5</span><div class="cost-sub">0 HPC GPU-h</div>`;
+      const isPending = r.status === "running" && String(r.slurm_state || "").includes("PENDING");
+      if (isPending && r.est_gpu_hours != null) {
+        return `<span>est. ~${r.est_gpu_hours.toFixed(1)} h</span><div class="cost-sub">~€${Math.round(r.est_cost_eur || r.est_gpu_hours * 3.6)} pre-run</div>`;
+      }
+      if (r.status === "running" && r.gpu_hours != null) {
+        const proj = r.est_gpu_hours != null ? ` / ~${r.est_gpu_hours.toFixed(1)} h` : " h";
+        return `<strong>${r.gpu_hours.toFixed(1)}</strong>${proj}<div class="cost-sub">~€${Math.round(r.est_cost_eur || r.gpu_hours * 3.6)} est.</div>`;
+      }
+      if (r.gpu_hours != null) {
+        return `<strong>${r.gpu_hours.toFixed(2)} h</strong><div class="cost-sub">~€${Math.round(r.est_cost_eur || r.gpu_hours * 3.6)} equiv.</div>`;
+      }
+      if (r.est_gpu_hours != null) {
+        return `<span>est. ~${r.est_gpu_hours.toFixed(1)} h</span><div class="cost-sub">~€${Math.round(r.est_cost_eur || r.est_gpu_hours * 3.6)}</div>`;
+      }
+      return "—";
+    }
+
     function fmtTokens(k) {
       if (k == null) return "—";
       if (k >= 1000) return `${(k / 1000).toFixed(1)}M`;
@@ -408,8 +462,20 @@
             </div>`;
         }
 
+        const gpuSub = (r.hardware || "").includes("Apple")
+          ? "Local Apple Silicon (0 HPC GPU-h)"
+          : (r.status === "done" && r.gpu_hours != null
+              ? `~€${Math.round(r.est_cost_eur || r.gpu_hours * 3.6)} cloud-equiv.`
+              : (r.est_gpu_hours != null ? `est. ~${r.est_gpu_hours.toFixed(1)} GPU-h (~€${Math.round(r.est_cost_eur || r.est_gpu_hours * 3.6)})` : "Pending estimate"));
+        const gpuVal = (r.hardware || "").includes("Apple")
+          ? "Local M5"
+          : (r.gpu_hours != null && !(r.status === "running" && String(r.slurm_state || "").includes("PENDING"))
+              ? `${r.gpu_hours.toFixed(2)} h`
+              : (r.est_gpu_hours != null ? `~${r.est_gpu_hours.toFixed(1)} h` : "—"));
+
         const kpis = [
           { label: "Val Loss (↓)", val: r.val_best != null ? r.val_best.toFixed(3) : "—", sub: r.val_start != null ? `from ${r.val_start.toFixed(3)}` : "Pending eval" },
+          { label: "GPU Compute", val: gpuVal, sub: gpuSub },
           { label: "Tokens", val: fmtTokens(r.tokens_k), sub: cfg.epochs != null ? `${cfg.epochs} epoch(s)` : (cfg.iters != null ? `${cfg.iters} steps` : "—") },
           { label: "Sv-BLiMP (64)", val: r.sv_blimp_after != null ? `${r.sv_blimp_after.toFixed(1)}%` : "—", sub: fmtDelta(r.sv_blimp_before, r.sv_blimp_after) },
           { label: "Swedish Facts (30)", val: r.sv_facts_after != null ? `${r.sv_facts_after.toFixed(1)}%` : "—", sub: fmtDelta(r.sv_facts_before, r.sv_facts_after) },
