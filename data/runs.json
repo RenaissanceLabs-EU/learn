@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-05 14:28 UTC",
+  "updated_at": "2026-12-05 14:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 40.32,
-    "remaining_gpu_hours": 1959.68,
-    "pct_used": 2.02,
+    "used_gpu_hours": 41.67,
+    "remaining_gpu_hours": 1958.33,
+    "pct_used": 2.08,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 2,
-    "projected_remaining_run_gpu_hours": 34.4
+    "active_gpus": 6,
+    "projected_remaining_run_gpu_hours": 19.1
   },
   "runs": [
     {
@@ -708,7 +708,7 @@
         "iters": 300
       },
       "notes": "Stage 3 Swedish-society verifiable RL (GRPO) from Stage 2 DPO merged checkpoint across 121 typed_answer environments from naiss-se/svenska-rl with structured JSON/money/abstention verifier, Swedish adherence reward, and per-environment diagnostic logging.",
-      "slurm_elapsed": "4:14:09",
+      "slurm_elapsed": "4:25:30",
       "datasets": [
         {
           "name": "naiss-se/svenska-rl (121 typed_answer envs)",
@@ -884,9 +884,9 @@
         ]
       ],
       "gpu_count": 1,
-      "gpu_hours": 4.24,
-      "est_gpu_hours": 6.36,
-      "est_cost_eur": 22.9
+      "gpu_hours": 4.43,
+      "est_gpu_hours": 6.64,
+      "est_cost_eur": 23.9
     },
     {
       "run_id": "sv-embed-synth-250k-gemma4",
@@ -921,7 +921,7 @@
       "dataset": "synth_sv_pairs_qc (250k) + DDSC Nordic (250k)",
       "tokens_k": 250000.0,
       "status": "running",
-      "slurm_state": "PENDING (Resources)",
+      "slurm_state": "RUNNING",
       "config": {
         "method": "CachedMNRL + MRL [1024..64] + Binary Ortho Reg",
         "batch": "4x128",
@@ -929,11 +929,13 @@
         "epochs": 1.0
       },
       "notes": "3-way head-to-head Swedish SOTA embedding ablation (warm-start Qwen3-0.6B vs Harrier-0.6B vs continued SagaEmbed) with ISO 2859-1 QC gate and MTEB Swedish + MRL + 1-bit binary evals.",
-      "slurm_elapsed": "0:00",
+      "slurm_elapsed": "8:57",
       "gpu_count": 4,
-      "gpu_hours": 0.0,
-      "est_gpu_hours": 32.0,
-      "est_cost_eur": 115.2
+      "gpu_hours": 0.6,
+      "est_gpu_hours": 17.46,
+      "est_cost_eur": 62.86,
+      "live_step": 21,
+      "max_steps": 611
     },
     {
       "run_id": "sv-decision-tier0-calibrated-v2",
@@ -977,11 +979,11 @@
         "max_seq": 2048
       },
       "notes": "Single-forward-pass calibrated Tier-1 Swedish decision SLM fixing v1 ECE 0.28 gap; feeds one-model-router-v2 cascade with gemma-4-31B-it Tier-2.",
-      "slurm_elapsed": "22:15",
+      "slurm_elapsed": "33:35",
       "gpu_count": 1,
-      "gpu_hours": 0.37,
-      "live_step": 180,
-      "live_train_loss": 0.2104,
+      "gpu_hours": 0.56,
+      "live_step": 310,
+      "live_train_loss": 0.2093,
       "train_loss_curve": [
         [
           10,
@@ -1054,11 +1056,63 @@
         [
           180,
           0.2104
+        ],
+        [
+          190,
+          0.2221
+        ],
+        [
+          200,
+          0.2764
+        ],
+        [
+          210,
+          0.1584
+        ],
+        [
+          220,
+          0.2263
+        ],
+        [
+          230,
+          0.2689
+        ],
+        [
+          240,
+          0.2354
+        ],
+        [
+          250,
+          0.2219
+        ],
+        [
+          260,
+          0.2765
+        ],
+        [
+          270,
+          0.2438
+        ],
+        [
+          280,
+          0.273
+        ],
+        [
+          290,
+          0.2297
+        ],
+        [
+          300,
+          0.1897
+        ],
+        [
+          310,
+          0.2093
         ]
       ],
       "max_steps": 335,
-      "est_gpu_hours": 0.69,
-      "est_cost_eur": 2.48
+      "est_gpu_hours": 0.61,
+      "est_cost_eur": 2.2
     }
   ],
   "val_curves": {
