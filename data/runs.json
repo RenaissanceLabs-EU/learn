@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 15:09 UTC",
+  "updated_at": "2026-12-06 15:24 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
@@ -4636,7 +4636,7 @@
       },
       "goal": "On-policy Direct Stage 3c Unified Swedish RLVR straight from google/gemma-4-12B-it (current #1 open-weight <=12B model on EuroEval Swedish, Rank 8th overall): skip SFT to preserve its elite 59.8 ScaLA-sv and 78.6 SUC 3.0 while lifting skolprov, real-doc grounded RAG, klarspråk, constraints, and Swedish agency reasoning.",
       "what_numbers_mean": "Combines all 7 deterministic Swedish agency verifiers + 43 svenska-rl agency envs + calibrated CascadeRLJudge (+0.35 conformal bonus, ECE = 0.0104), chaining automatically into full EuroEval Swedish to measure exact gains over Gemma-4-12B-it's Rank-8th baseline.",
-      "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~6 GPU-h / ~€22 cloud-equiv.), chaining straight into EuroEval Swedish.",
+      "how_it_went": "Completed 500 Direct GRPO steps in 3.68 GPU-h on Berzelius 1x H200 and all 27 EuroEval Swedish tasks (avg=57.21): +20.32 on skolprov (65.91), +2.38 on scala-sv (62.16), +1.04 on swerec (80.00), +0.85 on multi-wiki-qa (77.20), 85.60 multi-ifeval-sv, 0.64% ragtruth-sv hallucination. Published to Hugging Face.",
       "notes": "On-policy Direct Stage 3c Unified RLVR on google/gemma-4-12B-it (skipping SFT) with all 7 envs + CascadeRLJudge.",
       "slurm_elapsed": "03:40:49",
       "live_step": 500,
@@ -4997,7 +4997,8 @@
             "se": 0.85
           }
         ]
-      }
+      },
+      "hf_url": "https://huggingface.co/RenaissanceLabsEU/hemma-gemma-4-12b-v0.5"
     }
   ],
   "val_curves": {
