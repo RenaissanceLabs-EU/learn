@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-06 14:06 UTC",
+  "updated_at": "2026-12-06 14:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 285.32,
-    "remaining_gpu_hours": 1714.68,
-    "pct_used": 14.27,
+    "used_gpu_hours": 285.94,
+    "remaining_gpu_hours": 1714.06,
+    "pct_used": 14.3,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 8,
-    "projected_remaining_run_gpu_hours": 46.9
+    "projected_remaining_run_gpu_hours": 46.7
   },
   "runs": [
     {
@@ -3456,7 +3456,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 5.64,
+      "gpu_hours": 5.69,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 400,
@@ -3472,7 +3472,7 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, 95.16% acc, ECE = 0.0104) while keeping Base Qwen4's native <think> template intact. Auto-triggers full EuroEval Swedish after step 400.",
       "how_it_went": "Queued behind Qwen4 v0.5 Direct Agency RLVR on Berzelius 1× H200 (pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.), chaining automatically into full EuroEval Swedish.",
       "notes": "Stage 3c Unified SOTA Swedish RLVR on Qwen4-35B-A3B v0.5 with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "5:38:17",
+      "slurm_elapsed": "5:41:10",
       "live_step": 100,
       "live_train_loss": 0.0905,
       "train_loss_curve": [
@@ -3613,7 +3613,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 14.22,
+      "gpu_hours": 14.26,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 500,
@@ -3629,7 +3629,7 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, ECE = 0.0104). Paired with Base Inkling-2-Mini EuroEval SV and Post-RL EuroEval SV for a clean before/after delta.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~7 GPU-h / ~€25 cloud-equiv.), paired with Base and Post-RL EuroEval Swedish.",
       "notes": "Direct Stage 3c Unified SOTA Swedish RLVR on thinkingmachines/Inkling-2-Mini with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "14:12:58",
+      "slurm_elapsed": "14:15:50",
       "live_step": 300,
       "live_train_loss": 0.0175,
       "train_loss_curve": [
@@ -4031,7 +4031,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 2,
-      "gpu_hours": 10.25,
+      "gpu_hours": 10.34,
       "est_gpu_hours": 28.0,
       "est_cost_eur": 100.8,
       "max_steps": 200,
@@ -4047,7 +4047,7 @@
       "what_numbers_mean": "Every candidate must pass the @triton.jit AST purity gate and 3 hidden/stress shapes against FP32 reference before earning physical L2-flushed H200 speedup reward + a +0.30 new-record promotion bonus.",
       "how_it_went": "Queued behind Iteration 1 on Berzelius 2× H200 (pre-run estimate ~10 GPU-h / ~€36 cloud-equiv.).",
       "notes": "Recursive Self-Improvement KernelGym Iteration 2 on 2x H200 targeting Fused MoE, Gated DeltaNet, Cross-Entropy & RoPE.",
-      "slurm_elapsed": "5:07:26",
+      "slurm_elapsed": "5:10:18",
       "live_step": 50,
       "live_train_loss": 0.0565,
       "train_loss_curve": [
@@ -4776,8 +4776,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 24,
-        "avg_score": 58.39,
+        "n_tasks": 26,
+        "avg_score": 58.3,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -4946,6 +4946,20 @@
             "metric": "test_cell_wise_accuracy",
             "score": 90.64,
             "se": 0.72
+          },
+          {
+            "dataset": "winogrande-sv",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 48.7,
+            "se": 1.76
+          },
+          {
+            "dataset": "skolprov",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 65.91,
+            "se": 2.01
           }
         ]
       }
