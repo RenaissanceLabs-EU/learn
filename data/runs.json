@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-06 08:09 UTC",
+  "updated_at": "2026-12-06 08:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 223.65,
-    "remaining_gpu_hours": 1776.35,
-    "pct_used": 11.18,
+    "used_gpu_hours": 228.52,
+    "remaining_gpu_hours": 1771.48,
+    "pct_used": 11.43,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 9,
-    "projected_remaining_run_gpu_hours": 81.4
+    "active_gpus": 10,
+    "projected_remaining_run_gpu_hours": 82.8
   },
   "runs": [
     {
@@ -2505,12 +2505,12 @@
       "sv_blimp_after": null,
       "sv_facts_before": null,
       "sv_facts_after": null,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "COMPLETED",
       "gpu_count": 1,
-      "gpu_hours": 12.09,
-      "est_gpu_hours": 14.51,
-      "est_cost_eur": 52.24,
+      "gpu_hours": 12.34,
+      "est_gpu_hours": 12.34,
+      "est_cost_eur": 44.42,
       "max_steps": 600,
       "config": {
         "method": "On-Policy Direct GRPO RLVR from Base Qwen4 (G=4, beta=0.04 + concise <think> bonus)",
@@ -2524,90 +2524,10 @@
       "what_numbers_mean": "Because GRPO generates on-policy rollouts using Qwen4's native <think> template, there is zero template mismatch; EuroEval Swedish runs automatically after step 600 to measure direct gains over Base Qwen4.",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), chained directly into EuroEval Swedish.",
       "notes": "On-policy Direct RLVR from Base Qwen/Qwen4-35B-A3B across 43 curated Swedish agency & office environments.",
-      "slurm_elapsed": "12:05:32",
-      "live_step": 500,
-      "live_train_loss": 0.0253,
+      "slurm_elapsed": "12:20:17",
+      "live_step": 600,
+      "live_train_loss": 0.0013,
       "train_loss_curve": [
-        [
-          305,
-          0.0394
-        ],
-        [
-          310,
-          0.0009
-        ],
-        [
-          315,
-          0.025
-        ],
-        [
-          320,
-          0.022
-        ],
-        [
-          325,
-          0.0041
-        ],
-        [
-          330,
-          0.0223
-        ],
-        [
-          335,
-          0.0279
-        ],
-        [
-          340,
-          0.0176
-        ],
-        [
-          345,
-          0.0339
-        ],
-        [
-          350,
-          0.0224
-        ],
-        [
-          355,
-          0.0217
-        ],
-        [
-          360,
-          0.0537
-        ],
-        [
-          365,
-          0.0196
-        ],
-        [
-          370,
-          0.0407
-        ],
-        [
-          375,
-          0.0389
-        ],
-        [
-          380,
-          0.0321
-        ],
-        [
-          385,
-          0.011
-        ],
-        [
-          390,
-          0.0162
-        ],
-        [
-          395,
-          0.0101
-        ],
-        [
-          400,
-          0.0152
-        ],
         [
           405,
           0.0193
@@ -2687,6 +2607,86 @@
         [
           500,
           0.0253
+        ],
+        [
+          505,
+          0.0135
+        ],
+        [
+          510,
+          -0.0034
+        ],
+        [
+          515,
+          0.0073
+        ],
+        [
+          520,
+          0.0164
+        ],
+        [
+          525,
+          0.0221
+        ],
+        [
+          530,
+          0.0244
+        ],
+        [
+          535,
+          0.013
+        ],
+        [
+          540,
+          0.0194
+        ],
+        [
+          545,
+          0.0117
+        ],
+        [
+          550,
+          0.0321
+        ],
+        [
+          555,
+          0.012
+        ],
+        [
+          560,
+          0.0341
+        ],
+        [
+          565,
+          0.0188
+        ],
+        [
+          570,
+          0.1583
+        ],
+        [
+          575,
+          0.0102
+        ],
+        [
+          580,
+          0.0282
+        ],
+        [
+          585,
+          0.0033
+        ],
+        [
+          590,
+          0.0366
+        ],
+        [
+          595,
+          0.0155
+        ],
+        [
+          600,
+          0.0013
         ]
       ]
     },
@@ -3364,9 +3364,9 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_state": "PENDING (Dependency)",
+      "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 0.0,
+      "gpu_hours": 0.19,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 400,
@@ -3382,7 +3382,8 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, 95.16% acc, ECE = 0.0104) while keeping Base Qwen4's native <think> template intact. Auto-triggers full EuroEval Swedish after step 400.",
       "how_it_went": "Queued behind Qwen4 v0.5 Direct Agency RLVR on Berzelius 1× H200 (pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.), chaining automatically into full EuroEval Swedish.",
       "notes": "Stage 3c Unified SOTA Swedish RLVR on Qwen4-35B-A3B v0.5 with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "0:00"
+      "slurm_elapsed": "11:08",
+      "live_step": 2
     },
     {
       "run_id": "inkling-2-mini-sv-hemma-v0.5-s3c-sota",
@@ -3439,7 +3440,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 8.27,
+      "gpu_hours": 8.76,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 500,
@@ -3455,7 +3456,7 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, ECE = 0.0104). Paired with Base Inkling-2-Mini EuroEval SV and Post-RL EuroEval SV for a clean before/after delta.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~7 GPU-h / ~€25 cloud-equiv.), paired with Base and Post-RL EuroEval Swedish.",
       "notes": "Direct Stage 3c Unified SOTA Swedish RLVR on thinkingmachines/Inkling-2-Mini with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "8:15:56",
+      "slurm_elapsed": "8:45:49",
       "live_step": 200,
       "live_train_loss": 0.0213,
       "train_loss_curve": [
@@ -3648,9 +3649,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 2,
-      "gpu_hours": 15.34,
-      "est_gpu_hours": 20.45,
-      "est_cost_eur": 73.62,
+      "gpu_hours": 16.33,
+      "est_gpu_hours": 21.77,
+      "est_cost_eur": 78.37,
       "max_steps": 200,
       "config": {
         "method": "Split-GPU 2x H200 GRPO (GPU A = Policy, GPU B = Isolated H200 Triton/CUDA Verifier) + Ratcheting Kernel Promotion",
@@ -3664,7 +3665,7 @@
       "what_numbers_mean": "Every candidate Triton/CUDA kernel must pass 3 hidden shapes (nominal + non-power-of-two + magnitude stress) against FP32 reference (binary gate: 0.0 on failure) before earning continuous 0.25–1.25+ speedup reward + a +0.30 new-record ratchet bonus on physical H200.",
       "how_it_went": "Submitted on Berzelius 2× H200 (GPU A = GRPO policy, GPU B = isolated H200 verifier subprocess; pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.).",
       "notes": "Recursive Self-Improvement KernelGym GRPO pilot on 2x H200 with real physical timing, promoted_kernels/, and winning_traces.jsonl capture.",
-      "slurm_elapsed": "7:40:03",
+      "slurm_elapsed": "8:09:56",
       "live_step": 150,
       "live_train_loss": 0.0152,
       "train_loss_curve": [
@@ -3883,9 +3884,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 0.16,
-      "est_gpu_hours": 5.33,
-      "est_cost_eur": 19.19,
+      "gpu_hours": 0.66,
+      "est_gpu_hours": 2.64,
+      "est_cost_eur": 9.5,
       "max_steps": 300,
       "config": {
         "method": "Focused GRPO RLVR (G=4, beta=0.04) + CascadeRLJudge targeting Entity-Intake & Swedish Grammar",
@@ -3899,8 +3900,103 @@
       "what_numbers_mean": "Deterministic micro-F1 entity extraction and 50/50 Swedish grammar acceptability verifiers + CascadeRLJudge, chaining directly into full 27-task EuroEval Swedish to measure exact SUC 3.0 and ScaLA-sv lift.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~3 GPU-h / ~€11 cloud-equiv.), chaining straight into Post-Stage-3d EuroEval Swedish.",
       "notes": "Stage 3d focused entity-intake + grammar RLVR on Prelude-Long 9B.",
-      "slurm_elapsed": "9:31",
-      "live_step": 9
+      "slurm_elapsed": "39:24",
+      "live_step": 75
+    },
+    {
+      "run_id": "gemma-4-12b-sv-hemma-v0.5-s3c-sota",
+      "date": "2026-12-06",
+      "base_model": "google/gemma-4-12B-it",
+      "stage": "RLVR",
+      "hardware": "Berzelius 1x H200",
+      "dataset": "svenska-agency-rl-v1 (7 envs + 1k Real-Doc RAG) + svenska-rl (43 envs) + CascadeRLJudge",
+      "dataset_url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+      "datasets": [
+        {
+          "name": "sv_grounded_rag (Real-Doc Swedish RAG)",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 600,
+          "role": "Multi-doc [källa: Dokument X] citations, zero-hallucinated-number & abstention",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "sv_agency_constraints",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 400,
+          "role": "Deterministic myndighetsbrev formatting, word-count & JSON summary rules",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "sv_klarsprak_craft",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 400,
+          "role": "Svarta listan klarspråk rewrites & minimal-edit Swedish proofreading",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "sv_table_analysis",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 400,
+          "role": "Swedish municipal/agency budget & efficiency table reasoning",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "sv_agency_tool_use",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 400,
+          "role": "Tool selection, JSON arg schema & prompt-injection refusal",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "sv_agency_entity_intake",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 400,
+          "role": "Structured Swedish public-sector NER (personer, organisationer, platser)",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "sv_grammar_acceptability",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 400,
+          "role": "50/50 Swedish grammaticality & error-type discrimination (V2, BIFF, kongruens, särskrivning, de/dem)",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "naiss-se/svenska-rl (43 agency envs)",
+          "url": "https://huggingface.co/datasets/naiss-se/svenska-rl",
+          "count": 1935,
+          "role": "Swedish government agency, Förvaltningslagen, LOU, Skatt & HR tasks",
+          "license": "Apache-2.0"
+        }
+      ],
+      "tokens_k": null,
+      "val_start": null,
+      "val_best": null,
+      "sv_blimp_before": null,
+      "sv_blimp_after": null,
+      "sv_facts_before": null,
+      "sv_facts_after": null,
+      "status": "running",
+      "slurm_state": "RUNNING",
+      "gpu_count": 1,
+      "gpu_hours": 0.15,
+      "est_gpu_hours": 7.5,
+      "est_cost_eur": 27.0,
+      "max_steps": 500,
+      "config": {
+        "method": "On-Policy Direct GRPO Unified SOTA RLVR (G=4, beta=0.04, skip SFT) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
+        "lr": "1.5e-6",
+        "lora_r": 16,
+        "batch": "1 × 8",
+        "max_seq": 1024,
+        "iters": 500
+      },
+      "goal": "On-policy Direct Stage 3c Unified SOTA Swedish RLVR straight from google/gemma-4-12B-it (current #1 open-weight <=12B model on EuroEval Swedish, Rank 8th overall): skip SFT to preserve its elite 59.8 ScaLA-sv and 78.6 SUC 3.0 while lifting skolprov, real-doc grounded RAG, klarspråk, constraints, and Swedish agency reasoning.",
+      "what_numbers_mean": "Combines all 7 deterministic Swedish agency verifiers + 43 svenska-rl agency envs + calibrated CascadeRLJudge (+0.35 conformal bonus, ECE = 0.0104), chaining automatically into full EuroEval Swedish to measure exact gains over Gemma-4-12B-it's Rank-8th baseline.",
+      "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~6 GPU-h / ~€22 cloud-equiv.), chaining straight into EuroEval Swedish.",
+      "notes": "On-policy Direct Stage 3c Unified SOTA RLVR on google/gemma-4-12B-it (skipping SFT) with all 7 envs + CascadeRLJudge.",
+      "slurm_elapsed": "9:04",
+      "live_step": 10
     }
   ],
   "val_curves": {
