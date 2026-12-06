@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 21:39 UTC",
+  "updated_at": "2026-12-06 21:54 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
@@ -2855,7 +2855,8 @@
             "se": 0.37
           }
         ]
-      }
+      },
+      "hf_url": "https://huggingface.co/naiss-se/hemma-qwen4-35b-a3b-v0.5"
     },
     {
       "run_id": "sv-decision-tier2-gemma4-31b-v2",
