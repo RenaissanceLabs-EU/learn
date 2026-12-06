@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 14:39 UTC",
+  "updated_at": "2026-12-06 14:49 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
@@ -2977,7 +2977,7 @@
       "how_it_went": "COMPLETED in 5h23m (Job 202961, 1x H200). Tier-2 Gemma-4-31B-it LoRA jumped from 64.85% zero-shot (ECE 0.2136) to 93.55% held-out accuracy (ECE 0.0174, Macro-F1 85.88% #1 overall, WhatIf 91.0%, SDB 93.21 #2 overall). Full 3-tier conformal cascade (Tier-0 SagaEmbed -> Tier-1 Qwen3.5-4B -> Tier-2 Gemma-4-31B -> Human Abstain) achieved 96.58% automated accuracy at 97.88% coverage and 111.1 ms avg latency. 16-model SwedishDecisionBench v1 leaderboard (including kev-0.8b/4b/9b/27b, TypeSafe jev-1.14.0, GLiClass, Qwen3-Reranker) published to https://huggingface.co/datasets/naiss-se/swedish-decision-bench-v1."
     },
     {
-      "run_id": "prelude-long-9b-sv-hemma-v0.4-s3c-sota",
+      "run_id": "prelude-long-9b-sv-hemma-v0.4-s3c-rl",
       "date": "2026-12-05",
       "base_model": "prelude-long-9b-sv-hemma-v0.4-s2-dpo",
       "stage": "RLVR",
@@ -3036,17 +3036,17 @@
       "est_cost_eur": 21.38,
       "max_steps": 500,
       "config": {
-        "method": "GRPO Unified SOTA RLVR (G=4, beta=0.04) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
+        "method": "GRPO Unified RLVR (G=4, beta=0.04) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
         "lr": "1.5e-6",
         "lora_r": 16,
         "batch": "1 × 8",
         "max_seq": 1024,
         "iters": 500
       },
-      "goal": "Stage 3c Unified SOTA Swedish RLVR on top of Prelude-Long 9B Stage 2 DPO: combine 5 deterministic zero-benchmaxing agency environments (real-doc grounded RAG, klarspråk, myndighetsbrev constraints, table analysis, tool-use safety) with our calibrated CascadeRLJudge conformal bonus.",
+      "goal": "Stage 3c Unified Swedish RLVR on top of Prelude-Long 9B Stage 2 DPO: combine 5 deterministic zero-benchmaxing agency environments (real-doc grounded RAG, klarspråk, myndighetsbrev constraints, table analysis, tool-use safety) with our calibrated CascadeRLJudge conformal bonus.",
       "what_numbers_mean": "Deterministic verifiers score exact citations, zero unsupported numbers, abstention, format rules, and safe tool calls; CascadeRLJudge adds a +0.35 conformal-gated Swedish agency rubric bonus only when its calibrated confidence clears threshold (ECE = 0.0104). EuroEval Swedish runs automatically right after step 500.",
       "how_it_went": "Queued behind Stage 2 DPO on Berzelius 1× H200 (pre-run estimate ~5 GPU-h / ~€18 cloud-equiv.), chaining automatically into full EuroEval Swedish.",
-      "notes": "Stage 3c Unified SOTA Swedish RLVR on Prelude-Long 9B with svenska-agency-rl-v1 + CascadeRLJudge.",
+      "notes": "Stage 3c Unified Swedish RLVR on Prelude-Long 9B with svenska-agency-rl-v1 + CascadeRLJudge.",
       "slurm_elapsed": "05:56:26",
       "live_step": 500,
       "live_train_loss": 0.0803,
@@ -3409,7 +3409,7 @@
       }
     },
     {
-      "run_id": "qwen4-35b-a3b-sv-hemma-v0.5-s3c-sota",
+      "run_id": "qwen4-35b-a3b-sv-hemma-v0.5-s3c-rl",
       "date": "2026-12-05",
       "base_model": "qwen4-35b-a3b-sv-hemma-v0.5-direct-rl",
       "stage": "RLVR",
@@ -3468,17 +3468,17 @@
       "est_cost_eur": 57.6,
       "max_steps": 400,
       "config": {
-        "method": "On-Policy GRPO Unified SOTA RLVR (G=4, beta=0.04) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
+        "method": "On-Policy GRPO Unified RLVR (G=4, beta=0.04) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
         "lr": "1.5e-6",
         "lora_r": 16,
         "batch": "1 × 8",
         "max_seq": 1024,
         "iters": 400
       },
-      "goal": "Stage 3c Unified SOTA Swedish RLVR chained directly after Qwen4-35B-A3B v0.5 Direct Agency RLVR: stack real-document grounded Swedish RAG, klarspråk craft, myndighetsbrev constraints, table analysis, tool-use safety, and calibrated CascadeRLJudge rewards on top of our 88%-accurate direct-RL policy.",
+      "goal": "Stage 3c Unified Swedish RLVR chained directly after Qwen4-35B-A3B v0.5 Direct Agency RLVR: stack real-document grounded Swedish RAG, klarspråk craft, myndighetsbrev constraints, table analysis, tool-use safety, and calibrated CascadeRLJudge rewards on top of our 88%-accurate direct-RL policy.",
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, 95.16% acc, ECE = 0.0104) while keeping Base Qwen4's native <think> template intact. Auto-triggers full EuroEval Swedish after step 400.",
       "how_it_went": "Queued behind Qwen4 v0.5 Direct Agency RLVR on Berzelius 1× H200 (pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.), chaining automatically into full EuroEval Swedish.",
-      "notes": "Stage 3c Unified SOTA Swedish RLVR on Qwen4-35B-A3B v0.5 with svenska-agency-rl-v1 + CascadeRLJudge.",
+      "notes": "Stage 3c Unified Swedish RLVR on Qwen4-35B-A3B v0.5 with svenska-agency-rl-v1 + CascadeRLJudge.",
       "slurm_elapsed": "6:11:14",
       "live_step": 100,
       "live_train_loss": 0.0905,
@@ -3566,7 +3566,7 @@
       ]
     },
     {
-      "run_id": "inkling-2-mini-sv-hemma-v0.5-s3c-sota",
+      "run_id": "inkling-2-mini-sv-hemma-v0.5-s3c-rl",
       "date": "2026-12-06",
       "base_model": "thinkingmachines/Inkling-2-Mini",
       "stage": "RLVR",
@@ -3625,17 +3625,17 @@
       "est_cost_eur": 57.6,
       "max_steps": 500,
       "config": {
-        "method": "On-Policy Direct GRPO Unified SOTA RLVR (G=4, beta=0.04) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
+        "method": "On-Policy Direct GRPO Unified RLVR (G=4, beta=0.04) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
         "lr": "1.5e-6",
         "lora_r": 16,
         "batch": "1 × 8",
         "max_seq": 1024,
         "iters": 500
       },
-      "goal": "On-policy Direct Stage 3c Unified SOTA Swedish RLVR straight from thinkingmachines/Inkling-2-Mini (26.4B MoE, skipping SFT) to test whether a fast, already-instruct-tuned MoE model jumps on Swedish agency tasks, grounded RAG, and klarspråk without template regression.",
+      "goal": "On-policy Direct Stage 3c Unified Swedish RLVR straight from thinkingmachines/Inkling-2-Mini (26.4B MoE, skipping SFT) to test whether a fast, already-instruct-tuned MoE model jumps on Swedish agency tasks, grounded RAG, and klarspråk without template regression.",
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, ECE = 0.0104). Paired with Base Inkling-2-Mini EuroEval SV and Post-RL EuroEval SV for a clean before/after delta.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~7 GPU-h / ~€25 cloud-equiv.), paired with Base and Post-RL EuroEval Swedish.",
-      "notes": "Direct Stage 3c Unified SOTA Swedish RLVR on thinkingmachines/Inkling-2-Mini with svenska-agency-rl-v1 + CascadeRLJudge.",
+      "notes": "Direct Stage 3c Unified Swedish RLVR on thinkingmachines/Inkling-2-Mini with svenska-agency-rl-v1 + CascadeRLJudge.",
       "slurm_elapsed": "14:45:55",
       "live_step": 300,
       "live_train_loss": 0.0175,
@@ -4103,7 +4103,7 @@
     {
       "run_id": "prelude-long-9b-sv-hemma-v0.4-s3d",
       "date": "2026-12-06",
-      "base_model": "prelude-long-9b-sv-hemma-v0.4-s3c-sota",
+      "base_model": "prelude-long-9b-sv-hemma-v0.4-s3c-rl",
       "stage": "RLVR",
       "hardware": "Berzelius 1x H200",
       "dataset": "svenska-agency-rl-v1 (Entity-Intake + Grammar + Constraints + Real-Doc RAG) + CascadeRLJudge",
@@ -4526,7 +4526,7 @@
       }
     },
     {
-      "run_id": "gemma-4-12b-sv-hemma-v0.5-s3c-sota",
+      "run_id": "gemma-4-12b-sv-hemma-v0.5-s3c-rl",
       "date": "2026-12-06",
       "base_model": "google/gemma-4-12B-it",
       "stage": "RLVR",
@@ -4606,17 +4606,17 @@
       "est_cost_eur": 13.25,
       "max_steps": 500,
       "config": {
-        "method": "On-Policy Direct GRPO Unified SOTA RLVR (G=4, beta=0.04, skip SFT) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
+        "method": "On-Policy Direct GRPO Unified RLVR (G=4, beta=0.04, skip SFT) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
         "lr": "1.5e-6",
         "lora_r": 16,
         "batch": "1 × 8",
         "max_seq": 1024,
         "iters": 500
       },
-      "goal": "On-policy Direct Stage 3c Unified SOTA Swedish RLVR straight from google/gemma-4-12B-it (current #1 open-weight <=12B model on EuroEval Swedish, Rank 8th overall): skip SFT to preserve its elite 59.8 ScaLA-sv and 78.6 SUC 3.0 while lifting skolprov, real-doc grounded RAG, klarspråk, constraints, and Swedish agency reasoning.",
+      "goal": "On-policy Direct Stage 3c Unified Swedish RLVR straight from google/gemma-4-12B-it (current #1 open-weight <=12B model on EuroEval Swedish, Rank 8th overall): skip SFT to preserve its elite 59.8 ScaLA-sv and 78.6 SUC 3.0 while lifting skolprov, real-doc grounded RAG, klarspråk, constraints, and Swedish agency reasoning.",
       "what_numbers_mean": "Combines all 7 deterministic Swedish agency verifiers + 43 svenska-rl agency envs + calibrated CascadeRLJudge (+0.35 conformal bonus, ECE = 0.0104), chaining automatically into full EuroEval Swedish to measure exact gains over Gemma-4-12B-it's Rank-8th baseline.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~6 GPU-h / ~€22 cloud-equiv.), chaining straight into EuroEval Swedish.",
-      "notes": "On-policy Direct Stage 3c Unified SOTA RLVR on google/gemma-4-12B-it (skipping SFT) with all 7 envs + CascadeRLJudge.",
+      "notes": "On-policy Direct Stage 3c Unified RLVR on google/gemma-4-12B-it (skipping SFT) with all 7 envs + CascadeRLJudge.",
       "slurm_elapsed": "03:40:49",
       "live_step": 500,
       "live_train_loss": -0.0237,
