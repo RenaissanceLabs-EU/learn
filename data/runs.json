@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-06 09:39 UTC",
+  "updated_at": "2026-12-06 10:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 242.27,
-    "remaining_gpu_hours": 1757.73,
-    "pct_used": 12.11,
+    "used_gpu_hours": 247.25,
+    "remaining_gpu_hours": 1752.75,
+    "pct_used": 12.36,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 10,
-    "projected_remaining_run_gpu_hours": 70.1
+    "projected_remaining_run_gpu_hours": 66.2
   },
   "runs": [
     {
@@ -2690,8 +2690,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 3,
-        "avg_score": 63.06,
+        "n_tasks": 5,
+        "avg_score": 66.58,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -2713,6 +2713,20 @@
             "metric": "test_mcc",
             "score": 75.4,
             "se": 0.55
+          },
+          {
+            "dataset": "scala-sv",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 70.11,
+            "se": 1.0
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": false,
+            "metric": "test_micro_f1_no_misc",
+            "score": 73.59,
+            "se": 0.83
           }
         ]
       }
@@ -3393,7 +3407,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 1.19,
+      "gpu_hours": 1.69,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 400,
@@ -3409,8 +3423,8 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, 95.16% acc, ECE = 0.0104) while keeping Base Qwen4's native <think> template intact. Auto-triggers full EuroEval Swedish after step 400.",
       "how_it_went": "Queued behind Qwen4 v0.5 Direct Agency RLVR on Berzelius 1× H200 (pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.), chaining automatically into full EuroEval Swedish.",
       "notes": "Stage 3c Unified SOTA Swedish RLVR on Qwen4-35B-A3B v0.5 with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "1:11:22",
-      "live_step": 24
+      "slurm_elapsed": "1:41:12",
+      "live_step": 35
     },
     {
       "run_id": "inkling-2-mini-sv-hemma-v0.5-s3c-sota",
@@ -3467,7 +3481,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 9.77,
+      "gpu_hours": 10.26,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 500,
@@ -3483,7 +3497,7 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, ECE = 0.0104). Paired with Base Inkling-2-Mini EuroEval SV and Post-RL EuroEval SV for a clean before/after delta.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~7 GPU-h / ~€25 cloud-equiv.), paired with Base and Post-RL EuroEval Swedish.",
       "notes": "Direct Stage 3c Unified SOTA Swedish RLVR on thinkingmachines/Inkling-2-Mini with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "9:46:03",
+      "slurm_elapsed": "10:15:52",
       "live_step": 200,
       "live_train_loss": 0.0213,
       "train_loss_curve": [
@@ -3885,7 +3899,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 2,
-      "gpu_hours": 1.35,
+      "gpu_hours": 2.34,
       "est_gpu_hours": 28.0,
       "est_cost_eur": 100.8,
       "max_steps": 200,
@@ -3901,8 +3915,8 @@
       "what_numbers_mean": "Every candidate must pass the @triton.jit AST purity gate and 3 hidden/stress shapes against FP32 reference before earning physical L2-flushed H200 speedup reward + a +0.30 new-record promotion bonus.",
       "how_it_went": "Queued behind Iteration 1 on Berzelius 2× H200 (pre-run estimate ~10 GPU-h / ~€36 cloud-equiv.).",
       "notes": "Recursive Self-Improvement KernelGym Iteration 2 on 2x H200 targeting Fused MoE, Gated DeltaNet, Cross-Entropy & RoPE.",
-      "slurm_elapsed": "40:30",
-      "live_step": 6
+      "slurm_elapsed": "1:10:20",
+      "live_step": 13
     },
     {
       "run_id": "prelude-long-9b-sv-hemma-v0.4-s3d",
@@ -3952,9 +3966,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 1.66,
-      "est_gpu_hours": 2.49,
-      "est_cost_eur": 8.96,
+      "gpu_hours": 2.16,
+      "est_gpu_hours": 3.24,
+      "est_cost_eur": 11.66,
       "max_steps": 300,
       "config": {
         "method": "Focused GRPO RLVR (G=4, beta=0.04) + CascadeRLJudge targeting Entity-Intake & Swedish Grammar",
@@ -3968,7 +3982,7 @@
       "what_numbers_mean": "Deterministic micro-F1 entity extraction and 50/50 Swedish grammar acceptability verifiers + CascadeRLJudge, chaining directly into full 27-task EuroEval Swedish to measure exact SUC 3.0 and ScaLA-sv lift.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~3 GPU-h / ~€11 cloud-equiv.), chaining straight into Post-Stage-3d EuroEval Swedish.",
       "notes": "Stage 3d focused entity-intake + grammar RLVR on Prelude-Long 9B.",
-      "slurm_elapsed": "1:39:35",
+      "slurm_elapsed": "2:09:25",
       "live_step": 200,
       "live_train_loss": 0.0522,
       "train_loss_curve": [
@@ -4210,9 +4224,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 1.15,
-      "est_gpu_hours": 5.75,
-      "est_cost_eur": 20.7,
+      "gpu_hours": 1.65,
+      "est_gpu_hours": 4.12,
+      "est_cost_eur": 14.83,
       "max_steps": 500,
       "config": {
         "method": "On-Policy Direct GRPO Unified SOTA RLVR (G=4, beta=0.04, skip SFT) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
@@ -4226,9 +4240,9 @@
       "what_numbers_mean": "Combines all 7 deterministic Swedish agency verifiers + 43 svenska-rl agency envs + calibrated CascadeRLJudge (+0.35 conformal bonus, ECE = 0.0104), chaining automatically into full EuroEval Swedish to measure exact gains over Gemma-4-12B-it's Rank-8th baseline.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~6 GPU-h / ~€22 cloud-equiv.), chaining straight into EuroEval Swedish.",
       "notes": "On-policy Direct Stage 3c Unified SOTA RLVR on google/gemma-4-12B-it (skipping SFT) with all 7 envs + CascadeRLJudge.",
-      "slurm_elapsed": "1:09:16",
-      "live_step": 100,
-      "live_train_loss": 0.0016,
+      "slurm_elapsed": "1:39:06",
+      "live_step": 200,
+      "live_train_loss": -0.0269,
       "train_loss_curve": [
         [
           5,
@@ -4309,6 +4323,86 @@
         [
           100,
           0.0016
+        ],
+        [
+          105,
+          0.0123
+        ],
+        [
+          110,
+          -0.0662
+        ],
+        [
+          115,
+          0.0063
+        ],
+        [
+          120,
+          0.0007
+        ],
+        [
+          125,
+          -0.0142
+        ],
+        [
+          130,
+          0.0092
+        ],
+        [
+          135,
+          0.0088
+        ],
+        [
+          140,
+          -0.0385
+        ],
+        [
+          145,
+          -0.0175
+        ],
+        [
+          150,
+          -0.0157
+        ],
+        [
+          155,
+          0.0209
+        ],
+        [
+          160,
+          -0.0436
+        ],
+        [
+          165,
+          -0.0393
+        ],
+        [
+          170,
+          -0.0437
+        ],
+        [
+          175,
+          0.0107
+        ],
+        [
+          180,
+          0.0149
+        ],
+        [
+          185,
+          -0.021
+        ],
+        [
+          190,
+          0.0202
+        ],
+        [
+          195,
+          -0.043
+        ],
+        [
+          200,
+          -0.0269
         ]
       ]
     }
