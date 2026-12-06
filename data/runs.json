@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-06 14:49 UTC",
+  "updated_at": "2026-12-06 15:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 290.71,
-    "remaining_gpu_hours": 1709.29,
-    "pct_used": 14.54,
+    "used_gpu_hours": 293.74,
+    "remaining_gpu_hours": 1706.26,
+    "pct_used": 14.69,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 8,
-    "projected_remaining_run_gpu_hours": 44.7
+    "projected_remaining_run_gpu_hours": 42.7
   },
   "runs": [
     {
@@ -2690,8 +2690,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 13,
-        "avg_score": 63.31,
+        "n_tasks": 16,
+        "avg_score": 62.77,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -2783,6 +2783,27 @@
             "metric": "test_mcc",
             "score": 42.38,
             "se": 0.7
+          },
+          {
+            "dataset": "multi-bfcl-sv",
+            "few_shot": false,
+            "metric": "test_tool_calling_accuracy",
+            "score": 23.02,
+            "se": 18.63
+          },
+          {
+            "dataset": "contamination-canary-sv",
+            "few_shot": false,
+            "metric": "test_collection_success",
+            "score": 100.0,
+            "se": null
+          },
+          {
+            "dataset": "wmt24pp-en-sv",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 58.39,
+            "se": 0.44
           }
         ]
       }
@@ -3463,7 +3484,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 6.19,
+      "gpu_hours": 6.69,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 400,
@@ -3479,7 +3500,7 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, 95.16% acc, ECE = 0.0104) while keeping Base Qwen4's native <think> template intact. Auto-triggers full EuroEval Swedish after step 400.",
       "how_it_went": "Queued behind Qwen4 v0.5 Direct Agency RLVR on Berzelius 1× H200 (pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.), chaining automatically into full EuroEval Swedish.",
       "notes": "Stage 3c Unified Swedish RLVR on Qwen4-35B-A3B v0.5 with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "6:11:14",
+      "slurm_elapsed": "6:41:13",
       "live_step": 100,
       "live_train_loss": 0.0905,
       "train_loss_curve": [
@@ -3620,7 +3641,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 14.77,
+      "gpu_hours": 15.26,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 500,
@@ -3636,7 +3657,7 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, ECE = 0.0104). Paired with Base Inkling-2-Mini EuroEval SV and Post-RL EuroEval SV for a clean before/after delta.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~7 GPU-h / ~€25 cloud-equiv.), paired with Base and Post-RL EuroEval Swedish.",
       "notes": "Direct Stage 3c Unified Swedish RLVR on thinkingmachines/Inkling-2-Mini with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "14:45:55",
+      "slurm_elapsed": "15:15:53",
       "live_step": 300,
       "live_train_loss": 0.0175,
       "train_loss_curve": [
@@ -4038,7 +4059,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 2,
-      "gpu_hours": 11.35,
+      "gpu_hours": 12.35,
       "est_gpu_hours": 28.0,
       "est_cost_eur": 100.8,
       "max_steps": 200,
@@ -4054,7 +4075,7 @@
       "what_numbers_mean": "Every candidate must pass the @triton.jit AST purity gate and 3 hidden/stress shapes against FP32 reference before earning physical L2-flushed H200 speedup reward + a +0.30 new-record promotion bonus.",
       "how_it_went": "Queued behind Iteration 1 on Berzelius 2× H200 (pre-run estimate ~10 GPU-h / ~€36 cloud-equiv.).",
       "notes": "Recursive Self-Improvement KernelGym Iteration 2 on 2x H200 targeting Fused MoE, Gated DeltaNet, Cross-Entropy & RoPE.",
-      "slurm_elapsed": "5:40:22",
+      "slurm_elapsed": "6:10:21",
       "live_step": 50,
       "live_train_loss": 0.0565,
       "train_loss_curve": [
