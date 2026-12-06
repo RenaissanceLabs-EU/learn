@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-06 05:39 UTC",
+  "updated_at": "2026-12-06 06:32 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 206.9,
-    "remaining_gpu_hours": 1793.1,
-    "pct_used": 10.35,
+    "used_gpu_hours": 212.56,
+    "remaining_gpu_hours": 1787.44,
+    "pct_used": 10.63,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 8,
-    "projected_remaining_run_gpu_hours": 58.4
+    "projected_remaining_run_gpu_hours": 56.3
   },
   "runs": [
     {
@@ -2508,9 +2508,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 9.59,
-      "est_gpu_hours": 14.38,
-      "est_cost_eur": 51.77,
+      "gpu_hours": 10.47,
+      "est_gpu_hours": 12.56,
+      "est_cost_eur": 45.22,
       "max_steps": 600,
       "config": {
         "method": "On-Policy Direct GRPO RLVR from Base Qwen4 (G=4, beta=0.04 + concise <think> bonus)",
@@ -2524,90 +2524,10 @@
       "what_numbers_mean": "Because GRPO generates on-policy rollouts using Qwen4's native <think> template, there is zero template mismatch; EuroEval Swedish runs automatically after step 600 to measure direct gains over Base Qwen4.",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), chained directly into EuroEval Swedish.",
       "notes": "On-policy Direct RLVR from Base Qwen/Qwen4-35B-A3B across 43 curated Swedish agency & office environments.",
-      "slurm_elapsed": "9:35:26",
-      "live_step": 400,
-      "live_train_loss": 0.0152,
+      "slurm_elapsed": "10:28:08",
+      "live_step": 500,
+      "live_train_loss": 0.0253,
       "train_loss_curve": [
-        [
-          205,
-          0.0348
-        ],
-        [
-          210,
-          0.0252
-        ],
-        [
-          215,
-          0.0304
-        ],
-        [
-          220,
-          0.022
-        ],
-        [
-          225,
-          0.0419
-        ],
-        [
-          230,
-          0.2142
-        ],
-        [
-          235,
-          0.034
-        ],
-        [
-          240,
-          0.0265
-        ],
-        [
-          245,
-          0.0012
-        ],
-        [
-          250,
-          0.0043
-        ],
-        [
-          255,
-          0.0384
-        ],
-        [
-          260,
-          0.027
-        ],
-        [
-          265,
-          0.0258
-        ],
-        [
-          270,
-          0.0125
-        ],
-        [
-          275,
-          0.0765
-        ],
-        [
-          280,
-          0.0275
-        ],
-        [
-          285,
-          0.0322
-        ],
-        [
-          290,
-          0.0431
-        ],
-        [
-          295,
-          0.0349
-        ],
-        [
-          300,
-          0.0498
-        ],
         [
           305,
           0.0394
@@ -2687,6 +2607,86 @@
         [
           400,
           0.0152
+        ],
+        [
+          405,
+          0.0193
+        ],
+        [
+          410,
+          0.0048
+        ],
+        [
+          415,
+          0.0143
+        ],
+        [
+          420,
+          0.0305
+        ],
+        [
+          425,
+          0.0481
+        ],
+        [
+          430,
+          312.2756
+        ],
+        [
+          435,
+          0.0222
+        ],
+        [
+          440,
+          -0.0054
+        ],
+        [
+          445,
+          0.0029
+        ],
+        [
+          450,
+          0.0196
+        ],
+        [
+          455,
+          0.0164
+        ],
+        [
+          460,
+          0.0186
+        ],
+        [
+          465,
+          0.0221
+        ],
+        [
+          470,
+          0.0072
+        ],
+        [
+          475,
+          0.0207
+        ],
+        [
+          480,
+          0.0091
+        ],
+        [
+          485,
+          0.006
+        ],
+        [
+          490,
+          0.0642
+        ],
+        [
+          495,
+          0.0011
+        ],
+        [
+          500,
+          0.0253
         ]
       ]
     },
@@ -3115,8 +3115,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 22,
-        "avg_score": 45.95,
+        "n_tasks": 27,
+        "avg_score": 44.17,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -3271,6 +3271,41 @@
             "metric": "test_f1",
             "score": 77.07,
             "se": 0.87
+          },
+          {
+            "dataset": "swedn",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 34.28,
+            "se": 1.28
+          },
+          {
+            "dataset": "zebra-puzzles-easy-sv",
+            "few_shot": true,
+            "metric": "test_cell_wise_accuracy",
+            "score": 55.69,
+            "se": 0.67
+          },
+          {
+            "dataset": "winogrande-sv",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 23.87,
+            "se": 2.15
+          },
+          {
+            "dataset": "skolprov",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 49.08,
+            "se": 2.21
+          },
+          {
+            "dataset": "swedish-facts",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 18.77,
+            "se": 1.21
           }
         ]
       }
@@ -3403,7 +3438,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 5.76,
+      "gpu_hours": 6.64,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 500,
@@ -3419,7 +3454,7 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, ECE = 0.0104). Paired with Base Inkling-2-Mini EuroEval SV and Post-RL EuroEval SV for a clean before/after delta.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~7 GPU-h / ~€25 cloud-equiv.), paired with Base and Post-RL EuroEval Swedish.",
       "notes": "Direct Stage 3c Unified SOTA Swedish RLVR on thinkingmachines/Inkling-2-Mini with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "5:45:52",
+      "slurm_elapsed": "6:38:32",
       "live_step": 100,
       "live_train_loss": 0.0439,
       "train_loss_curve": [
@@ -3532,9 +3567,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 2,
-      "gpu_hours": 10.33,
-      "est_gpu_hours": 20.66,
-      "est_cost_eur": 74.38,
+      "gpu_hours": 12.09,
+      "est_gpu_hours": 24.0,
+      "est_cost_eur": 86.4,
       "max_steps": 200,
       "config": {
         "method": "Split-GPU 2x H200 GRPO (GPU A = Policy, GPU B = Isolated H200 Triton/CUDA Verifier) + Ratcheting Kernel Promotion",
@@ -3548,7 +3583,7 @@
       "what_numbers_mean": "Every candidate Triton/CUDA kernel must pass 3 hidden shapes (nominal + non-power-of-two + magnitude stress) against FP32 reference (binary gate: 0.0 on failure) before earning continuous 0.25–1.25+ speedup reward + a +0.30 new-record ratchet bonus on physical H200.",
       "how_it_went": "Submitted on Berzelius 2× H200 (GPU A = GRPO policy, GPU B = isolated H200 verifier subprocess; pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.).",
       "notes": "Recursive Self-Improvement KernelGym GRPO pilot on 2x H200 with real physical timing, promoted_kernels/, and winning_traces.jsonl capture.",
-      "slurm_elapsed": "5:10:01",
+      "slurm_elapsed": "6:02:40",
       "live_step": 100,
       "live_train_loss": 0.0004,
       "train_loss_curve": [
