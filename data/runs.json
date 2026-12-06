@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-06 15:24 UTC",
+  "updated_at": "2026-12-06 15:31 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
@@ -4998,7 +4998,7 @@
           }
         ]
       },
-      "hf_url": "https://huggingface.co/RenaissanceLabsEU/hemma-gemma-4-12b-v0.5"
+      "hf_url": "https://huggingface.co/naiss-se/hemma-gemma-4-12b-v0.5"
     }
   ],
   "val_curves": {
