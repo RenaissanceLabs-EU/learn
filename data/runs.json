@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-06 23:09 UTC",
+  "updated_at": "2026-12-06 23:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 342.6,
-    "remaining_gpu_hours": 1657.4,
-    "pct_used": 17.13,
+    "used_gpu_hours": 344.51,
+    "remaining_gpu_hours": 1655.49,
+    "pct_used": 17.23,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 9,
-    "projected_remaining_run_gpu_hours": 19.5
+    "active_gpus": 8,
+    "projected_remaining_run_gpu_hours": 17.9
   },
   "runs": [
     {
@@ -3535,7 +3535,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 14.69,
+      "gpu_hours": 15.19,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 400,
@@ -3551,7 +3551,7 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, 95.16% acc, ECE = 0.0104) while keeping Base Qwen4's native <think> template intact. Auto-triggers full EuroEval Swedish after step 400.",
       "how_it_went": "Queued behind Qwen4 v0.5 Direct Agency RLVR on Berzelius 1× H200 (pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.), chaining automatically into full EuroEval Swedish.",
       "notes": "Stage 3c Unified Swedish RLVR on Qwen4-35B-A3B v0.5 with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "14:41:08",
+      "slurm_elapsed": "15:11:11",
       "live_step": 300,
       "live_train_loss": 0.0335,
       "train_loss_curve": [
@@ -4188,11 +4188,11 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_state": "TIMEOUT",
+      "slurm_state": "RUNNING",
       "gpu_count": 2,
-      "gpu_hours": 28.01,
-      "est_gpu_hours": 28.0,
-      "est_cost_eur": 100.8,
+      "gpu_hours": 0.4,
+      "est_gpu_hours": 0.53,
+      "est_cost_eur": 1.91,
       "max_steps": 200,
       "config": {
         "method": "Recursive Iter 2 Split-GPU 2x H200 GRPO (max_completion=3072, AST Triton purity gate, error_counts diagnostics)",
@@ -4206,7 +4206,7 @@
       "what_numbers_mean": "Every candidate must pass the @triton.jit AST purity gate and 3 hidden/stress shapes against FP32 reference before earning physical L2-flushed H200 speedup reward + a +0.30 new-record promotion bonus.",
       "how_it_went": "Queued behind Iteration 1 on Berzelius 2× H200 (pre-run estimate ~10 GPU-h / ~€36 cloud-equiv.).",
       "notes": "Recursive Self-Improvement KernelGym Iteration 2 on 2x H200 targeting Fused MoE, Gated DeltaNet, Cross-Entropy & RoPE.",
-      "slurm_elapsed": "14:00:24",
+      "slurm_elapsed": "12:02",
       "live_step": 150,
       "live_train_loss": -0.0142,
       "train_loss_curve": [
@@ -5222,11 +5222,11 @@
       "tokens_k": null,
       "val_start": null,
       "val_best": null,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "COMPLETED",
       "gpu_count": 1,
-      "est_gpu_hours": 6.26,
-      "est_cost_eur": 22.54,
+      "est_gpu_hours": 5.47,
+      "est_cost_eur": 19.69,
       "max_steps": 500,
       "config": {
         "method": "Light LoRA Chat SFT (150 steps, lr=5e-6) -> On-Policy GRPO Unified RLVR (500 steps, G=4, beta=0.04) + CascadeRLJudge",
@@ -5238,91 +5238,11 @@
       },
       "goal": "Test whether starting from openeurollm/prelude-base with a minimal 150-step low-LR LoRA chat-format SFT (instead of 1,370-step full-param SFT) preserves ScaLA-sv and Swedish Facts while lifting skolprov, RAG, and instruction following via 500-step Unified Swedish GRPO.",
       "notes": "Chained Berzelius pipeline: 150-step Light LoRA SFT -> 500-step Unified Swedish GRPO -> 27-task EuroEval Swedish .",
-      "slurm_elapsed": "5:00:22",
-      "gpu_hours": 5.01,
-      "live_step": 400,
-      "live_train_loss": 0.1742,
+      "slurm_elapsed": "05:28:28",
+      "gpu_hours": 5.47,
+      "live_step": 500,
+      "live_train_loss": 0.0348,
       "train_loss_curve": [
-        [
-          205,
-          0.2933
-        ],
-        [
-          210,
-          0.1905
-        ],
-        [
-          215,
-          0.2679
-        ],
-        [
-          220,
-          0.281
-        ],
-        [
-          225,
-          -0.0258
-        ],
-        [
-          230,
-          0.3259
-        ],
-        [
-          235,
-          0.0992
-        ],
-        [
-          240,
-          0.2673
-        ],
-        [
-          245,
-          0.2258
-        ],
-        [
-          250,
-          0.0073
-        ],
-        [
-          255,
-          0.0639
-        ],
-        [
-          260,
-          0.2113
-        ],
-        [
-          265,
-          -0.2681
-        ],
-        [
-          270,
-          0.1352
-        ],
-        [
-          275,
-          0.2316
-        ],
-        [
-          280,
-          0.3071
-        ],
-        [
-          285,
-          0.2421
-        ],
-        [
-          290,
-          0.0908
-        ],
-        [
-          295,
-          0.1498
-        ],
-        [
-          300,
-          0.189
-        ],
         [
           305,
           -0.063
@@ -5402,6 +5322,86 @@
         [
           400,
           0.1742
+        ],
+        [
+          405,
+          0.0279
+        ],
+        [
+          410,
+          0.3413
+        ],
+        [
+          415,
+          0.7092
+        ],
+        [
+          420,
+          0.333
+        ],
+        [
+          425,
+          0.3471
+        ],
+        [
+          430,
+          0.1882
+        ],
+        [
+          435,
+          0.0544
+        ],
+        [
+          440,
+          -0.1026
+        ],
+        [
+          445,
+          -0.0165
+        ],
+        [
+          450,
+          0.3633
+        ],
+        [
+          455,
+          0.1512
+        ],
+        [
+          460,
+          0.3868
+        ],
+        [
+          465,
+          -0.0512
+        ],
+        [
+          470,
+          0.32
+        ],
+        [
+          475,
+          0.1388
+        ],
+        [
+          480,
+          0.0288
+        ],
+        [
+          485,
+          0.3293
+        ],
+        [
+          490,
+          0.2304
+        ],
+        [
+          495,
+          0.2685
+        ],
+        [
+          500,
+          0.0348
         ]
       ]
     }
