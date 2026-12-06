@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-06 15:31 UTC",
+  "updated_at": "2026-12-06 16:13 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 293.74,
-    "remaining_gpu_hours": 1706.26,
-    "pct_used": 14.69,
+    "used_gpu_hours": 302.26,
+    "remaining_gpu_hours": 1697.74,
+    "pct_used": 15.11,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 8,
-    "projected_remaining_run_gpu_hours": 42.7
+    "projected_remaining_run_gpu_hours": 38.7
   },
   "runs": [
     {
@@ -2690,8 +2690,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 16,
-        "avg_score": 62.77,
+        "n_tasks": 18,
+        "avg_score": 63.77,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -2804,6 +2804,20 @@
             "metric": "test_chr_f3pp",
             "score": 58.39,
             "se": 0.44
+          },
+          {
+            "dataset": "flores-en-sv",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 63.95,
+            "se": 0.3
+          },
+          {
+            "dataset": "swerec",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 79.46,
+            "se": 0.51
           }
         ]
       }
@@ -3427,7 +3441,8 @@
             "se": 1.21
           }
         ]
-      }
+      },
+      "hf_url": "https://huggingface.co/naiss-se/hemma-prelude-9b-v0.4"
     },
     {
       "run_id": "qwen4-35b-a3b-sv-hemma-v0.5-s3c-rl",
@@ -3484,7 +3499,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 6.69,
+      "gpu_hours": 7.76,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 400,
@@ -3500,7 +3515,7 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, 95.16% acc, ECE = 0.0104) while keeping Base Qwen4's native <think> template intact. Auto-triggers full EuroEval Swedish after step 400.",
       "how_it_went": "Queued behind Qwen4 v0.5 Direct Agency RLVR on Berzelius 1× H200 (pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.), chaining automatically into full EuroEval Swedish.",
       "notes": "Stage 3c Unified Swedish RLVR on Qwen4-35B-A3B v0.5 with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "6:41:13",
+      "slurm_elapsed": "7:45:27",
       "live_step": 100,
       "live_train_loss": 0.0905,
       "train_loss_curve": [
@@ -3639,9 +3654,9 @@
       "sv_facts_before": null,
       "sv_facts_after": null,
       "status": "running",
-      "slurm_state": "RUNNING",
+      "slurm_state": "TIMEOUT",
       "gpu_count": 1,
-      "gpu_hours": 15.26,
+      "gpu_hours": 16.01,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 500,
@@ -3657,90 +3672,10 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, ECE = 0.0104). Paired with Base Inkling-2-Mini EuroEval SV and Post-RL EuroEval SV for a clean before/after delta.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~7 GPU-h / ~€25 cloud-equiv.), paired with Base and Post-RL EuroEval Swedish.",
       "notes": "Direct Stage 3c Unified Swedish RLVR on thinkingmachines/Inkling-2-Mini with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "15:15:53",
-      "live_step": 300,
-      "live_train_loss": 0.0175,
+      "slurm_elapsed": "16:00:26",
+      "live_step": 400,
+      "live_train_loss": 0.1015,
       "train_loss_curve": [
-        [
-          105,
-          0.0604
-        ],
-        [
-          110,
-          0.0306
-        ],
-        [
-          115,
-          -0.0083
-        ],
-        [
-          120,
-          0.0646
-        ],
-        [
-          125,
-          0.0384
-        ],
-        [
-          130,
-          0.0471
-        ],
-        [
-          135,
-          0.0844
-        ],
-        [
-          140,
-          -0.0298
-        ],
-        [
-          145,
-          -0.0084
-        ],
-        [
-          150,
-          0.0264
-        ],
-        [
-          155,
-          0.0454
-        ],
-        [
-          160,
-          0.0018
-        ],
-        [
-          165,
-          -0.041
-        ],
-        [
-          170,
-          0.0076
-        ],
-        [
-          175,
-          -0.0049
-        ],
-        [
-          180,
-          -0.0031
-        ],
-        [
-          185,
-          0.006
-        ],
-        [
-          190,
-          -0.0121
-        ],
-        [
-          195,
-          0.0681
-        ],
-        [
-          200,
-          0.0213
-        ],
         [
           205,
           0.0311
@@ -3820,6 +3755,86 @@
         [
           300,
           0.0175
+        ],
+        [
+          305,
+          0.0636
+        ],
+        [
+          310,
+          0.0384
+        ],
+        [
+          315,
+          0.0579
+        ],
+        [
+          320,
+          0.0324
+        ],
+        [
+          325,
+          0.0602
+        ],
+        [
+          330,
+          0.0122
+        ],
+        [
+          335,
+          0.0307
+        ],
+        [
+          340,
+          0.0292
+        ],
+        [
+          345,
+          0.0069
+        ],
+        [
+          350,
+          0.0502
+        ],
+        [
+          355,
+          0.0269
+        ],
+        [
+          360,
+          0.0202
+        ],
+        [
+          365,
+          0.0254
+        ],
+        [
+          370,
+          -0.0131
+        ],
+        [
+          375,
+          -0.0137
+        ],
+        [
+          380,
+          0.0062
+        ],
+        [
+          385,
+          0.0118
+        ],
+        [
+          390,
+          0.0081
+        ],
+        [
+          395,
+          0.0112
+        ],
+        [
+          400,
+          0.1015
         ]
       ]
     },
@@ -4059,7 +4074,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 2,
-      "gpu_hours": 12.35,
+      "gpu_hours": 14.49,
       "est_gpu_hours": 28.0,
       "est_cost_eur": 100.8,
       "max_steps": 200,
@@ -4075,7 +4090,7 @@
       "what_numbers_mean": "Every candidate must pass the @triton.jit AST purity gate and 3 hidden/stress shapes against FP32 reference before earning physical L2-flushed H200 speedup reward + a +0.30 new-record promotion bonus.",
       "how_it_went": "Queued behind Iteration 1 on Berzelius 2× H200 (pre-run estimate ~10 GPU-h / ~€36 cloud-equiv.).",
       "notes": "Recursive Self-Improvement KernelGym Iteration 2 on 2x H200 targeting Fused MoE, Gated DeltaNet, Cross-Entropy & RoPE.",
-      "slurm_elapsed": "6:10:21",
+      "slurm_elapsed": "7:14:35",
       "live_step": 50,
       "live_train_loss": 0.0565,
       "train_loss_curve": [
