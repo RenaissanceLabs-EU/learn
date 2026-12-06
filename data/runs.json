@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-06 05:09 UTC",
+  "updated_at": "2026-12-06 05:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 202.9,
-    "remaining_gpu_hours": 1797.1,
-    "pct_used": 10.14,
+    "used_gpu_hours": 206.9,
+    "remaining_gpu_hours": 1793.1,
+    "pct_used": 10.35,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 8,
-    "projected_remaining_run_gpu_hours": 57.6
+    "projected_remaining_run_gpu_hours": 58.4
   },
   "runs": [
     {
@@ -2508,9 +2508,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 9.09,
-      "est_gpu_hours": 13.63,
-      "est_cost_eur": 49.07,
+      "gpu_hours": 9.59,
+      "est_gpu_hours": 14.38,
+      "est_cost_eur": 51.77,
       "max_steps": 600,
       "config": {
         "method": "On-Policy Direct GRPO RLVR from Base Qwen4 (G=4, beta=0.04 + concise <think> bonus)",
@@ -2524,7 +2524,7 @@
       "what_numbers_mean": "Because GRPO generates on-policy rollouts using Qwen4's native <think> template, there is zero template mismatch; EuroEval Swedish runs automatically after step 600 to measure direct gains over Base Qwen4.",
       "how_it_went": "Queued on Berzelius 1× H200 (pre-run estimate ~12 GPU-h / ~€43 cloud-equiv.), chained directly into EuroEval Swedish.",
       "notes": "On-policy Direct RLVR from Base Qwen/Qwen4-35B-A3B across 43 curated Swedish agency & office environments.",
-      "slurm_elapsed": "9:05:27",
+      "slurm_elapsed": "9:35:26",
       "live_step": 400,
       "live_train_loss": 0.0152,
       "train_loss_curve": [
@@ -3115,8 +3115,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 18,
-        "avg_score": 43.18,
+        "n_tasks": 22,
+        "avg_score": 45.95,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -3243,6 +3243,34 @@
             "metric": "test_chr_f3pp",
             "score": 64.11,
             "se": 0.44
+          },
+          {
+            "dataset": "swerec",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 77.64,
+            "se": 0.92
+          },
+          {
+            "dataset": "scala-sv",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 19.63,
+            "se": 6.92
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": true,
+            "metric": "test_micro_f1_no_misc",
+            "score": 59.29,
+            "se": 1.84
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": true,
+            "metric": "test_f1",
+            "score": 77.07,
+            "se": 0.87
           }
         ]
       }
@@ -3375,7 +3403,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 5.26,
+      "gpu_hours": 5.76,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 500,
@@ -3391,7 +3419,7 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, ECE = 0.0104). Paired with Base Inkling-2-Mini EuroEval SV and Post-RL EuroEval SV for a clean before/after delta.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~7 GPU-h / ~€25 cloud-equiv.), paired with Base and Post-RL EuroEval Swedish.",
       "notes": "Direct Stage 3c Unified SOTA Swedish RLVR on thinkingmachines/Inkling-2-Mini with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "5:15:51",
+      "slurm_elapsed": "5:45:52",
       "live_step": 100,
       "live_train_loss": 0.0439,
       "train_loss_curve": [
@@ -3504,9 +3532,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 2,
-      "gpu_hours": 9.33,
-      "est_gpu_hours": 18.66,
-      "est_cost_eur": 67.18,
+      "gpu_hours": 10.33,
+      "est_gpu_hours": 20.66,
+      "est_cost_eur": 74.38,
       "max_steps": 200,
       "config": {
         "method": "Split-GPU 2x H200 GRPO (GPU A = Policy, GPU B = Isolated H200 Triton/CUDA Verifier) + Ratcheting Kernel Promotion",
@@ -3520,7 +3548,7 @@
       "what_numbers_mean": "Every candidate Triton/CUDA kernel must pass 3 hidden shapes (nominal + non-power-of-two + magnitude stress) against FP32 reference (binary gate: 0.0 on failure) before earning continuous 0.25–1.25+ speedup reward + a +0.30 new-record ratchet bonus on physical H200.",
       "how_it_went": "Submitted on Berzelius 2× H200 (GPU A = GRPO policy, GPU B = isolated H200 verifier subprocess; pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.).",
       "notes": "Recursive Self-Improvement KernelGym GRPO pilot on 2x H200 with real physical timing, promoted_kernels/, and winning_traces.jsonl capture.",
-      "slurm_elapsed": "4:39:59",
+      "slurm_elapsed": "5:10:01",
       "live_step": 100,
       "live_train_loss": 0.0004,
       "train_loss_curve": [
