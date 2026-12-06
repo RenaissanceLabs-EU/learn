@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-06 09:09 UTC",
+  "updated_at": "2026-12-06 09:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 235.74,
-    "remaining_gpu_hours": 1764.26,
-    "pct_used": 11.79,
+    "used_gpu_hours": 242.27,
+    "remaining_gpu_hours": 1757.73,
+    "pct_used": 12.11,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 10,
-    "projected_remaining_run_gpu_hours": 72.7
+    "projected_remaining_run_gpu_hours": 70.1
   },
   "runs": [
     {
@@ -2690,8 +2690,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 2,
-        "avg_score": 56.89,
+        "n_tasks": 3,
+        "avg_score": 63.06,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -2706,6 +2706,13 @@
             "metric": "test_chr_f3pp",
             "score": 62.1,
             "se": 0.27
+          },
+          {
+            "dataset": "swerec",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 75.4,
+            "se": 0.55
           }
         ]
       }
@@ -3386,7 +3393,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 0.69,
+      "gpu_hours": 1.19,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 400,
@@ -3402,8 +3409,8 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, 95.16% acc, ECE = 0.0104) while keeping Base Qwen4's native <think> template intact. Auto-triggers full EuroEval Swedish after step 400.",
       "how_it_went": "Queued behind Qwen4 v0.5 Direct Agency RLVR on Berzelius 1× H200 (pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.), chaining automatically into full EuroEval Swedish.",
       "notes": "Stage 3c Unified SOTA Swedish RLVR on Qwen4-35B-A3B v0.5 with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "41:10",
-      "live_step": 13
+      "slurm_elapsed": "1:11:22",
+      "live_step": 24
     },
     {
       "run_id": "inkling-2-mini-sv-hemma-v0.5-s3c-sota",
@@ -3460,7 +3467,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 9.26,
+      "gpu_hours": 9.77,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 500,
@@ -3476,7 +3483,7 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, ECE = 0.0104). Paired with Base Inkling-2-Mini EuroEval SV and Post-RL EuroEval SV for a clean before/after delta.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~7 GPU-h / ~€25 cloud-equiv.), paired with Base and Post-RL EuroEval Swedish.",
       "notes": "Direct Stage 3c Unified SOTA Swedish RLVR on thinkingmachines/Inkling-2-Mini with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "9:15:51",
+      "slurm_elapsed": "9:46:03",
       "live_step": 200,
       "live_train_loss": 0.0213,
       "train_loss_curve": [
@@ -3878,7 +3885,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 2,
-      "gpu_hours": 0.35,
+      "gpu_hours": 1.35,
       "est_gpu_hours": 28.0,
       "est_cost_eur": 100.8,
       "max_steps": 200,
@@ -3894,8 +3901,8 @@
       "what_numbers_mean": "Every candidate must pass the @triton.jit AST purity gate and 3 hidden/stress shapes against FP32 reference before earning physical L2-flushed H200 speedup reward + a +0.30 new-record promotion bonus.",
       "how_it_went": "Queued behind Iteration 1 on Berzelius 2× H200 (pre-run estimate ~10 GPU-h / ~€36 cloud-equiv.).",
       "notes": "Recursive Self-Improvement KernelGym Iteration 2 on 2x H200 targeting Fused MoE, Gated DeltaNet, Cross-Entropy & RoPE.",
-      "slurm_elapsed": "10:22",
-      "live_step": 0
+      "slurm_elapsed": "40:30",
+      "live_step": 6
     },
     {
       "run_id": "prelude-long-9b-sv-hemma-v0.4-s3d",
@@ -3945,9 +3952,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 1.16,
-      "est_gpu_hours": 3.48,
-      "est_cost_eur": 12.53,
+      "gpu_hours": 1.66,
+      "est_gpu_hours": 2.49,
+      "est_cost_eur": 8.96,
       "max_steps": 300,
       "config": {
         "method": "Focused GRPO RLVR (G=4, beta=0.04) + CascadeRLJudge targeting Entity-Intake & Swedish Grammar",
@@ -3961,9 +3968,9 @@
       "what_numbers_mean": "Deterministic micro-F1 entity extraction and 50/50 Swedish grammar acceptability verifiers + CascadeRLJudge, chaining directly into full 27-task EuroEval Swedish to measure exact SUC 3.0 and ScaLA-sv lift.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~3 GPU-h / ~€11 cloud-equiv.), chaining straight into Post-Stage-3d EuroEval Swedish.",
       "notes": "Stage 3d focused entity-intake + grammar RLVR on Prelude-Long 9B.",
-      "slurm_elapsed": "1:09:28",
-      "live_step": 100,
-      "live_train_loss": 0.1087,
+      "slurm_elapsed": "1:39:35",
+      "live_step": 200,
+      "live_train_loss": 0.0522,
       "train_loss_curve": [
         [
           5,
@@ -4044,6 +4051,86 @@
         [
           100,
           0.1087
+        ],
+        [
+          105,
+          -0.0018
+        ],
+        [
+          110,
+          0.0409
+        ],
+        [
+          115,
+          0.0622
+        ],
+        [
+          120,
+          0.0823
+        ],
+        [
+          125,
+          0.2388
+        ],
+        [
+          130,
+          0.5405
+        ],
+        [
+          135,
+          0.1039
+        ],
+        [
+          140,
+          0.1469
+        ],
+        [
+          145,
+          0.0899
+        ],
+        [
+          150,
+          0.2026
+        ],
+        [
+          155,
+          0.1191
+        ],
+        [
+          160,
+          0.0723
+        ],
+        [
+          165,
+          -0.092
+        ],
+        [
+          170,
+          -0.1189
+        ],
+        [
+          175,
+          0.0944
+        ],
+        [
+          180,
+          0.1682
+        ],
+        [
+          185,
+          -0.0362
+        ],
+        [
+          190,
+          0.2428
+        ],
+        [
+          195,
+          0.0406
+        ],
+        [
+          200,
+          0.0522
         ]
       ]
     },
@@ -4123,9 +4210,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 0.65,
-      "est_gpu_hours": 4.33,
-      "est_cost_eur": 15.59,
+      "gpu_hours": 1.15,
+      "est_gpu_hours": 5.75,
+      "est_cost_eur": 20.7,
       "max_steps": 500,
       "config": {
         "method": "On-Policy Direct GRPO Unified SOTA RLVR (G=4, beta=0.04, skip SFT) + Conformal-Gated CascadeRLJudge (+0.35 bonus)",
@@ -4139,8 +4226,91 @@
       "what_numbers_mean": "Combines all 7 deterministic Swedish agency verifiers + 43 svenska-rl agency envs + calibrated CascadeRLJudge (+0.35 conformal bonus, ECE = 0.0104), chaining automatically into full EuroEval Swedish to measure exact gains over Gemma-4-12B-it's Rank-8th baseline.",
       "how_it_went": "Submitted on Berzelius 1× H200 (pre-run estimate ~6 GPU-h / ~€22 cloud-equiv.), chaining straight into EuroEval Swedish.",
       "notes": "On-policy Direct Stage 3c Unified SOTA RLVR on google/gemma-4-12B-it (skipping SFT) with all 7 envs + CascadeRLJudge.",
-      "slurm_elapsed": "39:08",
-      "live_step": 75
+      "slurm_elapsed": "1:09:16",
+      "live_step": 100,
+      "live_train_loss": 0.0016,
+      "train_loss_curve": [
+        [
+          5,
+          -0.001
+        ],
+        [
+          10,
+          0.001
+        ],
+        [
+          15,
+          -0.0166
+        ],
+        [
+          20,
+          0.0054
+        ],
+        [
+          25,
+          -0.017
+        ],
+        [
+          30,
+          -0.053
+        ],
+        [
+          35,
+          0.0035
+        ],
+        [
+          40,
+          -0.0122
+        ],
+        [
+          45,
+          -0.0813
+        ],
+        [
+          50,
+          0.0412
+        ],
+        [
+          55,
+          -0.0503
+        ],
+        [
+          60,
+          0.0109
+        ],
+        [
+          65,
+          0.0052
+        ],
+        [
+          70,
+          -0.0241
+        ],
+        [
+          75,
+          -0.0256
+        ],
+        [
+          80,
+          0.0129
+        ],
+        [
+          85,
+          0.0107
+        ],
+        [
+          90,
+          -0.0084
+        ],
+        [
+          95,
+          -0.0002
+        ],
+        [
+          100,
+          0.0016
+        ]
+      ]
     }
   ],
   "val_curves": {
