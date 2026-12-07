@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 18:39 UTC",
+  "updated_at": "2026-12-07 19:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 373.58,
-    "remaining_gpu_hours": 1626.42,
-    "pct_used": 18.68,
+    "used_gpu_hours": 375.78,
+    "remaining_gpu_hours": 1624.22,
+    "pct_used": 18.79,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
@@ -3954,8 +3954,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 6,
-        "avg_score": 21.13,
+        "n_tasks": 11,
+        "avg_score": 21.84,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -3998,6 +3998,41 @@
             "metric": "test_f1",
             "score": 2.0,
             "se": 0.17
+          },
+          {
+            "dataset": "swedn",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 22.34,
+            "se": 0.12
+          },
+          {
+            "dataset": "multi-ifeval-sv",
+            "few_shot": false,
+            "metric": "test_instruction_accuracy",
+            "score": 41.15,
+            "se": 1.31
+          },
+          {
+            "dataset": "valeu-sv",
+            "few_shot": false,
+            "metric": "test_european_values",
+            "score": 3.22,
+            "se": 2.71
+          },
+          {
+            "dataset": "zebra-puzzles-easy-sv",
+            "few_shot": false,
+            "metric": "test_cell_wise_accuracy",
+            "score": 28.0,
+            "se": 0.54
+          },
+          {
+            "dataset": "ragtruth-sv",
+            "few_shot": false,
+            "metric": "test_hallucination_rate",
+            "score": 18.78,
+            "se": 0.27
           }
         ]
       }
@@ -5904,8 +5939,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 23,
-        "avg_score": 57.36,
+        "n_tasks": 27,
+        "avg_score": 57.43,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -6067,6 +6102,34 @@
             "metric": "test_chr_f3pp",
             "score": 36.68,
             "se": 0.14
+          },
+          {
+            "dataset": "zebra-puzzles-easy-sv",
+            "few_shot": true,
+            "metric": "test_cell_wise_accuracy",
+            "score": 90.37,
+            "se": 0.64
+          },
+          {
+            "dataset": "winogrande-sv",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 48.32,
+            "se": 1.75
+          },
+          {
+            "dataset": "skolprov",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 65.78,
+            "se": 2.22
+          },
+          {
+            "dataset": "swedish-facts",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 27.03,
+            "se": 1.04
           }
         ]
       }
