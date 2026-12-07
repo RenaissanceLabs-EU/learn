@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-07 10:41 UTC",
+  "updated_at": "2026-12-07 11:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 358.53,
-    "remaining_gpu_hours": 1641.47,
-    "pct_used": 17.93,
+    "used_gpu_hours": 359.97,
+    "remaining_gpu_hours": 1640.03,
+    "pct_used": 18.0,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 6,
-    "projected_remaining_run_gpu_hours": 17.0
+    "active_gpus": 7,
+    "projected_remaining_run_gpu_hours": 17.4
   },
   "runs": [
     {
@@ -5639,6 +5639,59 @@
           }
         ]
       }
+    },
+    {
+      "run_id": "gemma-4-12b-sv-hemma-v0.6",
+      "date": "2026-12-07",
+      "base_model": "naiss-se/hemma-gemma-4-12b-v0.5",
+      "stage": "Delta-SFT+RLVR",
+      "hardware": "Berzelius 1x H200",
+      "dataset": "data_v06_knowledge (5.4k: 1.6k Swedish Wikipedia QA + 800 Civic Index + 800 MedQA-SV + 600 Clean SV + 1.6k Replay) + naiss-se/svenska-rl",
+      "dataset_url": "https://huggingface.co/datasets/naiss-se/svenska-rl",
+      "datasets": [
+        {
+          "name": "Swedish Wikipedia QA + Civic Index + Audited MedQA-SV + Clean SV + 30% Replay",
+          "url": "https://huggingface.co/datasets/elliottdury/svenska-wikipedia-qa-small",
+          "count": 5400,
+          "role": "Surgical low-LR LoRA Swedish factual & civic knowledge injection with 30% anti-forgetting replay",
+          "license": "Apache-2.0 / CC-BY-SA"
+        },
+        {
+          "name": "naiss-se/svenska-rl (43 Deterministic Swedish RL Environments)",
+          "url": "https://huggingface.co/datasets/naiss-se/svenska-rl",
+          "count": 43,
+          "role": "Stage B on-policy verifiable GRPO polish",
+          "license": "Apache-2.0"
+        }
+      ],
+      "tokens_k": null,
+      "val_start": null,
+      "val_best": null,
+      "sv_blimp_before": null,
+      "sv_blimp_after": null,
+      "sv_facts_before": null,
+      "sv_facts_after": null,
+      "status": "running",
+      "slurm_state": "RUNNING",
+      "gpu_count": 1,
+      "est_gpu_hours": 0.54,
+      "est_cost_eur": 1.94,
+      "max_steps": 250,
+      "config": {
+        "method": "250-step LoRA Delta SFT (r=16, lr=5e-6, 30% replay) -> 300-step Unified GRPO (lr=1.5e-6) -> 27-task EuroEval SV",
+        "lr": "5e-6 / 1.5e-6",
+        "lora_r": 16,
+        "batch": "2 × 8",
+        "max_seq": 2048,
+        "iters": 550
+      },
+      "goal": "Inject Swedish factual, Wikipedia & civic/statutory knowledge directly into naiss-se/hemma-gemma-4-12b-v0.5 using surgical low-LR LoRA SFT with 30% anti-forgetting replay followed by verifiable GRPO polish, targeting >60 on EuroEval SV without any ScaLA-sv regression.",
+      "what_numbers_mean": "Stage A must preserve base Swedish grammar (ScaLA-sv) while raising factual recall; Stage B sharpens reasoning and grounding; Stage C verifies all 27 EuroEval Swedish tasks.",
+      "how_it_went": "Queued on Berzelius 1x H200 with verified 5,100 train / 300 valid dataset (wiki=1600, civic=800, medqa=800, sv_clean=600, replay=1600): SFT #205185 -> GRPO #205186 -> EuroEval SV #205187 (~6-7 GPU-h total).",
+      "notes": "Anti-regression delta knowledge SFT + replay -> GRPO starting from naiss-se/hemma-gemma-4-12b-v0.5.",
+      "slurm_elapsed": "6:55",
+      "gpu_hours": 0.12,
+      "live_step": 56
     }
   ],
   "val_curves": {
