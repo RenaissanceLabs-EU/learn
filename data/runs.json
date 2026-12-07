@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 19:39 UTC",
+  "updated_at": "2026-12-07 20:16 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 376.94,
-    "remaining_gpu_hours": 1623.06,
-    "pct_used": 18.85,
+    "used_gpu_hours": 378.33,
+    "remaining_gpu_hours": 1621.67,
+    "pct_used": 18.92,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
@@ -3954,8 +3954,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 20,
-        "avg_score": 28.37,
+        "n_tasks": 23,
+        "avg_score": 28.6,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -4096,6 +4096,27 @@
             "metric": "test_mcc",
             "score": 52.8,
             "se": 5.17
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": true,
+            "metric": "test_micro_f1_no_misc",
+            "score": 65.91,
+            "se": 1.32
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": true,
+            "metric": "test_f1",
+            "score": 2.38,
+            "se": 0.19
+          },
+          {
+            "dataset": "swedn",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 22.12,
+            "se": 0.2
           }
         ]
       }
@@ -5790,6 +5811,7 @@
       "run_id": "gemma-4-12b-sv-hemma-v0.6",
       "date": "2026-12-07",
       "base_model": "naiss-se/hemma-gemma-4-12b-v0.5",
+      "hf_url": "https://huggingface.co/naiss-se/hemma-gemma-4-12b-v0.6",
       "stage": "Delta-SFT+RLVR",
       "hardware": "Berzelius 1x H200",
       "dataset": "data_v06_knowledge (5.4k: 1.6k Swedish Wikipedia QA + 800 Civic Index + 800 MedQA-SV + 600 Clean SV + 1.6k Replay) + naiss-se/svenska-rl",
