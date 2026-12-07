@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 18:09 UTC",
+  "updated_at": "2026-12-07 18:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 371.13,
-    "remaining_gpu_hours": 1628.87,
-    "pct_used": 18.56,
+    "used_gpu_hours": 373.58,
+    "remaining_gpu_hours": 1626.42,
+    "pct_used": 18.68,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
@@ -3952,7 +3952,55 @@
           400,
           0.1015
         ]
-      ]
+      ],
+      "euroeval_sv": {
+        "n_tasks": 6,
+        "avg_score": 21.13,
+        "tasks": [
+          {
+            "dataset": "wmt24pp-en-sv",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 31.17,
+            "se": 0.21
+          },
+          {
+            "dataset": "flores-en-sv",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 39.14,
+            "se": 0.18
+          },
+          {
+            "dataset": "swerec",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 19.9,
+            "se": 0.7
+          },
+          {
+            "dataset": "scala-sv",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 0.14,
+            "se": 1.28
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": false,
+            "metric": "test_micro_f1_no_misc",
+            "score": 34.43,
+            "se": 0.95
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": false,
+            "metric": "test_f1",
+            "score": 2.0,
+            "se": 0.17
+          }
+        ]
+      }
     },
     {
       "run_id": "qwen4-35b-rsi-kernel-gym-h200-v1",
@@ -5856,8 +5904,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 21,
-        "avg_score": 57.4,
+        "n_tasks": 23,
+        "avg_score": 57.36,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -6005,6 +6053,20 @@
             "metric": "test_micro_f1_no_misc",
             "score": 76.29,
             "se": 1.69
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": true,
+            "metric": "test_f1",
+            "score": 77.17,
+            "se": 0.9
+          },
+          {
+            "dataset": "swedn",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 36.68,
+            "se": 0.14
           }
         ]
       }
