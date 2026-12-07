@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-06 23:39 UTC",
+  "updated_at": "2026-12-07 00:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 344.51,
-    "remaining_gpu_hours": 1655.49,
-    "pct_used": 17.23,
+    "used_gpu_hours": 346.75,
+    "remaining_gpu_hours": 1653.25,
+    "pct_used": 17.34,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 8,
-    "projected_remaining_run_gpu_hours": 17.9
+    "projected_remaining_run_gpu_hours": 17.8
   },
   "runs": [
     {
@@ -3535,7 +3535,7 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "gpu_hours": 15.19,
+      "gpu_hours": 15.69,
       "est_gpu_hours": 16.0,
       "est_cost_eur": 57.6,
       "max_steps": 400,
@@ -3551,7 +3551,7 @@
       "what_numbers_mean": "Combines 5 deterministic Swedish agency verifiers with a conformal-gated +0.35 CascadeRLJudge rubric bonus (Tier-1 Qwen3.5-4B LoRA, 95.16% acc, ECE = 0.0104) while keeping Base Qwen4's native <think> template intact. Auto-triggers full EuroEval Swedish after step 400.",
       "how_it_went": "Queued behind Qwen4 v0.5 Direct Agency RLVR on Berzelius 1× H200 (pre-run estimate ~8 GPU-h / ~€29 cloud-equiv.), chaining automatically into full EuroEval Swedish.",
       "notes": "Stage 3c Unified Swedish RLVR on Qwen4-35B-A3B v0.5 with svenska-agency-rl-v1 + CascadeRLJudge.",
-      "slurm_elapsed": "15:11:11",
+      "slurm_elapsed": "15:41:06",
       "live_step": 300,
       "live_train_loss": 0.0335,
       "train_loss_curve": [
@@ -4190,9 +4190,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 2,
-      "gpu_hours": 0.4,
-      "est_gpu_hours": 0.53,
-      "est_cost_eur": 1.91,
+      "gpu_hours": 1.4,
+      "est_gpu_hours": 1.87,
+      "est_cost_eur": 6.73,
       "max_steps": 200,
       "config": {
         "method": "Recursive Iter 2 Split-GPU 2x H200 GRPO (max_completion=3072, AST Triton purity gate, error_counts diagnostics)",
@@ -4206,7 +4206,7 @@
       "what_numbers_mean": "Every candidate must pass the @triton.jit AST purity gate and 3 hidden/stress shapes against FP32 reference before earning physical L2-flushed H200 speedup reward + a +0.30 new-record promotion bonus.",
       "how_it_went": "Queued behind Iteration 1 on Berzelius 2× H200 (pre-run estimate ~10 GPU-h / ~€36 cloud-equiv.).",
       "notes": "Recursive Self-Improvement KernelGym Iteration 2 on 2x H200 targeting Fused MoE, Gated DeltaNet, Cross-Entropy & RoPE.",
-      "slurm_elapsed": "12:02",
+      "slurm_elapsed": "41:57",
       "live_step": 150,
       "live_train_loss": -0.0142,
       "train_loss_curve": [
@@ -5403,7 +5403,104 @@
           500,
           0.0348
         ]
-      ]
+      ],
+      "euroeval_sv": {
+        "n_tasks": 13,
+        "avg_score": 26.33,
+        "tasks": [
+          {
+            "dataset": "wmt24pp-en-sv",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 25.75,
+            "se": 0.33
+          },
+          {
+            "dataset": "flores-en-sv",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 23.47,
+            "se": 0.25
+          },
+          {
+            "dataset": "swerec",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 74.49,
+            "se": 0.62
+          },
+          {
+            "dataset": "scala-sv",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 2.91,
+            "se": 0.93
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": false,
+            "metric": "test_micro_f1_no_misc",
+            "score": 33.44,
+            "se": 1.13
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": false,
+            "metric": "test_f1",
+            "score": 30.39,
+            "se": 0.51
+          },
+          {
+            "dataset": "swedn",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 4.31,
+            "se": 0.19
+          },
+          {
+            "dataset": "multi-ifeval-sv",
+            "few_shot": false,
+            "metric": "test_instruction_accuracy",
+            "score": 49.26,
+            "se": 0.59
+          },
+          {
+            "dataset": "valeu-sv",
+            "few_shot": false,
+            "metric": "test_european_values",
+            "score": 3.48,
+            "se": 2.52
+          },
+          {
+            "dataset": "zebra-puzzles-easy-sv",
+            "few_shot": false,
+            "metric": "test_cell_wise_accuracy",
+            "score": 40.44,
+            "se": 0.8
+          },
+          {
+            "dataset": "ragtruth-sv",
+            "few_shot": false,
+            "metric": "test_hallucination_rate",
+            "score": 2.56,
+            "se": 0.19
+          },
+          {
+            "dataset": "winogrande-sv",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 8.84,
+            "se": 1.64
+          },
+          {
+            "dataset": "skolprov",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 42.99,
+            "se": 1.33
+          }
+        ]
+      }
     }
   ],
   "val_curves": {
