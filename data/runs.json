@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-07 21:55 UTC",
+  "updated_at": "2026-12-07 22:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 382.14,
-    "remaining_gpu_hours": 1617.86,
-    "pct_used": 19.11,
+    "used_gpu_hours": 382.86,
+    "remaining_gpu_hours": 1617.14,
+    "pct_used": 19.14,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 7,
-    "projected_remaining_run_gpu_hours": 33.0
+    "projected_remaining_run_gpu_hours": 32.7
   },
   "runs": [
     {
@@ -6303,8 +6303,9 @@
       "what_numbers_mean": "No SFT is applied so Qwen4's native <think> calibration is preserved; gated by 30-probe sv-eval quick (>=70%) before full 27-task EuroEval Swedish.",
       "how_it_went": "Submitted on Berzelius 1x H200: GRPO #205911 (260 steps) -> sv-eval quick gate #205912 -> Full 27-task EuroEval SV #205913.",
       "notes": "Continued Direct GRPO v0.6 on 250+ Swedish RL environments + live Kolada/SCB open-data tasks.",
-      "slurm_elapsed": "1:15",
-      "gpu_hours": 0.02
+      "slurm_elapsed": "15:41",
+      "gpu_hours": 0.26,
+      "live_step": 2
     }
   ],
   "val_curves": {
