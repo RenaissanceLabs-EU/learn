@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 16:39 UTC",
+  "updated_at": "2026-12-07 17:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 367.31,
-    "remaining_gpu_hours": 1632.69,
-    "pct_used": 18.37,
+    "used_gpu_hours": 368.18,
+    "remaining_gpu_hours": 1631.82,
+    "pct_used": 18.41,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
@@ -5854,7 +5854,69 @@
           300,
           -0.1173
         ]
-      ]
+      ],
+      "euroeval_sv": {
+        "n_tasks": 8,
+        "avg_score": 62.43,
+        "tasks": [
+          {
+            "dataset": "wmt24pp-en-sv",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 53.96,
+            "se": 0.49
+          },
+          {
+            "dataset": "flores-en-sv",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 64.47,
+            "se": 0.22
+          },
+          {
+            "dataset": "swerec",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 77.6,
+            "se": 0.53
+          },
+          {
+            "dataset": "scala-sv",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 49.06,
+            "se": 1.31
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": false,
+            "metric": "test_micro_f1_no_misc",
+            "score": 58.3,
+            "se": 0.89
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": false,
+            "metric": "test_f1",
+            "score": 71.89,
+            "se": 0.52
+          },
+          {
+            "dataset": "swedn",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 36.26,
+            "se": 0.1
+          },
+          {
+            "dataset": "multi-ifeval-sv",
+            "few_shot": false,
+            "metric": "test_instruction_accuracy",
+            "score": 87.87,
+            "se": 0.56
+          }
+        ]
+      }
     }
   ],
   "val_curves": {
