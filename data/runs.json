@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-07 01:39 UTC",
+  "updated_at": "2026-12-07 02:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 352.75,
-    "remaining_gpu_hours": 1647.25,
-    "pct_used": 17.64,
+    "used_gpu_hours": 353.75,
+    "remaining_gpu_hours": 1646.25,
+    "pct_used": 17.69,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 8,
-    "projected_remaining_run_gpu_hours": 18.4
+    "projected_remaining_run_gpu_hours": 18.8
   },
   "runs": [
     {
@@ -4190,9 +4190,9 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 2,
-      "gpu_hours": 4.4,
-      "est_gpu_hours": 5.87,
-      "est_cost_eur": 21.13,
+      "gpu_hours": 5.4,
+      "est_gpu_hours": 7.2,
+      "est_cost_eur": 25.92,
       "max_steps": 200,
       "config": {
         "method": "Recursive Iter 2 Split-GPU 2x H200 GRPO (max_completion=3072, AST Triton purity gate, error_counts diagnostics)",
@@ -4206,7 +4206,7 @@
       "what_numbers_mean": "Every candidate must pass the @triton.jit AST purity gate and 3 hidden/stress shapes against FP32 reference before earning physical L2-flushed H200 speedup reward + a +0.30 new-record promotion bonus.",
       "how_it_went": "Queued behind Iteration 1 on Berzelius 2× H200 (pre-run estimate ~10 GPU-h / ~€36 cloud-equiv.).",
       "notes": "Recursive Self-Improvement KernelGym Iteration 2 on 2x H200 targeting Fused MoE, Gated DeltaNet, Cross-Entropy & RoPE.",
-      "slurm_elapsed": "2:11:54",
+      "slurm_elapsed": "2:41:57",
       "live_step": 150,
       "live_train_loss": -0.0142,
       "train_loss_curve": [
