@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 17:39 UTC",
+  "updated_at": "2026-12-07 18:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 369.21,
-    "remaining_gpu_hours": 1630.79,
-    "pct_used": 18.46,
+    "used_gpu_hours": 371.13,
+    "remaining_gpu_hours": 1628.87,
+    "pct_used": 18.56,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
@@ -5856,8 +5856,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 18,
-        "avg_score": 54.86,
+        "n_tasks": 21,
+        "avg_score": 57.4,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -5984,6 +5984,27 @@
             "metric": "test_chr_f3pp",
             "score": 67.85,
             "se": 0.19
+          },
+          {
+            "dataset": "swerec",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 79.88,
+            "se": 0.63
+          },
+          {
+            "dataset": "scala-sv",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 61.75,
+            "se": 1.29
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": true,
+            "metric": "test_micro_f1_no_misc",
+            "score": 76.29,
+            "se": 1.69
           }
         ]
       }
