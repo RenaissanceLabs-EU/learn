@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-07 19:09 UTC",
+  "updated_at": "2026-12-07 19:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 375.78,
-    "remaining_gpu_hours": 1624.22,
-    "pct_used": 18.79,
+    "used_gpu_hours": 376.94,
+    "remaining_gpu_hours": 1623.06,
+    "pct_used": 18.85,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
@@ -3954,8 +3954,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 11,
-        "avg_score": 21.84,
+        "n_tasks": 20,
+        "avg_score": 28.37,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -4033,6 +4033,69 @@
             "metric": "test_hallucination_rate",
             "score": 18.78,
             "se": 0.27
+          },
+          {
+            "dataset": "winogrande-sv",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 9.62,
+            "se": 1.76
+          },
+          {
+            "dataset": "skolprov",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 23.98,
+            "se": 2.05
+          },
+          {
+            "dataset": "swedish-facts",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 4.28,
+            "se": 1.17
+          },
+          {
+            "dataset": "multi-bfcl-sv",
+            "few_shot": false,
+            "metric": "test_tool_calling_accuracy",
+            "score": 14.11,
+            "se": 11.38
+          },
+          {
+            "dataset": "contamination-canary-sv",
+            "few_shot": false,
+            "metric": "test_collection_success",
+            "score": 100.0,
+            "se": null
+          },
+          {
+            "dataset": "wmt24pp-en-sv",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 31.06,
+            "se": 0.69
+          },
+          {
+            "dataset": "flores-en-sv",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 39.89,
+            "se": 0.42
+          },
+          {
+            "dataset": "swerec",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 51.46,
+            "se": 2.99
+          },
+          {
+            "dataset": "scala-sv",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 52.8,
+            "se": 5.17
           }
         ]
       }
