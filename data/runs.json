@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-07 16:09 UTC",
+  "updated_at": "2026-12-07 16:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 367.1,
-    "remaining_gpu_hours": 1632.9,
-    "pct_used": 18.36,
+    "used_gpu_hours": 367.31,
+    "remaining_gpu_hours": 1632.69,
+    "pct_used": 18.37,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 7,
-    "projected_remaining_run_gpu_hours": 19.5
+    "active_gpus": 6,
+    "projected_remaining_run_gpu_hours": 17.0
   },
   "runs": [
     {
@@ -5671,11 +5671,11 @@
       "sv_blimp_after": null,
       "sv_facts_before": null,
       "sv_facts_after": null,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "COMPLETED",
       "gpu_count": 1,
-      "est_gpu_hours": 7.67,
-      "est_cost_eur": 27.61,
+      "est_gpu_hours": 5.31,
+      "est_cost_eur": 19.12,
       "max_steps": 300,
       "config": {
         "method": "250-step LoRA Delta SFT (r=16, lr=5e-6, 30% replay) -> 300-step Unified GRPO (lr=1.5e-6) -> 27-task EuroEval SV",
@@ -5689,91 +5689,11 @@
       "what_numbers_mean": "Stage A must preserve base Swedish grammar (ScaLA-sv) while raising factual recall; Stage B sharpens reasoning and grounding; Stage C verifies all 27 EuroEval Swedish tasks.",
       "how_it_went": "Queued on Berzelius 1x H200 with verified 5,100 train / 300 valid dataset (wiki=1600, civic=800, medqa=800, sv_clean=600, replay=1600): SFT #205185 -> GRPO #205186 -> EuroEval SV #205187 (~6-7 GPU-h total).",
       "notes": "Anti-regression delta knowledge SFT + replay -> GRPO starting from naiss-se/hemma-gemma-4-12b-v0.5.",
-      "slurm_elapsed": "4:45:05",
-      "gpu_hours": 5.11,
-      "live_step": 200,
-      "live_train_loss": -0.1211,
+      "slurm_elapsed": "04:56:51",
+      "gpu_hours": 5.31,
+      "live_step": 300,
+      "live_train_loss": -0.1173,
       "train_loss_curve": [
-        [
-          5,
-          -0.0346
-        ],
-        [
-          10,
-          -0.142
-        ],
-        [
-          15,
-          -0.365
-        ],
-        [
-          20,
-          -0.1111
-        ],
-        [
-          25,
-          -0.2348
-        ],
-        [
-          30,
-          -0.0808
-        ],
-        [
-          35,
-          -0.0268
-        ],
-        [
-          40,
-          -0.2067
-        ],
-        [
-          45,
-          -0.2775
-        ],
-        [
-          50,
-          -0.3718
-        ],
-        [
-          55,
-          -0.2878
-        ],
-        [
-          60,
-          -0.1918
-        ],
-        [
-          65,
-          -0.1641
-        ],
-        [
-          70,
-          -0.308
-        ],
-        [
-          75,
-          -0.1476
-        ],
-        [
-          80,
-          -0.3011
-        ],
-        [
-          85,
-          -0.1838
-        ],
-        [
-          90,
-          -0.0606
-        ],
-        [
-          95,
-          -0.3935
-        ],
-        [
-          100,
-          -0.2745
-        ],
         [
           105,
           -0.1592
@@ -5853,6 +5773,86 @@
         [
           200,
           -0.1211
+        ],
+        [
+          205,
+          -0.1232
+        ],
+        [
+          210,
+          0.0373
+        ],
+        [
+          215,
+          -0.2106
+        ],
+        [
+          220,
+          -0.6055
+        ],
+        [
+          225,
+          -0.2623
+        ],
+        [
+          230,
+          -0.2715
+        ],
+        [
+          235,
+          -0.2588
+        ],
+        [
+          240,
+          -0.247
+        ],
+        [
+          245,
+          -0.2455
+        ],
+        [
+          250,
+          -0.3296
+        ],
+        [
+          255,
+          -0.2459
+        ],
+        [
+          260,
+          -0.0601
+        ],
+        [
+          265,
+          -0.1652
+        ],
+        [
+          270,
+          -0.1011
+        ],
+        [
+          275,
+          -0.0005
+        ],
+        [
+          280,
+          -0.1081
+        ],
+        [
+          285,
+          -0.3057
+        ],
+        [
+          290,
+          -0.262
+        ],
+        [
+          295,
+          -0.3521
+        ],
+        [
+          300,
+          -0.1173
         ]
       ]
     }
