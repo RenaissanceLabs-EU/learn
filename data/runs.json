@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-07 03:09 UTC",
+  "updated_at": "2026-12-07 03:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 355.75,
-    "remaining_gpu_hours": 1644.25,
-    "pct_used": 17.79,
+    "used_gpu_hours": 356.69,
+    "remaining_gpu_hours": 1643.31,
+    "pct_used": 17.83,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 8,
-    "projected_remaining_run_gpu_hours": 19.4
+    "active_gpus": 6,
+    "projected_remaining_run_gpu_hours": 17.0
   },
   "runs": [
     {
@@ -4187,12 +4187,12 @@
       "sv_blimp_after": null,
       "sv_facts_before": null,
       "sv_facts_after": null,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "COMPLETED",
       "gpu_count": 2,
-      "gpu_hours": 7.4,
-      "est_gpu_hours": 9.87,
-      "est_cost_eur": 35.53,
+      "gpu_hours": 8.35,
+      "est_gpu_hours": 8.35,
+      "est_cost_eur": 30.06,
       "max_steps": 200,
       "config": {
         "method": "Recursive Iter 2 Split-GPU 2x H200 GRPO (max_completion=3072, AST Triton purity gate, error_counts diagnostics)",
@@ -4206,9 +4206,9 @@
       "what_numbers_mean": "Every candidate must pass the @triton.jit AST purity gate and 3 hidden/stress shapes against FP32 reference before earning physical L2-flushed H200 speedup reward + a +0.30 new-record promotion bonus.",
       "how_it_went": "Queued behind Iteration 1 on Berzelius 2× H200 (pre-run estimate ~10 GPU-h / ~€36 cloud-equiv.).",
       "notes": "Recursive Self-Improvement KernelGym Iteration 2 on 2x H200 targeting Fused MoE, Gated DeltaNet, Cross-Entropy & RoPE.",
-      "slurm_elapsed": "3:42:00",
-      "live_step": 150,
-      "live_train_loss": -0.0142,
+      "slurm_elapsed": "04:10:24",
+      "live_step": 200,
+      "live_train_loss": 0.0446,
       "train_loss_curve": [
         [
           5,
@@ -4329,6 +4329,46 @@
         [
           150,
           -0.0142
+        ],
+        [
+          155,
+          0.0962
+        ],
+        [
+          160,
+          -0.0359
+        ],
+        [
+          165,
+          0.0716
+        ],
+        [
+          170,
+          0.0361
+        ],
+        [
+          175,
+          -0.0035
+        ],
+        [
+          180,
+          0.068
+        ],
+        [
+          185,
+          0.0295
+        ],
+        [
+          190,
+          0.1167
+        ],
+        [
+          195,
+          0.0871
+        ],
+        [
+          200,
+          0.0446
         ]
       ]
     },
