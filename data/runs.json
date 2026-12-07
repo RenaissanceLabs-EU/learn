@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-07 22:09 UTC",
+  "updated_at": "2026-12-07 22:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 382.86,
-    "remaining_gpu_hours": 1617.14,
-    "pct_used": 19.14,
+    "used_gpu_hours": 384.89,
+    "remaining_gpu_hours": 1615.11,
+    "pct_used": 19.24,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 7,
-    "projected_remaining_run_gpu_hours": 32.7
+    "active_gpus": 8,
+    "projected_remaining_run_gpu_hours": 40.7
   },
   "runs": [
     {
@@ -6288,8 +6288,8 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "est_gpu_hours": 16.0,
-      "est_cost_eur": 57.6,
+      "est_gpu_hours": 13.17,
+      "est_cost_eur": 47.41,
       "max_steps": 260,
       "config": {
         "method": "Continued Direct On-Policy GRPO (no SFT, G=4, beta=0.04, r=16) from naiss-se/hemma-qwen4-35b-a3b-v0.5 + Ting CascadeRLJudge",
@@ -6303,9 +6303,69 @@
       "what_numbers_mean": "No SFT is applied so Qwen4's native <think> calibration is preserved; gated by 30-probe sv-eval quick (>=70%) before full 27-task EuroEval Swedish.",
       "how_it_went": "Submitted on Berzelius 1x H200: GRPO #205911 (260 steps) -> sv-eval quick gate #205912 -> Full 27-task EuroEval SV #205913.",
       "notes": "Continued Direct GRPO v0.6 on 250+ Swedish RL environments + live Kolada/SCB open-data tasks.",
-      "slurm_elapsed": "15:41",
-      "gpu_hours": 0.26,
-      "live_step": 2
+      "slurm_elapsed": "45:47",
+      "gpu_hours": 0.76,
+      "live_step": 15
+    },
+    {
+      "run_id": "gemma-4-12b-sv-hemma-v0.7",
+      "date": "2026-12-07",
+      "base_model": "naiss-se/hemma-gemma-4-12b-v0.6",
+      "stage": "RLVR",
+      "hardware": "Berzelius 1x H200",
+      "dataset": "243 naiss-se/svenska-rl envs + 238 live Kolada v3/SCB v2 tasks + 7 SOTA agency verifiers + Ting CascadeRLJudge",
+      "dataset_url": "https://huggingface.co/datasets/naiss-se/svenska-rl",
+      "datasets": [
+        {
+          "name": "naiss-se/svenska-rl (243 Swedish Professional & Agency Environments)",
+          "url": "https://huggingface.co/datasets/naiss-se/svenska-rl",
+          "count": 4335,
+          "role": "200 NEW + 43 curated verifiable Swedish law, clinical/triage, public sector, finance & engineering RL envs",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "sv-open-data (Live Kolada API v3 + SCB PxWebAPI 2.0)",
+          "url": "https://skills.renaissancelabs.eu/skill/sv-open-data/",
+          "count": 238,
+          "role": "Real 2021-2024 Swedish municipal & national statistical table-math, ranking, delta & abstention",
+          "license": "CC0 / Källa: Kolada"
+        },
+        {
+          "name": "RenaissanceLabsEU/svenska-agency-rl-v1 (7 Deterministic Verifiers)",
+          "url": "https://huggingface.co/datasets/RenaissanceLabsEU/svenska-agency-rl-v1",
+          "count": 3000,
+          "role": "Real-doc Swedish RAG, myndighetsbrev constraints, klarspråk, NER, grammar & tool use",
+          "license": "Apache-2.0"
+        }
+      ],
+      "tokens_k": null,
+      "val_start": null,
+      "val_best": null,
+      "sv_blimp_before": null,
+      "sv_blimp_after": null,
+      "sv_facts_before": null,
+      "sv_facts_after": null,
+      "status": "running",
+      "slurm_state": "RUNNING",
+      "gpu_count": 1,
+      "est_gpu_hours": 11.74,
+      "est_cost_eur": 42.26,
+      "max_steps": 600,
+      "config": {
+        "method": "Continued 600-step Direct On-Policy GRPO (G=4, beta=0.04, r=16) from naiss-se/hemma-gemma-4-12b-v0.6 + Ting CascadeRLJudge",
+        "lr": "1.0e-6",
+        "lora_r": 16,
+        "batch": "1 × 8",
+        "max_seq": 896,
+        "iters": 600
+      },
+      "goal": "Continue Direct On-Policy GRPO for 600 steps from naiss-se/hemma-gemma-4-12b-v0.6 across all 243 svenska-rl environments + live Kolada/SCB statistics + 7 deterministic agency verifiers, targeting 60.0+ on the 8-task EuroEval Swedish <=12B leaderboard.",
+      "what_numbers_mean": "Gated by 30-probe sv-eval quick (>=75%) before releasing full 27-task EuroEval Swedish.",
+      "how_it_went": "Submitted on Berzelius 1x H200: 600-step GRPO #205928 (~10h) -> sv-eval quick gate #205929 -> Full 27-task EuroEval SV #205930.",
+      "notes": "Continued 600-step GRPO v0.7 on 250+ Swedish RL environments + live Kolada/SCB tasks.",
+      "slurm_elapsed": "27:12",
+      "gpu_hours": 0.45,
+      "live_step": 23
     }
   ],
   "val_curves": {
