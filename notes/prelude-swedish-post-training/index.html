@@ -130,6 +130,25 @@
       <figcaption style="font-size:0.86rem;color:#55606b;margin-top:0.5rem;"><strong>Figure 3.</strong> Open-weight ≤12B Swedish landscape (8-task EuroEval SV mean), placing sovereign Prelude runs alongside Gemma-4, Bielik, Qwen3.5, EuroLLM, and Llama-3.1.</figcaption>
     </figure>
 
+    <h2 id="leaderboard-standings">Where each Prelude run ranks on EuroEval Swedish</h2>
+    <p>Using the standard 8-task EuroEval Swedish leaderboard mean (<code>swerec</code>, <code>scala-sv</code>, <code>suc3</code>, <code>multi-wiki-qa</code>, <code>swedn</code>, <code>skolprov</code>, <code>swedish-facts</code>, <code>winogrande-sv</code>), here is where each Prelude checkpoint lands in the <strong>≤12B open-weight Swedish</strong> class:</p>
+
+    <div class="tbl"><table>
+      <thead><tr><th>≤12B Rank</th><th>Model / Prelude Run</th><th class="r">8-Task Mean</th><th class="r">27-Task Mean</th><th>Notes</th></tr></thead>
+      <tbody>
+        <tr><td>#1</td><td><code>naiss-se/hemma-gemma-4-12b-v0.5</code></td><td class="r"><strong>59.36</strong></td><td class="r">57.21</td><td>#1 ≤12B open Swedish (direct GRPO)</td></tr>
+        <tr><td>#2–#8</td><td><em>Bielik-11B, Gemma-4-12B-it, Qwen3.5-9B, Gemma-3-12B, Ministral-8B, Borealis-12B, AI-Sweden Llama-3-8B</em></td><td class="r">49.50–59.01</td><td class="r">—</td><td>Instruction-tuned baselines</td></tr>
+        <tr><td>#9</td><td><code>openeurollm/prelude-base</code> (raw base)</td><td class="r">48.62</td><td class="r">—</td><td>No chat/instruction elicitation</td></tr>
+        <tr><td>#10</td><td><code>openeurollm/prelude-long</code> (raw base)</td><td class="r">47.15</td><td class="r">—</td><td>262k context raw base</td></tr>
+        <tr><td><strong>#11</strong></td><td><strong><code>prelude-long-9b-sv-hemma-v0.4-s2-dpo</code></strong></td><td class="r"><strong>45.28</strong></td><td class="r">44.11</td><td>Best 8-task mean among post-trained Prelude runs</td></tr>
+        <tr><td>—</td><td><code>prelude-long-9b-sv-hemma-v0.4-s3d</code></td><td class="r">45.01</td><td class="r">44.15</td><td>Multi-env RLVR ablation</td></tr>
+        <tr><td><strong>#11 (prod)</strong></td><td><strong><code>naiss-se/hemma-prelude-9b-v0.4</code> (<code>s3c</code>)</strong></td><td class="r"><strong>44.95</strong></td><td class="r"><strong>44.17</strong></td><td><strong>#1 sovereign European 9B instruct</strong> (beats EuroLLM-9B &amp; Llama-3.1-8B); best 27-task &amp; <code>Multi-IFEval-sv</code> (65.29%)</td></tr>
+        <tr><td>#12</td><td><code>utter-project/EuroLLM-9B-Instruct</code></td><td class="r">43.55</td><td class="r">—</td><td>Prior European 9B instruct baseline</td></tr>
+        <tr><td>#13</td><td><code>meta-llama/Llama-3.1-8B-Instruct</code></td><td class="r">42.97</td><td class="r">—</td><td>Global 8B instruct baseline</td></tr>
+        <tr><td>#14</td><td><code>RenaissanceLabsEU/hemma-prelude-9b-v0.5-rl</code></td><td class="r">40.43</td><td class="r">36.83</td><td>Light SFT ablation: best grammar/NER/grounding, under-elicited zero-shot</td></tr>
+      </tbody>
+    </table></div>
+
     <h2 id="next-recipe">The v0.6 recipe for sovereign European base models</h2>
     <p>Putting both halves of the Pareto frontier together gives a clear, testable recipe for <strong>Prelude v0.6</strong>:</p>
     <ol>
@@ -155,6 +174,7 @@
       <li><a href="#the-trade-off">The elicitation–preservation trade-off</a></li>
       <li><a href="#stage-progression">Stage progression &amp; grounding</a></li>
       <li><a href="#what-worked-and-what-didnt">What worked &amp; what didn't</a></li>
+      <li><a href="#leaderboard-standings">EuroEval Swedish rankings</a></li>
       <li><a href="#next-recipe">The v0.6 recipe</a></li>
       <li><a href="#paper-and-checkpoints">Paper &amp; checkpoints</a></li>
     </ol>
