@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-07 15:12 UTC",
+  "updated_at": "2026-12-07 15:42 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 366.01,
-    "remaining_gpu_hours": 1633.99,
-    "pct_used": 18.3,
+    "used_gpu_hours": 366.53,
+    "remaining_gpu_hours": 1633.47,
+    "pct_used": 18.33,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 7,
-    "projected_remaining_run_gpu_hours": 19.0
+    "projected_remaining_run_gpu_hours": 19.3
   },
   "runs": [
     {
@@ -5674,8 +5674,8 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "est_gpu_hours": 6.24,
-      "est_cost_eur": 22.46,
+      "est_gpu_hours": 6.99,
+      "est_cost_eur": 25.16,
       "max_steps": 300,
       "config": {
         "method": "250-step LoRA Delta SFT (r=16, lr=5e-6, 30% replay) -> 300-step Unified GRPO (lr=1.5e-6) -> 27-task EuroEval SV",
@@ -5689,8 +5689,8 @@
       "what_numbers_mean": "Stage A must preserve base Swedish grammar (ScaLA-sv) while raising factual recall; Stage B sharpens reasoning and grounding; Stage C verifies all 27 EuroEval Swedish tasks.",
       "how_it_went": "Queued on Berzelius 1x H200 with verified 5,100 train / 300 valid dataset (wiki=1600, civic=800, medqa=800, sv_clean=600, replay=1600): SFT #205185 -> GRPO #205186 -> EuroEval SV #205187 (~6-7 GPU-h total).",
       "notes": "Anti-regression delta knowledge SFT + replay -> GRPO starting from naiss-se/hemma-gemma-4-12b-v0.5.",
-      "slurm_elapsed": "3:47:57",
-      "gpu_hours": 4.16,
+      "slurm_elapsed": "4:17:47",
+      "gpu_hours": 4.66,
       "live_step": 200,
       "live_train_loss": -0.1211,
       "train_loss_curve": [
