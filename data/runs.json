@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-08 07:09 UTC",
+  "updated_at": "2026-12-08 07:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 404.94,
-    "remaining_gpu_hours": 1595.06,
-    "pct_used": 20.25,
+    "used_gpu_hours": 406.03,
+    "remaining_gpu_hours": 1593.97,
+    "pct_used": 20.3,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 8,
-    "projected_remaining_run_gpu_hours": 25.5
+    "projected_remaining_run_gpu_hours": 21.8
   },
   "runs": [
     {
@@ -6288,8 +6288,8 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "est_gpu_hours": 16.0,
-      "est_cost_eur": 57.6,
+      "est_gpu_hours": 12.69,
+      "est_cost_eur": 45.68,
       "max_steps": 260,
       "config": {
         "method": "Continued Direct On-Policy GRPO (no SFT, G=4, beta=0.04, r=16) from naiss-se/hemma-qwen4-35b-a3b-v0.5 + Ting CascadeRLJudge",
@@ -6303,10 +6303,10 @@
       "what_numbers_mean": "No SFT is applied so Qwen4's native <think> calibration is preserved; gated by 30-probe sv-eval quick (>=70%) before full 27-task EuroEval Swedish.",
       "how_it_went": "Submitted on Berzelius 1x H200: GRPO #205911 (260 steps) -> sv-eval quick gate #205912 -> Full 27-task EuroEval SV #205913.",
       "notes": "Continued Direct GRPO v0.6 on 250+ Swedish RL environments + live Kolada/SCB open-data tasks.",
-      "slurm_elapsed": "9:15:42",
-      "gpu_hours": 9.26,
-      "live_step": 100,
-      "live_train_loss": 0.0027,
+      "slurm_elapsed": "9:45:39",
+      "gpu_hours": 9.76,
+      "live_step": 200,
+      "live_train_loss": 0.0354,
       "train_loss_curve": [
         [
           5,
@@ -6387,6 +6387,86 @@
         [
           100,
           0.0027
+        ],
+        [
+          105,
+          0.0216
+        ],
+        [
+          110,
+          0.0127
+        ],
+        [
+          115,
+          0.0119
+        ],
+        [
+          120,
+          0.0076
+        ],
+        [
+          125,
+          0.087
+        ],
+        [
+          130,
+          0.1789
+        ],
+        [
+          135,
+          0.0165
+        ],
+        [
+          140,
+          0.0419
+        ],
+        [
+          145,
+          -0.0015
+        ],
+        [
+          150,
+          0.0313
+        ],
+        [
+          155,
+          0.0097
+        ],
+        [
+          160,
+          0.0394
+        ],
+        [
+          165,
+          0.0171
+        ],
+        [
+          170,
+          0.0167
+        ],
+        [
+          175,
+          0.0229
+        ],
+        [
+          180,
+          0.0184
+        ],
+        [
+          185,
+          0.1815
+        ],
+        [
+          190,
+          0.0326
+        ],
+        [
+          195,
+          0.0829
+        ],
+        [
+          200,
+          0.0354
         ]
       ]
     },
@@ -6431,8 +6511,8 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "est_gpu_hours": 10.74,
-      "est_cost_eur": 38.66,
+      "est_gpu_hours": 11.34,
+      "est_cost_eur": 40.82,
       "max_steps": 600,
       "config": {
         "method": "Continued 600-step Direct On-Policy GRPO (G=4, beta=0.04, r=16) from naiss-se/hemma-gemma-4-12b-v0.6 + Ting CascadeRLJudge",
@@ -6446,8 +6526,8 @@
       "what_numbers_mean": "Gated by 30-probe sv-eval quick (>=75%) before releasing full 27-task EuroEval Swedish.",
       "how_it_went": "Submitted on Berzelius 1x H200: 600-step GRPO #205928 (~10h) -> sv-eval quick gate #205929 -> Full 27-task EuroEval SV #205930.",
       "notes": "Continued 600-step GRPO v0.7 on 250+ Swedish RL environments + live Kolada/SCB tasks.",
-      "slurm_elapsed": "8:57:07",
-      "gpu_hours": 8.95,
+      "slurm_elapsed": "9:27:03",
+      "gpu_hours": 9.45,
       "live_step": 500,
       "live_train_loss": -0.209,
       "train_loss_curve": [
