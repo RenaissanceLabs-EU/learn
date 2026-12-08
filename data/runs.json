@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-08 10:39 UTC",
+  "updated_at": "2026-12-08 11:09 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 417.3,
-    "remaining_gpu_hours": 1582.7,
-    "pct_used": 20.87,
+    "used_gpu_hours": 419.41,
+    "remaining_gpu_hours": 1580.59,
+    "pct_used": 20.97,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
@@ -6468,7 +6468,62 @@
           260,
           0.0342
         ]
-      ]
+      ],
+      "euroeval_sv": {
+        "n_tasks": 7,
+        "avg_score": 56.4,
+        "tasks": [
+          {
+            "dataset": "wmt24pp-en-sv",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 53.47,
+            "se": 0.39
+          },
+          {
+            "dataset": "flores-en-sv",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 60.96,
+            "se": 0.2
+          },
+          {
+            "dataset": "swerec",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 74.0,
+            "se": 0.62
+          },
+          {
+            "dataset": "scala-sv",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 44.92,
+            "se": 1.2
+          },
+          {
+            "dataset": "suc3",
+            "few_shot": false,
+            "metric": "test_micro_f1_no_misc",
+            "score": 48.99,
+            "se": 1.05
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": false,
+            "metric": "test_f1",
+            "score": 75.58,
+            "se": 0.7
+          },
+          {
+            "dataset": "swedn",
+            "few_shot": false,
+            "metric": "test_chr_f3pp",
+            "score": 36.88,
+            "se": 0.1
+          }
+        ]
+      }
     },
     {
       "run_id": "gemma-4-12b-sv-hemma-v0.7",
