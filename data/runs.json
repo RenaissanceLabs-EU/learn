@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-08 06:32 UTC",
+  "updated_at": "2026-12-08 06:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 403.52,
-    "remaining_gpu_hours": 1596.48,
-    "pct_used": 20.18,
+    "used_gpu_hours": 403.86,
+    "remaining_gpu_hours": 1596.14,
+    "pct_used": 20.19,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 8,
-    "projected_remaining_run_gpu_hours": 28.5
+    "projected_remaining_run_gpu_hours": 25.9
   },
   "runs": [
     {
@@ -6303,8 +6303,8 @@
       "what_numbers_mean": "No SFT is applied so Qwen4's native <think> calibration is preserved; gated by 30-probe sv-eval quick (>=70%) before full 27-task EuroEval Swedish.",
       "how_it_went": "Submitted on Berzelius 1x H200: GRPO #205911 (260 steps) -> sv-eval quick gate #205912 -> Full 27-task EuroEval SV #205913.",
       "notes": "Continued Direct GRPO v0.6 on 250+ Swedish RL environments + live Kolada/SCB open-data tasks.",
-      "slurm_elapsed": "8:38:35",
-      "gpu_hours": 8.64,
+      "slurm_elapsed": "8:45:45",
+      "gpu_hours": 8.76,
       "live_step": 100,
       "live_train_loss": 0.0027,
       "train_loss_curve": [
@@ -6431,8 +6431,8 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "est_gpu_hours": 12.5,
-      "est_cost_eur": 45.0,
+      "est_gpu_hours": 10.14,
+      "est_cost_eur": 36.5,
       "max_steps": 600,
       "config": {
         "method": "Continued 600-step Direct On-Policy GRPO (G=4, beta=0.04, r=16) from naiss-se/hemma-gemma-4-12b-v0.6 + Ting CascadeRLJudge",
@@ -6446,91 +6446,11 @@
       "what_numbers_mean": "Gated by 30-probe sv-eval quick (>=75%) before releasing full 27-task EuroEval Swedish.",
       "how_it_went": "Submitted on Berzelius 1x H200: 600-step GRPO #205928 (~10h) -> sv-eval quick gate #205929 -> Full 27-task EuroEval SV #205930.",
       "notes": "Continued 600-step GRPO v0.7 on 250+ Swedish RL environments + live Kolada/SCB tasks.",
-      "slurm_elapsed": "8:19:59",
-      "gpu_hours": 8.33,
-      "live_step": 400,
-      "live_train_loss": -0.1022,
+      "slurm_elapsed": "8:27:10",
+      "gpu_hours": 8.45,
+      "live_step": 500,
+      "live_train_loss": -0.209,
       "train_loss_curve": [
-        [
-          205,
-          -0.2157
-        ],
-        [
-          210,
-          -0.0893
-        ],
-        [
-          215,
-          -0.2318
-        ],
-        [
-          220,
-          -0.1534
-        ],
-        [
-          225,
-          -0.1463
-        ],
-        [
-          230,
-          -0.1212
-        ],
-        [
-          235,
-          -0.2979
-        ],
-        [
-          240,
-          0.0273
-        ],
-        [
-          245,
-          0.0845
-        ],
-        [
-          250,
-          -0.1622
-        ],
-        [
-          255,
-          -0.1987
-        ],
-        [
-          260,
-          -0.1687
-        ],
-        [
-          265,
-          -0.0858
-        ],
-        [
-          270,
-          -0.1865
-        ],
-        [
-          275,
-          -0.0536
-        ],
-        [
-          280,
-          0.0729
-        ],
-        [
-          285,
-          -0.1463
-        ],
-        [
-          290,
-          -0.1591
-        ],
-        [
-          295,
-          -0.3129
-        ],
-        [
-          300,
-          -0.1194
-        ],
         [
           305,
           -0.1708
@@ -6610,6 +6530,86 @@
         [
           400,
           -0.1022
+        ],
+        [
+          405,
+          -0.3495
+        ],
+        [
+          410,
+          -0.2395
+        ],
+        [
+          415,
+          -0.0825
+        ],
+        [
+          420,
+          -0.077
+        ],
+        [
+          425,
+          -0.0832
+        ],
+        [
+          430,
+          -0.2996
+        ],
+        [
+          435,
+          -0.1474
+        ],
+        [
+          440,
+          -0.0856
+        ],
+        [
+          445,
+          -0.0992
+        ],
+        [
+          450,
+          0.0334
+        ],
+        [
+          455,
+          0.0288
+        ],
+        [
+          460,
+          -0.2583
+        ],
+        [
+          465,
+          -0.1496
+        ],
+        [
+          470,
+          -0.0831
+        ],
+        [
+          475,
+          -0.2113
+        ],
+        [
+          480,
+          -0.0336
+        ],
+        [
+          485,
+          -0.0816
+        ],
+        [
+          490,
+          -0.0471
+        ],
+        [
+          495,
+          -0.1969
+        ],
+        [
+          500,
+          -0.209
         ]
       ]
     }
