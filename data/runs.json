@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-08 10:10 UTC",
+  "updated_at": "2026-12-08 10:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 415.56,
-    "remaining_gpu_hours": 1584.44,
-    "pct_used": 20.78,
+    "used_gpu_hours": 417.3,
+    "remaining_gpu_hours": 1582.7,
+    "pct_used": 20.87,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
-    "active_gpus": 7,
-    "projected_remaining_run_gpu_hours": 20.6
+    "active_gpus": 6,
+    "projected_remaining_run_gpu_hours": 17.0
   },
   "runs": [
     {
@@ -6285,11 +6285,11 @@
       "sv_blimp_after": null,
       "sv_facts_before": null,
       "sv_facts_after": null,
-      "status": "running",
-      "slurm_state": "RUNNING",
+      "status": "done",
+      "slurm_state": "COMPLETED",
       "gpu_count": 1,
-      "est_gpu_hours": 15.95,
-      "est_cost_eur": 57.42,
+      "est_gpu_hours": 12.65,
+      "est_cost_eur": 45.54,
       "max_steps": 260,
       "config": {
         "method": "Continued Direct On-Policy GRPO (no SFT, G=4, beta=0.04, r=16) from naiss-se/hemma-qwen4-35b-a3b-v0.5 + Ting CascadeRLJudge",
@@ -6303,59 +6303,11 @@
       "what_numbers_mean": "No SFT is applied so Qwen4's native <think> calibration is preserved; gated by 30-probe sv-eval quick (>=70%) before full 27-task EuroEval Swedish.",
       "how_it_went": "Submitted on Berzelius 1x H200: GRPO #205911 (260 steps) -> sv-eval quick gate #205912 -> Full 27-task EuroEval SV #205913.",
       "notes": "Continued Direct GRPO v0.6 on 250+ Swedish RL environments + live Kolada/SCB open-data tasks.",
-      "slurm_elapsed": "12:16:06",
-      "gpu_hours": 12.27,
-      "live_step": 200,
-      "live_train_loss": 0.0354,
+      "slurm_elapsed": "12:39:16",
+      "gpu_hours": 12.65,
+      "live_step": 260,
+      "live_train_loss": 0.0342,
       "train_loss_curve": [
-        [
-          5,
-          -0.0032
-        ],
-        [
-          10,
-          0.0336
-        ],
-        [
-          15,
-          0.0496
-        ],
-        [
-          20,
-          0.0002
-        ],
-        [
-          25,
-          0.1796
-        ],
-        [
-          30,
-          0.1706
-        ],
-        [
-          35,
-          0.0971
-        ],
-        [
-          40,
-          0.0204
-        ],
-        [
-          45,
-          0.019
-        ],
-        [
-          50,
-          0.0462
-        ],
-        [
-          55,
-          0.0338
-        ],
-        [
-          60,
-          0.0479
-        ],
         [
           65,
           0.0616
@@ -6467,6 +6419,54 @@
         [
           200,
           0.0354
+        ],
+        [
+          205,
+          0.1149
+        ],
+        [
+          210,
+          0.0432
+        ],
+        [
+          215,
+          0.0049
+        ],
+        [
+          220,
+          0.0505
+        ],
+        [
+          225,
+          0.0084
+        ],
+        [
+          230,
+          0.0177
+        ],
+        [
+          235,
+          -0.0109
+        ],
+        [
+          240,
+          0.005
+        ],
+        [
+          245,
+          0.0177
+        ],
+        [
+          250,
+          -0.0083
+        ],
+        [
+          255,
+          0.0449
+        ],
+        [
+          260,
+          0.0342
         ]
       ]
     },
@@ -6693,7 +6693,7 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 23,
+        "n_tasks": 27,
         "avg_score": 57.46,
         "tasks": [
           {
@@ -6856,6 +6856,34 @@
             "metric": "test_chr_f3pp",
             "score": 36.72,
             "se": 0.15
+          },
+          {
+            "dataset": "zebra-puzzles-easy-sv",
+            "few_shot": true,
+            "metric": "test_cell_wise_accuracy",
+            "score": 90.43,
+            "se": 0.7
+          },
+          {
+            "dataset": "winogrande-sv",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 48.67,
+            "se": 1.91
+          },
+          {
+            "dataset": "skolprov",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 65.04,
+            "se": 2.22
+          },
+          {
+            "dataset": "swedish-facts",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 25.62,
+            "se": 0.87
           }
         ]
       }
