@@ -1,15 +1,15 @@
 {
-  "updated_at": "2026-12-08 09:39 UTC",
+  "updated_at": "2026-12-08 10:10 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 413.22,
-    "remaining_gpu_hours": 1586.78,
-    "pct_used": 20.66,
+    "used_gpu_hours": 415.56,
+    "remaining_gpu_hours": 1584.44,
+    "pct_used": 20.78,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 7,
-    "projected_remaining_run_gpu_hours": 20.5
+    "projected_remaining_run_gpu_hours": 20.6
   },
   "runs": [
     {
@@ -6288,8 +6288,8 @@
       "status": "running",
       "slurm_state": "RUNNING",
       "gpu_count": 1,
-      "est_gpu_hours": 15.29,
-      "est_cost_eur": 55.04,
+      "est_gpu_hours": 15.95,
+      "est_cost_eur": 57.42,
       "max_steps": 260,
       "config": {
         "method": "Continued Direct On-Policy GRPO (no SFT, G=4, beta=0.04, r=16) from naiss-se/hemma-qwen4-35b-a3b-v0.5 + Ting CascadeRLJudge",
@@ -6303,8 +6303,8 @@
       "what_numbers_mean": "No SFT is applied so Qwen4's native <think> calibration is preserved; gated by 30-probe sv-eval quick (>=70%) before full 27-task EuroEval Swedish.",
       "how_it_went": "Submitted on Berzelius 1x H200: GRPO #205911 (260 steps) -> sv-eval quick gate #205912 -> Full 27-task EuroEval SV #205913.",
       "notes": "Continued Direct GRPO v0.6 on 250+ Swedish RL environments + live Kolada/SCB open-data tasks.",
-      "slurm_elapsed": "11:45:43",
-      "gpu_hours": 11.76,
+      "slurm_elapsed": "12:16:06",
+      "gpu_hours": 12.27,
       "live_step": 200,
       "live_train_loss": 0.0354,
       "train_loss_curve": [
@@ -6693,8 +6693,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 21,
-        "avg_score": 57.53,
+        "n_tasks": 23,
+        "avg_score": 57.46,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -6842,6 +6842,20 @@
             "metric": "test_micro_f1_no_misc",
             "score": 75.94,
             "se": 1.73
+          },
+          {
+            "dataset": "multi-wiki-qa-sv",
+            "few_shot": true,
+            "metric": "test_f1",
+            "score": 76.88,
+            "se": 1.14
+          },
+          {
+            "dataset": "swedn",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 36.72,
+            "se": 0.15
           }
         ]
       }
