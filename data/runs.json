@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-08 12:09 UTC",
+  "updated_at": "2026-12-08 12:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 424.41,
-    "remaining_gpu_hours": 1575.59,
-    "pct_used": 21.22,
+    "used_gpu_hours": 426.57,
+    "remaining_gpu_hours": 1573.43,
+    "pct_used": 21.33,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
@@ -6470,8 +6470,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 22,
-        "avg_score": 56.34,
+        "n_tasks": 27,
+        "avg_score": 56.45,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -6626,6 +6626,41 @@
             "metric": "test_f1",
             "score": 77.51,
             "se": 0.58
+          },
+          {
+            "dataset": "swedn",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 35.97,
+            "se": 0.44
+          },
+          {
+            "dataset": "zebra-puzzles-easy-sv",
+            "few_shot": true,
+            "metric": "test_cell_wise_accuracy",
+            "score": 82.08,
+            "se": 0.73
+          },
+          {
+            "dataset": "winogrande-sv",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 57.76,
+            "se": 2.1
+          },
+          {
+            "dataset": "skolprov",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 71.27,
+            "se": 2.37
+          },
+          {
+            "dataset": "swedish-facts",
+            "few_shot": true,
+            "metric": "test_mcc",
+            "score": 37.6,
+            "se": 2.03
           }
         ]
       }
