@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-08 11:09 UTC",
+  "updated_at": "2026-12-08 11:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 419.41,
-    "remaining_gpu_hours": 1580.59,
-    "pct_used": 20.97,
+    "used_gpu_hours": 421.93,
+    "remaining_gpu_hours": 1578.07,
+    "pct_used": 21.1,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
@@ -6470,8 +6470,8 @@
         ]
       ],
       "euroeval_sv": {
-        "n_tasks": 7,
-        "avg_score": 56.4,
+        "n_tasks": 18,
+        "avg_score": 52.32,
         "tasks": [
           {
             "dataset": "wmt24pp-en-sv",
@@ -6521,6 +6521,83 @@
             "metric": "test_chr_f3pp",
             "score": 36.88,
             "se": 0.1
+          },
+          {
+            "dataset": "multi-ifeval-sv",
+            "few_shot": false,
+            "metric": "test_instruction_accuracy",
+            "score": 77.78,
+            "se": 0.88
+          },
+          {
+            "dataset": "valeu-sv",
+            "few_shot": false,
+            "metric": "test_european_values",
+            "score": 12.83,
+            "se": 9.02
+          },
+          {
+            "dataset": "zebra-puzzles-easy-sv",
+            "few_shot": false,
+            "metric": "test_cell_wise_accuracy",
+            "score": 60.09,
+            "se": 0.77
+          },
+          {
+            "dataset": "ragtruth-sv",
+            "few_shot": false,
+            "metric": "test_hallucination_rate",
+            "score": 0.9,
+            "se": 0.06
+          },
+          {
+            "dataset": "winogrande-sv",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 49.67,
+            "se": 1.46
+          },
+          {
+            "dataset": "skolprov",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 70.79,
+            "se": 1.57
+          },
+          {
+            "dataset": "swedish-facts",
+            "few_shot": false,
+            "metric": "test_mcc",
+            "score": 35.1,
+            "se": 0.83
+          },
+          {
+            "dataset": "multi-bfcl-sv",
+            "few_shot": false,
+            "metric": "test_tool_calling_accuracy",
+            "score": 21.44,
+            "se": 17.3
+          },
+          {
+            "dataset": "contamination-canary-sv",
+            "few_shot": false,
+            "metric": "test_collection_success",
+            "score": 100.0,
+            "se": null
+          },
+          {
+            "dataset": "wmt24pp-en-sv",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 56.26,
+            "se": 0.65
+          },
+          {
+            "dataset": "flores-en-sv",
+            "few_shot": true,
+            "metric": "test_chr_f3pp",
+            "score": 62.12,
+            "se": 0.36
           }
         ]
       }
