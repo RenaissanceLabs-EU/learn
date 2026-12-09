@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>lfm3-1.7b-sv-hemma-v0.1 · Hemma Runs · Renaissance Labs</title>
+  <meta name="description" content="SFT run on LiquidAI/LFM3-1.7B (Apple M5 (32 GB)) · Best Swedish val loss 1.230 · 1.7M tokens" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/naiss/lfm3-1.7b-sv-hemma-v0.1/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Hemma" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/naiss/lfm3-1.7b-sv-hemma-v0.1/" />
+  <meta property="og:title" content="lfm3-1.7b-sv-hemma-v0.1 · Hemma Swedish AI" />
+  <meta property="og:description" content="SFT run on LiquidAI/LFM3-1.7B (Apple M5 (32 GB)) · Best Swedish val loss 1.230 · 1.7M tokens" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/naiss/lfm3-1.7b-sv-hemma-v0.1/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content="lfm3-1.7b-sv-hemma-v0.1 training summary card" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="lfm3-1.7b-sv-hemma-v0.1 · Hemma Swedish AI" />
+  <meta name="twitter:description" content="SFT run on LiquidAI/LFM3-1.7B (Apple M5 (32 GB)) · Best Swedish val loss 1.230 · 1.7M tokens" />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/naiss/lfm3-1.7b-sv-hemma-v0.1/og.png" />
+  <link rel="icon" type="image/jpeg" href="/assets/img/hemma-logo.jpg" />
+  <style>
+    :root {
+      --bg: #F7F4EF;
+      --card: #FFFFFF;
+      --subtle: #EFECE5;
+      --border: #E2DDD3;
+      --text: #1B2024;
+      --muted: #626A72;
+      --falu: #9B2B22;
+      --hearth: #E5A23C;
+      --green: #227848;
+      --blue: #1B4F72;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 28px 24px 64px; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      font-size: 13.5px;
+    }
+    .breadcrumb { display: flex; align-items: center; gap: 8px; color: var(--muted); }
+    .breadcrumb a { color: var(--falu); text-decoration: none; font-weight: 600; }
+    .breadcrumb a:hover { text-decoration: underline; }
+    .top-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .btn:hover { border-color: var(--falu); color: var(--falu); }
+    .btn.primary { background: var(--falu); border-color: var(--falu); color: #fff; }
+    .btn.primary:hover { background: #7f221b; border-color: #7f221b; color: #fff; }
+
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+    }
+    .hero-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; flex-wrap: wrap; }
+    .hero-brand { display: flex; align-items: center; gap: 14px; }
+    .hero-brand img { width: 48px; height: 48px; border-radius: 11px; border: 1px solid var(--border); }
+    .hero h1 { margin: 0; font-size: 23px; letter-spacing: -0.02em; word-break: break-word; }
+    .hero-sub { margin-top: 4px; font-size: 13.5px; color: var(--muted); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .pill {
+      display: inline-block;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+    .pill.done { background: rgba(34, 120, 72, 0.12); color: var(--green); }
+    .pill.running { background: rgba(229, 162, 60, 0.22); color: #8A5A00; }
+    .pill.queued { background: rgba(27, 79, 114, 0.12); color: var(--blue); }
+    .pill.failed { background: rgba(155, 43, 34, 0.14); color: var(--falu); }
+    .pill.stage { background: var(--subtle); color: var(--text); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 12px;
+      margin-top: 18px;
+    }
+    .kpi {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+    }
+    .kpi .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); font-weight: 600; }
+    .kpi .val { font-size: 21px; font-weight: 700; margin-top: 3px; letter-spacing: -0.01em; }
+    .kpi .sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    .prog-wrap { margin-top: 16px; }
+    .prog-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); margin-bottom: 6px; font-weight: 600; }
+    .prog-track { height: 9px; background: var(--subtle); border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; background: var(--falu); border-radius: 999px; }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+      margin-bottom: 20px;
+    }
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .card h2 { margin: 0; font-size: 16px; font-weight: 600; }
+    .muted { font-size: 12.5px; color: var(--muted); }
+
+    .mix-bar {
+      display: flex;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--subtle);
+      margin-bottom: 14px;
+    }
+    .mix-seg { height: 100%; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+    th { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+    tr:last-child td { border-bottom: none; }
+    .swatch-dot { display: inline-block; width: 9px; height: 9px; border-radius: 999px; margin-right: 7px; vertical-align: middle; }
+    .ds-link { color: var(--blue); text-decoration: none; font-weight: 600; }
+    .ds-link:hover { text-decoration: underline; }
+    .delta-pos { color: var(--green); font-weight: 600; }
+
+    .cfg-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+    }
+    .cfg-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .cfg-item .k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 600; }
+    .cfg-item .v { font-size: 14px; font-weight: 600; margin-top: 3px; word-break: break-word; }
+
+    .note-box {
+      background: var(--bg);
+      border-left: 3px solid var(--falu);
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13.5px;
+    }
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    .story-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--falu);
+      border-radius: 12px;
+      padding: 16px 18px;
+      font-size: 13.5px;
+      line-height: 1.55;
+    }
+    .story-card.blue { border-top-color: var(--blue); }
+    .story-card.green { border-top-color: var(--green); }
+    .story-card h3 {
+      margin: 0 0 6px;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+
+    .charts-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 18px; }
+    .related-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .rel-card {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 14px;
+      transition: border-color 0.12s ease;
+    }
+    .rel-card:hover { border-color: var(--falu); }
+    .rel-card.current { border-color: var(--falu); background: #fff; }
+
+    footer { margin-top: 28px; font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <div class="breadcrumb">
+        <a href="/runs/naiss/">← All NAISS Runs</a>
+        <span>/</span>
+        <span>lfm3-1.7b-sv-hemma-v0.1</span>
+      </div>
+      <div class="top-actions">
+        <button class="btn" id="copyBtn">Copy Run URL</button>
+        <a class="btn" href="/recipes/">Recipes</a>
+      </div>
+    </div>
+
+    <div id="app">
+      <section class="card"><p class="muted">Loading run details...</p></section>
+    </div>
+
+    <footer>
+      <span>Backed by <code>runs/registry.jsonl</code> + Trackio (<code>project="hemma"</code>).</span>
+      <span id="updatedAt"></span>
+    </footer>
+  </div>
+
+  <script>
+    const RUN_ID = "lfm3-1.7b-sv-hemma-v0.1";
+    const MIX_COLORS = ["#9B2B22", "#1B4F72", "#227848", "#D68910", "#7D3C98", "#2E86C1", "#6C7A89"];
+
+    document.getElementById("copyBtn").onclick = () => {
+      navigator.clipboard.writeText(window.location.href).then(() => {
+        const b = document.getElementById("copyBtn");
+        b.textContent = "Copied ✓";
+        setTimeout(() => (b.textContent = "Copy Run URL"), 1800);
+      });
+    };
+
+    function renderAllocation(alloc) {
+      const box = document.getElementById("allocBox");
+      if (!alloc || !alloc.allocated_gpu_hours) { box.innerHTML = ""; return; }
+      const usedPct = Math.min(100, (alloc.used_gpu_hours / alloc.allocated_gpu_hours) * 100);
+      const projH = alloc.projected_remaining_run_gpu_hours || 0;
+      const projPct = Math.min(100 - usedPct, (projH / alloc.allocated_gpu_hours) * 100);
+      const rate = alloc.eur_per_gpu_hour || 3.6;
+      const usedEur = Math.round(alloc.used_gpu_hours * rate);
+      const remEur = Math.round(alloc.remaining_gpu_hours * rate);
+      box.innerHTML = `
+        <div class="alloc-card">
+          <div class="alloc-top">
+            <div class="alloc-title">
+              <span>${alloc.cluster || "Berzelius Hopper (H200)"} Allocation</span>
+              <span class="pill stage">${alloc.period || "30-day rolling"}</span>
+              ${alloc.active_gpus ? `<span class="pill running">${alloc.active_gpus} H200 active now</span>` : ""}
+            </div>
+            <div class="alloc-nums">
+              <strong>${alloc.remaining_gpu_hours.toLocaleString(undefined, {maximumFractionDigits: 1})} GPU-h left</strong>
+              of ${alloc.allocated_gpu_hours.toLocaleString()} GPU-h (${alloc.pct_used.toFixed(1)}% used)
+            </div>
+          </div>
+          <div class="prog-track" style="height:10px;">
+            <div class="prog-fill" style="width:${Math.max(usedPct, 0.4).toFixed(2)}%" title="Used: ${alloc.used_gpu_hours} GPU-h"></div>
+            ${projH > 0 ? `<div class="prog-proj" style="width:${Math.max(projPct, 0.4).toFixed(2)}%" title="Projected active & queued runs: +${projH} GPU-h"></div>` : ""}
+          </div>
+          <div class="alloc-meta">
+            <span><span class="alloc-dot" style="background:var(--falu)"></span>Used (30d): <strong>${alloc.used_gpu_hours.toFixed(1)} GPU-h</strong> (~€${usedEur.toLocaleString()} cloud-equiv.)</span>
+            ${projH > 0 ? `<span><span class="alloc-dot" style="background:var(--hearth)"></span>Active &amp; queued est.: <strong>+${projH.toFixed(1)} GPU-h</strong> (~€${Math.round(projH * rate).toLocaleString()})</span>` : ""}
+            <span><span class="alloc-dot" style="background:var(--subtle);border:1px solid var(--border)"></span>Available: <strong>${alloc.remaining_gpu_hours.toFixed(1)} GPU-h</strong> (~€${remEur.toLocaleString()} cloud-equiv. @ €${rate.toFixed(2)}/H200-h)</span>
+          </div>
+        </div>`;
+    }
+
+    function fmtGpuCost(r) {
+      const hw = r.hardware || "";
+      if (hw.includes("Apple")) return `<span style="color:var(--muted);">Local M5</span><div class="cost-sub">0 HPC GPU-h</div>`;
+      const isPending = r.status === "running" && String(r.slurm_state || "").includes("PENDING");
+      if (isPending && r.est_gpu_hours != null) {
+        return `<span>est. ~${r.est_gpu_hours.toFixed(1)} h</span><div class="cost-sub">~€${Math.round(r.est_cost_eur || r.est_gpu_hours * 3.6)} pre-run</div>`;
+      }
+      if (r.status === "running" && r.gpu_hours != null) {
+        const proj = r.est_gpu_hours != null ? ` / ~${r.est_gpu_hours.toFixed(1)} h` : " h";
+        return `<strong>${r.gpu_hours.toFixed(1)}</strong>${proj}<div class="cost-sub">~€${Math.round(r.est_cost_eur || r.gpu_hours * 3.6)} est.</div>`;
+      }
+      if (r.gpu_hours != null) {
+        return `<strong>${r.gpu_hours.toFixed(2)} h</strong><div class="cost-sub">~€${Math.round(r.est_cost_eur || r.gpu_hours * 3.6)} equiv.</div>`;
+      }
+      if (r.est_gpu_hours != null) {
+        return `<span>est. ~${r.est_gpu_hours.toFixed(1)} h</span><div class="cost-sub">~€${Math.round(r.est_cost_eur || r.est_gpu_hours * 3.6)}</div>`;
+      }
+      return "—";
+    }
+
+    function fmtTokens(k) {
+      if (k == null) return "—";
+      if (k >= 1000) return `${(k / 1000).toFixed(1)}M`;
+      return `${k.toFixed(1)}k`;
+    }
+
+    function fmtDelta(b, a) {
+      if (b == null || a == null) return "—";
+      const d = a - b;
+      const cls = d > 0 ? "delta-pos" : "";
+      const sign = d > 0 ? "+" : "";
+      return `${b.toFixed(1)}% → <span class="${cls}">${a.toFixed(1)}% (${sign}${d.toFixed(1)})</span>`;
+    }
+
+    function renderLineSvg(pts, color, label) {
+      const W = 520, H = 190, pL = 44, pR = 16, pT = 16, pB = 28;
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      const minX = Math.min(...xs), maxX = Math.max(...xs, minX + 1);
+      const minY = Math.max(0, Math.min(...ys) - 0.12), maxY = Math.max(...ys) + 0.12;
+      const sx = x => pL + ((x - minX) / (maxX - minX)) * (W - pL - pR);
+      const sy = y => pT + ((maxY - y) / (maxY - minY)) * (H - pT - pB);
+      const d = pts.map((p, i) => `${i === 0 ? "M" : "L"}${sx(p[0]).toFixed(1)},${sy(p[1]).toFixed(1)}`).join(" ");
+      const midY = (minY + maxY) / 2;
+      const dots = pts.length <= 20
+        ? pts.map(p => `<circle cx="${sx(p[0]).toFixed(1)}" cy="${sy(p[1]).toFixed(1)}" r="4" fill="${color}"><title>${label} @ step ${p[0]}: ${p[1]}</title></circle>`).join("")
+        : "";
+      return `
+        <svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;background:var(--bg);border:1px solid var(--border);border-radius:10px;">
+          <line x1="${pL}" y1="${sy(maxY)}" x2="${W - pR}" y2="${sy(maxY)}" stroke="#E2DDD3" stroke-dasharray="3 3"/>
+          <line x1="${pL}" y1="${sy(midY)}" x2="${W - pR}" y2="${sy(midY)}" stroke="#E2DDD3" stroke-dasharray="3 3"/>
+          <line x1="${pL}" y1="${sy(minY)}" x2="${W - pR}" y2="${sy(minY)}" stroke="#E2DDD3" stroke-dasharray="3 3"/>
+          <text x="${pL - 6}" y="${sy(maxY) + 4}" text-anchor="end" font-size="10.5" fill="#626A72">${maxY.toFixed(2)}</text>
+          <text x="${pL - 6}" y="${sy(midY) + 4}" text-anchor="end" font-size="10.5" fill="#626A72">${midY.toFixed(2)}</text>
+          <text x="${pL - 6}" y="${sy(minY) + 4}" text-anchor="end" font-size="10.5" fill="#626A72">${minY.toFixed(2)}</text>
+          <text x="${pL}" y="${H - 8}" text-anchor="start" font-size="10.5" fill="#626A72">step ${minX}</text>
+          <text x="${W - pR}" y="${H - 8}" text-anchor="end" font-size="10.5" fill="#626A72">step ${maxX}</text>
+          <path d="${d}" fill="none" stroke="${color}" stroke-width="2.4"/>
+          ${dots}
+        </svg>`;
+    }
+
+    function renderStorySection(r) {
+      const stage = r.stage || "SFT";
+      const goal = r.goal || r.notes || `Train ${r.base_model} (${stage}) on curated Swedish data.`;
+      const meaning = r.what_numbers_mean || (
+        stage === "DPO"
+          ? "DPO loss measures preference separation between chosen and rejected Swedish responses (0.693 = random, lower is better)."
+          : stage === "RLVR"
+            ? "GRPO optimizes deterministic verifier rewards on real Swedish tasks; higher accuracy and format compliance mean stronger task execution."
+            : "Held-out Swedish validation loss measures response fluency (lower is better); benchmarks like Sv-BLiMP and EuroEval measure real Swedish task accuracy (higher is better)."
+      );
+      const outcome = r.how_it_went || (
+        r.status === "running"
+          ? `Currently ${r.slurm_state || "running"} on ${r.hardware || "Berzelius"}` + (r.live_step ? ` (step ${r.live_step}${r.max_steps ? ` / ${r.max_steps}` : ""}).` : ".")
+          : `Completed on ${r.hardware || "compute"}` + (r.val_best != null ? ` with best validation loss ${r.val_best.toFixed(3)}.` : ".")
+      );
+      return `
+        <section class="story-grid">
+          <div class="story-card">
+            <h3>🎯 Goal of the Run</h3>
+            <div>${goal}</div>
+          </div>
+          <div class="story-card blue">
+            <h3>📊 What the Numbers Mean</h3>
+            <div>${meaning}</div>
+          </div>
+          <div class="story-card green">
+            <h3>🧭 How It Went</h3>
+            <div>${outcome}</div>
+          </div>
+        </section>`;
+    }
+
+    function renderEuroEvalSection(r) {
+      const ev = r.euroeval_sv;
+      if (!ev || !Array.isArray(ev.tasks) || !ev.tasks.length) return "";
+      const rows = ev.tasks.map(t => `
+        <tr>
+          <td><strong>${t.dataset}</strong></td>
+          <td>${t.few_shot ? "Few-shot" : "Zero-shot"}</td>
+          <td><code>${t.metric}</code></td>
+          <td><strong>${t.score.toFixed(2)}</strong>${t.se != null ? ` <span class="muted">± ${t.se.toFixed(2)}</span>` : ""}</td>
+        </tr>`).join("");
+      return `
+        <section class="card">
+          <div class="card-head">
+            <h2>EuroEval Swedish Benchmark Results</h2>
+            <span class="muted">${ev.n_tasks} task${ev.n_tasks > 1 ? "s" : ""} · Mean primary score: <strong>${ev.avg_score.toFixed(2)}</strong> · <a class="ds-link" href="https://euroeval.com/leaderboards/swedish" target="_blank">Leaderboard ↗</a></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Dataset</th><th>Mode</th><th>Primary Metric</th><th>Score</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </section>`;
+    }
+
+    function renderDatasetsSection(r) {
+      const list = Array.isArray(r.datasets) && r.datasets.length
+        ? r.datasets
+        : (r.dataset ? [{ name: r.dataset, url: r.dataset_url || null, count: null, role: "Primary training dataset", license: "Permissive" }] : []);
+      if (!list.length) return "";
+
+      const totalCount = list.reduce((acc, d) => acc + (typeof d.count === "number" ? d.count : 0), 0);
+      const hasCounts = totalCount > 0;
+      const barHtml = hasCounts && list.length > 1
+        ? `<div class="mix-bar">${list.map((d, i) => {
+            const pct = ((d.count || 0) / totalCount) * 100;
+            return `<div class="mix-seg" style="width:${pct.toFixed(2)}%;background:${MIX_COLORS[i % MIX_COLORS.length]}" title="${d.name}: ${d.count.toLocaleString()} (${pct.toFixed(1)}%)"></div>`;
+          }).join("")}</div>`
+        : "";
+
+      const rows = list.map((d, i) => {
+        const dot = list.length > 1 ? `<span class="swatch-dot" style="background:${MIX_COLORS[i % MIX_COLORS.length]}"></span>` : "";
+        const nameHtml = d.url ? `<a class="ds-link" href="${d.url}" target="_blank">${d.name} ↗</a>` : `<strong>${d.name}</strong>`;
+        const cnt = typeof d.count === "number" ? d.count.toLocaleString() : "—";
+        const share = hasCounts && typeof d.count === "number" ? `${((d.count / totalCount) * 100).toFixed(1)}%` : "—";
+        return `
+          <tr>
+            <td>${dot}${nameHtml}</td>
+            <td>${d.role || "—"}</td>
+            <td>${cnt}</td>
+            <td>${share}</td>
+            <td>${d.license || "—"}</td>
+          </tr>`;
+      }).join("");
+
+      const subtitle = hasCounts
+        ? `${list.length} dataset${list.length > 1 ? "s" : ""} · ${totalCount.toLocaleString()} total samples`
+        : `${list.length} dataset${list.length > 1 ? "s" : ""}`;
+
+      return `
+        <section class="card">
+          <div class="card-head">
+            <h2>Training Datasets &amp; Composition</h2>
+            <span class="muted">${subtitle}</span>
+          </div>
+          ${barHtml}
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Dataset</th><th>Role / Mix</th><th>Samples</th><th>Share</th><th>License</th></tr>
+              </thead>
+              <tbody>${rows}</tbody>
+            </table>
+          </div>
+        </section>`;
+    }
+
+    function renderRelated(runs, current) {
+      const prefix = current.run_id.replace(/-s[123]-(sft|dpo|rlvr)$/, "");
+      const related = runs.filter(x => x.run_id.startsWith(prefix) && runs.length > 1);
+      if (related.length <= 1) return "";
+      return `
+        <section class="card">
+          <div class="card-head">
+            <h2>Pipeline Stages</h2>
+            <span class="muted">Connected runs in this series</span>
+          </div>
+          <div class="related-grid">
+            ${related.map(x => `
+              <a class="rel-card ${x.run_id === current.run_id ? "current" : ""}" href="/runs/naiss/${encodeURIComponent(x.run_id)}/">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+                  <span class="pill stage">${x.stage || "SFT"}</span>
+                  <span class="pill ${x.status}">${x.status}</span>
+                </div>
+                <div style="font-weight:700;font-size:13.5px;word-break:break-word;">${x.run_id}</div>
+                <div class="muted" style="margin-top:3px;">${x.val_best != null ? `Best val loss: ${x.val_best.toFixed(3)}` : (x.slurm_state || x.hardware || "")}</div>
+              </a>
+            `).join("")}
+          </div>
+        </section>`;
+    }
+
+    document.querySelectorAll("#chartStageSeg .seg-btn").forEach(btn => {
+      btn.onclick = () => {
+        CHART_STAGE = btn.dataset.stage;
+        document.querySelectorAll("#chartStageSeg .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderChart(ALL_DATA?.val_curves || {});
+      };
+    });
+    document.querySelectorAll("#chartXSeg .seg-btn").forEach(btn => {
+      btn.onclick = () => {
+        CHART_X = btn.dataset.x;
+        document.querySelectorAll("#chartXSeg .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderChart(ALL_DATA?.val_curves || {});
+      };
+    });
+    document.querySelectorAll("#chartYSeg .seg-btn").forEach(btn => {
+      btn.onclick = () => {
+        CHART_Y = btn.dataset.y;
+        document.querySelectorAll("#chartYSeg .seg-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderChart(ALL_DATA?.val_curves || {});
+      };
+    });
+
+    fetch("/data/runs.json?v=" + Date.now())
+      .then(r => r.json())
+      .then(d => {
+        document.getElementById("updatedAt").textContent = `Last updated: ${d.updated_at}`;
+        const runs = d.runs || [];
+        const r = runs.find(x => x.run_id === RUN_ID);
+        if (!r) {
+          document.getElementById("app").innerHTML = `<section class="card"><h2>Run not found</h2><p class="muted">No run with ID <code>${RUN_ID}</code> exists in <code>runs.json</code>.</p></section>`;
+          return;
+        }
+        const cfg = r.config || {};
+        const statusTxt = r.slurm_state && r.status === "running" ? `${r.status} · ${r.slurm_state}` : r.status;
+        const actionBtns = [];
+        if (r.hf_url) actionBtns.push(`<a class="btn primary" href="${r.hf_url}" target="_blank">Hugging Face Model ↗</a>`);
+        if (r.gguf_url) actionBtns.push(`<a class="btn" href="${r.gguf_url}" target="_blank">GGUF Exports ↗</a>`);
+        if (r.recipe_url) actionBtns.push(`<a class="btn" href="${r.recipe_url}">Full Recipe →</a>`);
+        if (r.dataset_url) actionBtns.push(`<a class="btn" href="${r.dataset_url}" target="_blank">Primary Dataset ↗</a>`);
+
+        let progHtml = "";
+        if (r.live_step != null && r.max_steps) {
+          const pct = Math.min(100, (r.live_step / r.max_steps) * 100);
+          progHtml = `
+            <div class="prog-wrap">
+              <div class="prog-meta">
+                <span>Training Progress: step ${r.live_step} / ${r.max_steps}${r.slurm_elapsed ? ` · elapsed ${r.slurm_elapsed}` : ""}</span>
+                <span>${pct.toFixed(1)}%</span>
+              </div>
+              <div class="prog-track"><div class="prog-fill" style="width:${pct.toFixed(1)}%"></div></div>
+            </div>`;
+        }
+
+        const gpuSub = (r.hardware || "").includes("Apple")
+          ? "Local Apple Silicon (0 HPC GPU-h)"
+          : (r.status === "done" && r.gpu_hours != null
+              ? `~€${Math.round(r.est_cost_eur || r.gpu_hours * 3.6)} cloud-equiv.`
+              : (r.est_gpu_hours != null ? `est. ~${r.est_gpu_hours.toFixed(1)} GPU-h (~€${Math.round(r.est_cost_eur || r.est_gpu_hours * 3.6)})` : "Pending estimate"));
+        const gpuVal = (r.hardware || "").includes("Apple")
+          ? "Local M5"
+          : (r.gpu_hours != null && !(r.status === "running" && String(r.slurm_state || "").includes("PENDING"))
+              ? `${r.gpu_hours.toFixed(2)} h`
+              : (r.est_gpu_hours != null ? `~${r.est_gpu_hours.toFixed(1)} h` : "—"));
+
+        const kpis = [
+          { label: "Val Loss (↓)", val: r.val_best != null ? r.val_best.toFixed(3) : "—", sub: r.val_start != null ? `from ${r.val_start.toFixed(3)}` : "Pending eval" },
+          { label: "GPU Compute", val: gpuVal, sub: gpuSub },
+          { label: "Tokens", val: fmtTokens(r.tokens_k), sub: cfg.epochs != null ? `${cfg.epochs} epoch(s)` : (cfg.iters != null ? `${cfg.iters} steps` : "—") },
+          { label: "Sv-BLiMP (64)", val: r.sv_blimp_after != null ? `${r.sv_blimp_after.toFixed(1)}%` : "—", sub: fmtDelta(r.sv_blimp_before, r.sv_blimp_after) },
+          { label: "Swedish Facts (30)", val: r.sv_facts_after != null ? `${r.sv_facts_after.toFixed(1)}%` : "—", sub: fmtDelta(r.sv_facts_before, r.sv_facts_after) },
+        ];
+
+        const trainCurve = Array.isArray(r.train_loss_curve) && r.train_loss_curve.length >= 2 ? r.train_loss_curve : null;
+        const valCurve = (d.val_curves || {})[r.run_id];
+        let chartsHtml = "";
+        if (trainCurve || (valCurve && valCurve.length)) {
+          chartsHtml = `<section class="card"><div class="card-head"><h2>Loss Curves</h2><span class="muted">Synced from Trackio + checkpoints</span></div><div class="charts-grid">`;
+          if (trainCurve) {
+            const latest = trainCurve[trainCurve.length - 1][1];
+            chartsHtml += `<div><div class="muted" style="font-weight:600;margin-bottom:6px;">TRAIN LOSS (latest: ${latest})</div>${renderLineSvg(trainCurve, "#9B2B22", "Train loss")}</div>`;
+          }
+          if (valCurve && valCurve.length >= 2) {
+            const best = Math.min(...valCurve.map(p => p[1]));
+            chartsHtml += `<div><div class="muted" style="font-weight:600;margin-bottom:6px;">HELD-OUT SWEDISH VAL LOSS (best: ${best.toFixed(3)})</div>${renderLineSvg(valCurve, "#1B4F72", "Val loss")}</div>`;
+          }
+          chartsHtml += `</div>`;
+          if (valCurve && valCurve.length) {
+            chartsHtml += `<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap;">`
+              + valCurve.map(([st, vl]) => `<span class="pill stage">step ${st}: ${vl.toFixed(3)}</span>`).join("")
+              + `</div>`;
+          }
+          chartsHtml += `</section>`;
+        }
+
+        const cfgItems = [
+          ["Base Model", r.base_model || "—"],
+          ["Stage", r.stage || "SFT"],
+          ["Hardware", r.hardware || "—"],
+          ["Date", r.date || "—"],
+          ["Method", cfg.method || "—"],
+          ["Learning Rate", cfg.lr || "—"],
+          ["LoRA Rank", cfg.lora_r != null ? String(cfg.lora_r) : "—"],
+          ["Batch × Accum", cfg.batch || "—"],
+          ["Max Seq Length", cfg.max_seq != null ? String(cfg.max_seq) : "—"],
+          ["Length", cfg.iters != null ? `${cfg.iters} steps` : (cfg.epochs != null ? `${cfg.epochs} epoch(s)` : "—")],
+        ];
+        if (r.live_train_loss != null) cfgItems.push(["Latest Train Loss", String(r.live_train_loss)]);
+        if (r.slurm_elapsed) cfgItems.push(["Elapsed Time", r.slurm_elapsed]);
+
+        document.getElementById("app").innerHTML = `
+          <section class="hero">
+            <div class="hero-top">
+              <div class="hero-brand">
+                <img src="/assets/img/hemma-logo.jpg" alt="hemma" />
+                <div>
+                  <h1>${r.run_id}</h1>
+                  <div class="hero-sub">
+                    <span class="pill stage">${r.stage || "SFT"}</span>
+                    <span class="pill ${r.status}">${statusTxt}</span>
+                    <span>${r.base_model}</span>
+                    <span>·</span>
+                    <span>${r.hardware || "—"}</span>
+                  </div>
+                </div>
+              </div>
+              <div class="top-actions">${actionBtns.join("")}</div>
+            </div>
+            <div class="kpi-grid">
+              ${kpis.map(k => `<div class="kpi"><div class="label">${k.label}</div><div class="val">${k.val}</div><div class="sub">${k.sub}</div></div>`).join("")}
+            </div>
+            ${progHtml}
+          </section>
+
+          ${renderStorySection(r)}
+          ${renderEuroEvalSection(r)}
+          ${renderDatasetsSection(r)}
+          ${chartsHtml}
+
+          <section class="card">
+            <div class="card-head">
+              <h2>Hyperparameters &amp; Configuration</h2>
+              <span class="muted">Reproducible training metadata</span>
+            </div>
+            <div class="cfg-grid">
+              ${cfgItems.map(([k, v]) => `<div class="cfg-item"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("")}
+            </div>
+          </section>
+
+          ${r.notes ? `<section class="card"><div class="card-head"><h2>Notes &amp; Methodology</h2></div><div class="note-box">${r.notes}</div></section>` : ""}
+          ${renderRelated(runs, r)}
+        `;
+      });
+  </script>
+</body>
+</html>
