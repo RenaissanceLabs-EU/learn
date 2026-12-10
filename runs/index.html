@@ -4,22 +4,22 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Open Training Runs · Open-Science AI Labs · Renaissance Labs</title>
-  <meta name="description" content="Curated directory of live and open training run trackers across NAISS, Marin, OpenEuroLLM, Swiss AI, Ai2 OLMo, and Hugging Face." />
+  <meta name="description" content="Curated directory of live and open training run trackers across NAISS, Marin, OpenEuroLLM, Swiss AI, Ai2 OLMo, Hugging Face, DAPO, and YuLan-Mini." />
   <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Renaissance Labs · Open Training Runs" />
   <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/" />
-  <meta property="og:title" content="Open Training Runs · 6 Open-Science AI Labs · Renaissance Labs" />
-  <meta property="og:description" content="Verified public loss curves, scaling ladders, and GPU telemetry across NAISS, Marin, OpenEuroLLM, Swiss AI, Ai2, and Hugging Face." />
-  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/og.png?v=3" />
+  <meta property="og:title" content="Open Training Runs · 8 Open-Science AI Labs · Renaissance Labs" />
+  <meta property="og:description" content="Verified public loss curves, scaling ladders, and RL/pretraining telemetry across Europe, North America, and China." />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/og.png?v=4" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="Open Training Runs Hub — NAISS, Marin, OpenEuroLLM, Swiss AI, Ai2 OLMo, and Hugging Face" />
+  <meta property="og:image:alt" content="Open Training Runs Hub — 8 Open-Science AI Labs" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Open Training Runs · 6 Open-Science AI Labs · Renaissance Labs" />
-  <meta name="twitter:description" content="Verified public loss curves, scaling ladders, and GPU telemetry across NAISS, Marin, OpenEuroLLM, Swiss AI, Ai2, and Hugging Face." />
-  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/og.png?v=3" />
+  <meta name="twitter:title" content="Open Training Runs · 8 Open-Science AI Labs · Renaissance Labs" />
+  <meta name="twitter:description" content="Verified public loss curves, scaling ladders, and RL/pretraining telemetry across Europe, North America, and China." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/og.png?v=4" />
   <link rel="icon" href="/assets/favicon.png" />
   <style>
     :root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --green:#1B6B43; --ink:#22282E; }
@@ -85,10 +85,11 @@
     </header>
     <div class="toolbar">
       <div class="filters" role="tablist" aria-label="Filter training labs">
-        <button class="fbtn active" type="button" data-filter="all">All Labs (6)</button>
+        <button class="fbtn active" type="button" data-filter="all">All Labs (8)</button>
         <button class="fbtn" type="button" data-filter="live">Live Now (2)</button>
-        <button class="fbtn" type="button" data-filter="eu">European HPC (3)</button>
-        <button class="fbtn" type="button" data-filter="global">Open-Science Labs (3)</button>
+        <button class="fbtn" type="button" data-filter="eu">Europe (3)</button>
+        <button class="fbtn" type="button" data-filter="global">US &amp; Global (3)</button>
+        <button class="fbtn" type="button" data-filter="asia">China (2)</button>
       </div>
       <span class="toolbar-note">Curated open-telemetry campaigns with public loss curves</span>
     </div>
@@ -219,9 +220,51 @@
           <a class="cta ghost" href="https://tfrere-loss-experiment.hf.space/?project=spike-loss-comparison&amp;metrics=loss&amp;sidebar=hidden&amp;navbar=hidden&amp;smoothing=0" target="_blank" rel="noopener">Trackio Curves ↗</a>
         </div>
       </article>
+
+      <article class="card" data-tags="asia">
+        <div class="card-top">
+          <div class="lab-id">
+            <span class="mono">SIA</span>
+            <span class="lab-org">Tsinghua AIR &amp; Seed · veRL</span>
+          </div>
+          <span class="badge neutral">11 Public Runs</span>
+        </div>
+        <h2>DAPO — 32B &amp; 30B-A3B Open RLVR</h2>
+        <p>Large-scale verifiable RL pipeline on veRL tracking AIME 2024 accuracy, response-length growth, actor entropy, and sampling ablations.</p>
+        <div class="stats-row">
+          <div><div class="sk">AIME 2024</div><div class="sv">50.1% mean@32</div></div>
+          <div><div class="sk">Rollout Len</div><div class="sv">4.9k avg · 20.5k max</div></div>
+          <div><div class="sk">Telemetry</div><div class="sv">11 runs · 133 panels</div></div>
+        </div>
+        <div class="cta-row">
+          <a class="cta" href="https://forge.coreweave.com/wandb/verl-org/DAPO%20Reproduction%20on%20verl?nw=wmb4qxfht0n" target="_blank" rel="noopener">DAPO W&amp;B ↗</a>
+          <a class="cta ghost" href="https://github.com/BytedTsinghua-SIA/DAPO" target="_blank" rel="noopener">Open Pipeline ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-tags="asia">
+        <div class="card-top">
+          <div class="lab-id">
+            <span class="mono">RUC</span>
+            <span class="lab-org">Renmin University · RUC-GSAI</span>
+          </div>
+          <span class="badge neutral">760 Ablation Runs</span>
+        </div>
+        <h2>YuLan-Mini — 2.42B Open Curriculum</h2>
+        <p>27-phase 1.08T-token pretraining (4K → 28K) with optimizer-state checkpoints and 760 W&amp;B runs covering muP, WeSaR, and layer RMS.</p>
+        <div class="stats-row">
+          <div><div class="sk">Scale</div><div class="sv">1.08T · 27 phases</div></div>
+          <div><div class="sk">W&amp;B Logs</div><div class="sv">760 runs · 21 groups</div></div>
+          <div><div class="sk">Dynamics</div><div class="sv">44 RMS panels</div></div>
+        </div>
+        <div class="cta-row">
+          <a class="cta" href="https://forge.coreweave.com/wandb/yiwen_hu/YuLan-Mini?nw=dld21gv708t" target="_blank" rel="noopener">YuLan-Mini W&amp;B ↗</a>
+          <a class="cta ghost" href="https://github.com/RUC-GSAI/YuLan-Mini" target="_blank" rel="noopener">Checkpoints &amp; Code ↗</a>
+        </div>
+      </article>
     </div>
     <footer>
-      <span>Updated 2026-12-10 23:40 UTC · Renaissance Labs &amp; NAISS</span>
+      <span>Updated 2026-12-10 23:54 UTC · Renaissance Labs &amp; NAISS</span>
       <span>Only verified public trackers with zero-login telemetry are listed</span>
     </footer>
   </div>
