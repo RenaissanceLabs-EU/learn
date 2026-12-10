@@ -3,37 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Training Runs Hub · European Labs · Renaissance Labs</title>
-  <meta name="description" content="Open training run trackers across European AI labs, starting with NAISS on Berzelius H200 and LUMI." />
+  <title>Training Runs Hub · Open-Science AI Labs · Renaissance Labs</title>
+  <meta name="description" content="Transparent loss curves, datasets, and GPU budgets across open-science AI labs, including NAISS and Marin." />
   <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Training Runs Hub · Renaissance Labs" />
-  <meta property="og:description" content="Open training run trackers across European AI labs — live loss curves, datasets, and GPU budgets." />
+  <meta property="og:description" content="Transparent loss curves, datasets, and GPU budgets across open-science AI labs." />
   <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/naiss/og.png" />
   <meta name="twitter:card" content="summary_large_image" />
   <link rel="icon" type="image/jpeg" href="/assets/img/hemma-logo.jpg" />
   <style>
-    :root { --bg:#F7F4EF; --card:#FFFFFF; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --falu:#9B2B22; }
+    :root { --bg:#F7F4EF; --card:#FFFFFF; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --falu:#9B2B22; --green:#1B6B43; }
     * { box-sizing:border-box; }
     body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-    .wrap { max-width:960px; margin:0 auto; padding:40px 24px 72px; }
+    .wrap { max-width:980px; margin:0 auto; padding:40px 24px 72px; }
     header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:28px; }
     h1 { margin:0; font-size:28px; letter-spacing:-0.02em; }
     .sub { margin:4px 0 0; color:var(--muted); font-size:14.5px; }
     .nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13.5px; margin-left:8px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:20px; }
+    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:20px; }
+    @media (max-width: 480px) { .grid { grid-template-columns:1fr; } }
     .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px; display:flex; flex-direction:column; gap:14px; }
     .card.featured { border-color:var(--navy); box-shadow:0 6px 24px rgba(0,47,95,0.06); }
-    .logo-row { display:flex; align-items:center; gap:14px; }
+    .card.marin { border-color:var(--green); box-shadow:0 6px 24px rgba(27,107,67,0.06); }
+    .logo-row { display:flex; align-items:center; gap:12px; min-height:36px; }
     .logo-row img.naiss { height:36px; width:auto; }
-    .logo-row img.hemma { height:36px; width:36px; border-radius:8px; border:1px solid var(--border); }
+    .logo-row img.hemma, .logo-row img.marin-logo { height:36px; width:36px; border-radius:8px; border:1px solid var(--border); object-fit:cover; }
+    .lab-tag { font-size:13.5px; font-weight:700; color:var(--text); letter-spacing:-0.01em; }
     .badge { display:inline-block; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:999px; background:#EBF2FA; color:var(--navy); width:fit-content; }
+    .badge.congrats { background:#E8F5EE; color:var(--green); }
     .card h2 { margin:0; font-size:20px; }
     .card p { margin:0; color:var(--muted); font-size:14px; }
-    .meta { display:flex; gap:16px; flex-wrap:wrap; font-size:13px; color:var(--text); font-weight:600; padding-top:4px; }
-    .cta { display:inline-block; margin-top:auto; padding:10px 16px; border-radius:10px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:14px; width:fit-content; }
+    .meta { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--text); font-weight:600; padding-top:4px; }
+    .cta-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:4px; }
+    .cta { display:inline-block; margin-top:auto; padding:10px 16px; border-radius:10px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13.5px; width:fit-content; }
+    .cta-row .cta { margin-top:0; }
+    .cta.marin-btn { background:var(--green); }
+    .cta.secondary-btn { background:var(--card); color:var(--text); border:1px solid var(--border); }
+    .cta.secondary-btn:hover { border-color:var(--green); color:var(--green); opacity:1; }
     .cta:hover { opacity:0.92; }
-    .muted-card { border-style:dashed; background:transparent; }
+    .muted-card { grid-column:1 / -1; border-style:dashed; background:transparent; flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:18px 24px; gap:12px; }
+    .muted-card .muted-copy { display:flex; flex-direction:column; gap:4px; max-width:680px; }
     footer { margin-top:40px; font-size:12.5px; color:var(--muted); }
   </style>
 </head>
@@ -42,7 +52,7 @@
     <header>
       <div>
         <h1>Open Training Runs</h1>
-        <p class="sub">Transparent loss curves, datasets, and GPU budgets across European open-model labs</p>
+        <p class="sub">Transparent loss curves, datasets, and GPU budgets across open-science AI labs</p>
       </div>
       <div class="nav">
         <a href="/recipes/">Recipes</a>
@@ -65,13 +75,33 @@
         </div>
         <a class="cta" href="/runs/naiss/">Open NAISS Runs →</a>
       </div>
+      <div class="card marin">
+        <div class="logo-row">
+          <img class="marin-logo" src="https://mumtracker.exe.xyz/public/marin-logo.png" alt="Marin" onerror="this.style.display='none'" />
+          <span class="lab-tag">Marin Community · Open Athena</span>
+        </div>
+        <span class="badge congrats">Congrats! · 18.1T Pre-training Complete</span>
+        <h2>Marin — 535B-A23B MoE (&ldquo;Mochi&rdquo;)</h2>
+        <p>Open-science frontier Mixture-of-Experts run (<strong>535B total / 23B active</strong>) trained on 18.1T tokens (4K → 262K context) across 11 GB200 racks, with 57 open checkpoints and full scaling-ladder telemetry.</p>
+        <div class="meta">
+          <span>2.035 Paloma eval loss</span>
+          <span>0.878 train loss</span>
+          <span>33.9% MFU · 393k steps</span>
+        </div>
+        <div class="cta-row">
+          <a class="cta marin-btn" href="https://mumtracker.exe.xyz/hero-run-535b" target="_blank" rel="noopener">Marin Tracker ↗</a>
+          <a class="cta secondary-btn" href="https://forge.coreweave.com/wandb/marin-community/marin_moe/reports/535B-A23B-18T-Token-Hero-Run-Scaling-Ladder--VmlldzoxNzc2MDM5Ng" target="_blank" rel="noopener">W&amp;B Scaling Ladder ↗</a>
+        </div>
+      </div>
       <div class="card muted-card">
-        <span class="badge" style="background:#EFECE5;color:#626A72;">Coming Soon</span>
-        <h2>Additional Partner Labs</h2>
-        <p>This hub is structured per lab (<code>/runs/&lt;lab&gt;/</code>) so additional Nordic and European open-source training campaigns can publish live telemetry side by side.</p>
+        <div class="muted-copy">
+          <h2>Additional Open-Science Labs</h2>
+          <p>This hub is structured per lab (<code>/runs/&lt;lab&gt;/</code>) so open-science training campaigns can share live telemetry, loss curves, and scaling reports side by side.</p>
+        </div>
+        <span class="badge" style="background:#EFECE5;color:#626A72;">Open Hub</span>
       </div>
     </div>
-    <footer>Updated 2026-12-10 22:39 UTC · Renaissance Labs &amp; NAISS</footer>
+    <footer>Updated 2026-12-10 23:02 UTC · Renaissance Labs &amp; NAISS</footer>
   </div>
 </body>
 </html>
