@@ -3,57 +3,71 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Training Runs Hub · Open-Science AI Labs · Renaissance Labs</title>
-  <meta name="description" content="Transparent loss curves, datasets, and GPU budgets across open-science AI labs, including NAISS and Marin." />
+  <title>Open Training Runs · Open-Science AI Labs · Renaissance Labs</title>
+  <meta name="description" content="Curated directory of live and open training run trackers across NAISS, Marin, OpenEuroLLM, Swiss AI, Ai2 OLMo, and Hugging Face." />
   <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Renaissance Labs · Open Training Runs" />
   <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/" />
-  <meta property="og:title" content="Open Training Runs Hub · NAISS &amp; Marin · Renaissance Labs" />
-  <meta property="og:description" content="Transparent loss curves, datasets, scaling ladders, and GPU budgets across open-science AI labs." />
-  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/og.png?v=2" />
+  <meta property="og:title" content="Open Training Runs · 6 Open-Science AI Labs · Renaissance Labs" />
+  <meta property="og:description" content="Verified public loss curves, scaling ladders, and GPU telemetry across NAISS, Marin, OpenEuroLLM, Swiss AI, Ai2, and Hugging Face." />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/og.png?v=3" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:type" content="image/png" />
-  <meta property="og:image:alt" content="Open Training Runs Hub — NAISS Swedish AI Stack &amp; Marin 535B-A23B MoE" />
+  <meta property="og:image:alt" content="Open Training Runs Hub — NAISS, Marin, OpenEuroLLM, Swiss AI, Ai2 OLMo, and Hugging Face" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Open Training Runs Hub · NAISS &amp; Marin · Renaissance Labs" />
-  <meta name="twitter:description" content="Transparent loss curves, datasets, scaling ladders, and GPU budgets across open-science AI labs." />
-  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/og.png?v=2" />
+  <meta name="twitter:title" content="Open Training Runs · 6 Open-Science AI Labs · Renaissance Labs" />
+  <meta name="twitter:description" content="Verified public loss curves, scaling ladders, and GPU telemetry across NAISS, Marin, OpenEuroLLM, Swiss AI, Ai2, and Hugging Face." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/og.png?v=3" />
   <link rel="icon" href="/assets/favicon.png" />
   <style>
-    :root { --bg:#F7F4EF; --card:#FFFFFF; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --falu:#9B2B22; --green:#1B6B43; }
+    :root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --green:#1B6B43; --ink:#22282E; }
     * { box-sizing:border-box; }
-    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
-    .wrap { max-width:980px; margin:0 auto; padding:40px 24px 72px; }
-    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:28px; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:1040px; margin:0 auto; padding:40px 24px 72px; }
+    header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:20px; }
     h1 { margin:0; font-size:28px; letter-spacing:-0.02em; }
     .sub { margin:4px 0 0; color:var(--muted); font-size:14.5px; }
-    .nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13.5px; margin-left:8px; }
-    .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(380px,1fr)); gap:20px; }
-    @media (max-width: 480px) { .grid { grid-template-columns:1fr; } }
-    .card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:26px; display:flex; flex-direction:column; gap:14px; }
-    .card.featured { border-color:var(--navy); box-shadow:0 6px 24px rgba(0,47,95,0.06); }
-    .card.marin { border-color:var(--green); box-shadow:0 6px 24px rgba(27,107,67,0.06); }
-    .logo-row { display:flex; align-items:center; gap:12px; min-height:36px; }
-    .logo-row img.naiss { height:36px; width:auto; }
-    .logo-row img.hemma, .logo-row img.marin-logo { height:36px; width:36px; border-radius:8px; border:1px solid var(--border); object-fit:cover; }
-    .lab-tag { font-size:13.5px; font-weight:700; color:var(--text); letter-spacing:-0.01em; }
-    .badge { display:inline-block; font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:999px; background:#EBF2FA; color:var(--navy); width:fit-content; }
+    .nav { display:flex; gap:8px; flex-wrap:wrap; }
+    .nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+    .nav a:hover { border-color:#BFB8AA; }
+    .toolbar { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:20px; }
+    .filters { display:flex; gap:6px; flex-wrap:wrap; }
+    .fbtn { appearance:none; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:12.5px; font-weight:600; padding:6px 12px; border-radius:999px; cursor:pointer; transition:all .12s ease; }
+    .fbtn:hover { color:var(--text); border-color:#C5BEB0; }
+    .fbtn.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+    .toolbar-note { font-size:12.5px; color:var(--muted); }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; }
+    @media (max-width: 740px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; transition:border-color .14s ease, box-shadow .14s ease; }
+    .card:hover { border-color:#C9C2B4; box-shadow:0 8px 24px rgba(27,32,36,0.045); }
+    .card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+    .card[hidden] { display:none !important; }
+    .card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; min-height:28px; }
+    .lab-id { display:flex; align-items:center; gap:9px; min-width:0; }
+    .lab-id img.naiss { height:24px; width:auto; }
+    .lab-id img.avatar { height:26px; width:26px; border-radius:6px; border:1px solid var(--border); object-fit:cover; flex-shrink:0; }
+    .mono { height:26px; width:26px; border-radius:6px; background:var(--subtle); border:1px solid var(--border); color:var(--text); font-size:11px; font-weight:700; display:inline-flex; align-items:center; justify-content:center; letter-spacing:-0.02em; flex-shrink:0; }
+    .lab-org { font-size:12.5px; font-weight:600; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; white-space:nowrap; flex-shrink:0; }
+    .badge.live { background:#EBF2FA; color:var(--navy); }
+    .badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
     .badge.congrats { background:#E8F5EE; color:var(--green); }
-    .card h2 { margin:0; font-size:20px; }
-    .card p { margin:0; color:var(--muted); font-size:14px; }
-    .meta { display:flex; gap:14px; flex-wrap:wrap; font-size:13px; color:var(--text); font-weight:600; padding-top:4px; }
-    .cta-row { display:flex; gap:10px; flex-wrap:wrap; margin-top:auto; padding-top:4px; }
-    .cta { display:inline-block; margin-top:auto; padding:10px 16px; border-radius:10px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13.5px; width:fit-content; }
-    .cta-row .cta { margin-top:0; }
-    .cta.marin-btn { background:var(--green); }
-    .cta.secondary-btn { background:var(--card); color:var(--text); border:1px solid var(--border); }
-    .cta.secondary-btn:hover { border-color:var(--green); color:var(--green); opacity:1; }
-    .cta:hover { opacity:0.92; }
-    .muted-card { grid-column:1 / -1; border-style:dashed; background:transparent; flex-direction:row; align-items:center; justify-content:space-between; flex-wrap:wrap; padding:18px 24px; gap:12px; }
-    .muted-card .muted-copy { display:flex; flex-direction:column; gap:4px; max-width:680px; }
-    footer { margin-top:40px; font-size:12.5px; color:var(--muted); }
+    .badge.neutral { background:var(--subtle); color:#4A5158; }
+    .card h2 { margin:0; font-size:18.5px; letter-spacing:-0.015em; line-height:1.3; }
+    .card p { margin:0; color:var(--muted); font-size:13.5px; line-height:1.5; }
+    .stats-row { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; padding:11px 0; border-top:1px solid var(--subtle); border-bottom:1px solid var(--subtle); margin-top:auto; }
+    .sk { font-size:10.5px; font-weight:600; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); margin-bottom:2px; }
+    .sv { font-size:13px; font-weight:600; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:2px; }
+    .cta { display:inline-flex; align-items:center; padding:8px 13px; border-radius:8px; background:var(--ink); color:#fff; text-decoration:none; font-weight:600; font-size:12.5px; transition:opacity .12s ease, border-color .12s ease; }
+    .cta.navy { background:var(--navy); }
+    .cta.green { background:var(--green); }
+    .cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+    .cta.ghost:hover { border-color:#AFA798; opacity:1; }
+    .cta:hover { opacity:0.9; }
+    footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
   </style>
 </head>
 <body>
@@ -69,48 +83,159 @@
         <a href="https://huggingface.co/naiss-se">NAISS HF</a>
       </div>
     </header>
-    <div class="grid">
-      <div class="card featured">
-        <div class="logo-row">
-          <img class="naiss" src="/assets/img/naiss-logo-blue.svg" alt="NAISS" />
-          <img class="hemma" src="/assets/img/hemma-logo.jpg" alt="Hemma" />
-        </div>
-        <span class="badge">Live · Berzelius H200 &amp; LUMI</span>
-        <h2>NAISS — Swedish AI Stack</h2>
-        <p>Open Swedish post-training, embeddings, calibrated judges, and speech models (<strong>Hemma · Saga · Ting · Tillsammans</strong>) trained on Berzelius (funded by KAW).</p>
-        <div class="meta">
-          <span>30 tracked runs</span>
-          <span>511.4 / 2000 H200 GPU-h</span>
-        </div>
-        <a class="cta" href="/runs/naiss/">Open NAISS Runs →</a>
+    <div class="toolbar">
+      <div class="filters" role="tablist" aria-label="Filter training labs">
+        <button class="fbtn active" type="button" data-filter="all">All Labs (6)</button>
+        <button class="fbtn" type="button" data-filter="live">Live Now (2)</button>
+        <button class="fbtn" type="button" data-filter="eu">European HPC (3)</button>
+        <button class="fbtn" type="button" data-filter="global">Open-Science Labs (3)</button>
       </div>
-      <div class="card marin">
-        <div class="logo-row">
-          <img class="marin-logo" src="https://mumtracker.exe.xyz/public/marin-logo.png" alt="Marin" onerror="this.style.display='none'" />
-          <span class="lab-tag">Marin Community · Open Athena</span>
+      <span class="toolbar-note">Curated open-telemetry campaigns with public loss curves</span>
+    </div>
+    <div class="grid" id="labGrid">
+      <article class="card featured" data-tags="eu live">
+        <div class="card-top">
+          <div class="lab-id">
+            <img class="naiss" src="/assets/img/naiss-logo-blue.svg" alt="NAISS" />
+            <img class="avatar" src="/assets/img/hemma-logo.jpg" alt="Hemma" />
+            <span class="lab-org"> Sweden · KAW</span>
+          </div>
+          <span class="badge live">Live · Berzelius</span>
         </div>
-        <span class="badge congrats">Congrats! · 18.1T Pre-training Complete</span>
-        <h2>Marin — 535B-A23B MoE (&ldquo;Mochi&rdquo;)</h2>
-        <p>Open-science frontier Mixture-of-Experts run (<strong>535B total / 23B active</strong>) trained on 18.1T tokens (4K → 262K context) across 11 GB200 racks, with 57 open checkpoints and full scaling-ladder telemetry.</p>
-        <div class="meta">
-          <span>2.035 Paloma eval loss</span>
-          <span>0.878 train loss</span>
-          <span>33.9% MFU · 393k steps</span>
+        <h2>NAISS — Swedish AI Stack</h2>
+        <p>Open Swedish post-training, embeddings, calibrated decision cascades, and speech models (<strong>Hemma · Saga · Ting · Tillsammans</strong>).</p>
+        <div class="stats-row">
+          <div><div class="sk">Tracked Runs</div><div class="sv">30 runs</div></div>
+          <div><div class="sk">Compute</div><div class="sv">Berzelius H200 &amp; LUMI</div></div>
+          <div><div class="sk">Allocation</div><div class="sv">511 / 2000 GPU-h</div></div>
         </div>
         <div class="cta-row">
-          <a class="cta marin-btn" href="https://mumtracker.exe.xyz/hero-run-535b" target="_blank" rel="noopener">Marin Tracker ↗</a>
-          <a class="cta secondary-btn" href="https://forge.coreweave.com/wandb/marin-community/marin_moe/reports/535B-A23B-18T-Token-Hero-Run-Scaling-Ladder--VmlldzoxNzc2MDM5Ng" target="_blank" rel="noopener">W&amp;B Scaling Ladder ↗</a>
+          <a class="cta navy" href="/runs/naiss/">Open NAISS Runs →</a>
+          <a class="cta ghost" href="https://huggingface.co/naiss-se" target="_blank" rel="noopener">Hugging Face ↗</a>
         </div>
-      </div>
-      <div class="card muted-card">
-        <div class="muted-copy">
-          <h2>Additional Open-Science Labs</h2>
-          <p>This hub is structured per lab (<code>/runs/&lt;lab&gt;/</code>) so open-science training campaigns can share live telemetry, loss curves, and scaling reports side by side.</p>
+      </article>
+
+      <article class="card" data-tags="global">
+        <div class="card-top">
+          <div class="lab-id">
+            <img class="avatar" src="https://mumtracker.exe.xyz/public/marin-logo.png" alt="Marin" onerror="this.style.display='none'" />
+            <span class="lab-org">Marin Community · Open Athena</span>
+          </div>
+          <span class="badge congrats">Congrats! · 18.1T Done</span>
         </div>
-        <span class="badge" style="background:#EFECE5;color:#626A72;">Open Hub</span>
-      </div>
+        <h2>Marin — 535B-A23B MoE (&ldquo;Mochi&rdquo;)</h2>
+        <p>Frontier sparse Mixture-of-Experts run (535B total / 23B active) across 4K → 262K context with 57 open checkpoints and scaling ladder.</p>
+        <div class="stats-row">
+          <div><div class="sk">Scale</div><div class="sv">18.1T · 393k steps</div></div>
+          <div><div class="sk">Compute</div><div class="sv">11× GB200 racks</div></div>
+          <div><div class="sk">Final Loss</div><div class="sv">2.035 Paloma · 33.9% MFU</div></div>
+        </div>
+        <div class="cta-row">
+          <a class="cta green" href="https://mumtracker.exe.xyz/hero-run-535b" target="_blank" rel="noopener">Marin Tracker ↗</a>
+          <a class="cta ghost" href="https://forge.coreweave.com/wandb/marin-community/marin_moe/reports/535B-A23B-18T-Token-Hero-Run-Scaling-Ladder--VmlldzoxNzc2MDM5Ng" target="_blank" rel="noopener">W&amp;B Scaling Ladder ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-tags="eu live">
+        <div class="card-top">
+          <div class="lab-id">
+            <span class="mono">EU</span>
+            <span class="lab-org">OpenEuroLLM · EuroHPC Consortium</span>
+          </div>
+          <span class="badge live">Live · 32B @ 77%</span>
+        </div>
+        <h2>OpenEuroLLM — Prelude 9B &amp; 32B</h2>
+        <p>Multilingual European dense models: Prelude 9B completed at 10T tokens (Apache 2.0) and 32B actively training at 11.6T / 15T tokens.</p>
+        <div class="stats-row">
+          <div><div class="sk">Tokens</div><div class="sv">10T (9B) · 11.6T/15T</div></div>
+          <div><div class="sk">Compute</div><div class="sv">1,024 GPUs · Leonardo</div></div>
+          <div><div class="sk">Telemetry</div><div class="sv">109+ W&amp;B runs</div></div>
+        </div>
+        <div class="cta-row">
+          <a class="cta" href="https://huggingface.co/spaces/openeurollm/oellm_progress" target="_blank" rel="noopener">Live Progress ↗</a>
+          <a class="cta ghost" href="https://forge.coreweave.com/wandb/openeurollm-project/baby_9b_dense" target="_blank" rel="noopener">Prelude 9B W&amp;B ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-tags="eu">
+        <div class="card-top">
+          <div class="lab-id">
+            <span class="mono">CH</span>
+            <span class="lab-org">Swiss AI · ETH · EPFL · CSCS</span>
+          </div>
+          <span class="badge neutral">15T+ Complete</span>
+        </div>
+        <h2>Swiss AI — Apertus 8B &amp; 70B (v1.5)</h2>
+        <p>Sovereign open-data pretraining across 1,811 languages (xIELU, AdEMAMix) on Alps, plus +2T–4T multimodal v1.5 continual pretraining.</p>
+        <div class="stats-row">
+          <div><div class="sk">Tokens</div><div class="sv">15T + 2–4T v1.5</div></div>
+          <div><div class="sk">Compute</div><div class="sv">4,096× Alps GH200</div></div>
+          <div><div class="sk">Coverage</div><div class="sv">1,811 languages</div></div>
+        </div>
+        <div class="cta-row">
+          <a class="cta" href="https://api.wandb.ai/links/bmessmer/2l4dpwl1" target="_blank" rel="noopener">W&amp;B Ablations ↗</a>
+          <a class="cta ghost" href="https://huggingface.co/swiss-ai" target="_blank" rel="noopener">Models &amp; Cards ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-tags="global">
+        <div class="card-top">
+          <div class="lab-id">
+            <span class="mono">Ai2</span>
+            <span class="lab-org">Allen Institute for AI · OLMo</span>
+          </div>
+          <span class="badge neutral">12+ Public Projects</span>
+        </div>
+        <h2>Ai2 — Olmo 3 (7B &amp; 32B) &amp; OLMoE</h2>
+        <p>End-to-end open-data pretraining, mid-training, and RLVR logs exposing walltime, CE/Z-loss, throughput, and downstream curves.</p>
+        <div class="stats-row">
+          <div><div class="sk">Olmo-3-32B</div><div class="sv">69 stage runs</div></div>
+          <div><div class="sk">Curriculum</div><div class="sv">3 stages + Think RL</div></div>
+          <div><div class="sk">Workspace</div><div class="sv">1,700+ public runs</div></div>
+        </div>
+        <div class="cta-row">
+          <a class="cta" href="https://forge.coreweave.com/wandb/ai2-llm/Olmo-3-1125-32B/reports/Olmo-3-32B-November-2025--VmlldzoxNTA4NzAxMw" target="_blank" rel="noopener">Olmo-3-32B W&amp;B ↗</a>
+          <a class="cta ghost" href="https://forge.coreweave.com/wandb/ai2-llm/projects" target="_blank" rel="noopener">All Ai2 Projects ↗</a>
+        </div>
+      </article>
+
+      <article class="card" data-tags="global">
+        <div class="card-top">
+          <div class="lab-id">
+            <span class="mono">HF</span>
+            <span class="lab-org">Hugging Face TB · Open Science</span>
+          </div>
+          <span class="badge neutral">11T Logbook</span>
+        </div>
+        <h2>Hugging Face — SmolLM3-3B Playbook</h2>
+        <p>Transparent 11T-token hybrid-reasoning campaign documented with 104 interactive ablation figures, Trackio spike-loss telemetry, and checkpoints.</p>
+        <div class="stats-row">
+          <div><div class="sk">Tokens</div><div class="sv">11T (+145B ablations)</div></div>
+          <div><div class="sk">Compute</div><div class="sv">438k H100 GPU-h</div></div>
+          <div><div class="sk">Telemetry</div><div class="sv">104 charts + Trackio</div></div>
+        </div>
+        <div class="cta-row">
+          <a class="cta" href="https://huggingfacetb-smol-training-playbook.hf.space/" target="_blank" rel="noopener">Training Playbook ↗</a>
+          <a class="cta ghost" href="https://tfrere-loss-experiment.hf.space/?project=spike-loss-comparison&amp;metrics=loss&amp;sidebar=hidden&amp;navbar=hidden&amp;smoothing=0" target="_blank" rel="noopener">Trackio Curves ↗</a>
+        </div>
+      </article>
     </div>
-    <footer>Updated 2026-12-10 23:09 UTC · Renaissance Labs &amp; NAISS</footer>
+    <footer>
+      <span>Updated 2026-12-10 23:23 UTC · Renaissance Labs &amp; NAISS</span>
+      <span>Only verified public trackers with zero-login telemetry are listed</span>
+    </footer>
   </div>
+  <script>
+    document.querySelectorAll(".fbtn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        document.querySelectorAll(".fbtn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll("#labGrid .card").forEach(c => {
+          const tags = (c.dataset.tags || "").split(/\s+/);
+          c.hidden = !(f === "all" || tags.includes(f));
+        });
+      });
+    });
+  </script>
 </body>
 </html>
