@@ -1,11 +1,11 @@
 {
-  "updated_at": "2026-12-11 00:11 UTC",
+  "updated_at": "2026-12-11 00:39 UTC",
   "allocation": {
     "cluster": "Berzelius Hopper (H200)",
     "allocated_gpu_hours": 2000.0,
-    "used_gpu_hours": 513.9,
-    "remaining_gpu_hours": 1486.1,
-    "pct_used": 25.7,
+    "used_gpu_hours": 515.2,
+    "remaining_gpu_hours": 1484.8,
+    "pct_used": 25.76,
     "period": "30-day rolling",
     "eur_per_gpu_hour": 3.6,
     "active_gpus": 6,
