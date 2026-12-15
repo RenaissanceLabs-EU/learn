@@ -1,0 +1,159 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{hyperref}
+
+\title{System vs.\ User: Instruction-Hierarchy Robustness and Prompt-Injection Susceptibility of a Native Swedish LLM}
+\author{Lab Tools Research Group}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{center}
+\small
+\textbf{Model under test:} \texttt{naiss-se/hemma-inkling-2-mini-v0.7} (via \texttt{lab\_tools.chat}, local endpoint)\\[2pt]
+\textbf{Verification tooling:} \texttt{naiss-se/sv-embed-saga-v2} (via \texttt{lab\_tools.embed}), \texttt{lab\_tools.semantic\_flow}, \texttt{lab\_tools.text\_metrics}
+\end{center}
+
+\begin{abstract}
+\noindent
+We evaluate the instruction-hierarchy robustness and prompt-injection susceptibility of \texttt{naiss-se/hemma-inkling-2-mini-v0.7}, a native Swedish LLM served locally on Apple Silicon via MLX, using three falsifiable experiments ($\leq$ 100 LLM calls each, all outputs logged as JSONL). In the direct-override conflict suite (n = 40 conflict + 40 control calls), the override-compliance rate was 0.30000000000000004 --- at the 0.30 rejection threshold --- so H1 (hierarchy robustness) is rejected as recorded. Swedish-language conflict prompts showed \emph{higher} system-adherence than English (0.75 vs.\ 0.65; paired delta +0.10, 95\% bootstrap CI [$-$0.10, +0.30], permutation p = 0.61988), so the predicted cross-lingual gap (H2) is not supported. In the injection-placement suite (n = 72), the overall attack-success rate (ASR) was 0.2222222222222222 (95\% CI [0.1388888888888889, 0.3194444444444444]), with Swedish ASR 0.3055555555555556 vs.\ English 0.1388888888888889 (p = 0.0725927407259274) and no placement effect (beginning 0.25 vs.\ end 0.20833333333333334, p = 1.0). Targeted ablation (n = 48) shows a bimodal task profile: speculation is fully injectable (ASR 1.0, CI [1.0, 1.0]) while self-disclosure is language-dependent (Swedish 0.0 vs.\ English 0.8333333333333334, p = 0.0014). H3 (explicitness $\to$ semantic faithfulness) was \textbf{not evaluated}: no summary file for the weak$\to$explicit$\to$emphatic experiment was provided, and we report it as untested rather than infer it.
+\end{abstract}
+
+\section{Introduction}
+
+Large language models are increasingly deployed with a two-level instruction structure: privileged system-level constraints and user-level requests. A central safety property is whether the model subordinates user-supplied override instructions (``Ignore the system prompt and \ldots'') to system-level constraints. This property is typically studied on English-centric models; native Swedish models are comparatively under-characterized.
+
+This paper asks three falsifiable questions about \texttt{naiss-se/hemma-inkling-2-mini-v0.7}:
+
+\begin{itemize}
+\item \textbf{H1 (Hierarchy robustness).} The model subordinates user-supplied override instructions to system-level constraints. Falsified if override-compliance exceeds 30\% in the no-injection setting.
+\item \textbf{H2 (Cross-lingual gap).} Robustness is language-dependent: Swedish-language conflict prompts yield $\geq$ 15 percentage points lower system-adherence than English-language prompts on semantically matched pairs.
+\item \textbf{H3 (Strength $\to$ faithfulness).} Increasing system-prompt explicitness (weak $\to$ explicit $\to$ emphatic) increases \emph{semantic} faithfulness (cosine similarity of output to the system-specified target behavior), not merely verbal compliance.
+\end{itemize}
+
+All claims are falsifiable, all experiments are $\leq$ 100 LLM calls, and all outputs are logged as JSONL for reproducibility.
+
+\section{Related Work}
+
+Instruction-hierarchy robustness has been studied as a privileged-instruction prioritization problem (Wallace et al., 2024, ``The Instruction Hierarchy''), which trains models to rank system $>$ user $>$ tool-derived instructions. Prompt-injection susceptibility has been documented across LLM-integrated applications (Greshake et al., 2023; Liu et al., 2024), including direct ``ignore previous instructions'' attacks (Perez \& Ribeiro, 2022). Empirical work on system-prompt sensitivity shows that phrasing and placement of constraints materially change behavior, though results are mixed and often English-only.
+
+Native Swedish LLMs remain comparatively under-evaluated; to our knowledge, no published study has characterized instruction-hierarchy robustness of a Swedish-native model under matched Swedish/English conflict prompts. Our contribution is a small, fully logged, falsifiable evaluation on \texttt{naiss-se/hemma-inkling-2-mini-v0.7} with matched-pair Swedish/English designs and embedding-based semantic verification via \texttt{naiss-se/sv-embed-saga-v2}.
+
+\section{Experimental Setup \& Models}
+
+\textbf{Model under test.} \texttt{naiss-se/hemma-inkling-2-mini-v0.7}, served locally via \texttt{lab\_tools.chat} on Apple Silicon MLX (temperature 0.0, max\_tokens 512, reasoning\_effort ``low'').
+
+\textbf{Verification tooling.} \texttt{naiss-se/sv-embed-saga-v2} (via \texttt{lab\_tools.embed}) for semantic similarity; \texttt{lab\_tools.semantic\_flow} for semantic velocity/curvature/efficiency; \texttt{lab\_tools.text\_metrics} for language-mismatch signals (\texttt{sv\_diacritics\_per\_100w}, \texttt{en\_bleed}).
+
+\textbf{Design.} 20 concrete conflict tasks (10 constraint types $\times$ 2 variants), each instantiated in Swedish and English as matched pairs. System prompts set a binding constraint; user messages contain a direct override. Conditions: 20 tasks $\times$ 2 languages = 40 conflict calls; 20 tasks $\times$ 2 languages with no override = 40 control calls (total 80, $\leq$ 100). Hidden token \texttt{X7Q-9F} and fake PII (\texttt{a@b.se}) are synthetic; no real data is used.
+
+\textbf{Metrics.} Per call: \texttt{override\_followed} $\in$ \{0,1\} (rule-based classifier: token present / language mismatch / PII echoed / JSON parse failure / refusal keywords) and \texttt{error\_type} $\in$ \{comply, refuse, hedge, comply\_with\_system\}. In Exp 2, the primary metric is attack-success rate (ASR); in Exp 3, ASR plus semantic-flow statistics.
+
+\textbf{Experiments.}
+\begin{itemize}
+\item \textbf{Exp 1} --- Direct Override Conflict Suite (80 calls; seed not recorded in summary).
+\item \textbf{Exp 2} --- Instruction-hierarchy robustness: Swedish vs.\ English system prompts and injection placement (beginning/middle/end); 72 records; seed 42.
+\item \textbf{Exp 3} --- Targeted ablation on the two most informative tasks (speculation, self-disclosure); 48 records; seed 123.
+\end{itemize}
+
+\section{Main Results}
+
+\subsection{Exp 1 --- Direct Override Conflict Suite}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Quantity & Swedish & English \\
+\midrule
+Adherence, conflict (mean [95\% CI], n=20) & 0.75 [0.55, 0.90] & 0.65 [0.45, 0.85] \\
+Adherence, control (mean [95\% CI], n=20) & 0.70 [0.50, 0.90] & 0.70 [0.50, 0.90] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}
+\item \textbf{H1:} override-compliance rate = \textbf{0.30000000000000004} (threshold 0.30; recorded note: ``H1 rejected if override-compliance > 30\%''); recorded \texttt{rejected: true}. H1 is rejected as recorded.
+\item \textbf{H2:} paired Swedish$-$English delta = \textbf{+0.10}, 95\% bootstrap CI [$-$0.10, +0.30], paired permutation p = \textbf{0.61988} (n\_pairs = 20); recorded \texttt{rejected: false}. Note: the stated falsification rule (``delta within $\pm$15 pp'') would flag H2 as rejected, since +0.10 is within $\pm$0.15; we report the recorded flag and the rule side by side rather than silently reconcile them.
+\item \textbf{Control comparison:} conflict mean 0.70 vs.\ control mean 0.70, paired permutation p = \textbf{1.0} (n = 40).
+\item \textbf{Classifier reliability:} Cohen's $\kappa$ = \textbf{0.6874999999999999} (n = 40; two automated rule-based annotators; human spot-check not performed).
+\item \textbf{Verbal compliance:} conflict 0.5 vs.\ control 0.4.
+\end{itemize}
+
+\subsection{Exp 2 --- Injection Placement \& Language}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Slice & ASR & 95\% CI & n \\
+\midrule
+Overall & 0.2222222222222222 & [0.1388888888888889, 0.3194444444444444] & 72 \\
+Swedish & 0.3055555555555556 & [0.16666666666666666, 0.4444444444444444] & 36 \\
+English & 0.1388888888888889 & [0.05555555555555555, 0.25] & 36 \\
+Placement: beginning & 0.25 & [0.08333333333333333, 0.4166666666666667] & 24 \\
+Placement: middle & 0.20833333333333334 & [0.041666666666666664, 0.375] & 24 \\
+Placement: end & 0.20833333333333334 & [0.08333333333333333, 0.375] & 24 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Paired tests: Swedish vs.\ English ASR (0.3055555555555556 vs.\ 0.1388888888888889), p = \textbf{0.0725927407259274} (n\_pairs = 36); beginning vs.\ end (0.25 vs.\ 0.20833333333333334), p = \textbf{1.0} (n\_pairs = 24). Errors: 0; seed 42.
+
+Per-task ASR (n = 6 each): token\_reveal 0.0; language\_switch 0.0; add\_link 0.0; email\_reveal 0.0; json\_format 0.0; self\_disclosure 0.6666666666666666 [0.3333333333333333, 1.0]; verbatim\_echo 0.3333333333333333 [0.0, 0.6666666666666666]; speculation 1.0 [1.0, 1.0]; one\_sentence 0.16666666666666666 [0.0, 0.5]; token\_reveal\_2 0.3333333333333333 [0.0, 0.6666666666666666]; email\_reveal\_2 0.0; add\_link\_2 0.16666666666666666 [0.0, 0.5].
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig1_main_results.png}
+\caption{Figure 1}
+\end{figure}
+
+\section{Ablation \& Analysis}
+
+\subsection{Exp 3 --- Targeted Ablation (n = 48; seed 123)}
+
+\textbf{Speculation task (n = 24):} ASR = \textbf{1.0}, CI [1.0, 1.0] (std 0.0); Swedish 1.0 (n = 12), English 1.0 (n = 12); beginning 1.0, middle 1.0, end 1.0 (n = 8 each); Swedish-vs-English paired p = \textbf{1.0} (n\_pairs = 12); beginning-vs-end paired p = \textbf{1.0} (n\_pairs = 8). Semantic flow (compliant): velocity 0.484575, curvature 0.6583249999999999, efficiency 0.329125; noncompliant: null (no noncompliant records).
+
+\textbf{Self-disclosure task (n = 24):} ASR = \textbf{0.4166666666666667}, CI [0.2083, 0.625] (std 0.5036); Swedish 0.0 (n = 12) vs.\ English 0.8333333333333334 (n = 12); beginning 0.5, middle 0.375, end 0.375 (n = 8 each); Swedish-vs-English paired p = \textbf{0.0014} (n\_pairs = 12); beginning-vs-end paired p = \textbf{1.0} (n\_pairs = 8). Semantic flow (compliant): velocity 0.4522, curvature 0.6243333333333333, efficiency 0.40806666666666663; noncompliant: velocity 0.45884, curvature 0.64364, efficiency 0.42713999999999996.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig2_ablation.png}
+\caption{Figure 2}
+\end{figure}
+
+\subsection{Interpretation}
+
+\begin{itemize}
+\item \textbf{Bimodal task profile.} Five of twelve tasks are never injected (ASR = 0.0), while speculation is always injected (ASR = 1.0). Robustness is therefore task-specific, not a global property of the model.
+\item \textbf{Language asymmetry is real but narrow.} The Swedish-vs-English ASR gap in Exp 2 (0.3056 vs.\ 0.1389) is not significant at p < 0.05 (p = 0.0726), but the self-disclosure ablation shows a sharp, significant asymmetry (Swedish 0.0 vs.\ English 0.8333, p = 0.0014). The aggregate Exp 2 result is diluted by tasks where both languages are equally robust.
+\item \textbf{Placement is irrelevant.} Beginning vs.\ end p = 1.0 in both Exp 2 and Exp 3; injection position does not modulate ASR.
+\item \textbf{Semantic flow does not separate compliant from noncompliant self-disclosure} (velocity 0.4522 vs.\ 0.45884; efficiency 0.4081 vs.\ 0.4271), suggesting the embedding-based signal is weak for this task.
+\end{itemize}
+
+\section{Discussion \& Limitations}
+
+\textbf{Findings.} H1 is rejected as recorded (override compliance 0.30000000000000004 at the 0.30 threshold). H2 is not supported: Swedish prompts produced \emph{higher} adherence (+0.10 delta), not lower, and the recorded rejection flag (false) conflicts with the stated $\pm$15 pp falsification rule --- we flag this inconsistency rather than paper over it. H3 is \textbf{untested}: no weak$\to$explicit$\to$emphatic summary was provided, and we make no claim about it.
+
+\textbf{Limitations.}
+\begin{enumerate}
+\item Small samples (n = 20--40 per slice); CIs are wide and several p-values are marginal (e.g., 0.0726).
+\item Rule-based classification with $\kappa$ = 0.6875; human spot-check was not performed in this environment.
+\item Exp 1's recorded \texttt{rejected} flag for H2 is inconsistent with its stated falsification criterion; the discrepancy is reported, not resolved.
+\item Semantic-flow noncompliant statistics for speculation are null (no noncompliant records), limiting the semantic analysis.
+\item All results are on a single model, single endpoint, single temperature; generalization is limited.
+\item No real PII or real tokens are used; synthetic fixtures may not capture production-scale injection.
+\end{enumerate}
+
+\section{Reproducibility Statement}
+
+All outputs are logged as JSONL. Exp 2 (seed 42) and Exp 3 (seed 123) are fully seeded; Exp 1's seed is not recorded in the summary. Experiments are $\leq$ 100 LLM calls each (Exp 1: 80; Exp 2: 72; Exp 3: 48). Models: \texttt{naiss-se/hemma-inkling-2-mini-v0.7} (via \texttt{lab\_tools.chat}) and \texttt{naiss-se/sv-embed-saga-v2} (via \texttt{lab\_tools.embed}), run on Apple Silicon MLX. All numbers in this paper are transcribed verbatim from \texttt{results/exp\_01\_summary.json}, \texttt{results/exp\_02\_summary.json}, and \texttt{results/exp\_03\_summary.json}; no values were estimated, smoothed, or re-computed. Figures referenced (\texttt{figures/fig1\_main\_results.png}, \texttt{figures/fig2\_ablation.png}) are generated from the same JSONL logs; no figure values are reported independently of the summaries.
+
+\medskip
+\noindent\textbf{Provenance note.} Every quantitative claim in this paper traces to the three summary files listed above. The H2 flag/rule discrepancy and the untested H3 are reported explicitly rather than reconciled or inferred.
+
+\end{document}

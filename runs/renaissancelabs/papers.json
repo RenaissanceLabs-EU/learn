@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 19:46 UTC",
+  "updated_at": "2026-12-15 19:56 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -156,10 +156,23 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "—",
-      "updated_at": "2026-12-15 19:46 UTC",
+      "elapsed_min": "80.1",
+      "updated_at": "2026-12-15 19:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_10_instruction-hierarchy-swedish-prompt-injection/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_10_instruction-hierarchy-swedish-prompt-injection/paper.pdf"
+    },
+    {
+      "paper_id": "paper_11_swedish-units-and-numerals-arithmetic-failure-mo",
+      "title": "Research Proposal: Unit-Aware Arithmetic in a Native Swedish LLM",
+      "abstract": "# Research Proposal: Unit-Aware Arithmetic in a Native Swedish LLM **Target model:** `naiss-se/hemma-inkling-2-mini-v0.7` (via `lab_tools.chat`, temperature 0.7, max_tokens 1024) **Embedding model:** `naiss-se/sv-embed-saga-v2` (via `lab_tools.embed`) **Design principle:** Every claim is falsifiable; every comparison",
+      "status": "running",
+      "exps_ok": 0,
+      "figures": [],
+      "has_pdf": false,
+      "elapsed_min": "—",
+      "updated_at": "2026-12-15 19:56 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
+      "pdf_url": ""
     }
   ]
 }
