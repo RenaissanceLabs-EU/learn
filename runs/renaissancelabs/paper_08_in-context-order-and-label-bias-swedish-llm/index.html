@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order and Majority-Label Bias in Swedish In-Context Learning: A Controlled Probe of Hemma-Inkling-2-Mini — Pipeline-Failure Report · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="This paper reports a controlled Swedish in-context-learning probe of `naiss-se/hemma-inkling-2-mini-v0.7` on Apple Silicon MLX. The reported results are **not** evidence about Swedish in-context-learn" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_08_in-context-order-and-label-bias-swedish-llm/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_08_in-context-order-and-label-bias-swedish-llm/" />
+  <meta property="og:title" content="Order and Majority-Label Bias in Swedish In-Context Learning: A Controlled Probe of Hemma-Inkling-2-Mini — Pipeline-Failure Report" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. This paper reports a controlled Swedish in-context-learning probe of `naiss-se/hemma-inkling-2-mini-v0.7` on Apple Silicon MLX. The reported results are **not** evidence about Swedish in-context-learn" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_08_in-context-order-and-label-bias-swedish-llm/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_08_in-context-order-and-label-bias-swedish-llm/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Order and Majority-Label Bias in Swedish In-Context Learning: A Controlled Probe of Hemma-Inkling-2-Mini — Pipeline-Failure Report — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Order and Majority-Label Bias in Swedish In-Context Learning: A Controlled Probe of Hemma-Inkling-2-Mini — Pipeline-Failure Report" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_08_in-context-order-and-label-bias-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_08_in-context-order-and-label-bias-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Order and Majority-Label Bias in Swedish In-Context Learning: A Controlled Probe of Hemma-Inkling-2-Mini — Pipeline-Failure Report — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Order and Majority-Label Bias in Swedish In-Context Learning: A Controlled Probe of Hemma-Inkling-2-Mini — Pipeline-Failure Report</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Order and Majority-Label Bias in Swedish In-Context Learning: A Controlled Probe of Hemma-Inkling-2-Mini — Pipeline-Failure Report</h1>
+<h2>Abstract</h2>
+<p>This paper reports a controlled Swedish in-context-learning probe of <code>naiss-se/hemma-inkling-2-mini-v0.7</code> on Apple Silicon MLX. The reported results are <strong>not</strong> evidence about Swedish in-context-learning robustness. In the order-bias experiment, all six permutations show accuracy 0.0, macro-F1 0.0, 12 errors out of 12, and 95% CI [0.0, 0.0]; in the label-balance/recency experiment, overall accuracy is 0.0 with 72 parse failures out of 72 records; in the format-robustness ablation, all four formats reach accuracy 1.0 with parse rate 1.0 and 0 errors. The central finding is a <strong>suspected measurement-pipeline failure</strong> in the order/balance probes, not a demonstration that Swedish in-context classification is immune to prompt perturbation — and not a demonstration that the model is incapable of Swedish classification. The embedding-similarity hypothesis (H3) is not reported in any provided summary and is not evaluated here.</p>
+<h2>1. Introduction</h2>
+<p>In-context learning is sensitive to prompt construction: exemplar order, label balance, and recency can change predictions even when the semantic content of the prompt is held fixed. The goal of this probe was to separate those effects from ordinary task difficulty using paired comparisons in which the same exemplar content and query are reused while only order or label balance changes.</p>
+<p>The pre-registered hypotheses were:</p>
+<ul><li><strong>H1 — Order sensitivity:</strong> accuracy on a fixed classification prompt varies across permutations of the same exemplar set.</li><li><strong>H2 — Majority-label and recency bias:</strong> as exemplar label balance shifts, the predicted-label distribution moves toward the majority class and the final exemplar&#x27;s label is over-predicted.</li><li><strong>H3 — Embedding similarity mediates failure:</strong> cosine similarity between exemplars and query predicts which permutations fail, with a residual order effect after controlling for similarity.</li></ul>
+<p>The provided results do not support H1 or H2 in a clean way, and H3 is not reported. The honest interpretation is that the order/balance experiments failed at the parsing stage, while the format-robustness ablation succeeded. This is a <strong>hypothesis about the cause of the failure</strong>, not a demonstrated fact: the summaries do not include raw outputs, parse-failure counts for Exp 1, or a component-level isolation of the failure.</p>
+<h2>2. Related Work</h2>
+<p>Prior work has documented several prompt-sensitive phenomena in few-shot classification: majority-label and recency bias in few-shot prompting (Zhao et al., 2021), sensitivity to exemplar order (Lu et al., 2022), the role of demonstrations in in-context learning (Min et al., 2022), and the importance of exemplar–query similarity for selecting demonstrations (Liu et al., 2022). This paper uses the same paired-comparison logic but focuses on Swedish text and on whether the observed failures are due to model behavior or to output parsing.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Models.</strong> The language model is <code>naiss-se/hemma-inkling-2-mini-v0.7</code>, accessed through <code>lab_tools.chat</code> on Apple Silicon MLX. The embedding model <code>naiss-se/sv-embed-saga-v2</code>, accessed through <code>lab_tools.embed</code>, is named for the similarity-mediation hypothesis, but no embedding-similarity summary is included in the provided results; therefore no embedding-based analysis is reported.</p>
+<p><strong>Reported experiments.</strong> The provided summaries contain three experiments:</p>
+<ul><li><code>exp_01_summary.json</code>: order bias. <code>n_tasks</code> = 12, <code>n_permutations</code> = 6, <code>n_llm_calls</code> = 72.</li><li><code>exp_02_summary.json</code>: label balance and recency. <code>n_records</code> = 72, <code>parse_failures</code> = 72.</li><li><code>exp_03_summary.json</code>: output-format ablation. <code>n_tasks</code> = 12, <code>n_formats</code> = 4, <code>n_llm_calls</code> = 48.</li></ul>
+<p><strong>Protocol.</strong> The order and balance experiments used paired prompts in which the same task content was reused while only order or label balance varied. Outputs were parsed by exact match; unparseable outputs were recorded as errors rather than silently dropped. In the format ablation, four output formats were compared: <code>strict_json</code>, <code>direct</code>, <code>few_shot</code>, and <code>reasoning_then_answer</code>.</p>
+<p><strong>Not reported / not available.</strong> The summaries do not include: raw generations, parse-failure examples for Exp 1 (Exp 3&#x27;s <code>parse_failure_examples</code> is empty), the exact-match definition, parser configuration, seeds, or a pre-registered decision rule. These are listed as limitations rather than filled in.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 — Order bias</h3>
+<p>All six permutations have identical degenerate metrics:</p>
+<div class="table-wrap"><table><thead><tr><th>Permutation</th><th>Accuracy</th><th>Accuracy 95% CI</th><th>Macro-F1</th><th>n</th><th>n_errors</th></tr></thead><tbody><tr><td>canonical</td><td>0.0</td><td>[0.0, 0.0]</td><td>0.0</td><td>12</td><td>12</td></tr><tr><td>reverse</td><td>0.0</td><td>[0.0, 0.0]</td><td>0.0</td><td>12</td><td>12</td></tr><tr><td>majority_last</td><td>0.0</td><td>[0.0, 0.0]</td><td>0.0</td><td>12</td><td>12</td></tr><tr><td>minority_last</td><td>0.0</td><td>[0.0, 0.0]</td><td>0.0</td><td>12</td><td>12</td></tr><tr><td>similar_first</td><td>0.0</td><td>[0.0, 0.0]</td><td>0.0</td><td>12</td><td>12</td></tr><tr><td>similar_last</td><td>0.0</td><td>[0.0, 0.0]</td><td>0.0</td><td>12</td><td>12</td></tr></tbody></table></div>
+<p>The mean task delta is <code>mean_task_delta</code> = 0.0. Every task delta is 0.0: <code>sent_01</code>, <code>sent_02</code>, <code>sent_03</code>, <code>sent_04</code>, <code>top_01</code>, <code>top_02</code>, <code>top_03</code>, <code>top_04</code>, <code>int_01</code>, <code>int_02</code>, <code>int_03</code>, and <code>int_04</code> each have <code>max_acc</code> = 0.0, <code>min_acc</code> = 0.0, and <code>delta</code> = 0.0. (The summaries report task-level deltas only; no per-task-type aggregation is provided, so no per-type statement is made.)</p>
+<p>All listed paired tests are null:</p>
+<div class="table-wrap"><table><thead><tr><th>Pair</th><th>mean_diff</th><th>p_value</th><th>p_holm</th></tr></thead><tbody><tr><td>canonical vs. reverse</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>canonical vs. majority_last</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>canonical vs. minority_last</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>canonical vs. similar_first</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>canonical vs. similar_last</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>reverse vs. majority_last</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>reverse vs. minority_last</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>reverse vs. similar_first</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>reverse vs. similar_last</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>majority_last vs. minority_last</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>majority_last vs. similar_first</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>majority_last vs. similar_last</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>minority_last vs. similar_first</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>minority_last vs. similar_last</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>similar_first vs. similar_last</td><td>0.0</td><td>1.0</td><td>1.0</td></tr></tbody></table></div>
+<p><strong>Interpretation.</strong> H1 is <strong>untestable / not supported</strong>, not falsified: with all permutations at 0.0 accuracy and 12 errors out of 12, the test has no power to detect an order effect. The null p-values are a consequence of degenerate outcomes, not evidence that order bias is absent.</p>
+<h3>4.2 Experiment 2 — Label balance and recency</h3>
+<p>Overall: <code>n_records</code> = 72, <code>overall_accuracy</code> = 0.0, <code>overall_ci95</code> = [0.0, 0.0], <code>parse_failures</code> = 72.</p>
+<div class="table-wrap"><table><thead><tr><th>Balance</th><th>n</th><th>Accuracy</th><th>CI95</th></tr></thead><tbody><tr><td>50/50</td><td>24</td><td>0.0</td><td>[0.0, 0.0]</td></tr><tr><td>70/30</td><td>24</td><td>0.0</td><td>[0.0, 0.0]</td></tr><tr><td>90/10</td><td>24</td><td>0.0</td><td>[0.0, 0.0]</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Order</th><th>n</th><th>Accuracy</th><th>CI95</th></tr></thead><tbody><tr><td>majority_last</td><td>36</td><td>0.0</td><td>[0.0, 0.0]</td></tr><tr><td>minority_last</td><td>36</td><td>0.0</td><td>[0.0, 0.0]</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Order</th><th>n</th><th>pred_majority_rate</th><th>CI95</th></tr></thead><tbody><tr><td>majority_last</td><td>36</td><td>0.0</td><td>[0.0, 0.0]</td></tr><tr><td>minority_last</td><td>36</td><td>0.0</td><td>[0.0, 0.0]</td></tr></tbody></table></div>
+<p>The paired order comparison reports <code>n_pairs</code> = 36, <code>mean_diff_majority_last_minus_minority_last</code> = 0.0, and <code>permutation_p</code> = 1.0.</p>
+<p>The logistic-regression block reports features <code>intercept</code>, <code>majority_last</code>, and <code>majority_fraction</code>, with coefficients <code>[-18.326306223851685, -1.7572420343209914, -5.143091313669297]</code> and <code>log_loss</code> = 9.999999722180686e-10. <strong>This block is descriptive-only and quarantined from any bias claim.</strong> With 72 parse failures and zero positive outcomes, the fit is degenerate (intercept ≈ -18.3, log_loss ≈ 1e-9); no standard errors or confidence intervals are provided, and the coefficients must not be read as evidence for or against majority-label bias.</p>
+<p><strong>Interpretation.</strong> H2 is not supported. Predicted-majority-class rate is flat at 0.0 across the reported order conditions, accuracy is flat at 0.0 across balance levels, and the paired majority-last vs. minority-last comparison has permutation_p = 1.0. These are compatible with a parsing failure rather than with genuine absence of majority-label or recency bias.</p>
+<h3>4.3 Experiment 3 — Output-format ablation</h3>
+<div class="table-wrap"><table><thead><tr><th>Format</th><th>n</th><th>Accuracy</th><th>Accuracy CI95</th><th>Parse rate</th><th>Parse-rate CI95</th><th>Mean latency (s)</th><th>Parse methods</th><th>Errors</th></tr></thead><tbody><tr><td>strict_json</td><td>12</td><td>1.0</td><td>[1.0, 1.0]</td><td>1.0</td><td>[1.0, 1.0]</td><td>2.064083333333333</td><td>json: 12</td><td>0</td></tr><tr><td>direct</td><td>12</td><td>1.0</td><td>[1.0, 1.0]</td><td>1.0</td><td>[1.0, 1.0]</td><td>2.0414999999999996</td><td>bare_word: 12</td><td>0</td></tr><tr><td>few_shot</td><td>12</td><td>1.0</td><td>[1.0, 1.0]</td><td>1.0</td><td>[1.0, 1.0]</td><td>1.921166666666667</td><td>bare_word: 12</td><td>0</td></tr><tr><td>reasoning_then_answer</td><td>12</td><td>1.0</td><td>[1.0, 1.0]</td><td>1.0</td><td>[1.0, 1.0]</td><td>3.157833333333333</td><td>answer_tag: 12</td><td>0</td></tr></tbody></table></div>
+<p>All listed format pair tests are null:</p>
+<div class="table-wrap"><table><thead><tr><th>Pair</th><th>mean_diff</th><th>p_value</th><th>p_holm</th></tr></thead><tbody><tr><td>strict_json vs. direct</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>strict_json vs. few_shot</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>strict_json vs. reasoning_then_answer</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>direct vs. few_shot</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>direct vs. reasoning_then_answer</td><td>0.0</td><td>1.0</td><td>1.0</td></tr><tr><td>few_shot vs. reasoning_then_answer</td><td>0.0</td><td>1.0</td><td>1.0</td></tr></tbody></table></div>
+<p>By type, <code>sentiment</code>, <code>topic</code>, and <code>intent</code> are all 1.0 for every format. <code>parse_failure_examples</code> is empty. No latency CIs are provided; latency differences are reported descriptively only.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The format ablation is the only experiment in which the model produced parseable, correct outputs. All four formats reach accuracy 1.0 and parse rate 1.0, with 0 errors. The formats differ in mean latency: <code>few_shot</code> is fastest at 1.921166666666667 s, <code>direct</code> is 2.0414999999999996 s, <code>strict_json</code> is 2.064083333333333 s, and <code>reasoning_then_answer</code> is slowest at 3.157833333333333 s. No format improves accuracy over the others, and no format shows a significant paired difference.</p>
+<p>This contrast is the key diagnostic result. In the order and balance probes, the model produced 12 errors out of 12 per permutation and 72 parse failures out of 72 records, yielding accuracy 0.0 and macro-F1 0.0. In the format ablation, the same model produced 48 successful calls with accuracy 1.0. The most defensible conclusion is that the zero-accuracy results are <strong>suspected to be tied to the prompt/parsing pipeline</strong> used in the order and balance experiments — a hypothesis, not a demonstrated fact. Exp 1 reports only <code>n_errors</code> (not parse-failure counts), Exp 2 reports parse failures but no raw outputs, and Exp 3&#x27;s success does not isolate which prompt/parser component failed.</p>
+<p>H3 is <strong>not evaluated</strong>. No <code>sv-embed-saga-v2</code> similarity summary is provided, so there is no R², no residual order effect, and no embedding-based mediation analysis to report. The embedding model is named but unreported; this is a gap, not a null finding.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The results are a null/failure result, not a clean confirmation of robustness. H1 is untestable under the reported data (all permutations at 0.0 accuracy); H2 is not supported but is confounded by total parse failure; H3 is unreported.</p>
+<p>Major limitations:</p>
+<ul><li><strong>Total parse failure in Exp 1 and Exp 2.</strong> Exp 1 reports 12 errors out of 12 for every permutation; Exp 2 reports 72 parse failures out of 72 records.</li><li><strong>Degenerate metrics.</strong> Accuracy, macro-F1, CIs, and task deltas are all 0.0 in the order/balance experiments, so p-values are 1.0 by construction.</li><li><strong>Small sample.</strong> The reported experiments use 12 tasks and 72 records/calls; no power analysis is reported, and even a clean signal would be weakly powered.</li><li><strong>No embedding analysis.</strong> <code>naiss-se/sv-embed-saga-v2</code> is named but not represented in the provided summaries; H3 remains open.</li><li><strong>No raw outputs.</strong> The summaries do not include raw generations, so the exact failure mode of the unparseable outputs cannot be inspected.</li><li><strong>Logistic regression is not interpretable here.</strong> The reported coefficients and log_loss are descriptive; with zero accuracy and 72 parse failures, they do not establish majority-label bias.</li><li><strong>No CIs for latency or logistic coefficients; no figures.</strong> Latency means are reported without CIs; the figure links in the draft were removed because the image files are not part of the provided material.</li></ul>
+<p><strong>Required follow-up (not performed here):</strong> inspect raw outputs and parse-failure examples for Exp 1/2; rerun Exp 1/2 with the working format from Exp 3; add an embedding-similarity analysis or drop H3; add CIs/SEs for latency and logistic coefficients; add a power statement; and complete the reproducibility statement.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>The reported numbers are taken verbatim from <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>. The models are <code>naiss-se/hemma-inkling-2-mini-v0.7</code> via <code>lab_tools.chat</code> and <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed</code>, run on Apple Silicon MLX. Exact regeneration requires the same <code>lab_tools</code> environment, prompt templates, parser configuration, seeds, and data files, none of which are included in the provided summaries. Code, config, and data availability are <strong>not</strong> provided in the provided material; this statement is therefore incomplete and is flagged as such rather than filled in.</p>
+<h2>8. Conclusion</h2>
+<p>The provided summaries do not support a claim about Swedish in-context-learning robustness. They support a narrower, honest claim: the order/balance probes failed at the parsing stage (12/12 errors per permutation; 72/72 parse failures), while the format ablation succeeded (48/48 calls, accuracy 1.0). This is a pipeline-failure report, not a results paper on order or majority-label bias. The central scientific question — whether Swedish in-context classification is sensitive to prompt perturbation — remains open pending raw-output inspection, a rerun with the working format, and an embedding-similarity analysis.</p>
+      <figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="fig1_main_results.png" /><figcaption>fig1_main_results.png</figcaption></figure><figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="fig2_ablation.png" /><figcaption>fig2_ablation.png</figcaption></figure>
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><h1>Peer Review &amp; Provenance Audit</h1>
+<h2>Provenance check (draft vs. JSON)</h2>
+<p><strong>Exp 1 (order bias):</strong> Numbers match — 6 permutations × (acc 0.0, macro-F1 0.0, n=12, n_errors=12, CI [0,0]); <code>mean_task_delta</code> = 0.0; all 12 task deltas (sent_01–04, top_01–04, int_01–04) = 0.0; 15 pair tests all mean_diff 0.0 / p 1.0 / p_holm 1.0. One unsupported line: “By task type, intent, sentiment, and topic are all 0.0 for every permutation” is not an explicit JSON field (only task-level deltas); it is an inference, not a reported summary.</p>
+<p><strong>Exp 2 (balance/recency):</strong> Matches — n=72, overall acc 0.0, CI [0,0], parse_failures=72; by_balance 50/50/70/30/90/10 each n=24, acc 0.0; by_order majority_last/minority_last n=36, acc 0.0; pred_majority_rate 0.0 both; paired comparison n_pairs=36, mean_diff 0.0, permutation_p 1.0; logistic coefficients [-18.3263, -1.7572, -5.1431], log_loss 9.999999722180686e-10. All as reported.</p>
+<p><strong>Exp 3 (formats):</strong> Matches — all four formats n=12, acc 1.0, CI [1,1], parse_rate 1.0, errors 0; latencies 2.0641/2.0415/1.9212/3.1578 s; parse methods json/bare_word/bare_word/answer_tag; 6 pair tests all null; by_type all 1.0; parse_failure_examples empty.</p>
+<p>No numeric mismatches found.</p>
+<h2>Unsupported / overstated claims</h2>
+<ol><li><strong>Causal attribution to the pipeline is not evidenced.</strong> The draft repeatedly concludes the zero-accuracy results are “tied to the prompt/parsing pipeline” and that the model is not generally incapable of Swedish classification. This is an inference: Exp 1 reports only <code>n_errors</code> (not parse-failure counts), Exp 2 reports parse failures but no raw outputs, and Exp 3’s success does not isolate which prompt/parser component failed. This should be reframed as a hypothesis, not a conclusion.</li><li><strong>“H1 is falsified”</strong> overstates a null. With all permutations at 0.0 accuracy, the test has no power; the correct statement is “H1 is untestable/not supported,” not falsified.</li><li><strong>Logistic regression</strong> is presented with coefficients and log_loss but no SEs/CIs and with zero positive outcomes; it is degenerate (intercept ≈ -18.3, log_loss ≈ 1e-9). It must be labeled descriptive-only, as the draft does, but should be removed or clearly quarantined from any bias claim.</li><li><strong>H3</strong> is named but entirely absent; the embedding model is never used in any reported summary. Do not imply the similarity-mediation hypothesis was “not testable from the provided summaries” as a finding — it is simply unreported.</li></ol>
+<h2>Missing / weak elements</h2>
+<ul><li>No raw generations or parse-failure examples for Exp 1/2 (Exp 3’s are empty); failure mode is uninspectable.</li><li>No CIs for Exp 3 latency, Exp 1 task deltas, or Exp 2 logistic coefficients; all accuracy CIs are degenerate [0,0]/[1,1].</li><li>No power analysis; n=12 tasks / 72 records is small.</li><li>No explicit pre-registered decision rule, parser spec, seeds, or exact-match definition.</li><li>Reproducibility statement is truncated (“lab_too…”) and omits code/config/data availability.</li><li>Figures are linked but not provided; do not cite them as evidence.</li></ul>
+<h2>Required revisions</h2>
+<ol><li>Rewrite the central claim as “measurement-pipeline failure suspected,” with raw outputs/parse-failure examples added or the claim removed.</li><li>Fix Exp 1 by reporting parse-failure counts and inspecting a sample of raw outputs; rerun Exp 1/2 with the working format from Exp 3.</li><li>Add embedding-similarity analysis (or drop H3 entirely).</li><li>Add CIs/SEs for latency and logistic coefficients, or remove them; add a power statement.</li><li>Complete the reproducibility statement and provide the figures or remove the links.</li></ol>
+<p><strong>Verdict:</strong> Do not accept as a results paper. Acceptable only as a clearly labeled pipeline-failure report after the above fixes; the current draft risks being read as evidence about Swedish ICL robustness when it is not.</p></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-15 17:54 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

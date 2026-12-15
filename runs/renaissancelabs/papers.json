@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 17:44 UTC",
+  "updated_at": "2026-12-15 17:54 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -115,19 +115,19 @@
     },
     {
       "paper_id": "paper_08_in-context-order-and-label-bias-swedish-llm",
-      "title": "Research Proposal: Order and Majority-Label Bias in Swedish In-Context Learning",
-      "abstract": "# Research Proposal: Order and Majority-Label Bias in Swedish In-Context Learning **Target models:** `naiss-se/hemma-inkling-2-mini-v0.7` (via `lab_tools.chat`) and `naiss-se/sv-embed-saga-v2` (via `lab_tools.embed`) **Design principle:** every comparison is *paired* — the same exemplar set, same query, same semantic",
-      "status": "running",
+      "title": "Order and Majority-Label Bias in Swedish In-Context Learning: A Controlled Probe of Hemma-Inkling-2-Mini — Pipeline-Failure Report",
+      "abstract": "This paper reports a controlled Swedish in-context-learning probe of `naiss-se/hemma-inkling-2-mini-v0.7` on Apple Silicon MLX. The reported results are **not** evidence about Swedish in-context-learning robustness. In the order-bias experiment, all six permutations show accuracy 0.0, macro-F1 0.0, 12 errors out of 12, and 95% CI [0.0, 0.0]; in the label-balance/recency experiment, overall accuracy is 0.0 with 72 parse failures out of 72 records; in the format-robustness ablation, all four formats reach accuracy 1.0 with parse rate 1.0 and 0 errors. The central finding is a **suspected measurement-pipeline failure** in the order/balance probes, not a demonstration that Swedish in-context classification is immune to prompt perturbation — and not a demonstration that the model is incapable of Swedish classification. The embedding-similarity hypothesis (H3) is not reported in any provided summary and is not evaluated here.",
+      "status": "published",
       "exps_ok": 3,
       "figures": [
         "fig1_main_results.png",
         "fig2_ablation.png"
       ],
-      "has_pdf": false,
+      "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 17:44 UTC",
-      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
-      "pdf_url": ""
+      "updated_at": "2026-12-15 17:54 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_08_in-context-order-and-label-bias-swedish-llm/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_08_in-context-order-and-label-bias-swedish-llm/paper.pdf"
     }
   ]
 }

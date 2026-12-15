@@ -1,0 +1,89 @@
+{
+  "n_records": 72,
+  "overall_accuracy": 0.0,
+  "overall_ci95": [
+    0.0,
+    0.0
+  ],
+  "by_balance": {
+    "50/50": {
+      "n": 24,
+      "accuracy": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "70/30": {
+      "n": 24,
+      "accuracy": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "90/10": {
+      "n": 24,
+      "accuracy": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "by_order": {
+    "majority_last": {
+      "n": 36,
+      "accuracy": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "minority_last": {
+      "n": 36,
+      "accuracy": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "majority_prediction_bias": {
+    "majority_last": {
+      "n": 36,
+      "pred_majority_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    },
+    "minority_last": {
+      "n": 36,
+      "pred_majority_rate": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "paired_order_comparison": {
+    "n_pairs": 36,
+    "mean_diff_majority_last_minus_minority_last": 0.0,
+    "permutation_p": 1.0
+  },
+  "logistic_regression": {
+    "features": [
+      "intercept",
+      "majority_last",
+      "majority_fraction"
+    ],
+    "coefficients": [
+      -18.326306223851685,
+      -1.7572420343209914,
+      -5.143091313669297
+    ],
+    "log_loss": 9.999999722180686e-10
+  },
+  "parse_failures": 72
+}

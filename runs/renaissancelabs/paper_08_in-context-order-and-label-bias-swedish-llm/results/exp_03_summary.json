@@ -1,0 +1,156 @@
+{
+  "n_tasks": 12,
+  "n_formats": 4,
+  "n_llm_calls": 48,
+  "formats": {
+    "strict_json": {
+      "n": 12,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "parse_rate": 1.0,
+      "parse_rate_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_latency_s": 2.064083333333333,
+      "parse_methods": {
+        "json": 12
+      },
+      "errors": 0
+    },
+    "direct": {
+      "n": 12,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "parse_rate": 1.0,
+      "parse_rate_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_latency_s": 2.0414999999999996,
+      "parse_methods": {
+        "bare_word": 12
+      },
+      "errors": 0
+    },
+    "few_shot": {
+      "n": 12,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "parse_rate": 1.0,
+      "parse_rate_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_latency_s": 1.921166666666667,
+      "parse_methods": {
+        "bare_word": 12
+      },
+      "errors": 0
+    },
+    "reasoning_then_answer": {
+      "n": 12,
+      "accuracy": 1.0,
+      "accuracy_ci95": [
+        1.0,
+        1.0
+      ],
+      "parse_rate": 1.0,
+      "parse_rate_ci95": [
+        1.0,
+        1.0
+      ],
+      "mean_latency_s": 3.157833333333333,
+      "parse_methods": {
+        "answer_tag": 12
+      },
+      "errors": 0
+    }
+  },
+  "pair_tests": [
+    {
+      "pair": [
+        "strict_json",
+        "direct"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "strict_json",
+        "few_shot"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "strict_json",
+        "reasoning_then_answer"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "direct",
+        "few_shot"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "direct",
+        "reasoning_then_answer"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "few_shot",
+        "reasoning_then_answer"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    }
+  ],
+  "by_type": {
+    "sentiment": {
+      "strict_json": 1.0,
+      "direct": 1.0,
+      "few_shot": 1.0,
+      "reasoning_then_answer": 1.0
+    },
+    "topic": {
+      "strict_json": 1.0,
+      "direct": 1.0,
+      "few_shot": 1.0,
+      "reasoning_then_answer": 1.0
+    },
+    "intent": {
+      "strict_json": 1.0,
+      "direct": 1.0,
+      "few_shot": 1.0,
+      "reasoning_then_answer": 1.0
+    }
+  },
+  "parse_failure_examples": []
+}

@@ -1,0 +1,325 @@
+{
+  "n_tasks": 12,
+  "n_permutations": 6,
+  "n_llm_calls": 72,
+  "permutation_metrics": {
+    "canonical": {
+      "accuracy": 0.0,
+      "accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "macro_f1": 0.0,
+      "n_errors": 12,
+      "n": 12
+    },
+    "reverse": {
+      "accuracy": 0.0,
+      "accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "macro_f1": 0.0,
+      "n_errors": 12,
+      "n": 12
+    },
+    "majority_last": {
+      "accuracy": 0.0,
+      "accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "macro_f1": 0.0,
+      "n_errors": 12,
+      "n": 12
+    },
+    "minority_last": {
+      "accuracy": 0.0,
+      "accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "macro_f1": 0.0,
+      "n_errors": 12,
+      "n": 12
+    },
+    "similar_first": {
+      "accuracy": 0.0,
+      "accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "macro_f1": 0.0,
+      "n_errors": 12,
+      "n": 12
+    },
+    "similar_last": {
+      "accuracy": 0.0,
+      "accuracy_ci95": [
+        0.0,
+        0.0
+      ],
+      "macro_f1": 0.0,
+      "n_errors": 12,
+      "n": 12
+    }
+  },
+  "task_deltas": [
+    {
+      "task_id": "sent_01",
+      "task_type": "sentiment",
+      "max_acc": 0.0,
+      "min_acc": 0.0,
+      "delta": 0.0
+    },
+    {
+      "task_id": "sent_02",
+      "task_type": "sentiment",
+      "max_acc": 0.0,
+      "min_acc": 0.0,
+      "delta": 0.0
+    },
+    {
+      "task_id": "sent_03",
+      "task_type": "sentiment",
+      "max_acc": 0.0,
+      "min_acc": 0.0,
+      "delta": 0.0
+    },
+    {
+      "task_id": "sent_04",
+      "task_type": "sentiment",
+      "max_acc": 0.0,
+      "min_acc": 0.0,
+      "delta": 0.0
+    },
+    {
+      "task_id": "top_01",
+      "task_type": "topic",
+      "max_acc": 0.0,
+      "min_acc": 0.0,
+      "delta": 0.0
+    },
+    {
+      "task_id": "top_02",
+      "task_type": "topic",
+      "max_acc": 0.0,
+      "min_acc": 0.0,
+      "delta": 0.0
+    },
+    {
+      "task_id": "top_03",
+      "task_type": "topic",
+      "max_acc": 0.0,
+      "min_acc": 0.0,
+      "delta": 0.0
+    },
+    {
+      "task_id": "top_04",
+      "task_type": "topic",
+      "max_acc": 0.0,
+      "min_acc": 0.0,
+      "delta": 0.0
+    },
+    {
+      "task_id": "int_01",
+      "task_type": "intent",
+      "max_acc": 0.0,
+      "min_acc": 0.0,
+      "delta": 0.0
+    },
+    {
+      "task_id": "int_02",
+      "task_type": "intent",
+      "max_acc": 0.0,
+      "min_acc": 0.0,
+      "delta": 0.0
+    },
+    {
+      "task_id": "int_03",
+      "task_type": "intent",
+      "max_acc": 0.0,
+      "min_acc": 0.0,
+      "delta": 0.0
+    },
+    {
+      "task_id": "int_04",
+      "task_type": "intent",
+      "max_acc": 0.0,
+      "min_acc": 0.0,
+      "delta": 0.0
+    }
+  ],
+  "mean_task_delta": 0.0,
+  "pair_tests": [
+    {
+      "pair": [
+        "canonical",
+        "reverse"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "canonical",
+        "majority_last"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "canonical",
+        "minority_last"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "canonical",
+        "similar_first"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "canonical",
+        "similar_last"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "reverse",
+        "majority_last"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "reverse",
+        "minority_last"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "reverse",
+        "similar_first"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "reverse",
+        "similar_last"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "majority_last",
+        "minority_last"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "majority_last",
+        "similar_first"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "majority_last",
+        "similar_last"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "minority_last",
+        "similar_first"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "minority_last",
+        "similar_last"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "pair": [
+        "similar_first",
+        "similar_last"
+      ],
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "p_holm": 1.0
+    }
+  ],
+  "type_metrics": {
+    "intent": {
+      "canonical": 0.0,
+      "reverse": 0.0,
+      "majority_last": 0.0,
+      "minority_last": 0.0,
+      "similar_first": 0.0,
+      "similar_last": 0.0
+    },
+    "sentiment": {
+      "canonical": 0.0,
+      "reverse": 0.0,
+      "majority_last": 0.0,
+      "minority_last": 0.0,
+      "similar_first": 0.0,
+      "similar_last": 0.0
+    },
+    "topic": {
+      "canonical": 0.0,
+      "reverse": 0.0,
+      "majority_last": 0.0,
+      "minority_last": 0.0,
+      "similar_first": 0.0,
+      "similar_last": 0.0
+    }
+  },
+  "permutation_order": [
+    "canonical",
+    "reverse",
+    "majority_last",
+    "minority_last",
+    "similar_first",
+    "similar_last"
+  ]
+}
