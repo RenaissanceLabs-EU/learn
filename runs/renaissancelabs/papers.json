@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 11:20 UTC",
+  "updated_at": "2026-12-15 11:30 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -22,11 +22,14 @@
       "title": "Research Proposal: Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2",
       "abstract": "# Research Proposal: Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2 **Models:** Generator/Judge: `naiss-se/hemma-inkling-2-mini-v0.7` (via `lab_tools.chat`) · Embedder: `naiss-se/sv-embed-saga-v2` (via `lab_tools.embed` / `lab_tools.semantic_flow`) **Design:** Paired",
       "status": "running",
-      "exps_ok": 1,
-      "figures": [],
+      "exps_ok": 3,
+      "figures": [
+        "fig1_main_results.png",
+        "fig2_ablation.png"
+      ],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 11:20 UTC",
+      "updated_at": "2026-12-15 11:30 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     }
