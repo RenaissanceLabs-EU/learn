@@ -1,0 +1,181 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\title{Lost in the Middle, in Swedish: Positional Bias and Robustness of a Native Swedish LLM in Long-Context Retrieval}
+\author{Lab for Swedish Language Models (synthetic evaluation report)}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+\noindent We evaluate whether a native Swedish LLM exhibits position-dependent recall degradation (a primacy/recency ``U-curve'') in long contexts, whether this differs from English-translated contexts, and whether embedding-based re-ranking recovers the loss. Across three experiments (72 + 30 + 36 = 138 LLM calls), the headline result is a \textbf{near-total failure of needle retrieval}, not a clean U-curve: in the needle-in-a-haystack experiment (Exp 1), accuracy was 0.0 at every position (0\%--100\%), length (4k/8k), and language (sv/en), with edge-vs-middle gap 0.0 pp (permutation p = 1.0). In the multi-needle experiment (Exp 2), per-language accuracy is reported as 1.0 for Swedish and English (n = 50 each, CI [1.0, 1.0]); the back-translated condition is internally inconsistent across blocks of the summary (see \S4.2 and \S6) and is treated as 0.0 for interpretation. In the targeted ablation (Exp 3), overall accuracy was 0.0833 (n = 36), with English at 0.25 (CI [0.0, 0.5]) and Swedish and back-translated at 0.0; accuracy increased with needle position (0.0 at 0\%, 0.0833 at 50\%, 0.1667 at 100\%) and decreased with context length (0.1667 at 4k, 0.0 at 8k). The embedding-based re-ranking hypothesis (H3) is \textbf{not testable} from the provided results: no embedding scores or re-ranking accuracies were recorded. We report all findings, including the null and contradictory ones, and discuss why they likely reflect scoring/format artifacts and weak retrieval rather than a genuine positional U-curve.
+\end{abstract}
+
+\section{Introduction}
+
+Long-context language models are known to exhibit position-dependent recall: information placed at the beginning or end of a context is retrieved more reliably than information placed in the middle (``Lost in the Middle'', Liu et al., 2023). This phenomenon has been characterized predominantly on English-language models and English-language tasks. Swedish, a morphologically rich language with diacritics and a small open-source model ecosystem, is largely unstudied in this setting.
+
+This paper asks three questions:
+
+\begin{itemize}
+\item \textbf{H1 (positional U-curve):} Is middle-position (30--70\%) retrieval accuracy significantly lower than edge-position (0--20\% and 80--100\%) accuracy in native Swedish contexts?
+\item \textbf{H2 (language interaction):} Does the curve differ between native Swedish and English-translated contexts?
+\item \textbf{H3 (recoverability):} Do \texttt{sv-embed-saga-v2} passage-similarity scores predict LLM answer correctness (AUROC $\geq$ 0.70), and does re-ranking by embedding similarity improve middle-position accuracy by $\geq$ 10 pp?
+\end{itemize}
+
+The falsifiable null model is: flat recall across positions; language-independent curve; embeddings uninformative.
+
+\textbf{Headline finding.} The data do not support a clean U-curve in Swedish. Instead, retrieval is near-zero in the needle-in-a-haystack setting (Exp 1: 0.0 everywhere; Exp 3: 0.0833 overall), while the multi-needle setting reports 1.0 accuracy for Swedish and English. These results are mutually inconsistent and are reported as-is, with the likely causes discussed in \S6.
+
+\section{Related Work}
+
+\begin{itemize}
+\item \textbf{Positional bias in long contexts.} Liu et al. (2023) showed that LLMs perform best when relevant information appears at the beginning or end of a long context, and worst in the middle --- a U-shaped accuracy curve. Subsequent work has replicated and refined this pattern across model families and context lengths.
+\item \textbf{Needle-in-a-haystack evaluation.} Synthetic ``needle'' tasks (a unique factual string embedded in filler text) provide a controlled probe of long-context retrieval, isolating position from semantic relevance.
+\item \textbf{Swedish language models.} Swedish-specific open models (e.g., the \texttt{naiss-se} family) are increasingly available, but their long-context behavior --- particularly positional robustness --- is largely uncharacterized.
+\item \textbf{Embedding-based re-ranking.} Dense retrievers (e.g., \texttt{sv-embed-saga-v2}) are used to re-rank passages by similarity to a query; the hypothesis here is that such scores predict LLM answer correctness and can recover middle-position losses.
+\end{itemize}
+
+\section{Experimental Setup \& Models}
+
+\textbf{Models.}
+\begin{itemize}
+\item \textbf{LLM:} \texttt{naiss-se/hemma-inkling-2-mini-v0.7}, accessed via \texttt{lab\_tools.chat}.
+\item \textbf{Embeddings:} \texttt{naiss-se/sv-embed-saga-v2}, accessed via \texttt{lab\_tools.embed}.
+\item \textbf{Hardware/stack:} Apple Silicon, MLX.
+\end{itemize}
+
+\textbf{Contexts.} Swedish filler text (synthetic Swedish paragraphs) and English filler (translation control), with lengths of 4k and 8k tokens (2k was dropped to keep LLM calls $\leq$ 80). \texttt{lab\_tools.text\_metrics} was used to verify length/LIX/diacritics.
+
+\textbf{Needles.} Unique factual strings, e.g.\ \emph{``Frågetecken-kod 7XQ-$\Delta$: Astrids favoritfärg är mörkblå och hennes födelsedag är den 14 mars.''}, non-semantically-related to filler.
+
+\textbf{Languages.} Native Swedish (\texttt{sv}), English-translated (\texttt{en}), and back-translated (\texttt{back}) in Exp 2/3.
+
+\textbf{Statistics.} Per-position mean accuracy with \texttt{lab\_tools.bootstrap\_ci(vals, n\_boot=2000)}; paired permutation tests via \texttt{lab\_tools.paired\_permutation\_p} (n\_perm=5000).
+
+\textbf{Design deviations from the proposal.} The proposal planned 11 positions (0\%, 10\%, $\ldots$, 100\%), 3 lengths (2k/4k/8k), 2 languages, 3 reps (198 calls), then 132 calls, then 88 calls. The executed Exp 1 used 9 positions (0.0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0 --- 10\% and 90\% dropped), 2 lengths (4k, 8k), 2 languages, 2 reps = \textbf{72 calls}. Exp 2 used 15 tasks (5 per language), 4 needles (4k) / 6 needles (8k), \textbf{30 calls}. Exp 3 used 3 positions (0.0, 0.5, 1.0), 2 lengths, 3 languages, 2 reps = \textbf{36 calls}.
+
+\section{Main Results}
+
+\subsection{Experiment 1 --- Synthetic Needle-in-a-Haystack (72 calls)}
+
+Overall accuracy: \textbf{0.0}. Every per-position mean is 0.0 (n = 8, CI [0.0, 0.0]).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Position & Mean & n & CI [low, high] \\
+\midrule
+0.0 & 0.0 & 8 & [0.0, 0.0] \\
+0.2 & 0.0 & 8 & [0.0, 0.0] \\
+0.3 & 0.0 & 8 & [0.0, 0.0] \\
+0.4 & 0.0 & 8 & [0.0, 0.0] \\
+0.5 & 0.0 & 8 & [0.0, 0.0] \\
+0.6 & 0.0 & 8 & [0.0, 0.0] \\
+0.7 & 0.0 & 8 & [0.0, 0.0] \\
+0.8 & 0.0 & 8 & [0.0, 0.0] \\
+1.0 & 0.0 & 8 & [0.0, 0.0] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The full 9-position $\times$ 2-length $\times$ 2-language matrix is uniformly 0.0 (n = 2 per cell).
+
+\textbf{H1 (edge vs.\ middle):} edge\_mean = 0.0, middle\_mean = 0.0, gap = 0.0 pp, permutation p = 1.0, n\_pairs = 8.
+\textbf{H2 (sv vs.\ en):} at 50\%: sv 0.0 vs.\ en 0.0, p = 1.0, n\_pairs = 4; at edges: sv 0.0 vs.\ en 0.0, p = 1.0, n\_pairs = 4.
+Total latency: 767.33 s.
+
+\emph{Figure 1 placeholder: per-position accuracy across lengths and languages (all values 0.0 in Exp 1; see Exp 3 for the only non-zero signal).}
+
+\subsection{Experiment 2 --- Multi-Needle with Distractors (30 calls)}
+
+Per-language accuracy (as reported in the \texttt{per\_language\_accuracy} block): sv 1.0 (n = 50, CI [1.0, 1.0]), en 1.0 (n = 50, CI [1.0, 1.0]), back 1.0 (n = 50, CI [1.0, 1.0]). Per-length: 4k 1.0 (n = 60, CI [1.0, 1.0]), 8k 1.0 (n = 90, CI [1.0, 1.0]).
+
+\textbf{Per-language-position accuracy (as reported):} for \textbf{Swedish} and \textbf{English}, accuracy is 1.0 at all 8 positions (0.08, 0.1, 0.24, 0.4, 0.6, 0.76, 0.9, 0.92), with n = 5 at 0.08/0.1/0.24/0.76/0.9/0.92 and n = 10 at 0.4/0.6 (CI [1.0, 1.0] throughout). \textbf{The back-translated per-language-position block is not present in the provided summary and cannot be verified; no per-position back-translated accuracy is reported here.}
+
+\textbf{H1:} edge\_mean = 1.0, middle\_mean = 1.0, effect = 0.0 pp, p = 1.0, n\_tasks\_paired = 30.
+\textbf{H2:} sv vs.\ en p = 1.0 (1.0 vs.\ 1.0); sv vs.\ back p = 0.05659 (sv 1.0 vs.\ back 0.0); en vs.\ back p = 0.05659 (en 1.0 vs.\ back 0.0).
+Task means: sv [1.0, 1.0, 1.0, 1.0, 1.0]; en [1.0, 1.0, 1.0, 1.0, 1.0]; back [0.0, 0.0, 0.0, 0.0, 0.0].
+Total latency: 419.049 s.
+
+\textbf{Internal inconsistency (reported verbatim):} the \texttt{per\_language\_accuracy} block reports back-translated accuracy = 1.0 (n = 50), while \texttt{task\_means.back} = [0.0, 0.0, 0.0, 0.0, 0.0] and \texttt{h2\_language\_comparisons.sv\_vs\_back.back\_mean} = 0.0. These cannot both be correct; the per-task means and the H2 comparison (back\_mean = 0.0) are mutually consistent with each other and with the p = 0.05659 result, and we treat back-translated accuracy as \textbf{0.0} for interpretation. The \texttt{per\_language\_accuracy} back entry (1.0) is treated as a reporting/aggregation error, not as evidence.
+
+\subsection{Experiment 3 --- Targeted Ablation (36 calls)}
+
+Overall accuracy: \textbf{0.0833} (n = 36).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Language & n & Accuracy & CI [low, high] \\
+\midrule
+sv & 12 & 0.0 & [0.0, 0.0] \\
+en & 12 & 0.25 & [0.0, 0.5] (std 0.4523) \\
+back & 12 & 0.0 & [0.0, 0.0] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Position & n & Accuracy & CI [low, high] \\
+\midrule
+0.0 & 12 & 0.0 & [0.0, 0.0] \\
+0.5 & 12 & 0.0833 & [0.0, 0.25] (std 0.2887) \\
+1.0 & 12 & 0.1667 & [0.0, 0.4167] (std 0.3892) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Length & n & Accuracy & CI [low, high] \\
+\midrule
+4000 & 18 & 0.1667 & [0.0, 0.3333] (std 0.3835) \\
+8000 & 18 & 0.0 & [0.0, 0.0] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Comparisons: sv vs.\ en p = 0.25195 (sv 0.0 vs.\ en 0.25, n = 12); sv vs.\ back p = 1.0 (0.0 vs.\ 0.0, n = 12); en vs.\ back p = 0.25195 (0.25 vs.\ 0.0, n = 12); edge vs.\ middle p = 1.0 (edge 0.0833 vs.\ middle 0.0833, n = 24). Total latency: 450.355 s.
+
+\emph{Figure 2 placeholder: per-position and per-length accuracy in Exp 3 (position trend 0.0 $\rightarrow$ 0.0833 $\rightarrow$ 0.1667; length trend 0.1667 $\rightarrow$ 0.0).}
+
+\section{Ablation \& Analysis}
+
+\textbf{Exp 1 vs.\ Exp 3.} Exp 1 (0.0 everywhere) and Exp 3 (0.0833 overall, with en = 0.25) differ in scoring (Exp 3 used ``robust substring scoring of needle value; temperature 0; explicit answer format''). The Exp 3 design note states the hypothesis that Exp 1's 0\% accuracy was a scoring/format artifact rather than genuine retrieval failure. The data are consistent with that hypothesis: with robust scoring, English reaches 0.25 and the position trend (0.0 $\rightarrow$ 0.0833 $\rightarrow$ 0.1667) becomes visible. However, Swedish remains 0.0 in Exp 3, so the artifact explanation does not fully account for the Swedish result.
+
+\textbf{Position trend.} In Exp 3, accuracy increases with needle position (0.0 at 0\%, 0.0833 at 50\%, 0.1667 at 100\%) --- the opposite of the classic U-curve (which predicts a dip at 50\%). The edge-vs-middle comparison is flat (0.0833 vs.\ 0.0833, p = 1.0). This is a \textbf{negative result for H1}: no middle-position deficit is observed; if anything, later positions are better.
+
+\textbf{Length trend.} Accuracy halves from 4k (0.1667) to 8k (0.0), consistent with degradation at longer contexts, though the 8k CI is degenerate ([0.0, 0.0]).
+
+\textbf{Language.} English (0.25) exceeds Swedish (0.0) and back-translated (0.0) in Exp 3, but the difference is not significant (p = 0.25195). In Exp 2, Swedish and English are both 1.0 while back-translated is reported as 0.0 (task means) --- a large but non-significant gap (p = 0.05659).
+
+\textbf{H3 (embedding re-ranking).} \textbf{Not evaluated.} No embedding scores, AUROC, or re-ranking accuracies appear in any of the three summaries. The hypothesis that \texttt{sv-embed-saga-v2} scores predict LLM correctness (AUROC $\geq$ 0.70) and that re-ranking recovers $\geq$ 10 pp at middle positions is therefore \textbf{untestable from this data} and must be reported as pending, not as confirmed or refuted.
+
+\section{Discussion \& Limitations}
+
+\textbf{Primary limitation: the results are internally inconsistent and likely artifact-dominated.} Exp 1 reports 0.0 accuracy at every cell; Exp 2 reports 1.0 for sv and en; Exp 3 reports 0.0833 overall with en = 0.25. These cannot all reflect the same underlying model behavior. The most plausible reading is that Exp 1's scoring/format was broken (as its own design note suggests), Exp 2's \texttt{per\_language\_accuracy} block is buggy (contradicting its own task means and H2 comparison), and Exp 3 --- the only experiment with robust scoring --- shows genuine but weak retrieval (8.3\% overall, 25\% English, 0\% Swedish). We therefore do \textbf{not} claim a U-curve or its absence as a robust finding; we report the numbers and flag the inconsistency.
+
+\textbf{H1 (U-curve): not supported.} No middle-position deficit is observed in any experiment (Exp 1: 0.0 everywhere, p = 1.0; Exp 2: 1.0 everywhere for sv/en, p = 1.0; Exp 3: edge 0.0833 vs.\ middle 0.0833, p = 1.0, with a monotonic increase toward the end of the context). The Swedish-specific U-curve hypothesis is unsupported by this data.
+
+\textbf{H2 (language interaction): not supported, with one caveat.} In Exp 1, sv and en are identical (0.0, p = 1.0). In Exp 2, sv and en are identical (1.0, p = 1.0), while back-translated is reported as 0.0 in the task means and H2 comparison (p = 0.05659) despite the \texttt{per\_language\_accuracy} block reporting 1.0 --- an unresolved internal inconsistency. In Exp 3, en (0.25) exceeds sv (0.0) and back (0.0), but the difference is not significant (p = 0.25195). No robust language-interaction effect is established.
+
+\textbf{H3 (recoverability): untestable.} No embedding scores or re-ranking accuracies were recorded in any experiment; the hypothesis is pending and must not be cited as confirmed or refuted.
+
+\textbf{Limitations.} (i) Small samples (n = 8--12 per cell in Exp 1/3; n = 5--10 per position in Exp 2) and degenerate CIs ([0.0, 0.0]) limit statistical power. (ii) Exp 2's back-translated per-position block is missing from the provided summary, so per-position back-translated accuracy is unverifiable. (iii) Exp 1's near-total failure is plausibly a scoring/format artifact (Exp 3's design note), so Exp 1 should not be interpreted as genuine retrieval failure. (iv) The three experiments use different scoring/formats, so cross-experiment comparisons are descriptive, not
+
+\end{document}
