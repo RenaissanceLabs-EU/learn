@@ -1,0 +1,145 @@
+{
+  "experiment": "exp_03_targeted_ablation",
+  "hypothesis": "Exp 1's 0% accuracy was a scoring/format artifact, not genuine retrieval failure; Exp 2's 'back' (reversed) condition is a real failure mode.",
+  "design": {
+    "positions": [
+      0.0,
+      0.5,
+      1.0
+    ],
+    "lengths": [
+      4000,
+      8000
+    ],
+    "languages": [
+      "sv",
+      "en",
+      "back"
+    ],
+    "reps": 2,
+    "total_llm_calls": 36,
+    "note": "Robust substring scoring of needle value; temperature 0; explicit answer format."
+  },
+  "overall_accuracy": 0.08333333333333333,
+  "per_language": {
+    "sv": {
+      "n": 12,
+      "accuracy": 0.0,
+      "ci": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "en": {
+      "n": 12,
+      "accuracy": 0.25,
+      "ci": {
+        "n": 12,
+        "mean": 0.25,
+        "std": 0.4523,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      }
+    },
+    "back": {
+      "n": 12,
+      "accuracy": 0.0,
+      "ci": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "per_position": {
+    "0.0": {
+      "n": 12,
+      "accuracy": 0.0,
+      "ci": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "0.5": {
+      "n": 12,
+      "accuracy": 0.08333333333333333,
+      "ci": {
+        "n": 12,
+        "mean": 0.0833,
+        "std": 0.2887,
+        "ci_low": 0.0,
+        "ci_high": 0.25
+      }
+    },
+    "1.0": {
+      "n": 12,
+      "accuracy": 0.16666666666666666,
+      "ci": {
+        "n": 12,
+        "mean": 0.1667,
+        "std": 0.3892,
+        "ci_low": 0.0,
+        "ci_high": 0.4167
+      }
+    }
+  },
+  "per_length": {
+    "4000": {
+      "n": 18,
+      "accuracy": 0.16666666666666666,
+      "ci": {
+        "n": 18,
+        "mean": 0.1667,
+        "std": 0.3835,
+        "ci_low": 0.0,
+        "ci_high": 0.3333
+      }
+    },
+    "8000": {
+      "n": 18,
+      "accuracy": 0.0,
+      "ci": {
+        "n": 18,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "comparisons": {
+    "sv_vs_en": {
+      "sv_mean": 0.0,
+      "en_mean": 0.25,
+      "p_value": 0.25195,
+      "n_pairs": 12
+    },
+    "sv_vs_back": {
+      "sv_mean": 0.0,
+      "back_mean": 0.0,
+      "p_value": 1.0,
+      "n_pairs": 12
+    },
+    "en_vs_back": {
+      "en_mean": 0.25,
+      "back_mean": 0.0,
+      "p_value": 0.25195,
+      "n_pairs": 12
+    },
+    "edge_vs_middle": {
+      "edge_mean": 0.08333333333333333,
+      "middle_mean": 0.08333333333333333,
+      "p_value": 1.0,
+      "n_pairs": 24
+    }
+  },
+  "total_latency_s": 450.35544300079346
+}

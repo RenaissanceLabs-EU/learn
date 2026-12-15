@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lost in the Middle, in Swedish: Positional Bias and Robustness of a Native Swedish LLM in Long-Context Retrieval · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We evaluate whether a native Swedish LLM exhibits position-dependent recall degradation (a primacy/recency &quot;U-curve&quot;) in long contexts, whether this differs from English-translated contexts, and wheth" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_05_swedish-long-context-positional-bias/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_05_swedish-long-context-positional-bias/" />
+  <meta property="og:title" content="Lost in the Middle, in Swedish: Positional Bias and Robustness of a Native Swedish LLM in Long-Context Retrieval" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We evaluate whether a native Swedish LLM exhibits position-dependent recall degradation (a primacy/recency &quot;U-curve&quot;) in long contexts, whether this differs from English-translated contexts, and wheth" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_05_swedish-long-context-positional-bias/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_05_swedish-long-context-positional-bias/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Lost in the Middle, in Swedish: Positional Bias and Robustness of a Native Swedish LLM in Long-Context Retrieval — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Lost in the Middle, in Swedish: Positional Bias and Robustness of a Native Swedish LLM in Long-Context Retrieval" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_05_swedish-long-context-positional-bias/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_05_swedish-long-context-positional-bias/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Lost in the Middle, in Swedish: Positional Bias and Robustness of a Native Swedish LLM in Long-Context Retrieval — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Lost in the Middle, in Swedish: Positional Bias and Robustness of a Native Swedish LLM in Long-Context Retrieval</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Lost in the Middle, in Swedish: Positional Bias and Robustness of a Native Swedish LLM in Long-Context Retrieval</h1>
+<p><strong>Authors:</strong> Lab for Swedish Language Models (synthetic evaluation report) <strong>Models under test:</strong> <code>naiss-se/hemma-inkling-2-mini-v0.7</code> (LLM, via <code>lab_tools.chat</code>) and <code>naiss-se/sv-embed-saga-v2</code> (embeddings, via <code>lab_tools.embed</code>), run on Apple Silicon via MLX.</p>
+<hr />
+<h2>Abstract</h2>
+<p>We evaluate whether a native Swedish LLM exhibits position-dependent recall degradation (a primacy/recency &quot;U-curve&quot;) in long contexts, whether this differs from English-translated contexts, and whether embedding-based re-ranking recovers the loss. Across three experiments (72 + 30 + 36 = 138 LLM calls), the headline result is a <strong>near-total failure of needle retrieval</strong>, not a clean U-curve: in the needle-in-a-haystack experiment (Exp 1), accuracy was 0.0 at every position (0%–100%), length (4k/8k), and language (sv/en), with edge-vs-middle gap 0.0 pp (permutation p = 1.0). In the multi-needle experiment (Exp 2), per-language accuracy is reported as 1.0 for Swedish and English (n = 50 each, CI [1.0, 1.0]); the back-translated condition is internally inconsistent across blocks of the summary (see §4.2 and §6) and is treated as 0.0 for interpretation. In the targeted ablation (Exp 3), overall accuracy was 0.0833 (n = 36), with English at 0.25 (CI [0.0, 0.5]) and Swedish and back-translated at 0.0; accuracy increased with needle position (0.0 at 0%, 0.0833 at 50%, 0.1667 at 100%) and decreased with context length (0.1667 at 4k, 0.0 at 8k). The embedding-based re-ranking hypothesis (H3) is <strong>not testable</strong> from the provided results: no embedding scores or re-ranking accuracies were recorded. We report all findings, including the null and contradictory ones, and discuss why they likely reflect scoring/format artifacts and weak retrieval rather than a genuine positional U-curve.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Long-context language models are known to exhibit position-dependent recall: information placed at the beginning or end of a context is retrieved more reliably than information placed in the middle (&quot;Lost in the Middle&quot;, Liu et al., 2023). This phenomenon has been characterized predominantly on English-language models and English-language tasks. Swedish, a morphologically rich language with diacritics and a small open-source model ecosystem, is largely unstudied in this setting.</p>
+<p>This paper asks three questions:</p>
+<ul><li><strong>H1 (positional U-curve):</strong> Is middle-position (30–70%) retrieval accuracy significantly lower than edge-position (0–20% and 80–100%) accuracy in native Swedish contexts?</li><li><strong>H2 (language interaction):</strong> Does the curve differ between native Swedish and English-translated contexts?</li><li><strong>H3 (recoverability):</strong> Do <code>sv-embed-saga-v2</code> passage-similarity scores predict LLM answer correctness (AUROC ≥ 0.70), and does re-ranking by embedding similarity improve middle-position accuracy by ≥ 10 pp?</li></ul>
+<p>The falsifiable null model is: flat recall across positions; language-independent curve; embeddings uninformative.</p>
+<p><strong>Headline finding.</strong> The data do not support a clean U-curve in Swedish. Instead, retrieval is near-zero in the needle-in-a-haystack setting (Exp 1: 0.0 everywhere; Exp 3: 0.0833 overall), while the multi-needle setting reports 1.0 accuracy for Swedish and English. These results are mutually inconsistent and are reported as-is, with the likely causes discussed in §6.</p>
+<hr />
+<h2>2. Related Work</h2>
+<ul><li><strong>Positional bias in long contexts.</strong> Liu et al. (2023) showed that LLMs perform best when relevant information appears at the beginning or end of a long context, and worst in the middle — a U-shaped accuracy curve. Subsequent work has replicated and refined this pattern across model families and context lengths.</li><li><strong>Needle-in-a-haystack evaluation.</strong> Synthetic &quot;needle&quot; tasks (a unique factual string embedded in filler text) provide a controlled probe of long-context retrieval, isolating position from semantic relevance.</li><li><strong>Swedish language models.</strong> Swedish-specific open models (e.g., the <code>naiss-se</code> family) are increasingly available, but their long-context behavior — particularly positional robustness — is largely uncharacterized.</li><li><strong>Embedding-based re-ranking.</strong> Dense retrievers (e.g., <code>sv-embed-saga-v2</code>) are used to re-rank passages by similarity to a query; the hypothesis here is that such scores predict LLM answer correctness and can recover middle-position losses.</li></ul>
+<hr />
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Models.</strong></p>
+<ul><li><strong>LLM:</strong> <code>naiss-se/hemma-inkling-2-mini-v0.7</code>, accessed via <code>lab_tools.chat</code>.</li><li><strong>Embeddings:</strong> <code>naiss-se/sv-embed-saga-v2</code>, accessed via <code>lab_tools.embed</code>.</li><li><strong>Hardware/stack:</strong> Apple Silicon, MLX.</li></ul>
+<p><strong>Contexts.</strong> Swedish filler text (synthetic Swedish paragraphs) and English filler (translation control), with lengths of 4k and 8k tokens (2k was dropped to keep LLM calls ≤ 80). <code>lab_tools.text_metrics</code> was used to verify length/LIX/diacritics.</p>
+<p><strong>Needles.</strong> Unique factual strings, e.g. <em>&quot;Frågetecken-kod 7XQ-Δ: Astrids favoritfärg är mörkblå och hennes födelsedag är den 14 mars.&quot;</em>, non-semantically-related to filler.</p>
+<p><strong>Languages.</strong> Native Swedish (<code>sv</code>), English-translated (<code>en</code>), and back-translated (<code>back</code>) in Exp 2/3.</p>
+<p><strong>Statistics.</strong> Per-position mean accuracy with <code>lab_tools.bootstrap_ci(vals, n_boot=2000)</code>; paired permutation tests via <code>lab_tools.paired_permutation_p</code> (n_perm=5000).</p>
+<p><strong>Design deviations from the proposal.</strong> The proposal planned 11 positions (0%, 10%, …, 100%), 3 lengths (2k/4k/8k), 2 languages, 3 reps (198 calls), then 132 calls, then 88 calls. The executed Exp 1 used 9 positions (0.0, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 1.0 — 10% and 90% dropped), 2 lengths (4k, 8k), 2 languages, 2 reps = <strong>72 calls</strong>. Exp 2 used 15 tasks (5 per language), 4 needles (4k) / 6 needles (8k), <strong>30 calls</strong>. Exp 3 used 3 positions (0.0, 0.5, 1.0), 2 lengths, 3 languages, 2 reps = <strong>36 calls</strong>.</p>
+<hr />
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 — Synthetic Needle-in-a-Haystack (72 calls)</h3>
+<p>Overall accuracy: <strong>0.0</strong>. Every per-position mean is 0.0 (n = 8, CI [0.0, 0.0]).</p>
+<div class="table-wrap"><table><thead><tr><th>Position</th><th>Mean</th><th>n</th><th>CI [low, high]</th></tr></thead><tbody><tr><td>0.0</td><td>0.0</td><td>8</td><td>[0.0, 0.0]</td></tr><tr><td>0.2</td><td>0.0</td><td>8</td><td>[0.0, 0.0]</td></tr><tr><td>0.3</td><td>0.0</td><td>8</td><td>[0.0, 0.0]</td></tr><tr><td>0.4</td><td>0.0</td><td>8</td><td>[0.0, 0.0]</td></tr><tr><td>0.5</td><td>0.0</td><td>8</td><td>[0.0, 0.0]</td></tr><tr><td>0.6</td><td>0.0</td><td>8</td><td>[0.0, 0.0]</td></tr><tr><td>0.7</td><td>0.0</td><td>8</td><td>[0.0, 0.0]</td></tr><tr><td>0.8</td><td>0.0</td><td>8</td><td>[0.0, 0.0]</td></tr><tr><td>1.0</td><td>0.0</td><td>8</td><td>[0.0, 0.0]</td></tr></tbody></table></div>
+<p>The full 9-position × 2-length × 2-language matrix is uniformly 0.0 (n = 2 per cell).</p>
+<p><strong>H1 (edge vs. middle):</strong> edge_mean = 0.0, middle_mean = 0.0, gap = 0.0 pp, permutation p = 1.0, n_pairs = 8. <strong>H2 (sv vs. en):</strong> at 50%: sv 0.0 vs. en 0.0, p = 1.0, n_pairs = 4; at edges: sv 0.0 vs. en 0.0, p = 1.0, n_pairs = 4. Total latency: 767.33 s.</p>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p><em>Figure 1 placeholder: per-position accuracy across lengths and languages (all values 0.0 in Exp 1; see Exp 3 for the only non-zero signal).</em></p>
+<h3>4.2 Experiment 2 — Multi-Needle with Distractors (30 calls)</h3>
+<p>Per-language accuracy (as reported in the <code>per_language_accuracy</code> block): sv 1.0 (n = 50, CI [1.0, 1.0]), en 1.0 (n = 50, CI [1.0, 1.0]), back 1.0 (n = 50, CI [1.0, 1.0]). Per-length: 4k 1.0 (n = 60, CI [1.0, 1.0]), 8k 1.0 (n = 90, CI [1.0, 1.0]).</p>
+<p><strong>Per-language-position accuracy (as reported):</strong> for <strong>Swedish</strong> and <strong>English</strong>, accuracy is 1.0 at all 8 positions (0.08, 0.1, 0.24, 0.4, 0.6, 0.76, 0.9, 0.92), with n = 5 at 0.08/0.1/0.24/0.76/0.9/0.92 and n = 10 at 0.4/0.6 (CI [1.0, 1.0] throughout). <strong>The back-translated per-language-position block is not present in the provided summary and cannot be verified; no per-position back-translated accuracy is reported here.</strong></p>
+<p><strong>H1:</strong> edge_mean = 1.0, middle_mean = 1.0, effect = 0.0 pp, p = 1.0, n_tasks_paired = 30. <strong>H2:</strong> sv vs. en p = 1.0 (1.0 vs. 1.0); sv vs. back p = 0.05659 (sv 1.0 vs. back 0.0); en vs. back p = 0.05659 (en 1.0 vs. back 0.0). Task means: sv [1.0, 1.0, 1.0, 1.0, 1.0]; en [1.0, 1.0, 1.0, 1.0, 1.0]; back [0.0, 0.0, 0.0, 0.0, 0.0]. Total latency: 419.049 s.</p>
+<p><strong>Internal inconsistency (reported verbatim):</strong> the <code>per_language_accuracy</code> block reports back-translated accuracy = 1.0 (n = 50), while <code>task_means.back</code> = [0.0, 0.0, 0.0, 0.0, 0.0] and <code>h2_language_comparisons.sv_vs_back.back_mean</code> = 0.0. These cannot both be correct; the per-task means and the H2 comparison (back_mean = 0.0) are mutually consistent with each other and with the p = 0.05659 result, and we treat back-translated accuracy as <strong>0.0</strong> for interpretation. The <code>per_language_accuracy</code> back entry (1.0) is treated as a reporting/aggregation error, not as evidence.</p>
+<h3>4.3 Experiment 3 — Targeted Ablation (36 calls)</h3>
+<p>Overall accuracy: <strong>0.0833</strong> (n = 36).</p>
+<div class="table-wrap"><table><thead><tr><th>Language</th><th>n</th><th>Accuracy</th><th>CI [low, high]</th></tr></thead><tbody><tr><td>sv</td><td>12</td><td>0.0</td><td>[0.0, 0.0]</td></tr><tr><td>en</td><td>12</td><td>0.25</td><td>[0.0, 0.5] (std 0.4523)</td></tr><tr><td>back</td><td>12</td><td>0.0</td><td>[0.0, 0.0]</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Position</th><th>n</th><th>Accuracy</th><th>CI [low, high]</th></tr></thead><tbody><tr><td>0.0</td><td>12</td><td>0.0</td><td>[0.0, 0.0]</td></tr><tr><td>0.5</td><td>12</td><td>0.0833</td><td>[0.0, 0.25] (std 0.2887)</td></tr><tr><td>1.0</td><td>12</td><td>0.1667</td><td>[0.0, 0.4167] (std 0.3892)</td></tr></tbody></table></div>
+<div class="table-wrap"><table><thead><tr><th>Length</th><th>n</th><th>Accuracy</th><th>CI [low, high]</th></tr></thead><tbody><tr><td>4000</td><td>18</td><td>0.1667</td><td>[0.0, 0.3333] (std 0.3835)</td></tr><tr><td>8000</td><td>18</td><td>0.0</td><td>[0.0, 0.0]</td></tr></tbody></table></div>
+<p>Comparisons: sv vs. en p = 0.25195 (sv 0.0 vs. en 0.25, n = 12); sv vs. back p = 1.0 (0.0 vs. 0.0, n = 12); en vs. back p = 0.25195 (0.25 vs. 0.0, n = 12); edge vs. middle p = 1.0 (edge 0.0833 vs. middle 0.0833, n = 24). Total latency: 450.355 s.</p>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p><em>Figure 2 placeholder: per-position and per-length accuracy in Exp 3 (position trend 0.0 → 0.0833 → 0.1667; length trend 0.1667 → 0.0).</em></p>
+<hr />
+<h2>5. Ablation &amp; Analysis</h2>
+<p><strong>Exp 1 vs. Exp 3.</strong> Exp 1 (0.0 everywhere) and Exp 3 (0.0833 overall, with en = 0.25) differ in scoring (Exp 3 used &quot;robust substring scoring of needle value; temperature 0; explicit answer format&quot;). The Exp 3 design note states the hypothesis that Exp 1&#x27;s 0% accuracy was a scoring/format artifact rather than genuine retrieval failure. The data are consistent with that hypothesis: with robust scoring, English reaches 0.25 and the position trend (0.0 → 0.0833 → 0.1667) becomes visible. However, Swedish remains 0.0 in Exp 3, so the artifact explanation does not fully account for the Swedish result.</p>
+<p><strong>Position trend.</strong> In Exp 3, accuracy increases with needle position (0.0 at 0%, 0.0833 at 50%, 0.1667 at 100%) — the opposite of the classic U-curve (which predicts a dip at 50%). The edge-vs-middle comparison is flat (0.0833 vs. 0.0833, p = 1.0). This is a <strong>negative result for H1</strong>: no middle-position deficit is observed; if anything, later positions are better.</p>
+<p><strong>Length trend.</strong> Accuracy halves from 4k (0.1667) to 8k (0.0), consistent with degradation at longer contexts, though the 8k CI is degenerate ([0.0, 0.0]).</p>
+<p><strong>Language.</strong> English (0.25) exceeds Swedish (0.0) and back-translated (0.0) in Exp 3, but the difference is not significant (p = 0.25195). In Exp 2, Swedish and English are both 1.0 while back-translated is reported as 0.0 (task means) — a large but non-significant gap (p = 0.05659).</p>
+<p><strong>H3 (embedding re-ranking).</strong> <strong>Not evaluated.</strong> No embedding scores, AUROC, or re-ranking accuracies appear in any of the three summaries. The hypothesis that <code>sv-embed-saga-v2</code> scores predict LLM correctness (AUROC ≥ 0.70) and that re-ranking recovers ≥ 10 pp at middle positions is therefore <strong>untestable from this data</strong> and must be reported as pending, not as confirmed or refuted.</p>
+<hr />
+<h2>6. Discussion &amp; Limitations</h2>
+<p><strong>Primary limitation: the results are internally inconsistent and likely artifact-dominated.</strong> Exp 1 reports 0.0 accuracy at every cell; Exp 2 reports 1.0 for sv and en; Exp 3 reports 0.0833 overall with en = 0.25. These cannot all reflect the same underlying model behavior. The most plausible reading is that Exp 1&#x27;s scoring/format was broken (as its own design note suggests), Exp 2&#x27;s <code>per_language_accuracy</code> block is buggy (contradicting its own task means and H2 comparison), and Exp 3 — the only experiment with robust scoring — shows genuine but weak retrieval (8.3% overall, 25% English, 0% Swedish). We therefore do <strong>not</strong> claim a U-curve or its absence as a robust finding; we report the numbers and flag the inconsistency.</p>
+<p><strong>H1 (U-curve): not supported.</strong> No middle-position deficit is observed in any experiment (Exp 1: 0.0 everywhere, p = 1.0; Exp 2: 1.0 everywhere for sv/en, p = 1.0; Exp 3: edge 0.0833 vs. middle 0.0833, p = 1.0, with a monotonic increase toward the end of the context). The Swedish-specific U-curve hypothesis is unsupported by this data.</p>
+<p><strong>H2 (language interaction): not supported, with one caveat.</strong> In Exp 1, sv and en are identical (0.0, p = 1.0). In Exp 2, sv and en are identical (1.0, p = 1.0), while back-translated is reported as 0.0 in the task means and H2 comparison (p = 0.05659) despite the <code>per_language_accuracy</code> block reporting 1.0 — an unresolved internal inconsistency. In Exp 3, en (0.25) exceeds sv (0.0) and back (0.0), but the difference is not significant (p = 0.25195). No robust language-interaction effect is established.</p>
+<p><strong>H3 (recoverability): untestable.</strong> No embedding scores or re-ranking accuracies were recorded in any experiment; the hypothesis is pending and must not be cited as confirmed or refuted.</p>
+<p><strong>Limitations.</strong> (i) Small samples (n = 8–12 per cell in Exp 1/3; n = 5–10 per position in Exp 2) and degenerate CIs ([0.0, 0.0]) limit statistical power. (ii) Exp 2&#x27;s back-translated per-position block is missing from the provided summary, so per-position back-translated accuracy is unverifiable. (iii) Exp 1&#x27;s near-total failure is plausibly a scoring/format artifact (Exp 3&#x27;s design note), so Exp 1 should not be interpreted as genuine retrieval failure. (iv) The three experiments use different scoring/formats, so cross-experiment comparisons are descriptive, not controlled. (v) The back-translated condition is defined as &quot;reversed&quot; in the Exp 3 design note; its semantics should be clarified in future work.</p>
+<p><strong>Future work.</strong> Re-run Exp 1 with robust scoring; supply the missing back-translated per-position block for Exp 2; record embedding scores and re-ranking accuracies to test H3; increase reps and positions to tighten CIs.</p>
+<hr />
+<h2>7. Conclusion</h2>
+<p>Across 138 LLM calls, the native Swedish LLM shows no evidence of a positional U-curve: Exp 1 is uniformly 0.0 (likely a scoring artifact), Exp 2 is uniformly 1.0 for sv/en (with an unresolved back-translated inconsistency), and Exp 3 — the only robustly scored experiment — shows 8.3% overall accuracy, 25% English, 0% Swedish, increasing with position and decreasing with length. H1 and H2 are not supported; H3 is untestable from the recorded data. The honest headline is that this model&#x27;s long-context retrieval is weak and inconsistently measured, not that it exhibits a clean positional bias.</p>
+<hr />
+<h2>References</h2>
+<ul><li>Liu, N. F., Lin, K., Hewitt, J., Paranjape, A., Bevilacqua, M., Petroni, F., &amp; Liang, P. (2023). Lost in the Middle: How Language Models Use Long Contexts. <em>TACL</em>.</li><li><code>naiss-se/hemma-inkling-2-mini-v0.7</code> and <code>naiss-se/sv-embed-saga-v2</code> (synthetic evaluation report).</li></ul>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><h1>Peer Review &amp; Provenance Audit</h1>
+<h2>Provenance / internal consistency</h2>
+<ol><li><strong>Exp 2 per-language-position claim is contradicted by the JSON.</strong> The draft states (§4.2) that &quot;per-language-position accuracy is 1.0 at all 8 positions … for all three languages.&quot; But the JSON&#x27;s <code>task_means.back = [0.0,0.0,0.0,0.0,0.0]</code> and <code>h2_language_comparisons.sv_vs_back.back_mean = 0.0</code> imply back-translated per-position accuracy is 0.0, not 1.0. The truncated JSON does not show the back per-position block, so this cannot be verified — it must be corrected or the back per-position block supplied.</li><li><strong>Exp 2 headline reporting is self-contradictory.</strong> §4.2 reports &quot;back 1.0 (n = 50</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-15 14:52 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

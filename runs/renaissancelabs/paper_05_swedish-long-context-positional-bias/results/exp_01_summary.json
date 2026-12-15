@@ -1,0 +1,297 @@
+{
+  "experiment": "exp_01_needle_in_haystack",
+  "design": {
+    "positions": [
+      0.0,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      1.0
+    ],
+    "lengths": [
+      4000,
+      8000
+    ],
+    "languages": [
+      "sv",
+      "en"
+    ],
+    "reps": 2,
+    "total_llm_calls": 72,
+    "note": "10% and 90% positions dropped to keep LLM calls <= 80 (72 calls)."
+  },
+  "overall_accuracy": 0.0,
+  "per_position": {
+    "0.0": {
+      "mean": 0.0,
+      "n": 8,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "0.2": {
+      "mean": 0.0,
+      "n": 8,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "0.3": {
+      "mean": 0.0,
+      "n": 8,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "0.4": {
+      "mean": 0.0,
+      "n": 8,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "0.5": {
+      "mean": 0.0,
+      "n": 8,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "0.6": {
+      "mean": 0.0,
+      "n": 8,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "0.7": {
+      "mean": 0.0,
+      "n": 8,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "0.8": {
+      "mean": 0.0,
+      "n": 8,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "1.0": {
+      "mean": 0.0,
+      "n": 8,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "matrix": {
+    "pos=0.0|len=4000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.0|len=4000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.0|len=8000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.0|len=8000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.2|len=4000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.2|len=4000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.2|len=8000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.2|len=8000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.3|len=4000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.3|len=4000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.3|len=8000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.3|len=8000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.4|len=4000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.4|len=4000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.4|len=8000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.4|len=8000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.5|len=4000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.5|len=4000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.5|len=8000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.5|len=8000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.6|len=4000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.6|len=4000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.6|len=8000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.6|len=8000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.7|len=4000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.7|len=4000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.7|len=8000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.7|len=8000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.8|len=4000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.8|len=4000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.8|len=8000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=0.8|len=8000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=1.0|len=4000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=1.0|len=4000|en": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=1.0|len=8000|sv": {
+      "mean": 0.0,
+      "n": 2
+    },
+    "pos=1.0|len=8000|en": {
+      "mean": 0.0,
+      "n": 2
+    }
+  },
+  "H1_edge_vs_middle": {
+    "edge_mean": 0.0,
+    "middle_mean": 0.0,
+    "gap_pp": 0.0,
+    "p_value": 1.0,
+    "n_pairs": 8
+  },
+  "H2_swedish_vs_english": {
+    "at_50pct": {
+      "sv_mean": 0.0,
+      "en_mean": 0.0,
+      "p": 1.0,
+      "n_pairs": 4
+    },
+    "at_edges": {
+      "sv_mean": 0.0,
+      "en_mean": 0.0,
+      "p": 1.0,
+      "n_pairs": 4
+    }
+  },
+  "total_latency_s": 767.33
+}

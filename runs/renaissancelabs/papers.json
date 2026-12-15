@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 14:44 UTC",
+  "updated_at": "2026-12-15 14:52 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -67,19 +67,19 @@
     },
     {
       "paper_id": "paper_05_swedish-long-context-positional-bias",
-      "title": "Research Proposal: Lost in the Middle, in Swedish",
-      "abstract": "# Research Proposal: Lost in the Middle, in Swedish **Models under test:** `naiss-se/hemma-inkling-2-mini-v0.7` (LLM, via `lab_tools.chat`) and `naiss-se/sv-embed-saga-v2` (embeddings, via `lab_tools.embed`). **Goal:** Determine whether the Swedish LLM exhibits position-dependent recall degradation (primacy/recency U-",
-      "status": "running",
+      "title": "Lost in the Middle, in Swedish: Positional Bias and Robustness of a Native Swedish LLM in Long-Context Retrieval",
+      "abstract": "We evaluate whether a native Swedish LLM exhibits position-dependent recall degradation (a primacy/recency \"U-curve\") in long contexts, whether this differs from English-translated contexts, and whether embedding-based re-ranking recovers the loss. Across three experiments (72 + 30 + 36 = 138 LLM calls), the headline result is a **near-total failure of needle retrieval**, not a clean U-curve: in the needle-in-a-haystack experiment (Exp 1), accuracy was 0.0 at every position (0%–100%), length (4k/8k), and language (sv/en), with edge-vs-middle gap 0.0 pp (permutation p = 1.0). In the multi-needle experiment (Exp 2), per-language accuracy is reported as 1.0 for Swedish and English (n = 50 each, CI [1.0, 1.0]); the back-translated condition is internally inconsistent across blocks of the summary (see §4.2 and §6) and is treated as 0.0 for interpretation. In the targeted ablation (Exp 3), overall accuracy was 0.0833 (n = 36), with English at 0.25 (CI [0.0, 0.5]) and Swedish and back-translated at 0.0; accuracy increased with needle position (0.0 at 0%, 0.0833 at 50%, 0.1667 at 100%) and decreased with context length (0.1667 at 4k, 0.0 at 8k). The embedding-based re-ranking hypothesis (H3) is **not testable** from the provided results: no embedding scores or re-ranking accuracies were recorded. We report all findings, including the null and contradictory ones, and discuss why they likely reflect scoring/format artifacts and weak retrieval rather than a genuine positional U-curve.",
+      "status": "published",
       "exps_ok": 3,
       "figures": [
         "fig1_main_results.png",
         "fig2_ablation.png"
       ],
-      "has_pdf": false,
+      "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 14:44 UTC",
-      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
-      "pdf_url": ""
+      "updated_at": "2026-12-15 14:52 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_05_swedish-long-context-positional-bias/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_05_swedish-long-context-positional-bias/paper.pdf"
     }
   ]
 }
