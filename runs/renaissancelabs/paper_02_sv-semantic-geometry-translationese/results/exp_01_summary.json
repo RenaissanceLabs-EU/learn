@@ -1,0 +1,480 @@
+{
+  "n_topics": 8,
+  "conditions": [
+    "A",
+    "B",
+    "C"
+  ],
+  "per_condition_stats": {
+    "A": {
+      "sem_velocity": {
+        "n": 8,
+        "mean": 0.4002,
+        "std": 0.0666,
+        "ci_low": 0.3614,
+        "ci_high": 0.4431
+      },
+      "sem_curvature": {
+        "n": 8,
+        "mean": 0.6536,
+        "std": 0.0217,
+        "ci_low": 0.6393,
+        "ci_high": 0.6653
+      },
+      "sem_efficiency": {
+        "n": 8,
+        "mean": 0.23,
+        "std": 0.106,
+        "ci_low": 0.165,
+        "ci_high": 0.299
+      },
+      "lix": {
+        "n": 8,
+        "mean": 37.9625,
+        "std": 8.9635,
+        "ci_low": 33.0012,
+        "ci_high": 43.6575
+      },
+      "ttr": {
+        "n": 8,
+        "mean": 0.7436,
+        "std": 0.0861,
+        "ci_low": 0.6939,
+        "ci_high": 0.7962
+      },
+      "burstiness": {
+        "n": 8,
+        "mean": 5.971,
+        "std": 2.3158,
+        "ci_low": 4.472,
+        "ci_high": 7.4779
+      },
+      "sv_diacritics_per_100w": {
+        "n": 8,
+        "mean": 30.1687,
+        "std": 3.2904,
+        "ci_low": 28.1412,
+        "ci_high": 32.465
+      },
+      "en_bleed": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "B": {
+      "sem_velocity": {
+        "n": 8,
+        "mean": 0.2851,
+        "std": 0.2397,
+        "ci_low": 0.1201,
+        "ci_high": 0.4271
+      },
+      "sem_curvature": {
+        "n": 8,
+        "mean": 0.4181,
+        "std": 0.3485,
+        "ci_low": 0.1671,
+        "ci_high": 0.6166
+      },
+      "sem_efficiency": {
+        "n": 8,
+        "mean": 0.2195,
+        "std": 0.2155,
+        "ci_low": 0.0758,
+        "ci_high": 0.3584
+      },
+      "lix": {
+        "n": 8,
+        "mean": 26.9262,
+        "std": 24.0211,
+        "ci_low": 10.1988,
+        "ci_high": 42.2062
+      },
+      "ttr": {
+        "n": 8,
+        "mean": 0.5764,
+        "std": 0.4776,
+        "ci_low": 0.2321,
+        "ci_high": 0.817
+      },
+      "burstiness": {
+        "n": 8,
+        "mean": 2.3255,
+        "std": 3.4622,
+        "ci_low": 0.5796,
+        "ci_high": 4.6098
+      },
+      "sv_diacritics_per_100w": {
+        "n": 8,
+        "mean": 22.0688,
+        "std": 18.9896,
+        "ci_low": 9.2138,
+        "ci_high": 33.8912
+      },
+      "en_bleed": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "C": {
+      "sem_velocity": {
+        "n": 8,
+        "mean": 0.4193,
+        "std": 0.0714,
+        "ci_low": 0.3745,
+        "ci_high": 0.46
+      },
+      "sem_curvature": {
+        "n": 8,
+        "mean": 0.6666,
+        "std": 0.0102,
+        "ci_low": 0.6599,
+        "ci_high": 0.673
+      },
+      "sem_efficiency": {
+        "n": 8,
+        "mean": 0.1592,
+        "std": 0.059,
+        "ci_low": 0.1242,
+        "ci_high": 0.1996
+      },
+      "lix": {
+        "n": 8,
+        "mean": 34.8362,
+        "std": 6.6048,
+        "ci_low": 31.0275,
+        "ci_high": 38.9875
+      },
+      "ttr": {
+        "n": 8,
+        "mean": 0.689,
+        "std": 0.0646,
+        "ci_low": 0.6474,
+        "ci_high": 0.7257
+      },
+      "burstiness": {
+        "n": 8,
+        "mean": 6.2124,
+        "std": 2.4266,
+        "ci_low": 4.542,
+        "ci_high": 7.6799
+      },
+      "sv_diacritics_per_100w": {
+        "n": 8,
+        "mean": 31.1375,
+        "std": 2.6132,
+        "ci_low": 29.3712,
+        "ci_high": 32.7125
+      },
+      "en_bleed": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "comparisons": [
+    {
+      "comparison": "A_vs_C",
+      "metric": "lix",
+      "median_delta": -2.8850000000000016,
+      "delta_ci_low": -6.189999999999998,
+      "delta_ci_high": -1.3999999999999986,
+      "p_raw": 0.01349,
+      "p_holm": 0.32376
+    },
+    {
+      "comparison": "B_vs_C",
+      "metric": "burstiness",
+      "median_delta": 3.1580000000000004,
+      "delta_ci_low": 1.4700000000000006,
+      "delta_ci_high": 6.783,
+      "p_raw": 0.01399,
+      "p_holm": 0.32376
+    },
+    {
+      "comparison": "A_vs_C",
+      "metric": "ttr",
+      "median_delta": -0.057750000000000024,
+      "delta_ci_low": -0.11599999999999999,
+      "delta_ci_high": 0.00869999999999993,
+      "p_raw": 0.06297,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_B",
+      "metric": "burstiness",
+      "median_delta": -4.1635,
+      "delta_ci_low": -7.717,
+      "delta_ci_high": -0.23500000000000032,
+      "p_raw": 0.07996,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "B_vs_C",
+      "metric": "sem_curvature",
+      "median_delta": 0.047050000000000036,
+      "delta_ci_low": -0.024399999999999977,
+      "delta_ci_high": 0.6589,
+      "p_raw": 0.12094,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "B_vs_C",
+      "metric": "sem_velocity",
+      "median_delta": 0.06469999999999998,
+      "delta_ci_low": -0.04225000000000001,
+      "delta_ci_high": 0.3565687499999993,
+      "p_raw": 0.14743,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_C",
+      "metric": "sem_efficiency",
+      "median_delta": -0.07005,
+      "delta_ci_low": -0.1915,
+      "delta_ci_high": 0.04350000000000001,
+      "p_raw": 0.16842,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_B",
+      "metric": "sem_curvature",
+      "median_delta": -0.03715000000000007,
+      "delta_ci_low": -0.6564,
+      "delta_ci_high": 0.04429124999999992,
+      "p_raw": 0.16892,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_C",
+      "metric": "sem_curvature",
+      "median_delta": 0.007449999999999957,
+      "delta_ci_low": -0.007015000000000004,
+      "delta_ci_high": 0.030099999999999905,
+      "p_raw": 0.2074,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "B_vs_C",
+      "metric": "sv_diacritics_per_100w",
+      "median_delta": 2.369999999999999,
+      "delta_ci_low": -7.760000000000002,
+      "delta_ci_high": 32.43,
+      "p_raw": 0.22239,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_B",
+      "metric": "sem_velocity",
+      "median_delta": 0.008700000000000041,
+      "delta_ci_low": -0.391,
+      "delta_ci_high": 0.06569999999999998,
+      "p_raw": 0.22439,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_B",
+      "metric": "lix",
+      "median_delta": 1.8550000000000022,
+      "delta_ci_low": -36.27,
+      "delta_ci_high": 9.89,
+      "p_raw": 0.22439,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_B",
+      "metric": "sv_diacritics_per_100w",
+      "median_delta": -0.6750000000000007,
+      "delta_ci_low": -30.555,
+      "delta_ci_high": 7.710000000000001,
+      "p_raw": 0.25787,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_B",
+      "metric": "ttr",
+      "median_delta": 0.06495000000000001,
+      "delta_ci_low": -0.6951,
+      "delta_ci_high": 0.23609999999999998,
+      "p_raw": 0.27636,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_C",
+      "metric": "sv_diacritics_per_100w",
+      "median_delta": 0.754999999999999,
+      "delta_ci_low": -1.8599999999999994,
+      "delta_ci_high": 2.990000000000002,
+      "p_raw": 0.30085,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "B_vs_C",
+      "metric": "lix",
+      "median_delta": -4.570000000000002,
+      "delta_ci_low": -12.020000000000003,
+      "delta_ci_high": 32.63,
+      "p_raw": 0.35032,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "B_vs_C",
+      "metric": "ttr",
+      "median_delta": -0.1709,
+      "delta_ci_low": -0.2591,
+      "delta_ci_high": 0.7027,
+      "p_raw": 0.52574,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "B_vs_C",
+      "metric": "sem_efficiency",
+      "median_delta": -0.06360000000000002,
+      "delta_ci_low": -0.27530000000000004,
+      "delta_ci_high": 0.1691,
+      "p_raw": 0.52974,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_C",
+      "metric": "sem_velocity",
+      "median_delta": -0.005650000000000016,
+      "delta_ci_low": -0.04909999999999998,
+      "delta_ci_high": 0.10110000000000002,
+      "p_raw": 0.58871,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_C",
+      "metric": "burstiness",
+      "median_delta": 0.5860000000000007,
+      "delta_ci_low": -3.1755,
+      "delta_ci_high": 4.0569999999999995,
+      "p_raw": 0.84658,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_B",
+      "metric": "sem_efficiency",
+      "median_delta": -0.04229999999999999,
+      "delta_ci_low": -0.18369999999999997,
+      "delta_ci_high": 0.2088,
+      "p_raw": 0.88156,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_B",
+      "metric": "en_bleed",
+      "median_delta": 0.0,
+      "delta_ci_low": 0.0,
+      "delta_ci_high": 0.0,
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "A_vs_C",
+      "metric": "en_bleed",
+      "median_delta": 0.0,
+      "delta_ci_low": 0.0,
+      "delta_ci_high": 0.0,
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "B_vs_C",
+      "metric": "en_bleed",
+      "median_delta": 0.0,
+      "delta_ci_low": 0.0,
+      "delta_ci_high": 0.0,
+      "p_raw": 1.0,
+      "p_holm": 1.0
+    }
+  ],
+  "stratum_tests": [
+    {
+      "stratum": "literary",
+      "comparison": "A_vs_B",
+      "metric": "sem_velocity",
+      "p_raw": 1.0
+    },
+    {
+      "stratum": "literary",
+      "comparison": "A_vs_B",
+      "metric": "sem_curvature",
+      "p_raw": 0.87006
+    },
+    {
+      "stratum": "literary",
+      "comparison": "A_vs_B",
+      "metric": "sem_efficiency",
+      "p_raw": 0.36382
+    },
+    {
+      "stratum": "literary",
+      "comparison": "A_vs_C",
+      "metric": "sem_velocity",
+      "p_raw": 0.87006
+    },
+    {
+      "stratum": "literary",
+      "comparison": "A_vs_C",
+      "metric": "sem_curvature",
+      "p_raw": 0.74663
+    },
+    {
+      "stratum": "literary",
+      "comparison": "A_vs_C",
+      "metric": "sem_efficiency",
+      "p_raw": 0.37781
+    },
+    {
+      "stratum": "klarsprak",
+      "comparison": "A_vs_B",
+      "metric": "sem_velocity",
+      "p_raw": 0.48676
+    },
+    {
+      "stratum": "klarsprak",
+      "comparison": "A_vs_B",
+      "metric": "sem_curvature",
+      "p_raw": 0.36882
+    },
+    {
+      "stratum": "klarsprak",
+      "comparison": "A_vs_B",
+      "metric": "sem_efficiency",
+      "p_raw": 0.37431
+    },
+    {
+      "stratum": "klarsprak",
+      "comparison": "A_vs_C",
+      "metric": "sem_velocity",
+      "p_raw": 0.88306
+    },
+    {
+      "stratum": "klarsprak",
+      "comparison": "A_vs_C",
+      "metric": "sem_curvature",
+      "p_raw": 0.12244
+    },
+    {
+      "stratum": "klarsprak",
+      "comparison": "A_vs_C",
+      "metric": "sem_efficiency",
+      "p_raw": 0.23938
+    }
+  ],
+  "llm_calls": 32,
+  "mean_latency_s": 12.689875,
+  "total_prompt_tokens": 2281,
+  "total_completion_tokens": 12894
+}

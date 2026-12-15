@@ -1,0 +1,288 @@
+{
+  "experiment": "exp_02",
+  "source": "exp_01_raw.jsonl",
+  "n_topics": 6,
+  "topics": [
+    "en kväll i en liten stad",
+    "minnet av en sommar",
+    "en gammal trädgård",
+    "hur man ansöker om sjukpenning",
+    "vad är en hyresförhandling",
+    "hur man bokar en tandläkartid"
+  ],
+  "stratum": {
+    "en kväll i en liten stad": "literary",
+    "minnet av en sommar": "literary",
+    "en gammal trädgård": "literary",
+    "hur man ansöker om sjukpenning": "klarspråk",
+    "vad är en hyresförhandling": "klarspråk",
+    "hur man bokar en tandläkartid": "klarspråk"
+  },
+  "pair_stats": {
+    "A_vs_B": {
+      "n_orders": 12,
+      "n_prefer_A": 12,
+      "preference_rate_A": 1.0,
+      "binom_p_one_sided": 0.000244140625,
+      "order_consistency": 1.0,
+      "n_topics_consistent_check": 6,
+      "consistency_binom_p": 0.015625,
+      "per_stratum": {
+        "literary": {
+          "rate": 1.0,
+          "n": 6
+        },
+        "klarspråk": {
+          "rate": 1.0,
+          "n": 6
+        }
+      }
+    },
+    "A_vs_C": {
+      "n_orders": 12,
+      "n_prefer_A": 6,
+      "preference_rate_A": 0.5,
+      "binom_p_one_sided": 0.61279296875,
+      "order_consistency": 0.6666666666666666,
+      "n_topics_consistent_check": 6,
+      "consistency_binom_p": 0.34375,
+      "per_stratum": {
+        "literary": {
+          "rate": 0.5,
+          "n": 6
+        },
+        "klarspråk": {
+          "rate": 0.5,
+          "n": 6
+        }
+      }
+    }
+  },
+  "pref_rate_ci": {
+    "A_vs_B": {
+      "n": 12,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "A_vs_C": {
+      "n": 12,
+      "mean": 0.5,
+      "std": 0.5222,
+      "ci_low": 0.25,
+      "ci_high": 0.75
+    }
+  },
+  "dist_to_A_centroid": {
+    "p_A_vs_B": 0.04598,
+    "p_A_vs_C": 0.24588,
+    "mean_dist_A": 0.35188796122868854,
+    "mean_dist_B": 0.39867021640141803,
+    "mean_dist_C": 0.3701096872488658
+  },
+  "spearman_dist_vs_pref": {
+    "A_vs_B": {
+      "rho": -0.42054179656944235,
+      "p": 0.18562874251497005,
+      "n": 12
+    },
+    "A_vs_C": {
+      "rho": 0.021835657337057335,
+      "p": 0.9760479041916168,
+      "n": 12
+    }
+  },
+  "spearman_geometry_vs_pref": {
+    "A_vs_B_sem_velocity": {
+      "rho": -0.03003869975496017,
+      "p": 0.9500998003992016,
+      "n": 12
+    },
+    "A_vs_B_sem_efficiency": {
+      "rho": -0.3003869975496017,
+      "p": 0.3313373253493014,
+      "n": 12
+    },
+    "A_vs_B_sem_curvature": {
+      "rho": -0.12015479901984068,
+      "p": 0.7544910179640718,
+      "n": 12
+    },
+    "A_vs_C_sem_velocity": {
+      "rho": 0.3937307753338264,
+      "p": 0.21357285429141717,
+      "n": 12
+    },
+    "A_vs_C_sem_efficiency": {
+      "rho": -0.10917828668528667,
+      "p": 0.7704590818363274,
+      "n": 12
+    },
+    "A_vs_C_sem_curvature": {
+      "rho": 0.196520916033516,
+      "p": 0.5608782435129741,
+      "n": 12
+    }
+  },
+  "cond_summary": {
+    "A": {
+      "sem_velocity": {
+        "n": 6,
+        "mean": 0.4099,
+        "std": 0.0718,
+        "ci_low": 0.3597,
+        "ci_high": 0.4639
+      },
+      "sem_curvature": {
+        "n": 6,
+        "mean": 0.6543,
+        "std": 0.0256,
+        "ci_low": 0.6343,
+        "ci_high": 0.6693
+      },
+      "sem_efficiency": {
+        "n": 6,
+        "mean": 0.2062,
+        "std": 0.1077,
+        "ci_low": 0.1323,
+        "ci_high": 0.2863
+      },
+      "lix": {
+        "n": 6,
+        "mean": 37.2617,
+        "std": 8.8866,
+        "ci_low": 31.8067,
+        "ci_high": 44.56
+      },
+      "ttr": {
+        "n": 6,
+        "mean": 0.7362,
+        "std": 0.0985,
+        "ci_low": 0.6717,
+        "ci_high": 0.8099
+      },
+      "sv_diacritics_per_100w": {
+        "n": 6,
+        "mean": 29.95,
+        "std": 2.9972,
+        "ci_low": 27.8367,
+        "ci_high": 32.15
+      },
+      "en_bleed_rate": {
+        "n": 6,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "mean_dist_to_A_centroid": 0.35188796122868854
+    },
+    "B": {
+      "sem_velocity": {
+        "n": 6,
+        "mean": 0.4321,
+        "std": 0.057,
+        "ci_low": 0.3919,
+        "ci_high": 0.4724
+      },
+      "sem_curvature": {
+        "n": 6,
+        "mean": 0.6719,
+        "std": 0.0468,
+        "ci_low": 0.6391,
+        "ci_high": 0.7123
+      },
+      "sem_efficiency": {
+        "n": 6,
+        "mean": 0.2669,
+        "std": 0.1243,
+        "ci_low": 0.1659,
+        "ci_high": 0.3555
+      },
+      "lix": {
+        "n": 6,
+        "mean": 43.2233,
+        "std": 10.3581,
+        "ci_low": 37.5583,
+        "ci_high": 51.6383
+      },
+      "ttr": {
+        "n": 6,
+        "mean": 0.8644,
+        "std": 0.1086,
+        "ci_low": 0.7732,
+        "ci_high": 0.9292
+      },
+      "sv_diacritics_per_100w": {
+        "n": 6,
+        "mean": 22.5367,
+        "std": 17.7471,
+        "ci_low": 10.07,
+        "ci_high": 34.2917
+      },
+      "en_bleed_rate": {
+        "n": 6,
+        "mean": 0.3333,
+        "std": 0.5164,
+        "ci_low": 0.0,
+        "ci_high": 0.6667
+      },
+      "mean_dist_to_A_centroid": 0.39867021640141803
+    },
+    "C": {
+      "sem_velocity": {
+        "n": 6,
+        "mean": 0.4325,
+        "std": 0.0679,
+        "ci_low": 0.379,
+        "ci_high": 0.4756
+      },
+      "sem_curvature": {
+        "n": 6,
+        "mean": 0.6639,
+        "std": 0.0102,
+        "ci_low": 0.6572,
+        "ci_high": 0.6715
+      },
+      "sem_efficiency": {
+        "n": 6,
+        "mean": 0.166,
+        "std": 0.0656,
+        "ci_low": 0.1203,
+        "ci_high": 0.2168
+      },
+      "lix": {
+        "n": 6,
+        "mean": 34.5867,
+        "std": 6.8498,
+        "ci_low": 30.2617,
+        "ci_high": 40.195
+      },
+      "ttr": {
+        "n": 6,
+        "mean": 0.6933,
+        "std": 0.0741,
+        "ci_low": 0.6349,
+        "ci_high": 0.7429
+      },
+      "sv_diacritics_per_100w": {
+        "n": 6,
+        "mean": 30.7417,
+        "std": 2.9671,
+        "ci_low": 28.5867,
+        "ci_high": 32.7133
+      },
+      "en_bleed_rate": {
+        "n": 6,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "mean_dist_to_A_centroid": 0.3701096872488658
+    }
+  },
+  "n_judge_calls": 24,
+  "n_generation_calls": 0
+}

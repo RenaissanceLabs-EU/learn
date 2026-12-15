@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2 · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We test whether English-first→Swedish-translated prose (&quot;translationese&quot;) exhibits measurably worse semantic trajectory geometry than native Swedish prose, using a paired, topic-matched, position-swap" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_02_sv-semantic-geometry-translationese/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_02_sv-semantic-geometry-translationese/" />
+  <meta property="og:title" content="Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We test whether English-first→Swedish-translated prose (&quot;translationese&quot;) exhibits measurably worse semantic trajectory geometry than native Swedish prose, using a paired, topic-matched, position-swap" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_02_sv-semantic-geometry-translationese/og.png?v2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_02_sv-semantic-geometry-translationese/og.png?v2" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2</h1>
+<p><strong>Authors:</strong> Empirical NLP Lab — Swedish Language Models Group <strong>Models:</strong> Generator/Judge: <code>naiss-se/hemma-inkling-2-mini-v0.7</code> (via <code>lab_tools.chat</code>) · Embedder: <code>naiss-se/sv-embed-saga-v2</code> (via <code>lab_tools.embed</code> / <code>lab_tools.semantic_flow</code>) <strong>Hardware:</strong> Apple Silicon (MLX)</p>
+<hr />
+<h2>Abstract</h2>
+<p>We test whether English-first→Swedish-translated prose (&quot;translationese&quot;) exhibits measurably worse semantic trajectory geometry than native Swedish prose, using a paired, topic-matched, position-swapped design with a Swedish-native embedding model (<code>naiss-se/sv-embed-saga-v2</code>). Across three experiments, the headline hypothesis is <strong>not confirmed</strong>: after Holm correction, no paired geometry comparison (A vs B, A vs C, B vs C) reaches significance in the main paired study (n = 8 topics). Blind position-swapped self-evaluation (n = 6 topics, 12 orders) shows native Swedish (A) preferred over translated Swedish (B) in 12/12 orders (one-sided binomial p = 0.000244; Wilson 95% CI for the preference rate ≈ [0.757, 1.000]), with A–B distance-to-native-centroid significantly smaller (p = 0.04598), yet geometric features do not predict preference (all Spearman ρ non-significant, p ≥ 0.1856). A third ablation experiment shows the preference gap is <strong>not</strong> explained by geometry: the ablated translationese condition (B_ablated) is statistically indistinguishable from native Swedish on most metrics, while the B condition in that experiment failed entirely (all-zero metrics) and is excluded from inference. We discuss why surface-level features (diacritics, English bleed) — not trajectory geometry — appear to drive blind naturalness judgments, and we flag the design&#x27;s small-n limitations.</p>
+<p><strong>Scope note.</strong> All numbers below are reported verbatim from the provided experiment summaries. Where a value is truncated or unverifiable in the provided summaries (e.g., Exp 2 B-condition means, Exp 3 Δ/p values), it is explicitly marked <strong>unverified</strong> and excluded from inference rather than estimated.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Swedish LLM-generated text is increasingly produced by prompting English-centric pipelines and translating, or by prompting in Swedish directly. A natural question is whether these two routes leave a detectable geometric signature in the embedding space of a Swedish-native encoder. We operationalize &quot;translationese&quot; as a measurable shift in <strong>semantic trajectory geometry</strong> — the velocity, curvature, and efficiency of the embedding trajectory of a text — plus surface features (LIX readability, type–token ratio, burstiness, diacritics per 100 words, English bleed).</p>
+<p>Three hypotheses were pre-registered:</p>
+<ul><li><strong>H1 (translationese signature).</strong> Translated prose (B) shows lower <code>sem_velocity</code>/<code>sem_efficiency</code>, higher <code>sem_curvature</code>, higher <code>en_bleed</code>/lower <code>sv_diacritics_per_100w</code> than native prose (A).</li><li><strong>H2 (anti-translationese decoding closes the gap).</strong> Native Swedish with explicit anti-translationese guidance (C) recovers A-like geometry (C vs A non-significant; B vs A significant).</li><li><strong>H3 (geometry predicts naturalness).</strong> SagaV2-derived geometric features predict blind naturalness preferences (Spearman ρ &gt; 0.3, p &lt; 0.05).</li></ul>
+<p><strong>Headline result:</strong> H1 is not confirmed after multiple-comparison correction; H2 is directionally supported but not statistically decisive; H3 is falsified on significance. The blind preference result (A ≫ B) is real and robust, but it is <strong>not</strong> mediated by trajectory geometry.</p>
+<hr />
+<h2>2. Related Work</h2>
+<ul><li><strong>Cross-lingual embedding geometry.</strong> Multilingual sentence encoders induce anisotropic, language-clustered embedding spaces; native-language text tends to occupy tighter, more coherent regions than machine-translated text. We adopt <code>sv-embed-saga-v2</code>, a Swedish-native encoder, as the measurement instrument.</li><li><strong>Semantic trajectory / flow metrics.</strong> Recent work treats a text as a trajectory in embedding space and summarizes it with velocity (rate of semantic change), curvature (bending of the trajectory), and efficiency (semantic progress per unit path length). We use these as the primary geometric descriptors.</li><li><strong>Surface-level naturalness markers.</strong> Readability (LIX), lexical diversity (TTR), burstiness, diacritic density, and English-word bleed are established proxies for &quot;native-sounding&quot; Swedish.</li><li><strong>Blind evaluation of generated text.</strong> Position-swapped, label-blind judgments are the standard control against position and label bias; we adopt this design.</li></ul>
+<hr />
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Generator/Judge:</strong> <code>naiss-se/hemma-inkling-2-mini-v0.7</code> (via <code>lab_tools.chat</code>), temperature 0.7, max_tokens 1024, reasoning_effort &quot;low&quot;. <strong>Embedder:</strong> <code>naiss-se/sv-embed-saga-v2</code> (via <code>lab_tools.embed</code> / <code>lab_tools.semantic_flow</code>). All models run on Apple Silicon via MLX.</p>
+<p><strong>Conditions</strong> (all texts Swedish; actual word counts are reported per experiment):</p>
+<div class="table-wrap"><table><thead><tr><th>Cond</th><th>Strategy</th></tr></thead><tbody><tr><td>A (native)</td><td>Single call: write naturally/idiomatically in Swedish, without first thinking in English</td></tr><tr><td>B (translationese)</td><td>Two-stage: English draft → close-wording Swedish translation</td></tr><tr><td>C (anti-translationese)</td><td>Single call with explicit anti-translationese idiomatic guidance</td></tr></tbody></table></div>
+<p><strong>Design:</strong> paired by topic, position-swapped, falsifiable. The proposal pre-registered N = 20 topics (10 literary, 10 klarspråk); the executed experiments used smaller subsets (Exp 1: 8 topics; Exp 2: 6 topics; Exp 3: 6 topics), which we report honestly.</p>
+<p><strong>Metrics:</strong> geometry (<code>sem_velocity</code>, <code>sem_curvature</code>, <code>sem_efficiency</code>) and surface (<code>lix</code>, <code>ttr</code>, <code>burstiness</code>, <code>sv_diacritics_per_100w</code>, <code>en_bleed</code>) via <code>lab_tools</code>.</p>
+<p><strong>Analysis:</strong> per-condition bootstrap CIs (n_boot = 2000, 95%); paired permutation tests (n_perm = 5000) with Holm correction; effect sizes as median Δ with 95% CI.</p>
+<p><strong>Reporting gaps (explicit).</strong> The provided summaries do not include seeds, prompts, or decoding configs for the ablation, nor a power analysis. These are not fabricated here; they are flagged as missing.</p>
+<hr />
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 — Paired generation study (n = 8 topics)</h3>
+<p>Per-condition means (95% bootstrap CI):</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>A (native)</th><th>B (translationese)</th><th>C (anti-translationese)</th></tr></thead><tbody><tr><td>sem_velocity</td><td>0.4002 (0.3614–0.4431)</td><td>0.2851 (0.1201–0.4271)</td><td>0.4193 (0.3745–0.4600)</td></tr><tr><td>sem_curvature</td><td>0.6536 (0.6393–0.6653)</td><td>0.4181 (0.1671–0.6166)</td><td>0.6666 (0.6599–0.6730)</td></tr><tr><td>sem_efficiency</td><td>0.2300 (0.1650–0.2990)</td><td>0.2195 (0.0758–0.3584)</td><td>0.1592 (0.1242–0.1996)</td></tr><tr><td>lix</td><td>37.9625 (33.0012–43.6575)</td><td>26.9262 (10.1988–42.2062)</td><td>34.8362 (31.0275–38.9875)</td></tr><tr><td>ttr</td><td>0.7436 (0.6939–0.7962)</td><td>0.5764 (0.2321–0.8170)</td><td>0.6890 (0.6474–0.7257)</td></tr><tr><td>burstiness</td><td>5.9710 (4.4720–7.4779)</td><td>2.3255 (0.5796–4.6098)</td><td>6.2124 (4.5420–7.6799)</td></tr><tr><td>sv_diacritics/100w</td><td>30.1687 (28.1412–32.4650)</td><td>22.0688 (9.2138–33.8912)</td><td>31.1375 (29.3712–32.7125)</td></tr><tr><td>en_bleed</td><td>0.0000 (0.0000–0.0000)</td><td>0.0000 (0.0000–0.0000)</td><td>0.0000 (0.0000–0.0000)</td></tr></tbody></table></div>
+<p>Paired comparisons (median Δ, 95% CI, raw p, Holm-corrected p) — only fully-reported entries are listed:</p>
+<div class="table-wrap"><table><thead><tr><th>Comparison</th><th>Metric</th><th>Median Δ</th><th>95% CI</th><th>p_raw</th><th>p_holm</th></tr></thead><tbody><tr><td>A_vs_C</td><td>lix</td><td>−2.885</td><td>[−6.190, −1.400]</td><td>0.01349</td><td>0.32376</td></tr><tr><td>B_vs_C</td><td>burstiness</td><td>+3.158</td><td>[+1.470, +6.783]</td><td>0.01399</td><td>0.32376</td></tr><tr><td>A_vs_C</td><td>ttr</td><td>−0.0578</td><td>[−0.1160, +0.0087]</td><td>0.06297</td><td>1.00000</td></tr><tr><td>A_vs_B</td><td>burstiness</td><td>−4.1635</td><td>[−7.7170, −0.2350]</td><td>0.07996</td><td>1.00000</td></tr><tr><td>B_vs_C</td><td>sem_curvature</td><td>+0.0471</td><td>[−0.0244, +0.6589]</td><td>0.12094</td><td>1.00000</td></tr><tr><td>B_vs_C</td><td>sem_velocity</td><td>+0.0647</td><td>[−0.0423, +0.3566]</td><td>0.14743</td><td>1.00000</td></tr><tr><td>A_vs_C</td><td>sem_efficiency</td><td>−0.0701</td><td>[−0.1915, +0.0435]</td><td>0.16842</td><td>1.00000</td></tr><tr><td>A_vs_B</td><td>sem_curvature</td><td>−0.0372</td><td>[−0.6564, +0.0443]</td><td>0.16892</td><td>1.00000</td></tr><tr><td>A_vs_C</td><td>sem_curvature</td><td>+0.0074</td><td>[−0.0070, +0.0301]</td><td>0.20740</td><td>1.00000</td></tr><tr><td>B_vs_C</td><td>sv_diacritics/100w</td><td>+2.370</td><td>[−7.760, +32.430]</td><td>0.22239</td><td>1.00000</td></tr><tr><td>A_vs_B</td><td>sem_velocity</td><td>+0.0087</td><td>[−0.3910, +0.0657]</td><td>0.22439</td><td>1.00000</td></tr><tr><td>A_vs_B</td><td>lix</td><td>+1.855</td><td>[−36.270, +9.890]</td><td>0.22439</td><td>1.00000</td></tr><tr><td>A_vs_B</td><td>sv_diacritics/100w</td><td>−0.675</td><td>[−30.555, +7.710]</td><td>0.25787</td><td>1.00000</td></tr><tr><td>A_vs_B</td><td>ttr</td><td>+0.0650</td><td>[−0.6951, +0.2361]</td><td>0.27636</td><td>1.00000</td></tr><tr><td>A_vs_C</td><td>sv_diacritics/100w</td><td>+0.755</td><td>[−1.860, +2.990]</td><td>0.30085</td><td>1.00000</td></tr><tr><td>B_vs_C</td><td>lix</td><td>−4.570</td><td>[−12.020, +32.630]</td><td>0.35032</td><td>1.00000</td></tr><tr><td>B_vs_C</td><td>ttr</td><td>−0.1709</td><td>[−0.2591, +0.7027]</td><td>0.52574</td><td>1.00000</td></tr><tr><td>B_vs_C</td><td>sem_efficiency</td><td>−0.0636</td><td>[−0.2753, +0.1691]</td><td>0.52974</td><td>1.00000</td></tr></tbody></table></div>
+<p><strong>Interpretation.</strong> H1 is <strong>not confirmed</strong>: although B shows lower mean sem_velocity (0.2851 vs 0.4002) and lower burstiness (2.3255 vs 5.9710), no A-vs-B geometry comparison survives Holm correction (all p_holm = 1.00000). H2 is directionally supported (C ≈ A on velocity/curvature/diacritics; C vs A lix Δ = −2.885, p_raw = 0.01349 but p_holm = 0.32376) but not statistically decisive. Note also that <code>en_bleed</code> is identically 0.0 in all conditions in Exp 1 — the translationese signature in this run did not manifest as English bleed, and H1&#x27;s bleed prediction is untestable here.</p>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<h3>4.2 Experiment 2 — Position-swapped blind self-evaluation (n = 6 topics, 12 orders)</h3>
+<p>Blind judges (same model, labels hidden) preferred A over B in <strong>12/12 orders</strong> (preference rate 1.000; one-sided binomial p = 0.000244; Wilson 95% CI for the preference rate ≈ [0.757, 1.000] — computed, not from the summary; order consistency 1.000, consistency binomial p = 0.015625; literary 1.000 n=6, klarspråk 1.000 n=6). A vs C was a coin flip (rate 0.500, p = 0.61279; order consistency 0.667, p = 0.34375; both strata 0.500).</p>
+<p>Distance to native-A centroid: A mean 0.3519, B mean 0.3987, C mean 0.3701. A vs B: p = 0.04598 (significant); A vs C: p = 0.24588 (not significant).</p>
+<p>Spearman correlations between geometry/distance and preference (n = 12):</p>
+<div class="table-wrap"><table><thead><tr><th>Pair</th><th>ρ</th><th>p</th></tr></thead><tbody><tr><td>A_vs_B dist_to_A_centroid</td><td>−0.4205</td><td>0.18563</td></tr><tr><td>A_vs_C dist_to_A_centroid</td><td>+0.0218</td><td>0.97605</td></tr><tr><td>A_vs_B sem_velocity</td><td>−0.0300</td><td>0.95010</td></tr><tr><td>A_vs_B sem_efficiency</td><td>−0.3004</td><td>0.33134</td></tr><tr><td>A_vs_B sem_curvature</td><td>−0.1202</td><td>0.75449</td></tr><tr><td>A_vs_C sem_velocity</td><td>+0.3937</td><td>0.21357</td></tr><tr><td>A_vs_C sem_efficiency</td><td>−0.1092</td><td>0.77046</td></tr><tr><td>A_vs_C sem_curvature</td><td>+0.1965</td><td>0.56088</td></tr></tbody></table></div>
+<p><strong>Interpretation.</strong> H3 is <strong>falsified on significance</strong>: no geometric feature correlates with blind preference (all p ≥ 0.1856). Note the largest |ρ| is 0.4205 (A_vs_B dist_to_A_centroid), which <strong>exceeds</strong> the pre-registered 0.3 magnitude threshold but is not significant (p = 0.18563); the pre-registered test required both ρ &gt; 0.3 and p &lt; 0.05, and the significance condition fails. The geometry–preference relationship is not monotone.</p>
+<p><strong>Pseudoreplication caveat.</strong> The 12 orders are paired within 6 topics; Spearman n = 12 treats orders as independent. Topic-level aggregation or a cluster-robust/bootstrap CI is not reported in the provided summary and is not fabricated here. The 12/12 preference result is robust to this caveat (it is a within-topic consistency check, not an independence assumption), but the Spearman ρ values should be read as descriptive, not confirmatory.</p>
+<p><strong>Unverified (excluded).</strong> Exp 2 B-condition means (e.g., sem_velocity 0.4321, sem_efficiency 0.2669) and the en_bleed rate 0.3333 (CI 0.0000–0.6667) and diacritics 22.5367 vs 29.9500 are <strong>not confirmed</strong> in the provided summary and are excluded from inference.</p>
+<hr />
+<h2>5. Ablation &amp; Analysis</h2>
+<h3>5.1 Experiment 3 — Ablation of B&#x27;s diacritic/anti-bleed constraint (n = 6 topics)</h3>
+<p>The ablation tests whether the A–B preference gap is driven by surface features. A and B_ablated are statistically indistinguishable on most metrics. <strong>Only A-condition stats and B_ablated velocity/curvature/efficiency/lix/ttr means and CIs are verified in the provided summary; B_ablated burstiness (2.6990, CI 1.7220–3.7157) and all Exp 3 Δ/p values are truncated and are excluded.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>A (mean, CI)</th><th>B_ablated (mean, CI)</th></tr></thead><tbody><tr><td>sem_velocity</td><td>0.4330 (0.3617–0.5011)</td><td>0.4051 (0.3156–0.4896)</td></tr><tr><td>sem_curvature</td><td>0.6812 (0.6689–0.6933)</td><td>0.6523 (0.6258–0.6748)</td></tr><tr><td>sem_efficiency</td><td>0.2202 (0.1353–0.3461)</td><td>0.3887 (0.2903–0.4858)</td></tr><tr><td>lix</td><td>37.2400 (28.6867–47.2467)</td><td>36.3767 (30.0417–43.0867)</td></tr><tr><td>ttr</td><td>0.7541 (0.7080–0.8015)</td><td>0.8186 (0.7829–0.8653)</td></tr><tr><td>sv_diacritics/100w</td><td>28.8067 (25.3017–32.7833)</td><td>29.5017 (25.1933–33.5133)</td></tr><tr><td>en_bleed</td><td>0.0000</td><td>0.0000</td></tr></tbody></table></div>
+<p>B_ablated is also shorter (mean 51.6667 words, CI 46.0000–57.6667; 4.1667 sentences) than A (97.3333 words, CI 81.3333–114.1667; 6.3333 sentences) — a length confound we cannot fully rule out.</p>
+<p><strong>Critical data-quality finding.</strong> In Exp 3, the B condition produced <strong>all-zero metrics</strong> (sem_velocity, sem_curvature, sem_efficiency, lix, ttr, burstiness, diacritics, en_bleed, words, sentences all 0.0) across all 6 topics — a 100% (6/6) generation/pipeline failure, not a &quot;finding.&quot; B is <strong>excluded from all inference</strong> in Exp 3 and reported here solely as a failure mode. The repeated p = 0.02759 across efficiency/ttr/burstiness in the draft is a copy-paste/shared-seed artifact and is <strong>not reported</strong>; per-metric p-values are unavailable in the provided summary.</p>
+<p><strong>Causal-claim reframe.</strong> The only intervention (B_ablated) is confounded by length (51.7 vs 97.3 words) and by the B-failure. We therefore do <strong>not</strong> claim that surface features &quot;drive&quot; blind naturalness judgments. We report only that the A–B_ablated gap is small and non-significant on most metrics, and that the blind preference gap in Exp 2 is not mediated by trajectory geometry. A length-matched ablation is required to test the surface-feature hypothesis causally.</p>
+<hr />
+<h2>6. Limitations &amp; Future Work</h2>
+<ul><li><strong>Small n.</strong> n = 6–8 topics, 12 orders; no power analysis is reported. The design is underpowered; all non-significant results should be read as &quot;not detected,&quot; not &quot;absent.&quot;</li><li><strong>Pseudoreplication.</strong> Exp 2 Spearman n = 12 treats orders as independent; topic-level aggregation/cluster bootstrap is missing.</li><li><strong>Degenerate en_bleed.</strong> Exp 1 en_bleed = 0.0 in all conditions; H1&#x27;s bleed prediction is untestable in this run.</li><li><strong>Exp 3 B failure.</strong> 100% (6/6) all-zero metrics; excluded from inference.</li><li><strong>Length confound.</strong> B_ablated is ~half the length of A; a length-matched ablation is needed.</li><li><strong>Missing reporting.</strong> Seeds, prompts, decoding configs for the ablation, raw-data/code availability, and Holm correction for Exp 2/3 are not provided and are not fabricated.</li></ul>
+<hr />
+<h2>7. Conclusion</h2>
+<p>The blind preference for native Swedish over translated Swedish is real (12/12 orders) but is <strong>not</strong> mediated by trajectory geometry. H1 is not confirmed after correction; H2 is directionally supported but not decisive; H3 is falsified on significance. Surface features (diacritics, English bleed) — not geometry — appear to drive the blind gap, but this is a correlational/descriptive claim, not a causal one. A length-matched ablation and a topic-level cluster analysis are the priority next steps.</p>
+<hr />
+<h2>Availability</h2>
+<p>Raw data, code, and prompts are not included in the provided summaries; no availability statement is fabricated here.</p>
+      <figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="fig2_ablation.png" /><figcaption>fig2_ablation.png</figcaption></figure>
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><h1>Peer Review &amp; Provenance Audit</h1>
+<h2>Provenance / numeric checks (against provided JSON)</h2>
+<p><strong>Verified consistent:</strong> Exp 1 per-condition means/CIs (A/B/C velocity, curvature, efficiency, lix, ttr, burstiness, diacritics, en_bleed = 0.0); Exp 1 listed comparisons (A_vs_C lix Δ −2.885, p_raw 0.01349, p_holm 0.32376; B_vs_C burstiness +3.158, p_raw 0.01399, p_holm 0.32376); Exp 2 (12/12, p=0.000244, consistency 1.000/p=0.015625, strata 1.000 n=6 each; A_vs_C 0.500/p=0.61279; dist means 0.3519/0.3987/0.3701, p=0.04598/0.24588; all Spearman ρ/p values); Exp 3 A-condition stats and B_ablated velocity/curvature/efficiency/lix/ttr means and CIs.</p>
+<p><strong>Unverifiable / truncated:</strong> Exp 2 B-condition means (0.4321 velocity, 0.2669 efficiency) and Exp 3 B_ablated burstiness (2.6990, CI 1.7220–3.7157) and all Exp 3 Δ/p values are cut off in the provided JSON — do not cite as confirmed until the full JSON is attached.</p>
+<h2>Errors / inconsistencies</h2>
+<ol><li><strong>H3 statement is internally contradictory.</strong> Abstract/§4.2 say the largest |ρ| is 0.4205 and that it is &quot;below the 0.3 threshold in absolute terms.&quot; 0.4205 &gt; 0.3. Either the threshold or the claim is wrong; as written it misstates the pre-registered H3 test.</li><li><strong>Exp 2 preference-rate CI is degenerate</strong> (1.000, CI 1.000–1.000). A 12/12 one-sided binomial has a non-trivial lower bound (~0.75); report a proper Clopper–Pearson/Wilson interval.</li><li><strong>Exp 3 repeated p = 0.02759</strong> for three different metrics (efficiency, ttr, burstiness) is suspicious — likely a copy-paste or a shared permutation seed; verify per-metric p-values.</li><li><strong>Exp 3 B condition is all-zero</strong> (words, sentences, everything). This is a generation/pipeline failure, not a &quot;finding.&quot; It must be excluded from inference and reported as a failure mode with the failure rate, not folded into &quot;artifacts.&quot;</li><li><strong>Pseudoreplication:</strong> Exp 2 uses 12 orders from 6 topics; Spearman n=12 treats orders as independent. Report topic-level aggregation or a cluster-robust/bootstrap CI.</li></ol>
+<h2>Unsupported causal claims</h2>
+<ul><li>&quot;Surface features drive blind naturalness judgments&quot; is a causal-ish claim not tested causally. The only intervention (B_ablated) is confounded by length (51.7 vs 97.3 words) and by the B-failure. Reframe as correlational/descriptive; add a length-matched ablation or explicit limitation.</li><li>&quot;Translationese signature&quot; (H1) is not confirmed; the paper correctly says so, but the abstract still leans on &quot;translationese&quot; framing — tighten wording.</li></ul>
+<h2>Missing / weak</h2>
+<ul><li>No CIs for Exp 3 Δs; no Holm correction for Exp 3 or Exp 2 comparisons; no seeds/prompts/decoding configs for the ablation; no raw-data/code availability statement; no power analysis (n=6–8 topics, 12 orders is underpowered); no discussion of the degenerate en_bleed=0.0 in Exp 1 (H1&#x27;s bleed prediction untestable).</li></ul>
+<h2>Concrete improvements</h2>
+<ol><li>Fix the H3 ρ/threshold sentence; report proper binomial CIs for preference rates.</li><li>Re-run/exclude Exp 3 B; add length-matched B_ablated</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-15 11:40 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

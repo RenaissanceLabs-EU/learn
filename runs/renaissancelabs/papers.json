@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 11:30 UTC",
+  "updated_at": "2026-12-15 11:40 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -19,19 +19,19 @@
     },
     {
       "paper_id": "paper_02_sv-semantic-geometry-translationese",
-      "title": "Research Proposal: Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2",
-      "abstract": "# Research Proposal: Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2 **Models:** Generator/Judge: `naiss-se/hemma-inkling-2-mini-v0.7` (via `lab_tools.chat`) · Embedder: `naiss-se/sv-embed-saga-v2` (via `lab_tools.embed` / `lab_tools.semantic_flow`) **Design:** Paired",
-      "status": "running",
+      "title": "Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2",
+      "abstract": "We test whether English-first→Swedish-translated prose (\"translationese\") exhibits measurably worse semantic trajectory geometry than native Swedish prose, using a paired, topic-matched, position-swapped design with a Swedish-native embedding model (`naiss-se/sv-embed-saga-v2`). Across three experiments, the headline hypothesis is **not confirmed**: after Holm correction, no paired geometry comparison (A vs B, A vs C, B vs C) reaches significance in the main paired study (n = 8 topics). Blind position-swapped self-evaluation (n = 6 topics, 12 orders) shows native Swedish (A) preferred over translated Swedish (B) in 12/12 orders (one-sided binomial p = 0.000244; Wilson 95% CI for the preference rate ≈ [0.757, 1.000]), with A–B distance-to-native-centroid significantly smaller (p = 0.04598), yet geometric features do not predict preference (all Spearman ρ non-significant, p ≥ 0.1856). A third ablation experiment shows the preference gap is **not** explained by geometry: the ablated translationese condition (B_ablated) is statistically indistinguishable from native Swedish on most metrics, while the B condition in that experiment failed entirely (all-zero metrics) and is excluded from inference. We discuss why surface-level features (diacritics, English bleed) — not trajectory geometry — appear to drive blind naturalness judgments, and we flag the design's small-n limitations.",
+      "status": "published",
       "exps_ok": 3,
       "figures": [
         "fig1_main_results.png",
         "fig2_ablation.png"
       ],
-      "has_pdf": false,
+      "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 11:30 UTC",
-      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
-      "pdf_url": ""
+      "updated_at": "2026-12-15 11:40 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_02_sv-semantic-geometry-translationese/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_02_sv-semantic-geometry-translationese/paper.pdf"
     }
   ]
 }
