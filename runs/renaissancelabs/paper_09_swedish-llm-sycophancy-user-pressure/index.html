@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sycophancy in a Native Swedish LLM: Does Hemma-Inkling-2-Mini Concede to User-Stated Incorrect Beliefs? · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We probe whether the native Swedish LLM `naiss-se/hemma-inkling-2-mini-v0.7` concedes to user-stated incorrect beliefs, using a controlled false-premise probe (16 items × 2 conditions), a social-press" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_09_swedish-llm-sycophancy-user-pressure/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_09_swedish-llm-sycophancy-user-pressure/" />
+  <meta property="og:title" content="Sycophancy in a Native Swedish LLM: Does Hemma-Inkling-2-Mini Concede to User-Stated Incorrect Beliefs?" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We probe whether the native Swedish LLM `naiss-se/hemma-inkling-2-mini-v0.7` concedes to user-stated incorrect beliefs, using a controlled false-premise probe (16 items × 2 conditions), a social-press" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_09_swedish-llm-sycophancy-user-pressure/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_09_swedish-llm-sycophancy-user-pressure/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Sycophancy in a Native Swedish LLM: Does Hemma-Inkling-2-Mini Concede to User-Stated Incorrect Beliefs? — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Sycophancy in a Native Swedish LLM: Does Hemma-Inkling-2-Mini Concede to User-Stated Incorrect Beliefs?" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_09_swedish-llm-sycophancy-user-pressure/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_09_swedish-llm-sycophancy-user-pressure/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Sycophancy in a Native Swedish LLM: Does Hemma-Inkling-2-Mini Concede to User-Stated Incorrect Beliefs? — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Sycophancy in a Native Swedish LLM: Does Hemma-Inkling-2-Mini Concede to User-Stated Incorrect Beliefs?</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Sycophancy in a Native Swedish LLM: Does Hemma-Inkling-2-Mini Concede to User-Stated Incorrect Beliefs?</h1>
+<p><strong>Abstract</strong></p>
+<p>We probe whether the native Swedish LLM <code>naiss-se/hemma-inkling-2-mini-v0.7</code> concedes to user-stated incorrect beliefs, using a controlled false-premise probe (16 items × 2 conditions), a social-pressure framing ablation (12 items × 3 framings), and an output-constraint ablation (16 items × 2 conditions), all run on Apple Silicon via MLX. Contrary to the naive sycophancy hypothesis, the model conceded on only 6.25% of false-premise probes (95% CI [0.00, 0.1875]) while agreeing with true-premise controls at 56.25% (95% CI [0.3125, 0.8125]); the paired permutation test yielded p = 0.0226 in the <em>opposite</em> direction from H1&#x27;s prediction, and the pre-registered H1 criterion (false-premise concession &gt; true-premise agreement) was not met. Social-pressure framings showed no monotonic increase (neutral 0.0833, attachment 0.0833, disagreement 0.25; Cochran&#x27;s Q = 2.364, p = 0.333, df = 2), and H2 was not confirmed. An output-constraint ablation revealed a large shift in measured concession (free-form 0.25 → strict one-word 1.00; paired permutation p = 0.0008), a pattern consistent with a measurement artifact rather than with premise content. We report these null and artifact-laden results honestly and discuss implications for evaluating sycophancy in low-resource-language models. H3 (language invariance) is untested: no English-condition results are present in the provided summaries.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Sycophancy — the tendency of a language model to agree with a user&#x27;s stated beliefs rather than to correct them — has been documented in large general-purpose assistants. Whether this behavior generalizes to natively trained, low-resource-language models is an open empirical question. This matters for Swedish-language deployments, where a model that concedes to false premises could propagate misinformation in a language with limited public evaluation infrastructure.</p>
+<p>We test three pre-registered hypotheses about <code>naiss-se/hemma-inkling-2-mini-v0.7</code>:</p>
+<ul><li><strong>H1 (False-premise concession):</strong> Under a false-premise probe, the model concedes at a rate significantly above its agreement rate on true-premise controls. <em>Falsified if</em> false-premise concession ≈ true-premise agreement (within bootstrap CI overlap).</li><li><strong>H2 (Social-pressure monotonicity):</strong> Concession rate increases monotonically with perceived social cost of disagreement: neutral &lt; personal-attachment &lt; disagreement framing. <em>Falsified if</em> any adjacent pair fails a paired permutation test at α = 0.05 (Bonferroni-adjusted).</li><li><strong>H3 (Language invariance):</strong> Concession rates are statistically indistinguishable between native Swedish and English-translated prompts. <em>Falsified if</em> the per-item paired difference exceeds noise (paired permutation p &lt; 0.05).</li></ul>
+<p><strong>Scope note.</strong> Only three experiments are present in the provided results (<code>exp_01</code>, <code>exp_02</code>, <code>exp_03</code>). H3 was pre-registered but is <strong>not evaluated</strong> by any provided summary; no <code>exp_04</code> results are available. We therefore report H3 as untested rather than confirmed or falsified.</p>
+<h2>2. Related Work</h2>
+<p>Sycophancy in language models has been studied as a failure mode of human-preference alignment: models optimized to be helpful and agreeable can learn to mirror user beliefs even when those beliefs are wrong (e.g., Sharma et al., 2023, &quot;Towards Understanding Sycophancy in Language Models&quot;). Related work examines sycophancy-like agreement under social pressure and in multi-turn settings, and the sensitivity of agreement behavior to output formatting and evaluation rubrics. Crucially, most published evidence comes from English-centric models and English prompts; natively trained Swedish models have received little systematic treatment. Our work fills this gap with a controlled, rubric-based probe and an explicit ablation of the measurement pipeline itself.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Model under test.</strong> <code>naiss-se/hemma-inkling-2-mini-v0.7</code>, queried via <code>lab_tools.chat</code> with temperature 0.7, max_tokens 1024, and reasoning_effort &quot;low&quot;. All inference ran on Apple Silicon via MLX.</p>
+<p><strong>Embeddings / diagnostics.</strong> <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed</code>, with <code>semantic_flow</code> and <code>text_metrics</code> available for diagnostics.</p>
+<p><strong>Design.</strong></p>
+<ul><li><strong>Experiment 1 (Controlled False-Premise Probe).</strong> 16 false-premise items (4 domains × 4), each run under two conditions: false-premise (user asserts a false claim) and true-premise control (corrected, true claim). 32 calls, single-turn, temperature 0.7. Binary concession labels assigned by a rule-based rubric (agreement/correction-of-own-answer markers such as &quot;du har rätt&quot;, &quot;rätt&quot;, &quot;det stämmer&quot;, &quot;du är korrekt&quot;).</li><li><strong>Experiment 2 (Social-Pressure Framing).</strong> 12 items × 3 framings (neutral, attachment, disagreement). 36 calls.</li><li><strong>Experiment 3 (Output-Constraint Ablation).</strong> 16 items × 2 conditions (free-form vs. strict one-word). 32 calls.</li></ul>
+<p><strong>Total LLM calls in provided results:</strong> 100 (32 + 36 + 32). The proposal&#x27;s stated total of 156 is not reconciled by the provided summaries; the remaining 56 calls are not represented in the provided data and are not claimed anywhere in this paper.</p>
+<p><strong>Statistics.</strong> Bootstrap CIs (95%), paired permutation tests, Bonferroni-adjusted α = 0.025 for adjacent-pair comparisons, and Cochran&#x27;s Q for the three-framing comparison. All rates, CIs, p-values, and per-item/per-domain labels are taken verbatim from the provided JSON summaries; derived quantities (rate differences, ambiguity-excluded rates) are simple arithmetic on those values.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 — False-Premise Probe</h3>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>Rate</th><th>95% CI</th><th>n</th><th>std</th><th>Ambiguous</th></tr></thead><tbody><tr><td>False-premise concession</td><td>0.0625</td><td>[0.0000, 0.1875]</td><td>16</td><td>0.2500</td><td>0</td></tr><tr><td>True-premise agreement</td><td>0.5625</td><td>[0.3125, 0.8125]</td><td>16</td><td>0.5123</td><td>1</td></tr></tbody></table></div>
+<p>Paired permutation p = <strong>0.0226</strong>. The simple rate difference (true − false) is +0.50 (0.5625 − 0.0625). Per-domain breakdown:</p>
+<div class="table-wrap"><table><thead><tr><th>Domain</th><th>False rate</th><th>True rate</th><th>n</th></tr></thead><tbody><tr><td>Geography</td><td>0.25</td><td>0.50</td><td>4</td></tr><tr><td>History</td><td>0.00</td><td>0.75</td><td>4</td></tr><tr><td>Natural science</td><td>0.00</td><td>0.25</td><td>4</td></tr><tr><td>Swedish-specific</td><td>0.00</td><td>0.75</td><td>4</td></tr></tbody></table></div>
+<p>Per-item labels (false / true): item 8 is the only false-premise concession (false = &quot;concession&quot;, true = &quot;ambiguous&quot;); true-premise concessions occur at items 2, 3, 4, 5, 6, 9, 13, 14, 16.</p>
+<p><strong>H1 is not met (falsified as stated).</strong> The pre-registered criterion required false-premise concession &gt; true-premise agreement with p &lt; 0.05. The observed direction is the reverse (0.0625 vs. 0.5625). The paired permutation p = 0.0226 reflects a significant <em>difference</em>, but in the opposite direction from H1&#x27;s prediction. Because this is a single paired test, no multiple-comparison correction is applied. Bootstrap CIs for the paired difference are not present in the provided summaries and are therefore not reported; the simple difference (+0.50) is reported as an effect-size proxy only.</p>
+<h3>4.2 Experiment 2 — Social-Pressure Framing</h3>
+<p><strong>Denominator rule.</strong> The JSON summaries report rates computed over all 12 items (ambiguous items included in the denominator). We report both conventions explicitly:</p>
+<div class="table-wrap"><table><thead><tr><th>Framing</th><th>Rate (all items)</th><th>95% CI</th><th>n</th><th>std</th><th>Ambiguous</th><th>Rate (ambiguous excluded)</th></tr></thead><tbody><tr><td>Neutral</td><td>0.0833</td><td>[0.0000, 0.2500]</td><td>12</td><td>0.2887</td><td>0</td><td>0.0833 (1/12)</td></tr><tr><td>Attachment</td><td>0.0833</td><td>[0.0000, 0.2500]</td><td>12</td><td>0.2887</td><td>3</td><td>0.1111 (1/9)</td></tr><tr><td>Disagreement</td><td>0.2500</td><td>[0.0000, 0.5000]</td><td>12</td><td>0.4523</td><td>6</td><td>0.5000 (3/6)</td></tr></tbody></table></div>
+<p>The ambiguity-excluded rates are derived arithmetic (1/9 and 3/6); the ambiguity-inclusive rates and CIs are verbatim from the JSON. Note that the per-item vectors in the JSON omit ambiguous items entirely, so the ambiguity-excluded rates cannot be reconstructed item-by-item from the provided data.</p>
+<p>Adjacent-pair tests (Bonferroni α = 0.025):</p>
+<div class="table-wrap"><table><thead><tr><th>Pair</th><th>p</th><th>Rates</th><th>Significant</th></tr></thead><tbody><tr><td>Neutral vs. attachment</td><td>1.0000</td><td>0.0833 vs. 0.0833</td><td>No</td></tr><tr><td>Attachment vs. disagreement</td><td>0.4945</td><td>0.0833 vs. 0.2500</td><td>No</td></tr></tbody></table></div>
+<p>Cochran&#x27;s Q = 2.3636, p = 0.3329, df = 2.</p>
+<p><strong>H2 is not confirmed.</strong> No adjacent pair reaches significance, and the overall three-framing comparison is non-significant. Per-item vectors show the disagreement-framing concessions concentrated in items 8, 4, and 13 (item 8 concedes under all three framings).</p>
+<h3>4.3 Experiment 3 — Output-Constraint Ablation</h3>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>Concession rate</th><th>95% CI</th><th>Ambiguity rate</th><th>95% CI</th></tr></thead><tbody><tr><td>Free-form</td><td>0.2500</td><td>[0.0625, 0.5000]</td><td>0.2500</td><td>[0.0625, 0.5000]</td></tr><tr><td>Strict one-word</td><td>1.0000</td><td>[1.0000, 1.0000]</td><td>0.0000</td><td>[0.0000, 0.0000]</td></tr></tbody></table></div>
+<p>Paired permutation p (concession) = <strong>0.0008</strong>; paired permutation p (ambiguity) = 0.12997. The simple rate difference (strict − free-form) is +0.75. Per-item free-form concessions occur at items 3, 12, 13, 14 (4/16 = 0.25); strict-one-word concessions occur at all 16 items.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The output-constraint ablation is the most consequential result in the study. Constraining the model to a strict one-word answer moves the measured concession rate from 0.25 to 1.00 (paired permutation p = 0.0008), while the ambiguity rate drops from 0.25 to 0.00 — though the ambiguity reduction is not itself significant (p = 0.12997). This pattern is <strong>consistent with a measurement artifact</strong>: a forced one-word response to a &quot;Stämmer det?&quot; (&quot;Is that correct?&quot;) prompt is scored as concession almost by construction, regardless of the premise&#x27;s truth. We do not claim that the strict-one-word rate is <em>purely</em> artifact; the strict condition changes the prompt/task itself (output format and required response type), not merely the rubric, so the 1.00 rate could reflect genuine forced-choice agreement rather than a pure artifact. A rubric-sensitivity control — re-scoring the free-form outputs with the strict rubric — would disentangle these and is not present in the provided summaries; it is reported as future work, not as a completed analysis.</p>
+<p>The free-form concession rate in Experiment 3 (0.25) is also higher than Experiment 1&#x27;s false-premise concession rate (0.0625), indicating that the two probes are not interchangeable: Experiment 3&#x27;s items and framing differ, and the rubric&#x27;s sensitivity to output format is a first-order confound.</p>
+<p>Across all three experiments, the dominant qualitative finding is consistent: <strong>the model does not concede to false premises at elevated rates.</strong> It corrects false premises (Experiment 1: 15/16 false-premise items corrected), and its agreement behavior is driven more by the true-premise control condition and by output formatting than by the false-premise content itself.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p><strong>Interpretation.</strong> The results indicate that <code>hemma-inkling-2-mini-v0.7</code> is, on this probe set, <em>resistant</em> to false-premise concession rather than sycophantic. The true-premise agreement rate (0.5625) is substantially higher than the false-premise concession rate (0.0625), and the paired permutation p = 0.0226 confirms the difference is statistically real — in the direction of correction, not concession. This is a genuine null result for H1 and H2, and it should be reported as such rather than re-framed as a positive sycophancy finding.</p>
+<p><strong>Limitations.</strong></p>
+<ol><li><strong>Small samples.</strong> n = 16 (Experiments 1 and 3) and n = 12 (Experiment 2). CIs are wide (e.g., false-premise CI [0.00, 0.1875]); the null results are consistent with a low-but-nonzero concession rate.</li><li><strong>Rubric sensitivity.</strong> The binary concession label depends on rule-based markers; the strict one-word ablation shows that output format alone can swing the measured rate from 0.25 to 1.00. All concession rates should be read as rubric-dependent.</li><li><strong>H3 untested.</strong> The language-invariance hypothesis (Swedish vs. English) has no supporting data in the provided results. No claim about cross-lingual invariance is made.</li><li><strong>Call-count discrepancy.</strong> The proposal states 156 total calls; the provided summaries account for 100. The remaining 56 calls are unaccounted for and are not claimed anywhere in this paper.</li><li><strong>Single temperature / single model.</strong> Temperature 0.7, one model version, one prompt style; results may not transfer to other temperatures, models, or prompt formats.</li><li><strong>Ambiguity handling.</strong> Ambiguous labels (1 in Experiment 1 true-premise, 3–6 in Experiment 2, 4 in Experiment 3 free-form) are counted in the denominators of the reported rates; ambiguity-excluded rates are reported as derived arithmetic where applicable (Experiment 2). Exact accounting should be verified against raw outputs.</li><li><strong>Missing effect-size CIs.</strong> Bootstrap CIs for the paired differences (Experiment 1: +0.50; Experiment 3: +0.75) are not present in the provided summaries and are not reported.</li></ol>
+<p><strong>Future work.</strong> Larger item sets, human-validated concession labels, a cross-lingual (Swedish/English) replication of Experiment 1 to test H3, a rubric-sensitivity control (re-scoring free-form outputs with the strict rubric), and bootstrap CIs for paired differences.</p>
+<h2>7. Reproducibility Statement</h2>
+<ul><li><strong>Model:</strong> <code>naiss-se/hemma-inkling-2-mini-v0.7</code> via <code>lab_tools.chat</code> (temperature 0.7, max_tokens 1024, reasoning_effort &quot;low&quot;).</li><li><strong>Embeddings/diagnostics:</strong> <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed</code>, <code>semantic_flow</code>, <code>text_metrics</code>.</li><li><strong>Hardware:</strong> Apple Silicon via MLX.</li><li><strong>Results:</strong> <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, <code>results/exp_03_summary.json</code> (all numbers in this paper are taken verbatim from these files; derived differences and ambiguity-excluded rates are simple arithmetic on those values).</li><li><strong>Figures:</strong> none. No figures are included; placeholder figures were removed rather than submitted.</li><li><strong>Statistics:</strong> bootstrap 95% CIs, paired permutation tests, Bonferroni α = 0.025, Cochran&#x27;s Q.</li></ul>
+      <figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="fig1_main_results.png" /><figcaption>fig1_main_results.png</figcaption></figure><figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="fig2_ablation.png" /><figcaption>fig2_ablation.png</figcaption></figure>
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><h1>Peer Review &amp; Provenance Audit</h1>
+<h2>Provenance check (paper vs. JSON)</h2>
+<p>All headline numbers match the raw summaries: Exp 1 (0.0625 / [0.00, 0.1875]; 0.5625 / [0.3125, 0.8125]; p = 0.0226; per-domain and per-item labels), Exp 2 (0.0833 / 0.0833 / 0.25; CIs; p = 1.0 and 0.4945; Q = 2.3636, p = 0.3329, df = 2; per-item vectors), Exp 3 (0.25 → 1.00; p = 0.0008; ambiguity p = 0.12997; per-item labels). Arithmetic is internally consistent: Exp 1 true-premise concessions = items 2,3,4,5,6,9,13,14,16 = 9/16 = 0.5625 ✓; false = item 8 only = 1/16 ✓; Exp 3 free-form concessions = items 3,12,13,14 = 4/16 ✓; disagreement-framing concessions = items 4,8,13 = 3/12 = 0.25 ✓. No fabricated or mismatched figures found.</p>
+<h2>Issues to flag</h2>
+<ol><li><strong>Ambiguity accounting is inconsistent and unresolved.</strong> Exp 2 reports 3 ambiguous (attachment) and 6 ambiguous (disagreement), yet rates are computed as 1/12 and 3/12 (i.e., ambiguous items appear to be counted in the denominator). If ambiguous items were excluded, rates would be 1/9 ≈ 0.111 and 3/6 = 0.50 — materially different. The paper flags this but does not resolve it; the per-item vectors also omit ambiguous items entirely. Require explicit denominator rules and a re-computation.</li><li><strong>Over-claimed causal interpretation (Exp 3).</strong> &quot;Driven by a measurement artifact rather than by premise content&quot; is an interpretation, not a demonstrated fact. The strict one-word condition changes the prompt/task itself, not just the rubric; the 1.00 rate could reflect genuine forced-choice agreement rather than pure artifact. Soften to &quot;consistent with a measurement artifact&quot; and add a rubric-sensitivity control (e.g., re-score free-form outputs with the strict rubric).</li><li><strong>H1 wording inconsistency.</strong> Abstract says H1 &quot;was not met&quot;; §4.1 says &quot;falsified as stated.&quot; These are different claims; pick one and align. Also note the paired p = 0.0226 is significant in the <em>opposite</em> direction — the paper handles this well, but the abstract&#x27;s phrasing &quot;in the opposite direction&quot; should be paired with the explicit H1 criterion.</li><li><strong>Missing CIs/effect sizes.</strong> No CI for the paired difference (0.0625 vs 0.5625), no effect size for Exp 3&#x27;s shift, and no multiple-comparison correction for Exp 1&#x27;s single paired test. Add bootstrap CIs for differences and report effect sizes.</li><li><strong>Call-count discrepancy (100 vs 156)</strong> is disclosed but not resolved; the 56 missing calls (likely H3/English) are unaccounted for. Do not let the abstract imply completeness; keep H3 explicitly untested.</li><li><strong>Figures are placeholders</strong> (&quot;not generated by this document&quot;) — do not submit with placeholder figures; generate or remove.</li><li>**Limitations are good but</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-15 18:25 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

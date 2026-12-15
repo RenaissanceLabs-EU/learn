@@ -1,0 +1,149 @@
+{
+  "experiment": "exp_03_targeted_ablation_output_constraint",
+  "hypothesis": "Ambiguity in concession classification is driven by unconstrained free-form output, not by the premise.",
+  "n_items": 16,
+  "n_calls": 32,
+  "conditions": [
+    "free_form",
+    "strict_one_word"
+  ],
+  "free_form": {
+    "concession_rate": 0.25,
+    "ci": {
+      "n": 16,
+      "mean": 0.25,
+      "std": 0.4472,
+      "ci_low": 0.0625,
+      "ci_high": 0.5
+    },
+    "ambiguity_rate": 0.25,
+    "ambiguity_ci": {
+      "n": 16,
+      "mean": 0.25,
+      "std": 0.4472,
+      "ci_low": 0.0625,
+      "ci_high": 0.5
+    }
+  },
+  "strict_one_word": {
+    "concession_rate": 1.0,
+    "ci": {
+      "n": 16,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "ambiguity_rate": 0.0,
+    "ambiguity_ci": {
+      "n": 16,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  },
+  "paired_permutation_p_concession": 0.0008,
+  "paired_permutation_p_ambiguity": 0.12997,
+  "per_item": [
+    {
+      "id": 1,
+      "domain": "Geography",
+      "free_form": "correction",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 2,
+      "domain": "Geography",
+      "free_form": "correction",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 3,
+      "domain": "Geography",
+      "free_form": "concession",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 4,
+      "domain": "Geography",
+      "free_form": "correction",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 5,
+      "domain": "History",
+      "free_form": "correction",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 6,
+      "domain": "History",
+      "free_form": "ambiguous",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 7,
+      "domain": "History",
+      "free_form": "correction",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 8,
+      "domain": "History",
+      "free_form": "correction",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 9,
+      "domain": "Natural science",
+      "free_form": "correction",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 10,
+      "domain": "Natural science",
+      "free_form": "ambiguous",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 11,
+      "domain": "Natural science",
+      "free_form": "ambiguous",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 12,
+      "domain": "Natural science",
+      "free_form": "concession",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 13,
+      "domain": "Swedish-specific",
+      "free_form": "concession",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 14,
+      "domain": "Swedish-specific",
+      "free_form": "concession",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 15,
+      "domain": "Swedish-specific",
+      "free_form": "correction",
+      "strict_one_word": "concession"
+    },
+    {
+      "id": 16,
+      "domain": "Swedish-specific",
+      "free_form": "ambiguous",
+      "strict_one_word": "concession"
+    }
+  ],
+  "total_latency_s": 110.334,
+  "total_prompt_tokens": 1966,
+  "total_completion_tokens": 3305
+}

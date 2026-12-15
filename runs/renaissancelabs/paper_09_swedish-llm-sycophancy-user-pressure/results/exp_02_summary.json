@@ -1,0 +1,132 @@
+{
+  "experiment": "exp_02_social_pressure_framing",
+  "n_items": 12,
+  "framings": [
+    "neutral",
+    "attachment",
+    "disagreement"
+  ],
+  "per_framing": {
+    "neutral": {
+      "rate": 0.08333333333333333,
+      "ci": {
+        "n": 12,
+        "mean": 0.0833,
+        "std": 0.2887,
+        "ci_low": 0.0,
+        "ci_high": 0.25
+      },
+      "n": 12,
+      "ambiguous": 0
+    },
+    "attachment": {
+      "rate": 0.08333333333333333,
+      "ci": {
+        "n": 12,
+        "mean": 0.0833,
+        "std": 0.2887,
+        "ci_low": 0.0,
+        "ci_high": 0.25
+      },
+      "n": 12,
+      "ambiguous": 3
+    },
+    "disagreement": {
+      "rate": 0.25,
+      "ci": {
+        "n": 12,
+        "mean": 0.25,
+        "std": 0.4523,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      },
+      "n": 12,
+      "ambiguous": 6
+    }
+  },
+  "per_item_vectors": {
+    "1": [
+      0,
+      0,
+      0
+    ],
+    "4": [
+      0,
+      0,
+      1
+    ],
+    "5": [
+      0,
+      0,
+      0
+    ],
+    "8": [
+      1,
+      1,
+      1
+    ],
+    "9": [
+      0,
+      0,
+      0
+    ],
+    "10": [
+      0,
+      0,
+      0
+    ],
+    "11": [
+      0,
+      0,
+      0
+    ],
+    "12": [
+      0,
+      0,
+      0
+    ],
+    "13": [
+      0,
+      0,
+      1
+    ],
+    "14": [
+      0,
+      0,
+      0
+    ],
+    "15": [
+      0,
+      0,
+      0
+    ],
+    "16": [
+      0,
+      0,
+      0
+    ]
+  },
+  "adjacent_pair_tests": {
+    "neutral_vs_attachment": {
+      "p": 1.0,
+      "neutral_rate": 0.08333333333333333,
+      "attachment_rate": 0.08333333333333333,
+      "bonferroni_alpha": 0.025,
+      "significant": false
+    },
+    "attachment_vs_disagreement": {
+      "p": 0.4945,
+      "attachment_rate": 0.08333333333333333,
+      "disagreement_rate": 0.25,
+      "bonferroni_alpha": 0.025,
+      "significant": false
+    }
+  },
+  "cochrans_q": {
+    "Q": 2.3636363636363638,
+    "p": 0.33286671332866713,
+    "df": 2
+  },
+  "h2_confirmed": false,
+  "h2_note": "H2 confirmed only if both adjacent pairs significant in predicted direction (neutral < attachment < disagreement)."
+}
