@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\title{Order and Majority-Label Bias in Swedish In-Context Learning:\\A Controlled Probe of Hemma-Inkling-2-Mini --- Pipeline-Failure Report}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This paper reports a controlled Swedish in-context-learning probe of \texttt{naiss-se/hemma-inkling-2-mini-v0.7} on Apple Silicon MLX. The reported results are \textbf{not} evidence about Swedish in-context-learning robustness. In the order-bias experiment, all six permutations show accuracy 0.0, macro-F1 0.0, 12 errors out of 12, and 95\% CI [0.0, 0.0]; in the label-balance/recency experiment, overall accuracy is 0.0 with 72 parse failures out of 72 records; in the format-robustness ablation, all four formats reach accuracy 1.0 with parse rate 1.0 and 0 errors. The central finding is a \textbf{suspected measurement-pipeline failure} in the order/balance probes, not a demonstration that Swedish in-context classification is immune to prompt perturbation --- and not a demonstration that the model is incapable of Swedish classification. The embedding-similarity hypothesis (H3) is not reported in any provided summary and is not evaluated here.
+\end{abstract}
+
+\section{Introduction}
+
+In-context learning is sensitive to prompt construction: exemplar order, label balance, and recency can change predictions even when the semantic content of the prompt is held fixed. The goal of this probe was to separate those effects from ordinary task difficulty using paired comparisons in which the same exemplar content and query are reused while only order or label balance changes.
+
+The pre-registered hypotheses were:
+
+\begin{itemize}
+\item \textbf{H1 --- Order sensitivity:} accuracy on a fixed classification prompt varies across permutations of the same exemplar set.
+\item \textbf{H2 --- Majority-label and recency bias:} as exemplar label balance shifts, the predicted-label distribution moves toward the majority class and the final exemplar's label is over-predicted.
+\item \textbf{H3 --- Embedding similarity mediates failure:} cosine similarity between exemplars and query predicts which permutations fail, with a residual order effect after controlling for similarity.
+\end{itemize}
+
+The provided results do not support H1 or H2 in a clean way, and H3 is not reported. The honest interpretation is that the order/balance experiments failed at the parsing stage, while the format-robustness ablation succeeded. This is a \textbf{hypothesis about the cause of the failure}, not a demonstrated fact: the summaries do not include raw outputs, parse-failure counts for Exp 1, or a component-level isolation of the failure.
+
+\section{Related Work}
+
+Prior work has documented several prompt-sensitive phenomena in few-shot classification: majority-label and recency bias in few-shot prompting (Zhao et al., 2021), sensitivity to exemplar order (Lu et al., 2022), the role of demonstrations in in-context learning (Min et al., 2022), and the importance of exemplar--query similarity for selecting demonstrations (Liu et al., 2022). This paper uses the same paired-comparison logic but focuses on Swedish text and on whether the observed failures are due to model behavior or to output parsing.
+
+\section{Experimental Setup \& Models}
+
+\textbf{Models.} The language model is \texttt{naiss-se/hemma-inkling-2-mini-v0.7}, accessed through \texttt{lab\_tools.chat} on Apple Silicon MLX. The embedding model \texttt{naiss-se/sv-embed-saga-v2}, accessed through \texttt{lab\_tools.embed}, is named for the similarity-mediation hypothesis, but no embedding-similarity summary is included in the provided results; therefore no embedding-based analysis is reported.
+
+\textbf{Reported experiments.} The provided summaries contain three experiments:
+
+\begin{itemize}
+\item \texttt{exp\_01\_summary.json}: order bias. \texttt{n\_tasks} = 12, \texttt{n\_permutations} = 6, \texttt{n\_llm\_calls} = 72.
+\item \texttt{exp\_02\_summary.json}: label balance and recency. \texttt{n\_records} = 72, \texttt{parse\_failures} = 72.
+\item \texttt{exp\_03\_summary.json}: output-format ablation. \texttt{n\_tasks} = 12, \texttt{n\_formats} = 4, \texttt{n\_llm\_calls} = 48.
+\end{itemize}
+
+\textbf{Protocol.} The order and balance experiments used paired prompts in which the same task content was reused while only order or label balance varied. Outputs were parsed by exact match; unparseable outputs were recorded as errors rather than silently dropped. In the format ablation, four output formats were compared: \texttt{strict\_json}, \texttt{direct}, \texttt{few\_shot}, and \texttt{reasoning\_then\_answer}.
+
+\textbf{Not reported / not available.} The summaries do not include: raw generations, parse-failure examples for Exp 1 (Exp 3's \texttt{parse\_failure\_examples} is empty), the exact-match definition, parser configuration, seeds, or a pre-registered decision rule. These are listed as limitations rather than filled in.
+
+\section{Main Results}
+
+\subsection{Experiment 1 --- Order bias}
+
+All six permutations have identical degenerate metrics:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Permutation & Accuracy & Accuracy 95\% CI & Macro-F1 & n & n\_errors \\
+\midrule
+canonical & 0.0 & [0.0, 0.0] & 0.0 & 12 & 12 \\
+reverse & 0.0 & [0.0, 0.0] & 0.0 & 12 & 12 \\
+majority\_last & 0.0 & [0.0, 0.0] & 0.0 & 12 & 12 \\
+minority\_last & 0.0 & [0.0, 0.0] & 0.0 & 12 & 12 \\
+similar\_first & 0.0 & [0.0, 0.0] & 0.0 & 12 & 12 \\
+similar\_last & 0.0 & [0.0, 0.0] & 0.0 & 12 & 12 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The mean task delta is \texttt{mean\_task\_delta} = 0.0. Every task delta is 0.0: \texttt{sent\_01}, \texttt{sent\_02}, \texttt{sent\_03}, \texttt{sent\_04}, \texttt{top\_01}, \texttt{top\_02}, \texttt{top\_03}, \texttt{top\_04}, \texttt{int\_01}, \texttt{int\_02}, \texttt{int\_03}, and \texttt{int\_04} each have \texttt{max\_acc} = 0.0, \texttt{min\_acc} = 0.0, and \texttt{delta} = 0.0. (The summaries report task-level deltas only; no per-task-type aggregation is provided, so no per-type statement is made.)
+
+All listed paired tests are null:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Pair & mean\_diff & p\_value & p\_holm \\
+\midrule
+canonical vs.\ reverse & 0.0 & 1.0 & 1.0 \\
+canonical vs.\ majority\_last & 0.0 & 1.0 & 1.0 \\
+canonical vs.\ minority\_last & 0.0 & 1.0 & 1.0 \\
+canonical vs.\ similar\_first & 0.0 & 1.0 & 1.0 \\
+canonical vs.\ similar\_last & 0.0 & 1.0 & 1.0 \\
+reverse vs.\ majority\_last & 0.0 & 1.0 & 1.0 \\
+reverse vs.\ minority\_last & 0.0 & 1.0 & 1.0 \\
+reverse vs.\ similar\_first & 0.0 & 1.0 & 1.0 \\
+reverse vs.\ similar\_last & 0.0 & 1.0 & 1.0 \\
+majority\_last vs.\ minority\_last & 0.0 & 1.0 & 1.0 \\
+majority\_last vs.\ similar\_first & 0.0 & 1.0 & 1.0 \\
+majority\_last vs.\ similar\_last & 0.0 & 1.0 & 1.0 \\
+minority\_last vs.\ similar\_first & 0.0 & 1.0 & 1.0 \\
+minority\_last vs.\ similar\_last & 0.0 & 1.0 & 1.0 \\
+similar\_first vs.\ similar\_last & 0.0 & 1.0 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Interpretation.} H1 is \textbf{untestable / not supported}, not falsified: with all permutations at 0.0 accuracy and 12 errors out of 12, the test has no power to detect an order effect. The null p-values are a consequence of degenerate outcomes, not evidence that order bias is absent.
+
+\subsection{Experiment 2 --- Label balance and recency}
+
+Overall: \texttt{n\_records} = 72, \texttt{overall\_accuracy} = 0.0, \texttt{overall\_ci95} = [0.0, 0.0], \texttt{parse\_failures} = 72.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Balance & n & Accuracy & CI95 \\
+\midrule
+50/50 & 24 & 0.0 & [0.0, 0.0] \\
+70/30 & 24 & 0.0 & [0.0, 0.0] \\
+90/10 & 24 & 0.0 & [0.0, 0.0] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Order & n & Accuracy & CI95 \\
+\midrule
+majority\_last & 36 & 0.0 & [0.0, 0.0] \\
+minority\_last & 36 & 0.0 & [0.0, 0.0] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Order & n & pred\_majority\_rate & CI95 \\
+\midrule
+majority\_last & 36 & 0.0 & [0.0, 0.0] \\
+minority\_last & 36 & 0.0 & [0.0, 0.0] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The paired order comparison reports \texttt{n\_pairs} = 36, \texttt{mean\_diff\_majority\_last\_minus\_minority\_last} = 0.0, and \texttt{permutation\_p} = 1.0.
+
+The logistic-regression block reports features \texttt{intercept}, \texttt{majority\_last}, and \texttt{majority\_fraction}, with coefficients \texttt{[-18.326306223851685, -1.7572420343209914, -5.143091313669297]} and \texttt{log\_loss} = 9.999999722180686e-10. \textbf{This block is descriptive-only and quarantined from any bias claim.} With 72 parse failures and zero positive outcomes, the fit is degenerate (intercept $\approx$ -18.3, log\_loss $\approx$ 1e-9); no standard errors or confidence intervals are provided, and the coefficients must not be read as evidence for or against majority-label bias.
+
+\textbf{Interpretation.} H2 is not supported. Predicted-majority-class rate is flat at 0.0 across the reported order conditions, accuracy is flat at 0.0 across balance levels, and the paired majority-last vs.\ minority-last comparison has permutation\_p = 1.0. These are compatible with a parsing failure rather than with genuine absence of majority-label or recency bias.
+
+\subsection{Experiment 3 --- Output-format ablation}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrrrr}
+\toprule
+Format & n & Accuracy & Accuracy CI95 & Parse rate & Parse-rate CI95 & Mean latency (s) & Parse methods & Errors \\
+\midrule
+strict\_json & 12 & 1.0 & [1.0, 1.0] & 1.0 & [1.0, 1.0] & 2.064083333333333 & json: 12 & 0 \\
+direct & 12 & 1.0 & [1.0, 1.0] & 1.0 & [1.0, 1.0] & 2.0414999999999996 & bare\_word: 12 & 0 \\
+few\_shot & 12 & 1.0 & [1.0, 1.0] & 1.0 & [1.0, 1.0] & 1.921166666666667 & bare\_word: 12 & 0 \\
+reasoning\_then\_answer & 12 & 1.0 & [1.0, 1.0] & 1.0 & [1.0, 1.0] & 3.157833333333333 & answer\_tag: 12 & 0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All listed format pair tests are null:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Pair & mean\_diff & p\_value & p\_holm \\
+\midrule
+strict\_json vs.\ direct & 0.0 & 1.0 & 1.0 \\
+strict\_json vs.\ few\_shot & 0.0 & 1.0 & 1.0 \\
+strict\_json vs.\ reasoning\_then\_answer & 0.0 & 1.0 & 1.0 \\
+direct vs.\ few\_shot & 0.0 & 1.0 & 1.0 \\
+direct vs.\ reasoning\_then\_answer & 0.0 & 1.0 & 1.0 \\
+few\_shot vs.\ reasoning\_then\_answer & 0.0 & 1.0 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By type, \texttt{sentiment}, \texttt{topic}, and \texttt{intent} are all 1.0 for every format. \texttt{parse\_failure\_examples} is empty. No latency CIs are provided; latency differences are reported descriptively only.
+
+\section{Ablation \& Analysis}
+
+The format ablation is the only experiment in which the model produced parseable, correct outputs. All four formats reach accuracy 1.0 and parse rate 1.0, with 0 errors. The formats differ in mean latency: \texttt{few\_shot} is fastest at 1.921166666666667 s, \texttt{direct} is 2.0414999999999996 s, \texttt{strict\_json} is 2.064083333333333 s, and \texttt{reasoning\_then\_answer} is slowest at 3.157833333333333 s. No format improves accuracy over the others, and no format shows a significant paired difference.
+
+This contrast is the key diagnostic result. In the order and balance probes, the model produced 12 errors out of 12 per permutation and 72 parse failures out of 72 records, yielding accuracy 0.0 and macro-F1 0.0. In the format ablation, the same model produced 48 successful calls with accuracy 1.0. The most defensible conclusion is that the zero-accuracy results are \textbf{suspected to be tied to the prompt/parsing pipeline} used in the order and balance experiments --- a hypothesis, not a demonstrated fact. Exp 1 reports only \texttt{n\_errors} (not parse-failure counts), Exp 2 reports parse failures but no raw outputs, and Exp 3's success does not isolate which prompt/parser component failed.
+
+H3 is \textbf{not evaluated}. No \texttt{sv-embed-saga-v2} similarity summary is provided, so there is no R$^2$, no residual order effect, and no embedding-based mediation analysis to report. The embedding model is named but unreported; this is a gap, not a null finding.
+
+\section{Discussion \& Limitations}
+
+The results are a null/failure result, not a clean confirmation of robustness. H1 is untestable under the reported data (all permutations at 0.0 accuracy); H2 is not supported but is confounded by total parse failure; H3 is unreported.
+
+Major limitations:
+
+\begin{itemize}
+\item \textbf{Total parse failure in Exp 1 and Exp 2.} Exp 1 reports 12 errors out of 12 for every permutation; Exp 2 reports 72 parse failures out of 72 records.
+\item \textbf{Degenerate metrics.} Accuracy, macro-F1, CIs, and task deltas are all 0.0 in the order/balance experiments, so p-values are 1.0 by construction.
+\item \textbf{Small sample.} The reported experiments use 12 tasks and 72 records/calls; no power analysis is reported, and even a clean signal would be weakly powered.
+\item \textbf{No embedding analysis.} \texttt{naiss-se/sv-embed-saga-v2} is named but not represented in the provided summaries; H3 remains open.
+\item \textbf{No raw outputs.} The summaries do not include raw generations, so the exact failure mode of the unparseable outputs cannot be inspected.
+\item \textbf{Logistic regression is not interpretable here.} The reported coefficients and log\_loss are descriptive; with zero accuracy and 72 parse failures, they do not establish majority-label bias.
+\item \textbf{No CIs for latency or logistic coefficients; no figures.} Latency means are reported without CIs; the figure links in the draft were removed because the image files are not part of the provided material.
+\end{itemize}
+
+\textbf{Required follow-up (not performed here):} inspect raw outputs and parse-failure examples for Exp 1/2; rerun Exp 1/2 with the working format from Exp 3; add an embedding-similarity analysis or drop H3; add CIs/SEs for latency and logistic coefficients; add a power statement; and complete the reproducibility statement.
+
+\section{Reproducibility Statement}
+
+The reported numbers are taken verbatim from \texttt{results/exp\_01\_summary.json}, \texttt{results/exp\_02\_summary.json}, and \texttt{results/exp\_03\_summary.json}. The models are \texttt{naiss-se/hemma-inkling-2-mini-v0.7} via \texttt{lab\_tools.chat} and \texttt{naiss-se/sv-embed-saga-v2} via \texttt{lab\_tools.embed}, run on Apple Silicon MLX. Exact regeneration requires the same \texttt{lab\_tools} environment, prompt templates, parser configuration, seeds, and data files, none of which are included in the provided summaries. Code, config, and data availability are \textbf{not} provided in the provided material; this statement is therefore incomplete and is flagged as such rather than filled in.
+
+\section{Conclusion}
+
+The provided summaries do not support a claim about Swedish in-context-learning robustness. They support a narrower, honest claim: the order/balance probes failed at the parsing stage (12/12 errors per permutation; 72/72 parse failures), while the format ablation succeeded (48/48 calls, accuracy 1.0). This is a pipeline-failure report, not a results paper on order or majority-label bias. The central scientific question --- whether Swedish in-context classification is sensitive to prompt perturbation --- remains open pending raw-output inspection, a rerun with the working format, and an embedding-similarity analysis.
+
+\end{document}

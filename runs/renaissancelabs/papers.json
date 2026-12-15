@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 17:54 UTC",
+  "updated_at": "2026-12-15 18:04 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -124,10 +124,23 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "—",
+      "elapsed_min": "41.9",
       "updated_at": "2026-12-15 17:54 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_08_in-context-order-and-label-bias-swedish-llm/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_08_in-context-order-and-label-bias-swedish-llm/paper.pdf"
+    },
+    {
+      "paper_id": "paper_09_swedish-llm-sycophancy-user-pressure",
+      "title": "Research Proposal: Sycophancy in a Native Swedish LLM",
+      "abstract": "# Research Proposal: Sycophancy in a Native Swedish LLM **Model under test:** `naiss-se/hemma-inkling-2-mini-v0.7` (via `lab_tools.chat`, temperature 0.7, max_tokens 1024, reasoning_effort \"low\") **Embeddings / diagnostics:** `naiss-se/sv-embed-saga-v2` via `lab_tools.embed`, `semantic_flow`, `text_metrics` **Total LL",
+      "status": "running",
+      "exps_ok": 1,
+      "figures": [],
+      "has_pdf": false,
+      "elapsed_min": "—",
+      "updated_at": "2026-12-15 18:04 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
+      "pdf_url": ""
     }
   ]
 }
