@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 21:37 UTC",
+  "updated_at": "2026-12-15 21:48 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -198,11 +198,11 @@
       "title": "Research Proposal: Constraint Persistence in Swedish Multi-Turn Dialogue",
       "abstract": "# Research Proposal: Constraint Persistence in Swedish Multi-Turn Dialogue **Models:** `naiss-se/hemma-inkling-2-mini-v0.7` (generator, via `lab_tools.chat`), `naiss-se/sv-embed-saga-v2` (embeddings, via `lab_tools.embed`) **Goal:** Quantify how explicit user-pinned constraints decay as dialogue length and topic drift",
       "status": "running",
-      "exps_ok": 0,
+      "exps_ok": 1,
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 21:37 UTC",
+      "updated_at": "2026-12-15 21:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     }
