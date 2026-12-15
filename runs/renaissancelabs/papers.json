@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 11:12 UTC",
+  "updated_at": "2026-12-15 11:20 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -26,7 +26,7 @@
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 11:12 UTC",
+      "updated_at": "2026-12-15 11:20 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     }
