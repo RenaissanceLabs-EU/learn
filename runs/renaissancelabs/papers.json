@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 14:01 UTC",
+  "updated_at": "2026-12-15 14:11 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -64,6 +64,19 @@
       "updated_at": "2026-12-15 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_04_swedish-calibration-selective-prediction/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_04_swedish-calibration-selective-prediction/paper.pdf"
+    },
+    {
+      "paper_id": "paper_05_swedish-long-context-positional-bias",
+      "title": "Research Proposal: Lost in the Middle, in Swedish",
+      "abstract": "# Research Proposal: Lost in the Middle, in Swedish **Models under test:** `naiss-se/hemma-inkling-2-mini-v0.7` (LLM, via `lab_tools.chat`) and `naiss-se/sv-embed-saga-v2` (embeddings, via `lab_tools.embed`). **Goal:** Determine whether the Swedish LLM exhibits position-dependent recall degradation (primacy/recency U-",
+      "status": "running",
+      "exps_ok": 0,
+      "figures": [],
+      "has_pdf": false,
+      "elapsed_min": "—",
+      "updated_at": "2026-12-15 14:11 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
+      "pdf_url": ""
     }
   ]
 }
