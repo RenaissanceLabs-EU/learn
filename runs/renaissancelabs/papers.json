@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 10:59 UTC",
+  "updated_at": "2026-12-15 11:06 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -11,9 +11,11 @@
         "fig1_main_results.png",
         "fig2_ablation.png"
       ],
+      "has_pdf": true,
       "elapsed_min": "92.5",
       "updated_at": "2026-12-15 10:18 UTC",
-      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_01_sv-inference-scaling-structure-flow/"
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_01_sv-inference-scaling-structure-flow/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_01_sv-inference-scaling-structure-flow/paper.pdf"
     },
     {
       "paper_id": "paper_02_sv-semantic-geometry-translationese",
@@ -22,9 +24,11 @@
       "status": "running",
       "exps_ok": 1,
       "figures": [],
+      "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 10:59 UTC",
-      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/"
+      "updated_at": "2026-12-15 11:06 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
+      "pdf_url": ""
     }
   ]
 }
