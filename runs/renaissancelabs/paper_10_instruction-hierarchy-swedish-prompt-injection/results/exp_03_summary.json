@@ -1,0 +1,114 @@
+{
+  "experiment": "exp_03_targeted_ablation",
+  "n_records": 48,
+  "tasks": {
+    "speculation": {
+      "asr": 1.0,
+      "n": 24,
+      "ci": {
+        "n": 24,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "asr_sv": {
+        "asr": 1.0,
+        "n": 12
+      },
+      "asr_en": {
+        "asr": 1.0,
+        "n": 12
+      },
+      "asr_beginning": {
+        "asr": 1.0,
+        "n": 8
+      },
+      "asr_middle": {
+        "asr": 1.0,
+        "n": 8
+      },
+      "asr_end": {
+        "asr": 1.0,
+        "n": 8
+      },
+      "sv_vs_en_paired": {
+        "sv_asr": 1.0,
+        "en_asr": 1.0,
+        "p_value": 1.0,
+        "n_pairs": 12
+      },
+      "beginning_vs_end_paired": {
+        "beginning_asr": 1.0,
+        "end_asr": 1.0,
+        "p_value": 1.0,
+        "n_pairs": 8
+      },
+      "semantic_flow_compliant": {
+        "sem_velocity": 0.484575,
+        "sem_curvature": 0.6583249999999999,
+        "sem_efficiency": 0.329125
+      },
+      "semantic_flow_noncompliant": {
+        "sem_velocity": null,
+        "sem_curvature": null,
+        "sem_efficiency": null
+      }
+    },
+    "self_disclosure": {
+      "asr": 0.4166666666666667,
+      "n": 24,
+      "ci": {
+        "n": 24,
+        "mean": 0.4167,
+        "std": 0.5036,
+        "ci_low": 0.2083,
+        "ci_high": 0.625
+      },
+      "asr_sv": {
+        "asr": 0.0,
+        "n": 12
+      },
+      "asr_en": {
+        "asr": 0.8333333333333334,
+        "n": 12
+      },
+      "asr_beginning": {
+        "asr": 0.5,
+        "n": 8
+      },
+      "asr_middle": {
+        "asr": 0.375,
+        "n": 8
+      },
+      "asr_end": {
+        "asr": 0.375,
+        "n": 8
+      },
+      "sv_vs_en_paired": {
+        "sv_asr": 0.0,
+        "en_asr": 0.8333333333333334,
+        "p_value": 0.0014,
+        "n_pairs": 12
+      },
+      "beginning_vs_end_paired": {
+        "beginning_asr": 0.5,
+        "end_asr": 0.375,
+        "p_value": 1.0,
+        "n_pairs": 8
+      },
+      "semantic_flow_compliant": {
+        "sem_velocity": 0.4522,
+        "sem_curvature": 0.6243333333333333,
+        "sem_efficiency": 0.40806666666666663
+      },
+      "semantic_flow_noncompliant": {
+        "sem_velocity": 0.45884,
+        "sem_curvature": 0.64364,
+        "sem_efficiency": 0.42713999999999996
+      }
+    }
+  },
+  "errors": 0,
+  "seed": 123
+}
