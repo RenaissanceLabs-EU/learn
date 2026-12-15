@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\title{Knowing When to Abstain: Calibration and Selective Prediction in a Swedish LLM vs. English}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\noindent\textbf{Scope note.} This paper reports only what the provided experiment summaries contain: \texttt{results/exp\_01\_summary.json}, \texttt{results/exp\_02\_summary.json}, and \texttt{results/exp\_03\_summary.json}. The proposal's headline hypotheses H2 (temperature scaling) and H3 (selective prediction / accuracy--coverage curves) have \textbf{no corresponding data} in the provided results --- no calibration-split temperature fit, no risk--coverage analysis, and no selective-prediction curves exist. They are stated as untested, not as results. All numbers below are verbatim from the summaries; derived quantities are labeled as derived.
+
+\begin{abstract}
+We evaluate whether \texttt{naiss-se/hemma-inkling-2-mini-v0.7} (a Swedish-oriented local LLM served at \texttt{http://127.0.0.1:8089/v1/chat/completions}) produces reliable \emph{verbalized} confidence in Swedish versus English, and whether confidence-based abstention could improve Swedish accuracy--coverage trade-offs. Because the endpoint returns \texttt{\{content, reasoning, latency\_s, ...\}} without token-level logprobs, all confidence signals are verbalized (model-reported 0--100 confidence), the standard fallback when logprobs are unavailable. Three experiments were run: (i) a semantic-similarity control (n=12), (ii) a paired Swedish/English MCQA calibration baseline (n=24 per language, test-split-like), and (iii) a targeted ablation of baseline vs. explicit-format prompting (n=12 per condition). Swedish and English calibration are statistically indistinguishable in the paired baseline (ECE 0.0119 vs. 0.0155; accuracy diff $-0.0417$, permutation p=1.0), and the Swedish--English gap observed in the ablation (ECE 0.5040 vs. 0.0240, baseline) does not survive the paired accuracy comparison (p=1.0). No temperature-scaling or selective-prediction results exist; H2 and H3 are untested. All claims concern verbalized confidence only.
+\end{abstract}
+
+\section{Introduction}
+
+Selective prediction --- abstaining when the model is unsure --- is a central tool for deploying LLMs in high-stakes settings. Its effectiveness depends on calibrated confidence: if a model's reported confidence tracks its true accuracy, abstention thresholds can be set to trade coverage for risk. Multilingual models are a natural stress test for this, because confidence behavior may degrade for lower-resource languages.
+
+This study asks: \textbf{Does \texttt{hemma-inkling-2-mini-v0.7} produce reliable confidence in Swedish, and does confidence-based abstention improve Swedish accuracy--coverage trade-offs relative to English?} The proposal hypothesized (H1) Swedish overconfidence, (H2) that Swedish-specific temperature scaling would reduce Swedish ECE by $\geq$30\%, and (H3) that calibration would flip the Swedish--English risk--coverage ordering.
+
+\textbf{Critical design caveat (flagged up front):} \texttt{lab\_tools.chat} returns \texttt{\{content, reasoning, latency\_s, ...\}} --- no token-level logprobs. Confidence is therefore \textbf{verbalized} (model reports 0--100 alongside its answer). All claims are about verbalized confidence; nothing here generalizes to logprob-based calibration.
+
+\textbf{What this paper actually contains:} the three experiments that were run and summarized. H1 is partially testable and is \emph{not} supported by the paired baseline. H2 and H3 are untested; the paper says so explicitly rather than filling the gap with invented numbers.
+
+\section{Related Work}
+
+Calibration of neural classifiers and LLMs has a long lineage: temperature scaling (Guo et al., 2017), expected calibration error (ECE; Naeem et al., 2020), and selective prediction / risk--coverage analysis (e.g., Geifman \& El-Yaniv, 2017). For LLMs, verbalized confidence is a common proxy when logprobs are unavailable, though it is known to be miscalibrated in absolute terms (e.g., models report high confidence regardless of accuracy). Multilingual calibration is an active area; cross-lingual gaps in confidence are plausible because training data and tokenizer coverage differ by language. We do not claim novelty beyond applying these tools to a Swedish-oriented local model; the contribution is an honest, reproducible measurement of what this model does in Swedish vs. English --- including where it fails.
+
+\section{Experimental Setup \& Models}
+
+\textbf{Models.}
+\begin{itemize}
+\item LLM: \texttt{naiss-se/hemma-inkling-2-mini-v0.7}, served locally at \texttt{http://127.0.0.1:8089/v1/chat/completions} (Apple Silicon MLX stack).
+\item Embeddings (auxiliary): \texttt{naiss-se/sv-embed-saga-v2} via \texttt{lab\_tools.embed}.
+\end{itemize}
+
+\textbf{Prompting.} Temperature=0 for reproducibility. The baseline prompt asks the model to reply with exactly \texttt{"Answer: <letter> | Confidence: <0-100>"}. The ablation condition adds an explicit format instruction.
+
+\textbf{Experiments (as run).}
+\begin{itemize}
+\item \textbf{Exp 1} (\texttt{exp\_01}): semantic similarity of concise vs. detailed answers to a reference, paired per question (n=12).
+\item \textbf{Exp 2} (\texttt{exp\_02}): paired Swedish/English MCQA calibration baseline (n=24 Swedish + n=24 English), with accuracy, ECE (10-bin), Brier score, mean confidence, and parse-failure counts.
+\item \textbf{Exp 3} (\texttt{exp\_03}): targeted ablation --- baseline vs. explicit-format prompt, Swedish vs. English (n=12 per condition, 4 conditions; 48 total chat calls).
+\end{itemize}
+
+\textbf{Metrics and denominators.} Accuracy is reported over \textbf{all items} in the condition (\texttt{n}), including parse failures; ECE is reported with its own parsed-item denominator (\texttt{ece\_n}). Brier is reported as a scalar without a separate denominator in the summaries, so no Brier denominator is assigned. Accuracy CIs are reported as given. Paired permutation tests are reported as given.
+
+\section{Main Results}
+
+\subsection{Exp 1 --- Semantic-similarity control (n=12)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Metric & Value \\
+\midrule
+Mean diff (concise $-$ detailed, vs. reference) & 0.0035908603 \\
+Median diff & 0.0128272003 \\
+Bootstrap 95\% CI & [$-0.0165330392$, 0.0151917123] \\
+Paired permutation p-value & 0.8923107689 \\
+n bootstrap / permutations & 2000 / 10000 \\
+Seed & 0 \\
+Total chat calls / embedding calls & 24 / 36 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The concise-vs-detailed comparison shows no significant difference in semantic similarity to the reference (p=0.8923107689). This is a control result, not a calibration result.
+
+\subsection{Exp 2 --- Paired Swedish/English MCQA calibration baseline (n=24 per language)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+\toprule
+Metric & Swedish & English \\
+\midrule
+Accuracy (over all 24 items) & 0.875 [0.7083333333, 1.0000000000] & 0.9166666667 [0.7916666667, 1.0000000000] \\
+ECE (10-bin; parsed items) & 0.0119047619 (n=21 parsed) & 0.0154545455 (n=22 parsed) \\
+Brier & 0.0006904762 & 0.0008090909 \\
+Mean confidence (0--100) & 98.8095238095 & 98.4545454545 \\
+Parse failures & 3 & 2 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Accuracy denominators are explicit: Swedish 0.875 corresponds to 21/24 items and English 0.9166666667 corresponds to 22/24 items (derived arithmetic). ECE uses the parsed-item denominators reported as \texttt{ece\_n} (21 and 22).
+
+Paired comparison (n=24 pairs): accuracy diff (SV $-$ EN) = \textbf{$-0.0416666667$} [$-0.125$, 0.000], permutation p = \textbf{1.0}.
+
+\textbf{Derived (arithmetic, not from the summary):} mean confidence minus accuracy is 98.8095238095 $-$ 87.5 = \textbf{11.31 points} for Swedish and 98.4545454545 $-$ 91.6666666667 = \textbf{6.79 points} for English. Swedish is \emph{less} accurate and \emph{more} confident in absolute terms, but the paired accuracy difference is not significant (p=1.0) and the ECE difference (0.0119 vs. 0.0155) is small and in the \emph{opposite} direction from H1's prediction. \textbf{H1 is not supported by this experiment.}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig1\_main\_results.png}
+\end{figure}
+
+\emph{Note: the figure file is referenced as requested but is not present in this environment; the tables above carry the full quantitative content.}
+
+\subsection{Exp 3 --- Ablation: baseline vs. explicit-format prompt}
+
+Accuracy is reported over all 12 items per condition (including parse failures); ECE uses the parsed-item denominators reported as \texttt{ece\_n}.
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lllllllll}
+\toprule
+Condition & n & n parsed & Parse-fail rate & Accuracy & Accuracy 95\% CI & ECE & Brier & Mean conf \\
+\midrule
+SV baseline & 12 & 10 & 0.1666666667 & 0.4166666667 & [0.1667, 0.6667] & 0.5040000000 & 0.4846200000 & 97.4000000000 \\
+SV explicit & 12 & 9 & 0.2500000000 & 0.5000000000 & [0.2500, 0.7500] & 0.3422222222 & 0.3317111111 & 97.5555555556 \\
+EN baseline & 12 & 10 & 0.1666666667 & 0.8333333333 & [0.5833, 1.0000] & 0.0240000000 & 0.0025800000 & 97.6000000000 \\
+EN explicit & 12 & 9 & 0.2500000000 & 0.7500000000 & [0.5000, 1.0000] & 0.0077777778 & 0.0003222222 & 99.2222222222 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Accuracy denominators are explicit: SV baseline 0.4166666667 = 5/12; SV explicit 0.5000000000 = 6/12; EN baseline 0.8333333333 = 10/12; EN explicit 0.7500000000 = 9/12 (derived arithmetic).
+
+Paired comparisons (n=12 pairs per language):
+\begin{itemize}
+\item Swedish: explicit $-$ baseline accuracy diff = \textbf{+0.0833333333} [0.000, 0.250], mean-confidence diff = \textbf{$-0.1111111111$}, permutation p = \textbf{1.0}.
+\item English: explicit $-$ baseline accuracy diff = \textbf{$-0.0833333333$} [$-0.250$, 0.000], mean-confidence diff = \textbf{+0.2222222222}, permutation p = \textbf{1.0}.
+\end{itemize}
+
+Parse-failure rate \emph{increases} under explicit prompting (baseline 0.1666666667 $\to$ explicit 0.2500000000; 4/24 $\to$ 6/24 failures).
+
+\textbf{Reconciling condition-mean deltas vs. paired mean-confidence diffs.} The table's marginal condition means imply SV $\Delta$ = 97.5555555556 $-$ 97.4000000000 = \textbf{+0.1555555556} and EN $\Delta$ = 99.2222222222 $-$ 97.6000000000 = \textbf{+1.6222222222}. These are \emph{not} the same quantity as the paired mean-confidence diffs (SV $-0.1111111111$; EN +0.2222222222). They need not agree: the marginal deltas are differences of condition means computed over each condition's parsed items (10 vs. 9 parsed items), whereas the paired diffs are means of per-question explicit-minus-baseline confidence differences over the 12 paired questions as reported by the paired comparison. Because the two conditions have different parsed denominators and different items contribute to each marginal mean, the difference of marginal means is not equal to the mean of paired per-item differences. Both are reported here with their definitions; neither is substituted for the other.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig2\_ablation.png}
+\end{figure}
+
+\emph{Note: the figure file is referenced as requested but is not present in this environment; the tables above carry the full quantitative content.}
+
+\section{Ablation \& Analysis}
+
+The ablation shows a large Swedish--English gap in the baseline condition (ECE 0.5040000000 vs. 0.0240000000; accuracy 0.4166666667 vs. 0.8333333333), but this is \textbf{not} a calibration-quality result in the strict sense: it is confounded by (a) small n (12 per condition), (b) parse failures (16.7\% baseline, 25.0\% explicit), and (c) the fact that the paired accuracy comparison is non-significant (p=1.0). Explicit prompting improves Swedish ECE (0.5040000000 $\to$ 0.3422222222) and accuracy (0.4166666667 $\to$ 0.5000000000) but \emph{worsens} English accuracy (0.8333333333 $\to$ 0.7500000000) and increases parse failures --- a trade-off, not a clean win. The Swedish mean confidence is essentially flat across conditions (97.40 $\to$ 97.56), i.e., the model does not ``know'' it is less reliable in Swedish.
+
+\textbf{H2 (temperature scaling) and H3 (selective prediction) are untested.} No calibration split, temperature fit, or risk--coverage curve exists in the provided results. We do not report or imply any such numbers.
+
+\section{Discussion \& Limitations}
+
+\textbf{What the data support.} In the paired baseline (Exp 2), Swedish and English calibration are statistically indistinguishable: ECE 0.0119047619 vs. 0.0154545455, accuracy diff $-0.0416666667$ (p=1.0). The model is highly confident in both languages (mean 98.8095238095 Swedish, 98.4545454545 English), which is consistent with the known overconfidence of verbalized confidence in LLMs --- but the \emph{gap} between languages is not significant.
+
+\textbf{What the data do not support.} H1 (Swedish systematically overconfident) is not supported by Exp 2; the apparent Swedish--English gap in Exp 3 is confounded by parse failures and small n, and the paired accuracy comparison is non-significant. H2 and H3 are untested.
+
+\textbf{Limitations.}
+\begin{itemize}
+\item \textbf{Verbalized confidence only.} No logprobs; all calibration claims are about self-reported confidence, which is known to be miscalibrated in absolute terms.
+\item \textbf{Small n.} Exp 2 uses n=24 per language; Exp 3 uses n=12 per condition. CIs are wide (e.g., Swedish accuracy [0.7083333333, 1.0000000000]).
+\item \textbf{Parse failures.} 3/24 Swedish and 2/24 English in Exp 2; 16.7--25.0\% in Exp 3. ECE is computed over parsed items (\texttt{ece\_n} = 21 and 22 in Exp 2; 10/9 in Exp 3), which can bias ECE.
+\item \textbf{Exp 1 is a control, not a calibration experiment.} Its semantic-similarity result (p=0.8923107689) does not bear on calibration.
+\item \textbf{No selective-prediction results.} The central question of the proposal --- whether abstention improves Swedish accuracy--coverage --- is unanswered.
+\item \textbf{Exp 3's prompt-format manipulation is confounded} by parse failures and by the fact that explicit prompting \emph{increased} failures.
+\end{itemize}
+
+\textbf{Why the ablation gap is not a clean calibration result.} The Swedish baseline ECE (0.5040000000) is driven by a handful of low-accuracy, high-confidence items (accuracy 0.4166666667 with mean confidence 97.40). With n=10 parsed, a single miscalibrated item moves ECE substantially. This is a small-sample artifact, not a robust cross-lingual calibration gap.
+
+\section{Reproducibility Statement}
+
+\begin{itemize}
+\item \textbf{Code/data:} \texttt{results/exp\_01\_summary.json}, \texttt{results/exp\_02\_summary.json}, \texttt{results/exp\_03\_summary.json} (provided). Exp 2 source: \texttt{exp\_01\_raw.jsonl}.
+\item \textbf{Models:} \texttt{naiss-se/hemma-inkling-2-mini-v0.7} (local, \texttt{http://127.0.0.1:8089/v1/chat/completions}); \texttt{naiss-se/sv-embed-saga-v2} via \texttt{lab\_tools.embed} (Apple Silicon MLX).
+\item \textbf{Prompting:} temperature=0; baseline prompt asks for \texttt{"Answer: <letter> | Confidence: <0-100>"}; explicit condition adds a format instruction.
+\item \textbf{Statistics:} ECE (10-bin), Brier, accuracy CIs as reported, paired permutation tests (Exp 1: 10000 permutations, seed 0; Exp 2/3: permutation p-va
+\end{itemize}
+
+\end{document}

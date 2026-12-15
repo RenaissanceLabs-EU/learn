@@ -1,0 +1,99 @@
+{
+  "experiment": "exp_03",
+  "description": "Targeted ablation: baseline vs explicit-format prompt, Swedish vs English",
+  "llm_model": "hemma-inkling-2-mini-v0.7",
+  "n_questions": 12,
+  "total_chat_calls": 48,
+  "conditions": {
+    "sv_baseline": {
+      "n": 12,
+      "n_parsed": 10,
+      "parse_failure_rate": 0.16666666666666663,
+      "accuracy": 0.4166666666666667,
+      "accuracy_ci95": [
+        0.1667,
+        0.6667
+      ],
+      "ece": 0.5040000000000001,
+      "ece_n": 10,
+      "brier": 0.48461999999999994,
+      "mean_confidence": 97.4
+    },
+    "sv_explicit": {
+      "n": 12,
+      "n_parsed": 9,
+      "parse_failure_rate": 0.25,
+      "accuracy": 0.5,
+      "accuracy_ci95": [
+        0.25,
+        0.75
+      ],
+      "ece": 0.34222222222222215,
+      "ece_n": 9,
+      "brier": 0.33171111111111107,
+      "mean_confidence": 97.55555555555556
+    },
+    "en_baseline": {
+      "n": 12,
+      "n_parsed": 10,
+      "parse_failure_rate": 0.16666666666666663,
+      "accuracy": 0.8333333333333334,
+      "accuracy_ci95": [
+        0.5833,
+        1.0
+      ],
+      "ece": 0.02400000000000001,
+      "ece_n": 10,
+      "brier": 0.002580000000000001,
+      "mean_confidence": 97.6
+    },
+    "en_explicit": {
+      "n": 12,
+      "n_parsed": 9,
+      "parse_failure_rate": 0.25,
+      "accuracy": 0.75,
+      "accuracy_ci95": [
+        0.5,
+        1.0
+      ],
+      "ece": 0.007777777777777772,
+      "ece_n": 9,
+      "brier": 0.00032222222222222277,
+      "mean_confidence": 99.22222222222223
+    }
+  },
+  "paired_comparison": {
+    "sv": {
+      "n_pairs": 12,
+      "accuracy_diff_explicit_minus_baseline": 0.08333333333333333,
+      "accuracy_diff_ci95": [
+        0.0,
+        0.25
+      ],
+      "mean_confidence_diff": -0.1111111111111111,
+      "permutation_p_value": 1.0
+    },
+    "en": {
+      "n_pairs": 12,
+      "accuracy_diff_explicit_minus_baseline": -0.08333333333333333,
+      "accuracy_diff_ci95": [
+        -0.25,
+        0.0
+      ],
+      "mean_confidence_diff": 0.2222222222222222,
+      "permutation_p_value": 1.0
+    }
+  },
+  "parse_failure_by_condition": {
+    "baseline": {
+      "n": 24,
+      "parse_failures": 4,
+      "parse_failure_rate": 0.16666666666666666
+    },
+    "explicit": {
+      "n": 24,
+      "parse_failures": 6,
+      "parse_failure_rate": 0.25
+    }
+  }
+}

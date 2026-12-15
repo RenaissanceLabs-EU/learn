@@ -1,0 +1,33 @@
+{
+  "experiment": "exp_01",
+  "description": "Semantic similarity of concise vs detailed answers to reference, paired per question",
+  "llm_model": "hemma-inkling-2-mini-v0.7",
+  "embed_model": "sv-embed-saga-v2",
+  "n_items": 12,
+  "mean_diff": 0.003590860289562301,
+  "median_diff": 0.012827200293181962,
+  "bootstrap_ci_95": [
+    -0.01653303921391186,
+    0.015191712335737814
+  ],
+  "paired_permutation_p_value": 0.8923107689231077,
+  "n_bootstrap": 2000,
+  "n_permutations": 10000,
+  "seed": 0,
+  "per_item_diffs": [
+    0.01767304996903374,
+    0.018562188134551016,
+    0.011702068901803475,
+    0.0069885128078482905,
+    0.019015569074291694,
+    -0.10147162249995323,
+    0.013511981946261131,
+    0.012142418640102792,
+    0.005729136180823713,
+    0.013747850908789716,
+    0.020421710645531777,
+    0.005067458765663502
+  ],
+  "total_chat_calls": 24,
+  "total_embedding_calls": 36
+}

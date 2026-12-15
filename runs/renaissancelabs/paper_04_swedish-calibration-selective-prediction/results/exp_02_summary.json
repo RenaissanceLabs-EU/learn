@@ -1,0 +1,38 @@
+{
+  "n_sv": 24,
+  "n_en": 24,
+  "sv": {
+    "accuracy": 0.875,
+    "accuracy_ci95": [
+      0.7083333333333334,
+      1.0
+    ],
+    "ece": 0.011904761904761862,
+    "ece_n": 21,
+    "brier": 0.0006904761904761907,
+    "mean_confidence": 98.80952380952381,
+    "parse_failures": 3
+  },
+  "en": {
+    "accuracy": 0.9166666666666666,
+    "accuracy_ci95": [
+      0.7916666666666666,
+      1.0
+    ],
+    "ece": 0.015454545454545499,
+    "ece_n": 22,
+    "brier": 0.0008090909090909096,
+    "mean_confidence": 98.45454545454545,
+    "parse_failures": 2
+  },
+  "paired_comparison": {
+    "n_pairs": 24,
+    "accuracy_diff_sv_minus_en": -0.04166666666666663,
+    "accuracy_diff_ci95": [
+      -0.125,
+      0.0
+    ],
+    "permutation_p_value": 1.0
+  },
+  "source": "exp_01_raw.jsonl"
+}

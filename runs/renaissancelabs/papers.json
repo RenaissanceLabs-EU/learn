@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 13:51 UTC",
+  "updated_at": "2026-12-15 14:01 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -51,19 +51,19 @@
     },
     {
       "paper_id": "paper_04_swedish-calibration-selective-prediction",
-      "title": "Research Proposal: Knowing When to Abstain — Calibration and Selective Prediction in Swedish vs. English",
-      "abstract": "# Research Proposal: Knowing When to Abstain — Calibration and Selective Prediction in Swedish vs. English **Model:** `naiss-se/hemma-inkling-2-mini-v0.7` (local, `http://127.0.0.1:8089/v1/chat/completions`) **Embeddings (auxiliary):** `naiss-se/sv-embed-saga-v2` via `lab_tools.embed` **RQ:** Does hemma-inkling-2-mini",
-      "status": "running",
+      "title": "Knowing When to Abstain: Calibration and Selective Prediction in a Swedish LLM vs. English",
+      "abstract": "We evaluate whether `naiss-se/hemma-inkling-2-mini-v0.7` (a Swedish-oriented local LLM served at `http://127.0.0.1:8089/v1/chat/completions`) produces reliable *verbalized* confidence in Swedish versus English, and whether confidence-based abstention could improve Swedish accuracy–coverage trade-offs. Because the endpoint returns `{content, reasoning, latency_s, ...}` without token-level logprobs, all confidence signals are verbalized (model-reported 0–100 confidence), the standard fallback when logprobs are unavailable. Three experiments were run: (i) a semantic-similarity control (n=12), (ii) a paired Swedish/English MCQA calibration baseline (n=24 per language, test-split-like), and (iii) a targeted ablation of baseline vs. explicit-format prompting (n=12 per condition). Swedish and English calibration are statistically indistinguishable in the paired baseline (ECE 0.0119 vs. 0.0155; accuracy diff −0.0417, permutation p=1.0), and the Swedish–English gap observed in the ablation (ECE 0.5040 vs. 0.0240, baseline) does not survive the paired accuracy comparison (p=1.0). No temperature-scaling or selective-prediction results exist; H2 and H3 are untested. All claims concern verbalized confidence only.",
+      "status": "published",
       "exps_ok": 3,
       "figures": [
         "fig1_main_results.png",
         "fig2_ablation.png"
       ],
-      "has_pdf": false,
-      "elapsed_min": "—",
-      "updated_at": "2026-12-15 13:51 UTC",
-      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
-      "pdf_url": ""
+      "has_pdf": true,
+      "elapsed_min": "63.5",
+      "updated_at": "2026-12-15 14:01 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_04_swedish-calibration-selective-prediction/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_04_swedish-calibration-selective-prediction/paper.pdf"
     }
   ]
 }

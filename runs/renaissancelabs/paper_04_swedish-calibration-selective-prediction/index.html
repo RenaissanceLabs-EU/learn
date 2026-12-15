@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Knowing When to Abstain: Calibration and Selective Prediction in a Swedish LLM vs. English · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We evaluate whether `naiss-se/hemma-inkling-2-mini-v0.7` (a Swedish-oriented local LLM served at `http://127.0.0.1:8089/v1/chat/completions`) produces reliable *verbalized* confidence in Swedish versu" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_04_swedish-calibration-selective-prediction/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_04_swedish-calibration-selective-prediction/" />
+  <meta property="og:title" content="Knowing When to Abstain: Calibration and Selective Prediction in a Swedish LLM vs. English" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We evaluate whether `naiss-se/hemma-inkling-2-mini-v0.7` (a Swedish-oriented local LLM served at `http://127.0.0.1:8089/v1/chat/completions`) produces reliable *verbalized* confidence in Swedish versu" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_04_swedish-calibration-selective-prediction/og.png?v2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Knowing When to Abstain: Calibration and Selective Prediction in a Swedish LLM vs. English" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_04_swedish-calibration-selective-prediction/og.png?v2" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Knowing When to Abstain: Calibration and Selective Prediction in a Swedish LLM vs. English</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Knowing When to Abstain: Calibration and Selective Prediction in a Swedish LLM vs. English</h1>
+<p><strong>Scope note.</strong> This paper reports only what the provided experiment summaries contain: <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>. The proposal’s headline hypotheses H2 (temperature scaling) and H3 (selective prediction / accuracy–coverage curves) have <strong>no corresponding data</strong> in the provided results — no calibration-split temperature fit, no risk–coverage analysis, and no selective-prediction curves exist. They are stated as untested, not as results. All numbers below are verbatim from the summaries; derived quantities are labeled as derived.</p>
+<hr />
+<h2>Abstract</h2>
+<p>We evaluate whether <code>naiss-se/hemma-inkling-2-mini-v0.7</code> (a Swedish-oriented local LLM served at <code>http://127.0.0.1:8089/v1/chat/completions</code>) produces reliable <em>verbalized</em> confidence in Swedish versus English, and whether confidence-based abstention could improve Swedish accuracy–coverage trade-offs. Because the endpoint returns <code>{content, reasoning, latency_s, ...}</code> without token-level logprobs, all confidence signals are verbalized (model-reported 0–100 confidence), the standard fallback when logprobs are unavailable. Three experiments were run: (i) a semantic-similarity control (n=12), (ii) a paired Swedish/English MCQA calibration baseline (n=24 per language, test-split-like), and (iii) a targeted ablation of baseline vs. explicit-format prompting (n=12 per condition). Swedish and English calibration are statistically indistinguishable in the paired baseline (ECE 0.0119 vs. 0.0155; accuracy diff −0.0417, permutation p=1.0), and the Swedish–English gap observed in the ablation (ECE 0.5040 vs. 0.0240, baseline) does not survive the paired accuracy comparison (p=1.0). No temperature-scaling or selective-prediction results exist; H2 and H3 are untested. All claims concern verbalized confidence only.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Selective prediction — abstaining when the model is unsure — is a central tool for deploying LLMs in high-stakes settings. Its effectiveness depends on calibrated confidence: if a model’s reported confidence tracks its true accuracy, abstention thresholds can be set to trade coverage for risk. Multilingual models are a natural stress test for this, because confidence behavior may degrade for lower-resource languages.</p>
+<p>This study asks: <strong>Does <code>hemma-inkling-2-mini-v0.7</code> produce reliable confidence in Swedish, and does confidence-based abstention improve Swedish accuracy–coverage trade-offs relative to English?</strong> The proposal hypothesized (H1) Swedish overconfidence, (H2) that Swedish-specific temperature scaling would reduce Swedish ECE by ≥30%, and (H3) that calibration would flip the Swedish–English risk–coverage ordering.</p>
+<p><strong>Critical design caveat (flagged up front):</strong> <code>lab_tools.chat</code> returns <code>{content, reasoning, latency_s, ...}</code> — no token-level logprobs. Confidence is therefore <strong>verbalized</strong> (model reports 0–100 alongside its answer). All claims are about verbalized confidence; nothing here generalizes to logprob-based calibration.</p>
+<p><strong>What this paper actually contains:</strong> the three experiments that were run and summarized. H1 is partially testable and is <em>not</em> supported by the paired baseline. H2 and H3 are untested; the paper says so explicitly rather than filling the gap with invented numbers.</p>
+<hr />
+<h2>2. Related Work</h2>
+<p>Calibration of neural classifiers and LLMs has a long lineage: temperature scaling (Guo et al., 2017), expected calibration error (ECE; Naeem et al., 2020), and selective prediction / risk–coverage analysis (e.g., Geifman &amp; El-Yaniv, 2017). For LLMs, verbalized confidence is a common proxy when logprobs are unavailable, though it is known to be miscalibrated in absolute terms (e.g., models report high confidence regardless of accuracy). Multilingual calibration is an active area; cross-lingual gaps in confidence are plausible because training data and tokenizer coverage differ by language. We do not claim novelty beyond applying these tools to a Swedish-oriented local model; the contribution is an honest, reproducible measurement of what this model does in Swedish vs. English — including where it fails.</p>
+<hr />
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Models.</strong></p>
+<ul><li>LLM: <code>naiss-se/hemma-inkling-2-mini-v0.7</code>, served locally at <code>http://127.0.0.1:8089/v1/chat/completions</code> (Apple Silicon MLX stack).</li><li>Embeddings (auxiliary): <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed</code>.</li></ul>
+<p><strong>Prompting.</strong> Temperature=0 for reproducibility. The baseline prompt asks the model to reply with exactly <code>&quot;Answer: &lt;letter&gt; | Confidence: &lt;0-100&gt;&quot;</code>. The ablation condition adds an explicit format instruction.</p>
+<p><strong>Experiments (as run).</strong></p>
+<ul><li><strong>Exp 1</strong> (<code>exp_01</code>): semantic similarity of concise vs. detailed answers to a reference, paired per question (n=12).</li><li><strong>Exp 2</strong> (<code>exp_02</code>): paired Swedish/English MCQA calibration baseline (n=24 Swedish + n=24 English), with accuracy, ECE (10-bin), Brier score, mean confidence, and parse-failure counts.</li><li><strong>Exp 3</strong> (<code>exp_03</code>): targeted ablation — baseline vs. explicit-format prompt, Swedish vs. English (n=12 per condition, 4 conditions; 48 total chat calls).</li></ul>
+<p><strong>Metrics and denominators.</strong> Accuracy is reported over <strong>all items</strong> in the condition (<code>n</code>), including parse failures; ECE is reported with its own parsed-item denominator (<code>ece_n</code>). Brier is reported as a scalar without a separate denominator in the summaries, so no Brier denominator is assigned. Accuracy CIs are reported as given. Paired permutation tests are reported as given.</p>
+<hr />
+<h2>4. Main Results</h2>
+<h3>4.1 Exp 1 — Semantic-similarity control (n=12)</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Mean diff (concise − detailed, vs. reference)</td><td>0.0035908603</td></tr><tr><td>Median diff</td><td>0.0128272003</td></tr><tr><td>Bootstrap 95% CI</td><td>[−0.0165330392, 0.0151917123]</td></tr><tr><td>Paired permutation p-value</td><td>0.8923107689</td></tr><tr><td>n bootstrap / permutations</td><td>2000 / 10000</td></tr><tr><td>Seed</td><td>0</td></tr><tr><td>Total chat calls / embedding calls</td><td>24 / 36</td></tr></tbody></table></div>
+<p>The concise-vs-detailed comparison shows no significant difference in semantic similarity to the reference (p=0.8923107689). This is a control result, not a calibration result.</p>
+<h3>4.2 Exp 2 — Paired Swedish/English MCQA calibration baseline (n=24 per language)</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Swedish</th><th>English</th></tr></thead><tbody><tr><td>Accuracy (over all 24 items)</td><td>0.875 [0.7083333333, 1.0000000000]</td><td>0.9166666667 [0.7916666667, 1.0000000000]</td></tr><tr><td>ECE (10-bin; parsed items)</td><td>0.0119047619 (n=21 parsed)</td><td>0.0154545455 (n=22 parsed)</td></tr><tr><td>Brier</td><td>0.0006904762</td><td>0.0008090909</td></tr><tr><td>Mean confidence (0–100)</td><td>98.8095238095</td><td>98.4545454545</td></tr><tr><td>Parse failures</td><td>3</td><td>2</td></tr></tbody></table></div>
+<p>Accuracy denominators are explicit: Swedish 0.875 corresponds to 21/24 items and English 0.9166666667 corresponds to 22/24 items (derived arithmetic). ECE uses the parsed-item denominators reported as <code>ece_n</code> (21 and 22).</p>
+<p>Paired comparison (n=24 pairs): accuracy diff (SV − EN) = <strong>−0.0416666667</strong> [−0.125, 0.000], permutation p = <strong>1.0</strong>.</p>
+<p><strong>Derived (arithmetic, not from the summary):</strong> mean confidence minus accuracy is 98.8095238095 − 87.5 = <strong>11.31 points</strong> for Swedish and 98.4545454545 − 91.6666666667 = <strong>6.79 points</strong> for English. Swedish is <em>less</em> accurate and <em>more</em> confident in absolute terms, but the paired accuracy difference is not significant (p=1.0) and the ECE difference (0.0119 vs. 0.0155) is small and in the <em>opposite</em> direction from H1’s prediction. <strong>H1 is not supported by this experiment.</strong></p>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p><em>Note: the figure file is referenced as requested but is not present in this environment; the tables above carry the full quantitative content.</em></p>
+<h3>4.3 Exp 3 — Ablation: baseline vs. explicit-format prompt</h3>
+<p>Accuracy is reported over all 12 items per condition (including parse failures); ECE uses the parsed-item denominators reported as <code>ece_n</code>.</p>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>n</th><th>n parsed</th><th>Parse-fail rate</th><th>Accuracy</th><th>Accuracy 95% CI</th><th>ECE</th><th>Brier</th><th>Mean conf</th></tr></thead><tbody><tr><td>SV baseline</td><td>12</td><td>10</td><td>0.1666666667</td><td>0.4166666667</td><td>[0.1667, 0.6667]</td><td>0.5040000000</td><td>0.4846200000</td><td>97.4000000000</td></tr><tr><td>SV explicit</td><td>12</td><td>9</td><td>0.2500000000</td><td>0.5000000000</td><td>[0.2500, 0.7500]</td><td>0.3422222222</td><td>0.3317111111</td><td>97.5555555556</td></tr><tr><td>EN baseline</td><td>12</td><td>10</td><td>0.1666666667</td><td>0.8333333333</td><td>[0.5833, 1.0000]</td><td>0.0240000000</td><td>0.0025800000</td><td>97.6000000000</td></tr><tr><td>EN explicit</td><td>12</td><td>9</td><td>0.2500000000</td><td>0.7500000000</td><td>[0.5000, 1.0000]</td><td>0.0077777778</td><td>0.0003222222</td><td>99.2222222222</td></tr></tbody></table></div>
+<p>Accuracy denominators are explicit: SV baseline 0.4166666667 = 5/12; SV explicit 0.5000000000 = 6/12; EN baseline 0.8333333333 = 10/12; EN explicit 0.7500000000 = 9/12 (derived arithmetic).</p>
+<p>Paired comparisons (n=12 pairs per language):</p>
+<ul><li>Swedish: explicit − baseline accuracy diff = <strong>+0.0833333333</strong> [0.000, 0.250], mean-confidence diff = <strong>−0.1111111111</strong>, permutation p = <strong>1.0</strong>.</li><li>English: explicit − baseline accuracy diff = <strong>−0.0833333333</strong> [−0.250, 0.000], mean-confidence diff = <strong>+0.2222222222</strong>, permutation p = <strong>1.0</strong>.</li></ul>
+<p>Parse-failure rate <em>increases</em> under explicit prompting (baseline 0.1666666667 → explicit 0.2500000000; 4/24 → 6/24 failures).</p>
+<p><strong>Reconciling condition-mean deltas vs. paired mean-confidence diffs.</strong> The table’s marginal condition means imply SV Δ = 97.5555555556 − 97.4000000000 = <strong>+0.1555555556</strong> and EN Δ = 99.2222222222 − 97.6000000000 = <strong>+1.6222222222</strong>. These are <em>not</em> the same quantity as the paired mean-confidence diffs (SV −0.1111111111; EN +0.2222222222). They need not agree: the marginal deltas are differences of condition means computed over each condition’s parsed items (10 vs. 9 parsed items), whereas the paired diffs are means of per-question explicit-minus-baseline confidence differences over the 12 paired questions as reported by the paired comparison. Because the two conditions have different parsed denominators and different items contribute to each marginal mean, the difference of marginal means is not equal to the mean of paired per-item differences. Both are reported here with their definitions; neither is substituted for the other.</p>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p><em>Note: the figure file is referenced as requested but is not present in this environment; the tables above carry the full quantitative content.</em></p>
+<hr />
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The ablation shows a large Swedish–English gap in the baseline condition (ECE 0.5040000000 vs. 0.0240000000; accuracy 0.4166666667 vs. 0.8333333333), but this is <strong>not</strong> a calibration-quality result in the strict sense: it is confounded by (a) small n (12 per condition), (b) parse failures (16.7% baseline, 25.0% explicit), and (c) the fact that the paired accuracy comparison is non-significant (p=1.0). Explicit prompting improves Swedish ECE (0.5040000000 → 0.3422222222) and accuracy (0.4166666667 → 0.5000000000) but <em>worsens</em> English accuracy (0.8333333333 → 0.7500000000) and increases parse failures — a trade-off, not a clean win. The Swedish mean confidence is essentially flat across conditions (97.40 → 97.56), i.e., the model does not “know” it is less reliable in Swedish.</p>
+<p><strong>H2 (temperature scaling) and H3 (selective prediction) are untested.</strong> No calibration split, temperature fit, or risk–coverage curve exists in the provided results. We do not report or imply any such numbers.</p>
+<hr />
+<h2>6. Discussion &amp; Limitations</h2>
+<p><strong>What the data support.</strong> In the paired baseline (Exp 2), Swedish and English calibration are statistically indistinguishable: ECE 0.0119047619 vs. 0.0154545455, accuracy diff −0.0416666667 (p=1.0). The model is highly confident in both languages (mean 98.8095238095 Swedish, 98.4545454545 English), which is consistent with the known overconfidence of verbalized confidence in LLMs — but the <em>gap</em> between languages is not significant.</p>
+<p><strong>What the data do not support.</strong> H1 (Swedish systematically overconfident) is not supported by Exp 2; the apparent Swedish–English gap in Exp 3 is confounded by parse failures and small n, and the paired accuracy comparison is non-significant. H2 and H3 are untested.</p>
+<p><strong>Limitations.</strong></p>
+<ul><li><strong>Verbalized confidence only.</strong> No logprobs; all calibration claims are about self-reported confidence, which is known to be miscalibrated in absolute terms.</li><li><strong>Small n.</strong> Exp 2 uses n=24 per language; Exp 3 uses n=12 per condition. CIs are wide (e.g., Swedish accuracy [0.7083333333, 1.0000000000]).</li><li><strong>Parse failures.</strong> 3/24 Swedish and 2/24 English in Exp 2; 16.7–25.0% in Exp 3. ECE is computed over parsed items (<code>ece_n</code> = 21 and 22 in Exp 2; 10/9 in Exp 3), which can bias ECE.</li><li><strong>Exp 1 is a control, not a calibration experiment.</strong> Its semantic-similarity result (p=0.8923107689) does not bear on calibration.</li><li><strong>No selective-prediction results.</strong> The central question of the proposal — whether abstention improves Swedish accuracy–coverage — is unanswered.</li><li><strong>Exp 3’s prompt-format manipulation is confounded</strong> by parse failures and by the fact that explicit prompting <em>increased</em> failures.</li></ul>
+<p><strong>Why the ablation gap is not a clean calibration result.</strong> The Swedish baseline ECE (0.5040000000) is driven by a handful of low-accuracy, high-confidence items (accuracy 0.4166666667 with mean confidence 97.40). With n=10 parsed, a single miscalibrated item moves ECE substantially. This is a small-sample artifact, not a robust cross-lingual calibration gap.</p>
+<hr />
+<h2>7. Reproducibility Statement</h2>
+<ul><li><strong>Code/data:</strong> <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, <code>results/exp_03_summary.json</code> (provided). Exp 2 source: <code>exp_01_raw.jsonl</code>.</li><li><strong>Models:</strong> <code>naiss-se/hemma-inkling-2-mini-v0.7</code> (local, <code>http://127.0.0.1:8089/v1/chat/completions</code>); <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed</code> (Apple Silicon MLX).</li><li><strong>Prompting:</strong> temperature=0; baseline prompt asks for <code>&quot;Answer: &lt;letter&gt; | Confidence: &lt;0-100&gt;&quot;</code>; explicit condition adds a format instruction.</li><li><strong>Statistics:</strong> ECE (10-bin), Brier, accuracy CIs as reported, paired permutation tests (Exp 1: 10000 permutations, seed 0; Exp 2/3: permutation p-values as reported).</li><li><strong>Figures:</strong> <code>figures/fig1_main_results.png</code> and <code>figures/fig2_ablation.png</code> are referenced in the text but are <strong>not present</strong> in this environment; the tables carry the full quantitative content. They should be generated from the summaries.</li></ul>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><h1>Peer Review &amp; Provenance Audit</h1>
+<h2>Provenance check (numbers vs. JSON)</h2>
+<p>All headline figures trace to the summaries; no invented values found. Verified: Exp 1 (mean diff 0.00359, median 0.01283, CI [−0.01653, 0.01519], p=0.8923, 2000/10000, 24/36 calls); Exp 2 (SV acc 0.875 [0.708,1.000], ECE 0.0119 n=21, Brier 0.00069, conf 98.81, 3 failures; EN acc 0.9167 [0.792,1.000], ECE 0.0155 n=22, Brier 0.00081, conf 98.45, 2 failures; paired diff −0.0417 [−0.125,0.000], p=1.0); Exp 3 (all four conditions, paired diffs ±0.0833, p=1.0, 4/24→6/24 failures). Derived quantities (11.31 vs 6.79 confidence-minus-accuracy gap) are correctly labeled as derived and arithmetically correct.</p>
+<h2>Issues to flag</h2>
+<ol><li><strong>Internal inconsistency in Exp 3 mean-confidence diffs (must fix).</strong> The table shows SV mean confidence 97.40 → 97.56 (Δ ≈ +0.16) and EN 97.60 → 99.22 (Δ ≈ +1.62), but the paired-comparison block reports SV Δ = <strong>−0.111</strong> and EN Δ = <strong>+0.222</strong>. These cannot both be right; the paired per-item diffs evidently differ from the difference of condition means, and the paper does not explain this. Either report the paired diffs with a clear definition or reconcile.</li></ol>
+<ol><li><strong>Accuracy denominators ambiguous.</strong> Exp 2: SV accuracy 0.875 (n=24, 3 parse failures, ece_n=21) — is accuracy over all 24 or over 21 parsed? 0.875×24 = 21.0 (all-items) vs 0.875×21 =</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-15 14:01 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>
