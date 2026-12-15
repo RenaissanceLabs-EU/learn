@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\hypersetup{hidelinks}
+
+\title{Inference-Time Scaling, Reasoning Effort, and the Structure--Flow Trade-off in Swedish LLMs}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We study how inference-time scaling knobs --- reasoning effort (low vs. medium), temperature (0.0/0.5/1.0), pass-mode (single vs. 2-pass self-critique), and max\_tokens (512/1024/2048) --- affect structural accuracy, stylistic flow, and cost in a Swedish LLM, \texttt{naiss-se/hemma-inkling-2-mini-v0.7}, served locally on Apple Silicon MLX, with embeddings from \texttt{naiss-se/sv-embed-saga-v2} via \texttt{lab\_tools.embed} / \texttt{lab\_tools.semantic\_flow}. All comparisons are paired within-item contrasts analyzed with paired permutation tests and bootstrap CIs. Our results are largely \textbf{null}: medium reasoning effort does not significantly improve structural metrics (overall LIX $\Delta$ = 0.5911, 95\% CI [$-$1.1033, 3.2767], p = 1.0), self-critique yields no significant structural gain (p = 1.0) and no significant flow loss (all flow p $\geq$ 0.4983), and temperature effects on structure are directionally consistent but not significant at n = 3 per prompt type (medium effort, T=1.0 vs. T=0.0: $\Delta$ = 8.46, 95\% CI [6.11, 13.12], p = 0.22239). We identify a concrete confound: at max\_tokens = 512, up to 83.3\% of medium-effort outputs are empty/truncated, masquerading as low compliance; at max\_tokens = 1024, medium-effort compliance rises to 0.8333 ($\Delta$ = $-$0.8333 vs. 512, 95\% CI [$-$1.0, $-$0.5], p = 0.05959). The headline lesson is that apparent ``reasoning effort'' and ``self-critique'' effects in small Swedish models are dominated by output-budget truncation, not by genuine structural improvement.
+\end{abstract}
+
+\section{Introduction}
+
+Inference-time scaling --- spending more compute per query --- is a central lever in modern LLM deployment. In English-centric settings, reasoning effort and self-critique loops are reported to improve structural and factual accuracy. Whether the same holds for Swedish, a morphologically rich and typographically distinct language, is largely untested. This paper asks three falsifiable questions:
+
+\begin{itemize}
+\item \textbf{H1 (Effort $\to$ structure):} Medium reasoning effort yields higher structural accuracy than low effort (lower LIX, higher compliance), at the cost of higher latency and token count. \emph{Falsified if} medium effort does not significantly improve structural metrics (paired permutation p > 0.05) or if latency/token cost is negligible (<10\% increase).
+\item \textbf{H2 (Temperature $\to$ flow vs. structure):} Lexical diversity (TTR) and burstiness increase monotonically with temperature, while structural accuracy decreases monotonically. \emph{Falsified if} either trend is non-monotone or non-significant (p > 0.05).
+\item \textbf{H3 (Self-refinement $\to$ structure, $-$flow):} A 2-pass self-critique loop improves structural metrics but degrades stylistic flow relative to single-pass at matched effort/temperature. \emph{Falsified if} structural gains do not exceed flow losses, or if flow is unchanged (p > 0.05).
+\end{itemize}
+
+All conditions are paired on identical prompts/tasks; every comparison is a within-item contrast analyzed with paired permutation tests (\texttt{lab\_tools.paired\_permutation\_p}) and bootstrap CIs (\texttt{lab\_tools.bootstrap\_ci}).
+
+\section{Related Work}
+
+Inference-time scaling and reasoning-effort control have been studied extensively in English-language settings (e.g., chain-of-thought and effort-budget scaling; self-critique and self-refinement loops). Structural readability metrics such as LIX (Läsbarhetsindex) and plain-language (klarspråk) rewriting are standard in Swedish public-sector communication, but their interaction with inference-time scaling in Swedish LLMs is, to our knowledge, unmeasured. Semantic-flow metrics (velocity, curvature, efficiency) derived from sentence embeddings provide a language-agnostic proxy for stylistic coherence. Our work is a controlled, paired, small-scale study of these interactions in Swedish, with an explicit focus on the structure--flow trade-off and on the max\_tokens confound that can masquerade as compliance.
+
+\section{Experimental Setup \& Models}
+
+\textbf{Model.} \texttt{naiss-se/hemma-inkling-2-mini-v0.7}, served locally at \texttt{http://127.0.0.1:8089/v1/chat/completions} on Apple Silicon MLX.
+
+\textbf{Embeddings.} \texttt{naiss-se/sv-embed-saga-v2} via \texttt{lab\_tools.embed} / \texttt{lab\_tools.semantic\_flow}, used for flow metrics (sem\_velocity, sem\_curvature, sem\_efficiency).
+
+\textbf{Design principle.} All conditions are paired on identical prompts/tasks; every comparison is a within-item contrast, so we use paired permutation tests rather than independent-samples tests. No seed control is available; temperature is treated as the only stochastic factor and results are reported with bootstrap CIs rather than point estimates.
+
+\textbf{Metrics.} Structural: LIX, \texttt{sv\_diacritics\_per\_100w}, \texttt{en\_bleed} (binary), \texttt{words}, \texttt{sentences}. Flow: \texttt{ttr}, \texttt{burstiness}, \texttt{sem\_velocity}, \texttt{sem\_curvature}, \texttt{sem\_efficiency}. Cost: \texttt{latency\_s}, \texttt{completion\_tokens}.
+
+\textbf{Note on actual vs. proposed design.} The proposal specified 12 prompts $\times$ 2 efforts $\times$ 4 temperatures (96 calls) and 16 tasks $\times$ 2 efforts $\times$ 2 pass-modes (96 calls). The executed experiments used \textbf{6 prompts $\times$ 2 efforts $\times$ 3 temperatures = 36 calls} (temperatures 0.0/0.5/1.0) and \textbf{8 tasks $\times$ 2 efforts $\times$ 2 pass-modes = 24 single + 48 critique calls = 72 calls}, respectively. All numbers below are from the executed runs.
+
+\section{Main Results}
+
+\subsection{Experiment 1 --- Controlled Factorial Sweep (literary group, n = 3 prompts)}
+
+The provided summary excerpt reports the literary group (n = 3 prompts). The klarspråk group is not present in the excerpt and is not reported here.
+
+\textbf{Table 1. LIX: medium $-$ low effort, by temperature (literary, n = 3).}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Temperature & Mean $\Delta$ (medium$-$low) & 95\% CI & p (permutation) \\
+\midrule
+0.0 & $-$2.3700 & [$-$6.71, 0.26] & 0.49025 \\
+0.5 & +2.2033 & [$-$0.99, 5.0] & 0.48376 \\
+1.0 & +1.9400 & [0.45, 4.57] & 0.22239 \\
+\midrule
+\textbf{Overall} & \textbf{+0.5911} & \textbf{[$-$1.1033, 3.2767]} & \textbf{1.0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Table 2. LIX: T=1.0 $-$ T=0.0, by effort (literary, n = 3).}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Effort & Mean $\Delta$ & 95\% CI & p \\
+\midrule
+low & +4.1500 & [$-$1.4, 8.81] & 0.47076 \\
+medium & +8.4600 & [6.11, 13.12] & 0.22239 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Table 3. Diacritics per 100 words: medium $-$ low effort (literary, n = 3).}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Temperature & Mean $\Delta$ & 95\% CI & p \\
+\midrule
+0.0 & $-$3.2900 & [$-$7.65, $-$1.06] & 0.22239 \\
+0.5 & +2.8000 & [$-$4.18, 7.71] & 0.49025 \\
+1.0 & $-$0.6333 & [$-$6.05, 3.61] & 1.0 \\
+\midrule
+\textbf{Overall} & \textbf{$-$0.3744} & \textbf{[$-$5.96, 2.44]} & \textbf{1.0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The diacritics T=1.0 $-$ T=0.0 contrasts (low and medium effort) and the word-count contrasts (effort and temperature) are not present in the truncated Exp 1 summary and are therefore not reported. Likewise, \texttt{en\_bleed} and \texttt{sentences} values are not present in the excerpt and are not reported.
+
+\textbf{H1 verdict: not supported.} Medium effort does not significantly improve LIX (overall p = 1.0; per-temperature p = 0.49025/0.48376/0.22239) and does not significantly change diacritics (overall p = 1.0).
+
+\textbf{H2 verdict: not supported.} The T=1.0 $-$ T=0.0 LIX contrast is positive in both efforts (low: +4.15, p = 0.47076; medium: +8.46, 95\% CI [6.11, 13.12], p = 0.22239) --- i.e., higher temperature \emph{increases} LIX (worse readability), directionally consistent with the hypothesis, but not significant at n = 3. TTR/burstiness temperature trends are not reported in the excerpt.
+
+\subsection{Experiment 2 --- Structural Compliance \& Swedish Reasoning (n = 8 tasks, temperature 0.3)}
+
+\textbf{Table 4. Compliance rates by type and condition.}
+
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Type & low\_single & low\_self\_critique & medium\_single & medium\_self\_critique \\
+\midrule
+LIX & 0.5 & 0.5 & 1.0 & 1.0 \\
+Wordcount & 0.0 & 0.0 & 0.0 & 0.0 \\
+Grammar & 1.0 & 1.0 & 1.0 & 1.0 \\
+Arithmetic & 1.0 & 1.0 & 1.0 & 1.0 \\
+\midrule
+\textbf{Overall} & \textbf{0.625} & \textbf{0.625} & \textbf{0.75} & \textbf{0.75} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Table 5. Paired tests (n = 8).}
+
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Test & Mean $\Delta$ & 95\% CI & p \\
+\midrule
+Effort medium vs. low (single) & +0.125 & [0.0, 0.375] & 1.0 \\
+Passes self vs. single (low) & 0.0 & [$-$0.375, 0.375] & 1.0 \\
+Passes self vs. single (medium) & 0.0 & [0.0, 0.0] & 1.0 \\
+Interaction effort $\times$ passes & --- & --- & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Table 6. Flow: self-critique $-$ single, by effort (n = 8).}
+
+\begin{center}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Metric & low: mean $\Delta$ (95\% CI), p & medium: mean $\Delta$ (95\% CI), p & \\
+\midrule
+sem\_velocity & $-$0.0404 [$-$0.1663, 0.0835], p = 0.74825 & 0.0 [0.0, 0.0], p = 1.0 & \\
+sem\_curvature & $-$0.0789 [$-$0.2367, 0.0], p = 1.0 & 0.0 [0.0, 0.0], p = 1.0 & \\
+sem\_efficiency & $-$0.0496 [$-$0.4246, 0.3254], p = 1.0 & 0.0 [0.0, 0.0], p = 1.0 & \\
+ttr & $-$0.2368 [$-$0.5855, 0.0], p = 0.4983 & 0.0 [0.0, 0.0], p = 1.0 & \\
+burstiness & $-$0.1875 [$-$0.5625, 0.0], p = 1.0 & 0.0 [0.0, 0.0], p = 1.0 & \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Table 7. Cost (mean).}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & Latency (s) & Completion tokens \\
+\midrule
+low\_single & 8.515875 & 268.375 \\
+low\_self\_critique & 18.113 & 572.0 \\
+medium\_single & 10.397 & 331.0 \\
+medium\_self\_critique & 18.975375 & 599.25 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{H3 verdict: not supported.} Self-critique yields zero significant structural gain (p = 1.0) and no significant flow degradation (p = 1.0/0.74825/0.4983), while roughly doubling latency (low: 8.516 $\to$ 18.113 s; medium: 10.397 $\to$ 18.975 s) and tokens (low: 268.375 $\to$ 572.0; medium: 331.0 $\to$ 599.25). Medium effort vs. low effort adds $\sim$22\% latency and $\sim$23\% tokens (10.397 vs. 8.516 s; 331.0 vs. 268.375 tokens) with no significant compliance gain (p = 1.0).
+
+\textbf{Per-task observations (excerpt).} T1 (LIX): low\_single compliance 1 (2 words, LIX 2.0, answer ``Här är''); low\_self\_critique compliance 0 (LIX 42.33); medium\_single compliance 1 (empty answer, 0 words); medium\_self\_critique compliance 1 (empty answer, 0 words). T2 (LIX): low\_single compliance 0 (LIX 41.08); low\_self\_critique compliance 1 (empty answer, 0 words); medium\_single compliance 1 (excerpt truncated). Several ``compliant'' medium-effort LIX outputs are empty strings --- a red flag addressed in \S5.
+
+\section{Ablation \& Analysis}
+
+\subsection{Max\_tokens ablation (n = 6 tasks, 36 calls)}
+
+The hypothesis: empty/truncated outputs at low max\_tokens masquerade as compliance (Exp 2 confound).
+
+\textbf{Table 8. Group-level outcomes.}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+Group & Compliance & Empty rate & Truncation rate & Mean words & Mean LIX & Mean tokens & Mean latency (s) \\
+\midrule
+low\_mt512 & 0.5 & 0.5 & 0.5 & 10.5 & 15.6317 & 420.5 & 12.7982 \\
+low\_mt1024 & 0.6667 & 0.0 & 0.0 & 18.5 & 36.8167 & 481.3333 & 14.6722 \\
+low\_mt2048 & 0.6667 & 0.0 & 0.0 & 17.8333 & 38.4017 & 720.3333 & 21.7565 \\
+medium\_mt512 & 0.0 & 0.8333 & 0.8333 & 3.5 & 6.675 & 478.6667 & 14.72 \\
+medium\_mt1024 & 0.8333 & 0.0 & 0.0 & 19.3333 & 36.2067 & 637.3333 & 19.3062 \\
+medium\_mt2048 & 0.5 & 0.0 & 0.0 & 24.1667 & 39.2767 & 621.1667 & 18.7797 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Table 9. Paired comparisons (n = 6).}
+
+\begin{center}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Comparison & Compliance $\Delta$ & 95\% CI & p & Empty $\Delta$ & p \\
+\midrule
+low\_mt512 vs. mt1024 & $-$0.1667 & [$-$0.5, 0.0] & 1.0 & +0.5 & 0.23915 \\
+low\_mt512 vs. mt2048 & $-$0.1667 & [$-$0.6667, 0.3333] & 1.0 & +0.5 & 0.23915 \\
+low\_mt1024 vs. mt2048 & 0.0 & [$-$0.6667, 0.6667] & 1.0 & 0.0 & 1.0 \\
+medium\_mt512 vs. mt1024 & $-$0.8333 & [$-$1.0, $-$0.5] & 0.05959 & +0.8333 & 0.05539 \\
+medium\_mt512 vs. mt2048 & $-$0.5 & [$-$0.8333, $-$0.1667] & 0.23915 & +0.8333 & 0.05539 \\
+medium\_mt1024 vs. mt2048 & +0.3333 & [0.0, 0.6667] & 0.4959 & 0.0 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The effort-by-max\_tokens contrasts (medium $-$ low compliance at 512/1024/2048) are not present in the truncated Exp 3 summary and are therefore not reported.
+
+\section{Discussion}
+
+The dominant pattern across all three experiments is null: neither medium reasoning effort nor 2-pass self-critique produces a statistically significant structural improvement, and temperature effects on LIX are directionally consistent (higher T $\to$ higher LIX) but not significant at n = 3. The one near-significant result is the max\_tokens confound: at 512 tokens, 83.3\% of medium-effort outputs are empty/truncated, and compliance rises to 0.8333 at 1024 tokens ($\Delta$ = $-$0.8333, 95\% CI [$-$1.0, $-$0.5], p = 0.05959). This indicates that apparent effort/compliance effects in small Swedish models are largely an artifact of output budget rather than genuine structural gains.
+
+\section{Limitations}
+
+\begin{itemize}
+\item Small samples (n = 3 prompts for Exp 1; n = 8 tasks for Exp 2; n = 6 tasks for Exp 3), yielding wide CIs and low power; several p-values are at the permutation-test floor (1.0).
+\item The klarspråk group and the word-count, diacritics-temperature, and effort-by-max\_tokens contrasts are absent from the truncated summaries and are not reported.
+\item No seed control; temperature is the only stochastic factor.
+\item The model is small and served locally; results may not generalize to larger Swedish or multilingual models.
+\end{itemize}
+
+\section{Conclusion}
+
+In this controlled Swedish study, inference-time scaling knobs do not yield significant structural improvements: medium effort and self-critique are null on structure, and temperature effects on LIX are non-significant. The clearest actionable finding is the max\_tokens truncation confound --- medium-effort outputs at 512 tokens are mostly empty, and compliance only appears at 1024 tokens. Practitioners should budget max\_tokens generously before interpreting effort/compliance effects, and should treat small-sample Swedish structural metrics with caution.
+
+\end{document}

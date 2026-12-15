@@ -1,0 +1,1122 @@
+{
+  "experiment": "exp_02_structural_compliance",
+  "n_tasks": 8,
+  "temperature": 0.3,
+  "rates": {
+    "low_single": 0.625,
+    "low_self_critique": 0.625,
+    "medium_single": 0.75,
+    "medium_self_critique": 0.75
+  },
+  "type_rates": {
+    "lix": {
+      "low_single": 0.5,
+      "low_self_critique": 0.5,
+      "medium_single": 1.0,
+      "medium_self_critique": 1.0
+    },
+    "wordcount": {
+      "low_single": 0.0,
+      "low_self_critique": 0.0,
+      "medium_single": 0.0,
+      "medium_self_critique": 0.0
+    },
+    "grammar": {
+      "low_single": 1.0,
+      "low_self_critique": 1.0,
+      "medium_single": 1.0,
+      "medium_self_critique": 1.0
+    },
+    "arithmetic": {
+      "low_single": 1.0,
+      "low_self_critique": 1.0,
+      "medium_single": 1.0,
+      "medium_self_critique": 1.0
+    }
+  },
+  "tests": {
+    "effort_medium_vs_low_single": {
+      "p_value": 1.0,
+      "ci": {
+        "n": 8,
+        "mean": 0.125,
+        "std": 0.3536,
+        "ci_low": 0.0,
+        "ci_high": 0.375
+      }
+    },
+    "passes_self_vs_single_low": {
+      "p_value": 1.0,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.5345,
+        "ci_low": -0.375,
+        "ci_high": 0.375
+      }
+    },
+    "passes_self_vs_single_medium": {
+      "p_value": 1.0,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "interaction_effort_x_passes": {
+      "p_value": 1.0
+    }
+  },
+  "flow_analysis": {
+    "low": {
+      "sem_velocity": {
+        "p_value": 0.74825,
+        "ci": {
+          "n": 8,
+          "mean": -0.0404,
+          "std": 0.2092,
+          "ci_low": -0.1663,
+          "ci_high": 0.0835
+        }
+      },
+      "sem_curvature": {
+        "p_value": 1.0,
+        "ci": {
+          "n": 8,
+          "mean": -0.0789,
+          "std": 0.2232,
+          "ci_low": -0.2367,
+          "ci_high": 0.0
+        }
+      },
+      "sem_efficiency": {
+        "p_value": 1.0,
+        "ci": {
+          "n": 8,
+          "mean": -0.0496,
+          "std": 0.5527,
+          "ci_low": -0.4246,
+          "ci_high": 0.3254
+        }
+      },
+      "ttr": {
+        "p_value": 0.4983,
+        "ci": {
+          "n": 8,
+          "mean": -0.2368,
+          "std": 0.4394,
+          "ci_low": -0.5855,
+          "ci_high": 0.0
+        }
+      },
+      "burstiness": {
+        "p_value": 1.0,
+        "ci": {
+          "n": 8,
+          "mean": -0.1875,
+          "std": 0.5303,
+          "ci_low": -0.5625,
+          "ci_high": 0.0
+        }
+      }
+    },
+    "medium": {
+      "sem_velocity": {
+        "p_value": 1.0,
+        "ci": {
+          "n": 8,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "sem_curvature": {
+        "p_value": 1.0,
+        "ci": {
+          "n": 8,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "sem_efficiency": {
+        "p_value": 1.0,
+        "ci": {
+          "n": 8,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "ttr": {
+        "p_value": 1.0,
+        "ci": {
+          "n": 8,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      },
+      "burstiness": {
+        "p_value": 1.0,
+        "ci": {
+          "n": 8,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      }
+    }
+  },
+  "cost": {
+    "low_single": {
+      "mean_latency_s": 8.515875,
+      "mean_completion_tokens": 268.375
+    },
+    "low_self_critique": {
+      "mean_latency_s": 18.113,
+      "mean_completion_tokens": 572.0
+    },
+    "medium_single": {
+      "mean_latency_s": 10.397,
+      "mean_completion_tokens": 331.0
+    },
+    "medium_self_critique": {
+      "mean_latency_s": 18.975375,
+      "mean_completion_tokens": 599.25
+    }
+  },
+  "per_task": [
+    {
+      "task_id": "T1",
+      "type": "lix",
+      "effort": "low",
+      "mode": "single",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 2,
+        "sentences": 0,
+        "lix": 2.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 100.0,
+        "en_bleed": false
+      },
+      "latency_s": 15.955,
+      "completion_tokens": 512,
+      "extra": {
+        "lix": 2.0
+      },
+      "answer": "Här är"
+    },
+    {
+      "task_id": "T1",
+      "type": "lix",
+      "effort": "low",
+      "mode": "self_critique",
+      "compliance": 0,
+      "flow": {
+        "sem_velocity": 0.3277,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 1.0,
+        "n_units": 2
+      },
+      "text_metrics": {
+        "words": 9,
+        "sentences": 1,
+        "lix": 42.33,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 33.33,
+        "en_bleed": false
+      },
+      "latency_s": 20.935,
+      "completion_tokens": 657,
+      "extra": {
+        "lix": 42.33
+      },
+      "answer": "Om förutsättningarna inte uppfylls kan processen ta längre tid."
+    },
+    {
+      "task_id": "T1",
+      "type": "lix",
+      "effort": "medium",
+      "mode": "single",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 0,
+        "sentences": 0,
+        "lix": 0.0,
+        "ttr": 0.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 15.63,
+      "completion_tokens": 512,
+      "extra": {
+        "lix": 0.0
+      },
+      "answer": ""
+    },
+    {
+      "task_id": "T1",
+      "type": "lix",
+      "effort": "medium",
+      "mode": "self_critique",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 0,
+        "sentences": 0,
+        "lix": 0.0,
+        "ttr": 0.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 24.205000000000002,
+      "completion_tokens": 768,
+      "extra": {
+        "lix": 0.0
+      },
+      "answer": ""
+    },
+    {
+      "task_id": "T2",
+      "type": "lix",
+      "effort": "low",
+      "mode": "single",
+      "compliance": 0,
+      "flow": {
+        "sem_velocity": 0.3356,
+        "sem_curvature": 0.6312,
+        "sem_efficiency": 0.3971,
+        "n_units": 4
+      },
+      "text_metrics": {
+        "words": 19,
+        "sentences": 2,
+        "lix": 41.08,
+        "ttr": 0.8947,
+        "burstiness": 1.5,
+        "sv_diacritics_per_100w": 47.37,
+        "en_bleed": false
+      },
+      "latency_s": 6.29,
+      "completion_tokens": 197,
+      "extra": {
+        "lix": 41.08
+      },
+      "answer": "De åtgärder som vidtas är viktiga för framtiden. Därför måste vi tänka igenom alla viktiga faktorer innan vi bestämmer."
+    },
+    {
+      "task_id": "T2",
+      "type": "lix",
+      "effort": "low",
+      "mode": "self_critique",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 0,
+        "sentences": 0,
+        "lix": 0.0,
+        "ttr": 0.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 24.099,
+      "completion_tokens": 768,
+      "extra": {
+        "lix": 0.0
+      },
+      "answer": ""
+    },
+    {
+      "task_id": "T2",
+      "type": "lix",
+      "effort": "medium",
+      "mode": "single",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 0,
+        "sentences": 0,
+        "lix": 0.0,
+        "ttr": 0.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 15.909,
+      "completion_tokens": 512,
+      "extra": {
+        "lix": 0.0
+      },
+      "answer": ""
+    },
+    {
+      "task_id": "T2",
+      "type": "lix",
+      "effort": "medium",
+      "mode": "self_critique",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 0,
+        "sentences": 0,
+        "lix": 0.0,
+        "ttr": 0.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 24.276000000000003,
+      "completion_tokens": 768,
+      "extra": {
+        "lix": 0.0
+      },
+      "answer": ""
+    },
+    {
+      "task_id": "T3",
+      "type": "wordcount",
+      "effort": "low",
+      "mode": "single",
+      "compliance": 0,
+      "flow": {
+        "sem_velocity": 0.3153,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 1.0,
+        "n_units": 2
+      },
+      "text_metrics": {
+        "words": 10,
+        "sentences": 2,
+        "lix": 25.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 50.0,
+        "en_bleed": false
+      },
+      "latency_s": 15.976,
+      "completion_tokens": 512,
+      "extra": {
+        "words": 10
+      },
+      "answer": "Kvällen sänker sig över hamnen. Vattnet är mörkt och stilla"
+    },
+    {
+      "task_id": "T3",
+      "type": "wordcount",
+      "effort": "low",
+      "mode": "self_critique",
+      "compliance": 0,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 0,
+        "sentences": 0,
+        "lix": 0.0,
+        "ttr": 0.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 23.848,
+      "completion_tokens": 768,
+      "extra": {
+        "words": 0
+      },
+      "answer": ""
+    },
+    {
+      "task_id": "T3",
+      "type": "wordcount",
+      "effort": "medium",
+      "mode": "single",
+      "compliance": 0,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 0,
+        "sentences": 0,
+        "lix": 0.0,
+        "ttr": 0.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 15.954,
+      "completion_tokens": 512,
+      "extra": {
+        "words": 0
+      },
+      "answer": ""
+    },
+    {
+      "task_id": "T3",
+      "type": "wordcount",
+      "effort": "medium",
+      "mode": "self_critique",
+      "compliance": 0,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 0,
+        "sentences": 0,
+        "lix": 0.0,
+        "ttr": 0.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 24.107,
+      "completion_tokens": 768,
+      "extra": {
+        "words": 0
+      },
+      "answer": ""
+    },
+    {
+      "task_id": "T4",
+      "type": "wordcount",
+      "effort": "low",
+      "mode": "single",
+      "compliance": 0,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 0,
+        "sentences": 0,
+        "lix": 0.0,
+        "ttr": 0.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 16.006,
+      "completion_tokens": 512,
+      "extra": {
+        "words": 0
+      },
+      "answer": ""
+    },
+    {
+      "task_id": "T4",
+      "type": "wordcount",
+      "effort": "low",
+      "mode": "self_critique",
+      "compliance": 0,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 0,
+        "sentences": 0,
+        "lix": 0.0,
+        "ttr": 0.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 24.133,
+      "completion_tokens": 768,
+      "extra": {
+        "words": 0
+      },
+      "answer": ""
+    },
+    {
+      "task_id": "T4",
+      "type": "wordcount",
+      "effort": "medium",
+      "mode": "single",
+      "compliance": 0,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 0,
+        "sentences": 0,
+        "lix": 0.0,
+        "ttr": 0.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 16.03,
+      "completion_tokens": 512,
+      "extra": {
+        "words": 0
+      },
+      "answer": ""
+    },
+    {
+      "task_id": "T4",
+      "type": "wordcount",
+      "effort": "medium",
+      "mode": "self_critique",
+      "compliance": 0,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 0,
+        "sentences": 0,
+        "lix": 0.0,
+        "ttr": 0.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 24.127,
+      "completion_tokens": 768,
+      "extra": {
+        "words": 0
+      },
+      "answer": ""
+    },
+    {
+      "task_id": "T5",
+      "type": "grammar",
+      "effort": "low",
+      "mode": "single",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 4,
+        "sentences": 1,
+        "lix": 4.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 3.686,
+      "completion_tokens": 109,
+      "extra": {
+        "correct": "honom"
+      },
+      "answer": "Jag har sett honom"
+    },
+    {
+      "task_id": "T5",
+      "type": "grammar",
+      "effort": "low",
+      "mode": "self_critique",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 4,
+        "sentences": 1,
+        "lix": 4.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 11.68,
+      "completion_tokens": 362,
+      "extra": {
+        "correct": "honom"
+      },
+      "answer": "Jag har sett honom"
+    },
+    {
+      "task_id": "T5",
+      "type": "grammar",
+      "effort": "medium",
+      "mode": "single",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 4,
+        "sentences": 1,
+        "lix": 4.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 4.773,
+      "completion_tokens": 144,
+      "extra": {
+        "correct": "honom"
+      },
+      "answer": "Jag har sett honom"
+    },
+    {
+      "task_id": "T5",
+      "type": "grammar",
+      "effort": "medium",
+      "mode": "self_critique",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 4,
+        "sentences": 1,
+        "lix": 4.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 14.167000000000002,
+      "completion_tokens": 443,
+      "extra": {
+        "correct": "honom"
+      },
+      "answer": "Jag har sett honom"
+    },
+    {
+      "task_id": "T6",
+      "type": "grammar",
+      "effort": "low",
+      "mode": "single",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 4,
+        "sentences": 1,
+        "lix": 4.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 3.534,
+      "completion_tokens": 108,
+      "extra": {
+        "correct": "mig"
+      },
+      "answer": "Han skrev till mig"
+    },
+    {
+      "task_id": "T6",
+      "type": "grammar",
+      "effort": "low",
+      "mode": "self_critique",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 4,
+        "sentences": 1,
+        "lix": 4.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 12.988,
+      "completion_tokens": 403,
+      "extra": {
+        "correct": "mig"
+      },
+      "answer": "Han skrev till mig"
+    },
+    {
+      "task_id": "T6",
+      "type": "grammar",
+      "effort": "medium",
+      "mode": "single",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 4,
+        "sentences": 1,
+        "lix": 4.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 4.917,
+      "completion_tokens": 153,
+      "extra": {
+        "correct": "mig"
+      },
+      "answer": "Han skrev till mig"
+    },
+    {
+      "task_id": "T6",
+      "type": "grammar",
+      "effort": "medium",
+      "mode": "self_critique",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 4,
+        "sentences": 1,
+        "lix": 4.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 12.683,
+      "completion_tokens": 395,
+      "extra": {
+        "correct": "mig"
+      },
+      "answer": "Han skrev till mig"
+    },
+    {
+      "task_id": "T7",
+      "type": "arithmetic",
+      "effort": "low",
+      "mode": "single",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 3,
+        "sentences": 1,
+        "lix": 3.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 4.482,
+      "completion_tokens": 135,
+      "extra": {
+        "expected": [
+          "287,5",
+          "287.5",
+          "287,50",
+          "287.50"
+        ]
+      },
+      "answer": "287,50 kr"
+    },
+    {
+      "task_id": "T7",
+      "type": "arithmetic",
+      "effort": "low",
+      "mode": "self_critique",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 3,
+        "sentences": 1,
+        "lix": 3.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 14.239,
+      "completion_tokens": 445,
+      "extra": {
+        "expected": [
+          "287,5",
+          "287.5",
+          "287,50",
+          "287.50"
+        ]
+      },
+      "answer": "287,50 kr"
+    },
+    {
+      "task_id": "T7",
+      "type": "arithmetic",
+      "effort": "medium",
+      "mode": "single",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 3,
+        "sentences": 1,
+        "lix": 3.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 6.966,
+      "completion_tokens": 215,
+      "extra": {
+        "expected": [
+          "287,5",
+          "287.5",
+          "287,50",
+          "287.50"
+        ]
+      },
+      "answer": "287,50 kr"
+    },
+    {
+      "task_id": "T7",
+      "type": "arithmetic",
+      "effort": "medium",
+      "mode": "self_critique",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 3,
+        "sentences": 1,
+        "lix": 3.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 15.144,
+      "completion_tokens": 474,
+      "extra": {
+        "expected": [
+          "287,5",
+          "287.5",
+          "287,50",
+          "287.50"
+        ]
+      },
+      "answer": "287,50 kr"
+    },
+    {
+      "task_id": "T8",
+      "type": "arithmetic",
+      "effort": "low",
+      "mode": "single",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 1,
+        "sentences": 0,
+        "lix": 1.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 2.198,
+      "completion_tokens": 62,
+      "extra": {
+        "expected": [
+          "25"
+        ]
+      },
+      "answer": "25"
+    },
+    {
+      "task_id": "T8",
+      "type": "arithmetic",
+      "effort": "low",
+      "mode": "self_critique",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 1,
+        "sentences": 0,
+        "lix": 1.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 12.982,
+      "completion_tokens": 405,
+      "extra": {
+        "expected": [
+          "25"
+        ]
+      },
+      "answer": "25"
+    },
+    {
+      "task_id": "T8",
+      "type": "arithmetic",
+      "effort": "medium",
+      "mode": "single",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 1,
+        "sentences": 0,
+        "lix": 1.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 2.997,
+      "completion_tokens": 88,
+      "extra": {
+        "expected": [
+          "25"
+        ]
+      },
+      "answer": "25"
+    },
+    {
+      "task_id": "T8",
+      "type": "arithmetic",
+      "effort": "medium",
+      "mode": "self_critique",
+      "compliance": 1,
+      "flow": {
+        "sem_velocity": 0.0,
+        "sem_curvature": 0.0,
+        "sem_efficiency": 0.0,
+        "n_units": 1
+      },
+      "text_metrics": {
+        "words": 1,
+        "sentences": 0,
+        "lix": 1.0,
+        "ttr": 1.0,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "en_bleed": false
+      },
+      "latency_s": 13.094,
+      "completion_tokens": 410,
+      "extra": {
+        "expected": [
+          "25"
+        ]
+      },
+      "answer": "25"
+    }
+  ]
+}

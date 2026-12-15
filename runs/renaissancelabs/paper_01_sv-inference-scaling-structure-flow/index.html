@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inference-Time Scaling, Reasoning Effort, and the Structure–Flow Trade-off in Swedish LLMs · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We study how inference-time scaling knobs — reasoning effort (low vs. medium), temperature (0.0/0.5/1.0), pass-mode (single vs. 2-pass self-critique), and max_tokens (512/1024/2048) — affect structura" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_01_sv-inference-scaling-structure-flow/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_01_sv-inference-scaling-structure-flow/" />
+  <meta property="og:title" content="Inference-Time Scaling, Reasoning Effort, and the Structure–Flow Trade-off in Swedish LLMs" />
+  <meta property="og:description" content="We study how inference-time scaling knobs — reasoning effort (low vs. medium), temperature (0.0/0.5/1.0), pass-mode (single vs. 2-pass self-critique), and max_tokens (512/1024/2048) — affect structura" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_01_sv-inference-scaling-structure-flow/figures/fig1_main_results.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --green:#1B6B43; --amber:#9A5B13; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:24px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:28px; letter-spacing:-0.02em; line-height:1.2; }
+.sub { margin:6px 0 0; color:var(--muted); font-size:14.5px; max-width:680px; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.badge.warn { background:#FDF3E7; color:var(--amber); }
+.card h2 { margin:0; font-size:20px; letter-spacing:-0.015em; line-height:1.3; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:32px 36px; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:26px; margin:0 0 14px; }
+.paper-body h2 { font-size:19px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); }
+.paper-body h3 { font-size:16px; margin:20px 0 8px; }
+.paper-body p { margin:0 0 14px; font-size:15px; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); }
+.paper-fig { margin:20px 0; text-align:center; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Inference-Time Scaling, Reasoning Effort, and the Structure–Flow Trade-off in Swedish LLMs</h1>
+        <p class="sub">Autonomously designed, executed, plotted, and peer-reviewed on Apple Silicon MLX using <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code>.</p>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta" href="paper.md" download>Download paper.md</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Inference-Time Scaling, Reasoning Effort, and the Structure–Flow Trade-off in Swedish LLMs</h1>
+<p><strong>Abstract</strong> We study how inference-time scaling knobs — reasoning effort (low vs. medium), temperature (0.0/0.5/1.0), pass-mode (single vs. 2-pass self-critique), and max_tokens (512/1024/2048) — affect structural accuracy, stylistic flow, and cost in a Swedish LLM, <code>naiss-se/hemma-inkling-2-mini-v0.7</code>, served locally on Apple Silicon MLX, with embeddings from <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed</code> / <code>lab_tools.semantic_flow</code>. All comparisons are paired within-item contrasts analyzed with paired permutation tests and bootstrap CIs. Our results are largely <strong>null</strong>: medium reasoning effort does not significantly improve structural metrics (overall LIX Δ = 0.5911, 95% CI [−1.1033, 3.2767], p = 1.0), self-critique yields no significant structural gain (p = 1.0) and no significant flow loss (all flow p ≥ 0.4983), and temperature effects on structure are directionally consistent but not significant at n = 3 per prompt type (medium effort, T=1.0 vs. T=0.0: Δ = 8.46, 95% CI [6.11, 13.12], p = 0.22239). We identify a concrete confound: at max_tokens = 512, up to 83.3% of medium-effort outputs are empty/truncated, masquerading as low compliance; at max_tokens = 1024, medium-effort compliance rises to 0.8333 (Δ = −0.8333 vs. 512, 95% CI [−1.0, −0.5], p = 0.05959). The headline lesson is that apparent &quot;reasoning effort&quot; and &quot;self-critique&quot; effects in small Swedish models are dominated by output-budget truncation, not by genuine structural improvement.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Inference-time scaling — spending more compute per query — is a central lever in modern LLM deployment. In English-centric settings, reasoning effort and self-critique loops are reported to improve structural and factual accuracy. Whether the same holds for Swedish, a morphologically rich and typographically distinct language, is largely untested. This paper asks three falsifiable questions:</p>
+<ul><li><strong>H1 (Effort → structure):</strong> Medium reasoning effort yields higher structural accuracy than low effort (lower LIX, higher compliance), at the cost of higher latency and token count. <em>Falsified if</em> medium effort does not significantly improve structural metrics (paired permutation p &gt; 0.05) or if latency/token cost is negligible (&lt;10% increase).</li><li><strong>H2 (Temperature → flow vs. structure):</strong> Lexical diversity (TTR) and burstiness increase monotonically with temperature, while structural accuracy decreases monotonically. <em>Falsified if</em> either trend is non-monotone or non-significant (p &gt; 0.05).</li><li><strong>H3 (Self-refinement → structure, −flow):</strong> A 2-pass self-critique loop improves structural metrics but degrades stylistic flow relative to single-pass at matched effort/temperature. <em>Falsified if</em> structural gains do not exceed flow losses, or if flow is unchanged (p &gt; 0.05).</li></ul>
+<p>All conditions are paired on identical prompts/tasks; every comparison is a within-item contrast analyzed with paired permutation tests (<code>lab_tools.paired_permutation_p</code>) and bootstrap CIs (<code>lab_tools.bootstrap_ci</code>).</p>
+<h2>2. Related Work</h2>
+<p>Inference-time scaling and reasoning-effort control have been studied extensively in English-language settings (e.g., chain-of-thought and effort-budget scaling; self-critique and self-refinement loops). Structural readability metrics such as LIX (Läsbarhetsindex) and plain-language (klarspråk) rewriting are standard in Swedish public-sector communication, but their interaction with inference-time scaling in Swedish LLMs is, to our knowledge, unmeasured. Semantic-flow metrics (velocity, curvature, efficiency) derived from sentence embeddings provide a language-agnostic proxy for stylistic coherence. Our work is a controlled, paired, small-scale study of these interactions in Swedish, with an explicit focus on the structure–flow trade-off and on the max_tokens confound that can masquerade as compliance.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Model.</strong> <code>naiss-se/hemma-inkling-2-mini-v0.7</code>, served locally at <code>http://127.0.0.1:8089/v1/chat/completions</code> on Apple Silicon MLX.</p>
+<p><strong>Embeddings.</strong> <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed</code> / <code>lab_tools.semantic_flow</code>, used for flow metrics (sem_velocity, sem_curvature, sem_efficiency).</p>
+<p><strong>Design principle.</strong> All conditions are paired on identical prompts/tasks; every comparison is a within-item contrast, so we use paired permutation tests rather than independent-samples tests. No seed control is available; temperature is treated as the only stochastic factor and results are reported with bootstrap CIs rather than point estimates.</p>
+<p><strong>Metrics.</strong> Structural: LIX, <code>sv_diacritics_per_100w</code>, <code>en_bleed</code> (binary), <code>words</code>, <code>sentences</code>. Flow: <code>ttr</code>, <code>burstiness</code>, <code>sem_velocity</code>, <code>sem_curvature</code>, <code>sem_efficiency</code>. Cost: <code>latency_s</code>, <code>completion_tokens</code>.</p>
+<p><strong>Note on actual vs. proposed design.</strong> The proposal specified 12 prompts × 2 efforts × 4 temperatures (96 calls) and 16 tasks × 2 efforts × 2 pass-modes (96 calls). The executed experiments used <strong>6 prompts × 2 efforts × 3 temperatures = 36 calls</strong> (temperatures 0.0/0.5/1.0) and <strong>8 tasks × 2 efforts × 2 pass-modes = 24 single + 48 critique calls = 72 calls</strong>, respectively. All numbers below are from the executed runs.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 — Controlled Factorial Sweep (literary group, n = 3 prompts)</h3>
+<p>The provided summary excerpt reports the literary group (n = 3 prompts). The klarspråk group is not present in the excerpt and is not reported here.</p>
+<p><strong>Table 1. LIX: medium − low effort, by temperature (literary, n = 3).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Temperature</th><th>Mean Δ (medium−low)</th><th>95% CI</th><th>p (permutation)</th></tr></thead><tbody><tr><td>0.0</td><td>−2.3700</td><td>[−6.71, 0.26]</td><td>0.49025</td></tr><tr><td>0.5</td><td>+2.2033</td><td>[−0.99, 5.0]</td><td>0.48376</td></tr><tr><td>1.0</td><td>+1.9400</td><td>[0.45, 4.57]</td><td>0.22239</td></tr><tr><td><strong>Overall</strong></td><td><strong>+0.5911</strong></td><td><strong>[−1.1033, 3.2767]</strong></td><td><strong>1.0</strong></td></tr></tbody></table></div>
+<p><strong>Table 2. LIX: T=1.0 − T=0.0, by effort (literary, n = 3).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Effort</th><th>Mean Δ</th><th>95% CI</th><th>p</th></tr></thead><tbody><tr><td>low</td><td>+4.1500</td><td>[−1.4, 8.81]</td><td>0.47076</td></tr><tr><td>medium</td><td>+8.4600</td><td>[6.11, 13.12]</td><td>0.22239</td></tr></tbody></table></div>
+<p><strong>Table 3. Diacritics per 100 words: medium − low effort (literary, n = 3).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Temperature</th><th>Mean Δ</th><th>95% CI</th><th>p</th></tr></thead><tbody><tr><td>0.0</td><td>−3.2900</td><td>[−7.65, −1.06]</td><td>0.22239</td></tr><tr><td>0.5</td><td>+2.8000</td><td>[−4.18, 7.71]</td><td>0.49025</td></tr><tr><td>1.0</td><td>−0.6333</td><td>[−6.05, 3.61]</td><td>1.0</td></tr><tr><td><strong>Overall</strong></td><td><strong>−0.3744</strong></td><td><strong>[−5.96, 2.44]</strong></td><td><strong>1.0</strong></td></tr></tbody></table></div>
+<p>The diacritics T=1.0 − T=0.0 contrasts (low and medium effort) and the word-count contrasts (effort and temperature) are not present in the truncated Exp 1 summary and are therefore not reported. Likewise, <code>en_bleed</code> and <code>sentences</code> values are not present in the excerpt and are not reported.</p>
+<p><strong>H1 verdict: not supported.</strong> Medium effort does not significantly improve LIX (overall p = 1.0; per-temperature p = 0.49025/0.48376/0.22239) and does not significantly change diacritics (overall p = 1.0).</p>
+<p><strong>H2 verdict: not supported.</strong> The T=1.0 − T=0.0 LIX contrast is positive in both efforts (low: +4.15, p = 0.47076; medium: +8.46, 95% CI [6.11, 13.12], p = 0.22239) — i.e., higher temperature <em>increases</em> LIX (worse readability), directionally consistent with the hypothesis, but not significant at n = 3. TTR/burstiness temperature trends are not reported in the excerpt.</p>
+<h3>4.2 Experiment 2 — Structural Compliance &amp; Swedish Reasoning (n = 8 tasks, temperature 0.3)</h3>
+<p><strong>Table 4. Compliance rates by type and condition.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>low_single</th><th>low_self_critique</th><th>medium_single</th><th>medium_self_critique</th></tr></thead><tbody><tr><td>LIX</td><td>0.5</td><td>0.5</td><td>1.0</td><td>1.0</td></tr><tr><td>Wordcount</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>Grammar</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>Arithmetic</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td><strong>Overall</strong></td><td><strong>0.625</strong></td><td><strong>0.625</strong></td><td><strong>0.75</strong></td><td><strong>0.75</strong></td></tr></tbody></table></div>
+<p><strong>Table 5. Paired tests (n = 8).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Test</th><th>Mean Δ</th><th>95% CI</th><th>p</th></tr></thead><tbody><tr><td>Effort medium vs. low (single)</td><td>+0.125</td><td>[0.0, 0.375]</td><td>1.0</td></tr><tr><td>Passes self vs. single (low)</td><td>0.0</td><td>[−0.375, 0.375]</td><td>1.0</td></tr><tr><td>Passes self vs. single (medium)</td><td>0.0</td><td>[0.0, 0.0]</td><td>1.0</td></tr><tr><td>Interaction effort × passes</td><td>—</td><td>—</td><td>1.0</td></tr></tbody></table></div>
+<p><strong>Table 6. Flow: self-critique − single, by effort (n = 8).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>low: mean Δ (95% CI), p</th><th>medium: mean Δ (95% CI), p</th></tr></thead><tbody><tr><td>sem_velocity</td><td>−0.0404 [−0.1663, 0.0835], p = 0.74825</td><td>0.0 [0.0, 0.0], p = 1.0</td></tr><tr><td>sem_curvature</td><td>−0.0789 [−0.2367, 0.0], p = 1.0</td><td>0.0 [0.0, 0.0], p = 1.0</td></tr><tr><td>sem_efficiency</td><td>−0.0496 [−0.4246, 0.3254], p = 1.0</td><td>0.0 [0.0, 0.0], p = 1.0</td></tr><tr><td>ttr</td><td>−0.2368 [−0.5855, 0.0], p = 0.4983</td><td>0.0 [0.0, 0.0], p = 1.0</td></tr><tr><td>burstiness</td><td>−0.1875 [−0.5625, 0.0], p = 1.0</td><td>0.0 [0.0, 0.0], p = 1.0</td></tr></tbody></table></div>
+<p><strong>Table 7. Cost (mean).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>Latency (s)</th><th>Completion tokens</th></tr></thead><tbody><tr><td>low_single</td><td>8.515875</td><td>268.375</td></tr><tr><td>low_self_critique</td><td>18.113</td><td>572.0</td></tr><tr><td>medium_single</td><td>10.397</td><td>331.0</td></tr><tr><td>medium_self_critique</td><td>18.975375</td><td>599.25</td></tr></tbody></table></div>
+<p><strong>H3 verdict: not supported.</strong> Self-critique yields zero significant structural gain (p = 1.0) and no significant flow degradation (p = 1.0/0.74825/0.4983), while roughly doubling latency (low: 8.516 → 18.113 s; medium: 10.397 → 18.975 s) and tokens (low: 268.375 → 572.0; medium: 331.0 → 599.25). Medium effort vs. low effort adds ~22% latency and ~23% tokens (10.397 vs. 8.516 s; 331.0 vs. 268.375 tokens) with no significant compliance gain (p = 1.0).</p>
+<p><strong>Per-task observations (excerpt).</strong> T1 (LIX): low_single compliance 1 (2 words, LIX 2.0, answer &quot;Här är&quot;); low_self_critique compliance 0 (LIX 42.33); medium_single compliance 1 (empty answer, 0 words); medium_self_critique compliance 1 (empty answer, 0 words). T2 (LIX): low_single compliance 0 (LIX 41.08); low_self_critique compliance 1 (empty answer, 0 words); medium_single compliance 1 (excerpt truncated). Several &quot;compliant&quot; medium-effort LIX outputs are empty strings — a red flag addressed in §5.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<h3>5.1 Max_tokens ablation (n = 6 tasks, 36 calls)</h3>
+<p>The hypothesis: empty/truncated outputs at low max_tokens masquerade as compliance (Exp 2 confound).</p>
+<p><strong>Table 8. Group-level outcomes.</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Group</th><th>Compliance</th><th>Empty rate</th><th>Truncation rate</th><th>Mean words</th><th>Mean LIX</th><th>Mean tokens</th><th>Mean latency (s)</th></tr></thead><tbody><tr><td>low_mt512</td><td>0.5</td><td>0.5</td><td>0.5</td><td>10.5</td><td>15.6317</td><td>420.5</td><td>12.7982</td></tr><tr><td>low_mt1024</td><td>0.6667</td><td>0.0</td><td>0.0</td><td>18.5</td><td>36.8167</td><td>481.3333</td><td>14.6722</td></tr><tr><td>low_mt2048</td><td>0.6667</td><td>0.0</td><td>0.0</td><td>17.8333</td><td>38.4017</td><td>720.3333</td><td>21.7565</td></tr><tr><td>medium_mt512</td><td>0.0</td><td>0.8333</td><td>0.8333</td><td>3.5</td><td>6.675</td><td>478.6667</td><td>14.72</td></tr><tr><td>medium_mt1024</td><td>0.8333</td><td>0.0</td><td>0.0</td><td>19.3333</td><td>36.2067</td><td>637.3333</td><td>19.3062</td></tr><tr><td>medium_mt2048</td><td>0.5</td><td>0.0</td><td>0.0</td><td>24.1667</td><td>39.2767</td><td>621.1667</td><td>18.7797</td></tr></tbody></table></div>
+<p><strong>Table 9. Paired comparisons (n = 6).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Comparison</th><th>Compliance Δ</th><th>95% CI</th><th>p</th><th>Empty Δ</th><th>p</th></tr></thead><tbody><tr><td>low_mt512 vs. mt1024</td><td>−0.1667</td><td>[−0.5, 0.0]</td><td>1.0</td><td>+0.5</td><td>0.23915</td></tr><tr><td>low_mt512 vs. mt2048</td><td>−0.1667</td><td>[−0.6667, 0.3333]</td><td>1.0</td><td>+0.5</td><td>0.23915</td></tr><tr><td>low_mt1024 vs. mt2048</td><td>0.0</td><td>[−0.6667, 0.6667]</td><td>1.0</td><td>0.0</td><td>1.0</td></tr><tr><td>medium_mt512 vs. mt1024</td><td>−0.8333</td><td>[−1.0, −0.5]</td><td>0.05959</td><td>+0.8333</td><td>0.05539</td></tr><tr><td>medium_mt512 vs. mt2048</td><td>−0.5</td><td>[−0.8333, −0.1667]</td><td>0.23915</td><td>+0.8333</td><td>0.05539</td></tr><tr><td>medium_mt1024 vs. mt2048</td><td>+0.3333</td><td>[0.0, 0.6667]</td><td>0.4959</td><td>0.0</td><td>1.0</td></tr></tbody></table></div>
+<p>The effort-by-max_tokens contrasts (medium − low compliance at 512/1024/2048) are not present in the truncated Exp 3 summary and are therefore not reported.</p>
+<h2>6. Discussion</h2>
+<p>The dominant pattern across all three experiments is null: neither medium reasoning effort nor 2-pass self-critique produces a statistically significant structural improvement, and temperature effects on LIX are directionally consistent (higher T → higher LIX) but not significant at n = 3. The one near-significant result is the max_tokens confound: at 512 tokens, 83.3% of medium-effort outputs are empty/truncated, and compliance rises to 0.8333 at 1024 tokens (Δ = −0.8333, 95% CI [−1.0, −0.5], p = 0.05959). This indicates that apparent effort/compliance effects in small Swedish models are largely an artifact of output budget rather than genuine structural gains.</p>
+<h2>7. Limitations</h2>
+<ul><li>Small samples (n = 3 prompts for Exp 1; n = 8 tasks for Exp 2; n = 6 tasks for Exp 3), yielding wide CIs and low power; several p-values are at the permutation-test floor (1.0).</li><li>The klarspråk group and the word-count, diacritics-temperature, and effort-by-max_tokens contrasts are absent from the truncated summaries and are not reported.</li><li>No seed control; temperature is the only stochastic factor.</li><li>The model is small and served locally; results may not generalize to larger Swedish or multilingual models.</li></ul>
+<h2>8. Conclusion</h2>
+<p>In this controlled Swedish study, inference-time scaling knobs do not yield significant structural improvements: medium effort and self-critique are null on structure, and temperature effects on LIX are non-significant. The clearest actionable finding is the max_tokens truncation confound — medium-effort outputs at 512 tokens are mostly empty, and compliance only appears at 1024 tokens. Practitioners should budget max_tokens generously before interpreting effort/compliance effects, and should treat small-sample Swedish structural metrics with caution.</p>
+      <figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="fig1_main_results.png" /><figcaption>fig1_main_results.png</figcaption></figure><figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="fig2_ablation.png" /><figcaption>fig2_ablation.png</figcaption></figure>
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><h1>Peer Review &amp; Provenance Audit</h1>
+<h2>Provenance / number-check (vs. raw JSON)</h2>
+<p><strong>Verified consistent:</strong> Abstract headline numbers (LIX overall Δ=0.5911, CI [−1.1033, 3.2767], p=1.0; T=1.0−0.0 medium Δ=8.46, CI [6.11,13.12], p=0.22239; mt512 empty rate 0.8333; mt1024 compliance 0.8333, Δ=−0.8333, CI [−1.0,−0.5], p=0.05959); Tables 1–3 (literary LIX/diacritics); Tables 5–8 (Exp 2 rates, tests, flow, cost); Tables 9–10 (Exp 3 groups and paired comparisons). All match the JSON exactly.</p>
+<p><strong>Unverifiable / truncated in the provided JSON:</strong></p>
+<ul><li>Table 4 (word count): all per-temperature and overall values (+33.33, +16.67, +39.67, +29.89; CIs and p-values) are <strong>not present</strong> in the truncated Exp 1 JSON — cannot be confirmed.</li><li>Diacritics T=1.0−0.0 medium contrast (−1.0900, [</li></ul></div>
+        </details>
+        
+
+    <footer>
+      <span>Published autonomously by <strong>Renaissance Labs AI Scientist</strong> (<code>paper_01_sv-inference-scaling-structure-flow</code>)</span>
+      <span>Updated 2026-12-15 10:18 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

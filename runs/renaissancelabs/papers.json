@@ -1,0 +1,30 @@
+{
+  "updated_at": "2026-12-15 10:59 UTC",
+  "papers": [
+    {
+      "paper_id": "paper_01_sv-inference-scaling-structure-flow",
+      "title": "Inference-Time Scaling, Reasoning Effort, and the Structure–Flow Trade-off in Swedish LLMs",
+      "abstract": "We study how inference-time scaling knobs — reasoning effort (low vs. medium), temperature (0.0/0.5/1.0), pass-mode (single vs. 2-pass self-critique), and max_tokens (512/1024/2048) — affect structural accuracy, stylistic flow, and cost in a Swedish LLM, `naiss-se/hemma-inkling-2-mini-v0.7`, served locally on Apple Silicon MLX, with embeddings from `naiss-se/sv-embed-saga-v2` via `lab_tools.embed` / `lab_tools.semantic_flow`. All comparisons are paired within-item contrasts analyzed with paired permutation tests and bootstrap CIs. Our results are largely **null**: medium reasoning effort does not significantly improve structural metrics (overall LIX Δ = 0.5911, 95% CI [−1.1033, 3.2767], p = 1.0), self-critique yields no significant structural gain (p = 1.0) and no significant flow loss (all flow p ≥ 0.4983), and temperature effects on structure are directionally consistent but not significant at n = 3 per prompt type (medium effort, T=1.0 vs. T=0.0: Δ = 8.46, 95% CI [6.11, 13.12], p = 0.22239). We identify a concrete confound: at max_tokens = 512, up to 83.3% of medium-effort outputs are empty/truncated, masquerading as low compliance; at max_tokens = 1024, medium-effort compliance rises to 0.8333 (Δ = −0.8333 vs. 512, 95% CI [−1.0, −0.5], p = 0.05959). The headline lesson is that apparent \"reasoning effort\" and \"self-critique\" effects in small Swedish models are dominated by output-budget truncation, not by genuine structural improvement.",
+      "status": "published",
+      "exps_ok": 3,
+      "figures": [
+        "fig1_main_results.png",
+        "fig2_ablation.png"
+      ],
+      "elapsed_min": "92.5",
+      "updated_at": "2026-12-15 10:18 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_01_sv-inference-scaling-structure-flow/"
+    },
+    {
+      "paper_id": "paper_02_sv-semantic-geometry-translationese",
+      "title": "Research Proposal: Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2",
+      "abstract": "# Research Proposal: Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2 **Models:** Generator/Judge: `naiss-se/hemma-inkling-2-mini-v0.7` (via `lab_tools.chat`) · Embedder: `naiss-se/sv-embed-saga-v2` (via `lab_tools.embed` / `lab_tools.semantic_flow`) **Design:** Paired",
+      "status": "running",
+      "exps_ok": 1,
+      "figures": [],
+      "elapsed_min": "—",
+      "updated_at": "2026-12-15 10:59 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/"
+    }
+  ]
+}
