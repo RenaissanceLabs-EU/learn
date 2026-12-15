@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 20:57 UTC",
+  "updated_at": "2026-12-15 21:07 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -182,11 +182,11 @@
       "title": "Research Proposal: Gender and Occupational Stereotypes in a Native Swedish LLM",
       "abstract": "# Research Proposal: Gender and Occupational Stereotypes in a Native Swedish LLM **Target model:** `naiss-se/hemma-inkling-2-mini-v0.7` (via `lab_tools.chat`, temperature=0.0 for all probes to reduce variance) **Embedding model:** `naiss-se/sv-embed-saga-v2` (via `lab_tools.embed`, no LLM calls) **Design principle:**",
       "status": "running",
-      "exps_ok": 1,
+      "exps_ok": 2,
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 20:57 UTC",
+      "updated_at": "2026-12-15 21:07 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     }
