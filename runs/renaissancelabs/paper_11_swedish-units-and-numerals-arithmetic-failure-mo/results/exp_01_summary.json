@@ -1,0 +1,215 @@
+{
+  "experiment": "exp_01",
+  "n_problems": 16,
+  "n_calls": 32,
+  "sv_accuracy": 1.0,
+  "en_accuracy": 0.875,
+  "gap_en_minus_sv": -0.125,
+  "sv_accuracy_ci": {
+    "n": 16,
+    "mean": 1.0,
+    "std": 0.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0
+  },
+  "en_accuracy_ci": {
+    "n": 16,
+    "mean": 0.875,
+    "std": 0.3416,
+    "ci_low": 0.6875,
+    "ci_high": 1.0
+  },
+  "gap_ci_95": [
+    -0.3125,
+    0.0
+  ],
+  "paired_permutation_p_sv_vs_en": 0.5015,
+  "chi2_error_step": {
+    "chi2": 4.000000000000001,
+    "p": 0.1353352832366126,
+    "df": 2,
+    "counts": {
+      "conversion": 0,
+      "arithmetic": 2,
+      "formatting": 0
+    }
+  },
+  "error_step_by_language": {
+    "sv": {
+      "conversion": 0,
+      "arithmetic": 0,
+      "formatting": 0
+    },
+    "en": {
+      "conversion": 0,
+      "arithmetic": 2,
+      "formatting": 0
+    }
+  },
+  "per_problem": [
+    {
+      "problem_id": 1,
+      "category": "addition/subtraction",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 2,
+      "category": "unit conversion",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 3,
+      "category": "unit conversion",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 4,
+      "category": "percentages",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": false,
+      "sv_error_step": "none",
+      "en_error_step": "arithmetic"
+    },
+    {
+      "problem_id": 5,
+      "category": "rates",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 6,
+      "category": "addition/subtraction",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": false,
+      "sv_error_step": "none",
+      "en_error_step": "arithmetic"
+    },
+    {
+      "problem_id": 7,
+      "category": "unit conversion",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 8,
+      "category": "percentages",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 9,
+      "category": "rates",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 10,
+      "category": "measurement scales",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 11,
+      "category": "percentages",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 12,
+      "category": "rates",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 13,
+      "category": "measurement scales",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 14,
+      "category": "percentages",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 15,
+      "category": "unit conversion",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    },
+    {
+      "problem_id": 16,
+      "category": "addition/subtraction",
+      "is_conversion": false,
+      "sv_correct": true,
+      "en_correct": true,
+      "sv_error_step": "none",
+      "en_error_step": "none"
+    }
+  ],
+  "hypotheses": {
+    "H1_conversion_dominates": {
+      "chi2_p": 0.1353352832366126,
+      "counts": {
+        "conversion": 0,
+        "arithmetic": 2,
+        "formatting": 0
+      },
+      "falsified": true
+    },
+    "H2_en_beats_sv": {
+      "gap": -0.125,
+      "gap_ci_95": [
+        -0.3125,
+        0.0
+      ],
+      "paired_permutation_p": 0.5015,
+      "falsified": true
+    }
+  }
+}

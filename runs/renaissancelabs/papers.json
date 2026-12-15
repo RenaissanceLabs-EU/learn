@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 20:16 UTC",
+  "updated_at": "2026-12-15 20:26 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -163,17 +163,30 @@
     },
     {
       "paper_id": "paper_11_swedish-units-and-numerals-arithmetic-failure-mo",
-      "title": "Research Proposal: Unit-Aware Arithmetic in a Native Swedish LLM",
-      "abstract": "# Research Proposal: Unit-Aware Arithmetic in a Native Swedish LLM **Target model:** `naiss-se/hemma-inkling-2-mini-v0.7` (via `lab_tools.chat`, temperature 0.7, max_tokens 1024) **Embedding model:** `naiss-se/sv-embed-saga-v2` (via `lab_tools.embed`) **Design principle:** Every claim is falsifiable; every comparison",
-      "status": "running",
+      "title": "Unit-Aware Arithmetic in a Native Swedish LLM: Where Numerals, Scales, and Conversions Break",
+      "abstract": "We evaluate unit-aware arithmetic in `naiss-se/hemma-inkling-2-mini-v0.7`, a native Swedish LLM served on Apple Silicon via MLX, using `naiss-se/sv-embed-saga-v2` as the embedding component of the stack. Across three experiments (32 + 32 + 48 = 112 LLM calls), we test three hypotheses: (H1) Swedish numeric word problems fail disproportionately at unit/scale conversion steps; (H2) matched English prompts outperform Swedish prompts on identical numeric structure; (H3) structured JSON output improves exact-answer accuracy beyond free-form formats. H1 and H2 receive **no support** in the data (H1: χ²(2) = 4.000, p = 0.1353; H2: EN−SV gap −0.125, 95% CI [−0.3125, 0.000], permutation p = 0.5015). H3 is **untested**: no JSON-format condition exists in the provided results files, and we make no claim about it. In Experiment 1 (16 Swedish + 16 matched English problems), Swedish accuracy was 1.000 (95% CI [1.000, 1.000]) and English accuracy was 0.875 (95% CI [0.6875, 1.000]); error localization found 0 conversion-step errors and 2 arithmetic-step errors (both English). Experiment 2 (8 base tasks × 2 unit variants, 2 samples each) found 100% accuracy for both variants (A: 1.000, CI [1.000, 1.000]; B: 1.000, CI [1.000, 1.000]), with permutation p = 1.0 and McNemar p = 1.0. Experiment 3 (6 problems × 2 conditions × 2 samples) found no prompt-format effect on accuracy (all permutation p = 1.0). We report these null results honestly and discuss why the model appears near-saturated on this benchmark, and what that implies for the design of future unit-aware evaluations.",
+      "status": "published",
       "exps_ok": 3,
       "figures": [
         "fig1_main_results.png",
         "fig2_ablation.png"
       ],
+      "has_pdf": true,
+      "elapsed_min": "36.9",
+      "updated_at": "2026-12-15 20:25 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_11_swedish-units-and-numerals-arithmetic-failure-mo/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_11_swedish-units-and-numerals-arithmetic-failure-mo/paper.pdf"
+    },
+    {
+      "paper_id": "paper_12_gender-occupational-stereotypes-swedish-llm",
+      "title": "Paper 12 Gender Occupational Stereotypes Swedish Llm",
+      "abstract": "",
+      "status": "running",
+      "exps_ok": 0,
+      "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 20:16 UTC",
+      "updated_at": "2026-12-15 20:26 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     }

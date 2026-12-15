@@ -1,0 +1,103 @@
+{
+  "experiment": "exp_03_targeted_ablation",
+  "hypothesis": "EN arithmetic errors (Exp 1) are prompt-sensitive, not language-intrinsic",
+  "n_problems": 6,
+  "samples_per_condition": 2,
+  "total_calls": 48,
+  "conditions": {
+    "en_baseline": {
+      "n": 12,
+      "accuracy": 0.75,
+      "ci": {
+        "n": 12,
+        "mean": 0.75,
+        "std": 0.4523,
+        "ci_low": 0.5,
+        "ci_high": 1.0
+      }
+    },
+    "en_step": {
+      "n": 12,
+      "accuracy": 0.75,
+      "ci": {
+        "n": 12,
+        "mean": 0.75,
+        "std": 0.4523,
+        "ci_low": 0.5,
+        "ci_high": 1.0
+      }
+    },
+    "sv_baseline": {
+      "n": 12,
+      "accuracy": 0.8333333333333334,
+      "ci": {
+        "n": 12,
+        "mean": 0.8333,
+        "std": 0.3892,
+        "ci_low": 0.5833,
+        "ci_high": 1.0
+      }
+    },
+    "sv_step": {
+      "n": 12,
+      "accuracy": 0.75,
+      "ci": {
+        "n": 12,
+        "mean": 0.75,
+        "std": 0.4523,
+        "ci_low": 0.5,
+        "ci_high": 1.0
+      }
+    }
+  },
+  "paired_permutation_p": {
+    "en_step_vs_en_baseline": 1.0,
+    "sv_step_vs_sv_baseline": 1.0,
+    "en_vs_sv_baseline": 1.0,
+    "en_vs_sv_step": 1.0
+  },
+  "per_problem": [
+    {
+      "problem_id": 1,
+      "en_baseline": 1.0,
+      "en_step": 1.0,
+      "sv_baseline": 1.0,
+      "sv_step": 1.0
+    },
+    {
+      "problem_id": 2,
+      "en_baseline": 1.0,
+      "en_step": 1.0,
+      "sv_baseline": 1.0,
+      "sv_step": 1.0
+    },
+    {
+      "problem_id": 3,
+      "en_baseline": 0.5,
+      "en_step": 0.5,
+      "sv_baseline": 1.0,
+      "sv_step": 0.5
+    },
+    {
+      "problem_id": 4,
+      "en_baseline": 0.0,
+      "en_step": 0.0,
+      "sv_baseline": 0.0,
+      "sv_step": 0.0
+    },
+    {
+      "problem_id": 5,
+      "en_baseline": 1.0,
+      "en_step": 1.0,
+      "sv_baseline": 1.0,
+      "sv_step": 1.0
+    },
+    {
+      "problem_id": 6,
+      "en_baseline": 1.0,
+      "en_step": 1.0,
+      "sv_baseline": 1.0,
+      "sv_step": 1.0
+    }
+  ]
+}

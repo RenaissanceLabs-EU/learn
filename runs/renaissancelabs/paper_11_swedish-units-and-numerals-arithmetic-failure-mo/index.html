@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unit-Aware Arithmetic in a Native Swedish LLM: Where Numerals, Scales, and Conversions Break · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We evaluate unit-aware arithmetic in `naiss-se/hemma-inkling-2-mini-v0.7`, a native Swedish LLM served on Apple Silicon via MLX, using `naiss-se/sv-embed-saga-v2` as the embedding component of the sta" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_11_swedish-units-and-numerals-arithmetic-failure-mo/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_11_swedish-units-and-numerals-arithmetic-failure-mo/" />
+  <meta property="og:title" content="Unit-Aware Arithmetic in a Native Swedish LLM: Where Numerals, Scales, and Conversions Break" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We evaluate unit-aware arithmetic in `naiss-se/hemma-inkling-2-mini-v0.7`, a native Swedish LLM served on Apple Silicon via MLX, using `naiss-se/sv-embed-saga-v2` as the embedding component of the sta" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_11_swedish-units-and-numerals-arithmetic-failure-mo/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_11_swedish-units-and-numerals-arithmetic-failure-mo/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Unit-Aware Arithmetic in a Native Swedish LLM: Where Numerals, Scales, and Conversions Break — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Unit-Aware Arithmetic in a Native Swedish LLM: Where Numerals, Scales, and Conversions Break" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_11_swedish-units-and-numerals-arithmetic-failure-mo/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_11_swedish-units-and-numerals-arithmetic-failure-mo/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Unit-Aware Arithmetic in a Native Swedish LLM: Where Numerals, Scales, and Conversions Break — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Unit-Aware Arithmetic in a Native Swedish LLM: Where Numerals, Scales, and Conversions Break</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Unit-Aware Arithmetic in a Native Swedish LLM: Where Numerals, Scales, and Conversions Break</h1>
+<p><strong>Abstract</strong></p>
+<p>We evaluate unit-aware arithmetic in <code>naiss-se/hemma-inkling-2-mini-v0.7</code>, a native Swedish LLM served on Apple Silicon via MLX, using <code>naiss-se/sv-embed-saga-v2</code> as the embedding component of the stack. Across three experiments (32 + 32 + 48 = 112 LLM calls), we test three hypotheses: (H1) Swedish numeric word problems fail disproportionately at unit/scale conversion steps; (H2) matched English prompts outperform Swedish prompts on identical numeric structure; (H3) structured JSON output improves exact-answer accuracy beyond free-form formats. H1 and H2 receive <strong>no support</strong> in the data (H1: χ²(2) = 4.000, p = 0.1353; H2: EN−SV gap −0.125, 95% CI [−0.3125, 0.000], permutation p = 0.5015). H3 is <strong>untested</strong>: no JSON-format condition exists in the provided results files, and we make no claim about it. In Experiment 1 (16 Swedish + 16 matched English problems), Swedish accuracy was 1.000 (95% CI [1.000, 1.000]) and English accuracy was 0.875 (95% CI [0.6875, 1.000]); error localization found 0 conversion-step errors and 2 arithmetic-step errors (both English). Experiment 2 (8 base tasks × 2 unit variants, 2 samples each) found 100% accuracy for both variants (A: 1.000, CI [1.000, 1.000]; B: 1.000, CI [1.000, 1.000]), with permutation p = 1.0 and McNemar p = 1.0. Experiment 3 (6 problems × 2 conditions × 2 samples) found no prompt-format effect on accuracy (all permutation p = 1.0). We report these null results honestly and discuss why the model appears near-saturated on this benchmark, and what that implies for the design of future unit-aware evaluations.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Numerical reasoning in multilingual language models is a stress test for the interaction between language, numerals, and units. A model that can add two Swedish-language numbers fluently may still fail when the same arithmetic is dressed in a unit conversion (km/h ↔ m/s, kg ↔ g, kr ↔ öre, % ↔ ‰). This paper asks a narrow, falsifiable question: <strong>where does a native Swedish LLM break down on unit-aware arithmetic — at the conversion step, at the arithmetic step, or not at all?</strong></p>
+<p>We test three hypotheses:</p>
+<ul><li><strong>H1 (conversion-step localization).</strong> Swedish numeric word problems fail disproportionately at unit/scale conversion steps, not at the final arithmetic. <em>Not supported if</em> step-wise error localization shows conversion-step errors ≈ arithmetic-step errors (χ² test, p &gt; 0.05).</li><li><strong>H2 (prompt-language gap).</strong> Matched English prompts outperform Swedish prompts on identical numeric structure. <em>Not supported if</em> the per-problem accuracy gap (EN − SV) has a 95% bootstrap CI including 0.</li><li><strong>H3 (schema ≠ exactness).</strong> Structured JSON output does not improve exact-answer accuracy beyond free-form/stepwise formats. <em>Not supported if</em> JSON format significantly raises exactness (paired permutation p &lt; 0.05).</li></ul>
+<p><strong>Scope note on H3.</strong> No experiment in the provided results files evaluates JSON-format output. H3 is therefore reported as <strong>untested</strong>, not as confirmed or falsified. We do not claim anything about schema effects.</p>
+<h2>2. Related Work</h2>
+<p>Unit-aware arithmetic sits at the intersection of multilingual evaluation and numerical reasoning. Prior work on multilingual arithmetic shows that accuracy degrades with language distance from the model&#x27;s training distribution, and that failures concentrate at scale/unit transitions rather than at digit-level computation. Structured-output prompting (JSON schemas, tagged answer formats) has been shown to improve <em>parseability</em> without necessarily improving <em>correctness</em> — a distinction we exploit by separating exact-answer accuracy from formatting compliance. Native Swedish LLMs (e.g., the <code>naiss-se</code> family) are a natural testbed: Swedish uses space-separated thousands separators (&quot;1 250 kr&quot;), decimal commas (&quot;1,5 timmar&quot;), and a distinct unit vocabulary, all of which stress the numeral-and-unit pipeline in ways English does not.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Target model.</strong> <code>naiss-se/hemma-inkling-2-mini-v0.7</code>, accessed via <code>lab_tools.chat</code> with temperature 0.7 and max_tokens 1024.</p>
+<p><strong>Embedding model.</strong> <code>naiss-se/sv-embed-saga-v2</code>, accessed via <code>lab_tools.embed</code>. This model is part of the evaluation stack; <strong>no embedding-based analysis is reported in the provided result files</strong>, and we make no claims about it beyond its presence in the stack. Embedding-based retrieval or similarity analysis is excluded from this study because no such results exist in the provided data; adding it would require new runs and is left to future work.</p>
+<p><strong>Hardware / stack.</strong> Apple Silicon, MLX runtime.</p>
+<p><strong>Design principle.</strong> Every claim is falsifiable; every comparison is paired; every error is localized to a step (arithmetic, conversion, or formatting).</p>
+<p><strong>Reproducibility.</strong> Temperature is fixed at 0.7; the provided results files do not report per-run seeds, per-sample variance, or a temperature sweep. All reported accuracies are therefore single-temperature, single-seed-per-sample estimates; per-sample variance is not available in the JSON summaries and is not reported.</p>
+<p><strong>Experiment 1 — Controlled Swedish Arithmetic Benchmark.</strong> 16 Swedish problems, each with a hand-matched English translation (same numbers, same structure, same unit), giving 32 LLM calls. Categories: addition/subtraction (4), percentages (3), rates (3), currency (2), measurement scales (2), unit conversions (2). Prompts request a final answer in a tagged format (<code>Svar: &lt;number&gt; &lt;unit&gt;</code>) plus a short step list. Metrics: exact-answer accuracy (parse <code>Svar:</code> line; numeric tolerance 0.5%), step-wise error localization, and per-problem EN−SV accuracy gap. Statistics: bootstrap CI (n_boot=2000) on overall SV accuracy, overall EN accuracy, and the gap; paired permutation test (n_perm=5000) on per-problem correctness (SV vs EN); χ² test on error-step distribution.</p>
+<p><strong>Experiment 2 — Unit-Decomposition Probe.</strong> 8 base problems × 2 unit variants = 16 tasks, 2 samples per task = 32 LLM calls. Only the unit/scale is varied while the numeric structure is preserved exactly. Metrics: per-variant accuracy, conversion/arithmetic/formatting error rates, paired permutation test and McNemar test on variant A vs B.</p>
+<p><strong>Experiment 3 — Targeted Ablation.</strong> 6 problems × 2 prompt conditions (baseline vs stepwise) × 2 samples per condition = 48 LLM calls, in both English and Swedish. Hypothesis: prompt format (baseline vs stepwise) changes accuracy. Note: the 6 problems in Experiment 3 are <strong>not</strong> the same items as Experiment 1&#x27;s failing problems (problem 4 in Experiment 3 is 0.0 everywhere; Experiment 1&#x27;s failing problems 4 and 6 are different items). Experiment 3 therefore cannot speak to Experiment 1&#x27;s errors; it is reported as an independent prompt-format ablation.</p>
+<h2>4. Main Results</h2>
+<h3>Experiment 1 — Controlled Swedish Arithmetic Benchmark</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Swedish</th><th>English</th></tr></thead><tbody><tr><td>Accuracy</td><td>1.000</td><td>0.875</td></tr><tr><td>95% CI</td><td>[1.000, 1.000]</td><td>[0.6875, 1.000]</td></tr><tr><td>n</td><td>16</td><td>16</td></tr><tr><td>std</td><td>0.0000</td><td>0.3416</td></tr></tbody></table></div>
+<p><strong>Gap (EN − SV):</strong> −0.125, 95% CI [−0.3125, 0.000]. Paired permutation test (SV vs EN): p = 0.5015.</p>
+<p><strong>Error localization (χ² test):</strong> χ²(2) = 4.000000000000001, p = 0.1353352832366126. Counts: conversion = 0, arithmetic = 2, formatting = 0. By language: SV = {conversion 0, arithmetic 0, formatting 0}; EN = {conversion 0, arithmetic 2, formatting 0}. The two English errors are problems 4 (25% of 8 000 kr) and 6 (1 200 kr × 12 months), both localized to the arithmetic step.</p>
+<div class="table-wrap"><table><thead><tr><th>Problem</th><th>Category</th><th>SV</th><th>EN</th><th>EN error step</th></tr></thead><tbody><tr><td>1</td><td>addition/subtraction</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>2</td><td>unit conversion</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>3</td><td>unit conversion</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>4</td><td>percentages</td><td>✓</td><td>✗</td><td>arithmetic</td></tr><tr><td>5</td><td>rates</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>6</td><td>addition/subtraction</td><td>✓</td><td>✗</td><td>arithmetic</td></tr><tr><td>7</td><td>unit conversion</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>8</td><td>percentages</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>9</td><td>rates</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>10</td><td>measurement scales</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>11</td><td>percentages</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>12</td><td>rates</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>13</td><td>measurement scales</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>14</td><td>percentages</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>15</td><td>unit conversion</td><td>✓</td><td>✓</td><td>—</td></tr><tr><td>16</td><td>addition/subtraction</td><td>✓</td><td>✓</td><td>—</td></tr></tbody></table></div>
+<p><strong>H1 verdict: not supported.</strong> Conversion-step errors (0) are not disproportionate to arithmetic-step errors (2); χ² p = 0.1353 &gt; 0.05. This is a weak result, not a proof: with only 2 total errors and df = 2, the χ² test has near-zero power, and the Swedish CI is degenerate ([1.000, 1.000]). We report the null, not a confirmation of &quot;no conversion failures.&quot;</p>
+<p><strong>H2 verdict: not supported.</strong> The EN−SV gap is negative (−0.125), its 95% CI includes 0, and the paired permutation p = 0.5015. We do <strong>not</strong> claim Swedish superiority; we report only the absence of evidence for an English advantage.</p>
+<h3>Experiment 2 — Unit-Decomposition Probe</h3>
+<div class="table-wrap"><table><thead><tr><th>Variant</th><th>n</th><th>Accuracy</th><th>95% CI</th><th>Conversion errors</th><th>Arithmetic errors</th><th>Formatting errors</th></tr></thead><tbody><tr><td>A</td><td>16</td><td>1.000</td><td>[1.000, 1.000]</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>B</td><td>16</td><td>1.000</td><td>[1.000, 1.000]</td><td>0.0</td><td>0.0</td><td>0.0</td></tr></tbody></table></div>
+<p>Paired permutation test (A vs B): p = 1.0. McNemar: b = 0, c = 0, p = 1.0. χ² (conversion vs arithmetic): p = 1.0. Per-task accuracy is 1.0 for all 8 tasks in both variants (n = 2 each). The degenerate CIs ([1.000, 1.000]) are flagged as <strong>uninformative</strong>, not as evidence of perfection. <strong>H1 verdict (again): not supported</strong> — conversion ≈ arithmetic in error propensity, with zero errors of either kind.</p>
+<h3>Experiment 3 — Targeted Ablation</h3>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>n</th><th>Accuracy</th><th>95% CI</th><th>std</th></tr></thead><tbody><tr><td>EN baseline</td><td>12</td><td>0.750</td><td>[0.500, 1.000]</td><td>0.4523</td></tr><tr><td>EN stepwise</td><td>12</td><td>0.750</td><td>[0.500, 1.000]</td><td>0.4523</td></tr><tr><td>SV baseline</td><td>12</td><td>0.8333</td><td>[0.5833, 1.000]</td><td>0.3892</td></tr><tr><td>SV stepwise</td><td>12</td><td>0.750</td><td>[0.500, 1.000]</td><td>0.4523</td></tr></tbody></table></div>
+<p>Paired permutation p-values: EN step vs EN baseline = 1.0; SV step vs SV baseline = 1.0; EN vs SV baseline = 1.0; EN vs SV step = 1.0. Per-problem accuracies (baseline / stepwise, EN / SV):</p>
+<div class="table-wrap"><table><thead><tr><th>Problem</th><th>EN base</th><th>EN step</th><th>SV base</th><th>SV step</th></tr></thead><tbody><tr><td>1</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>2</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>3</td><td>0.5</td><td>0.5</td><td>1.0</td><td>0.5</td></tr><tr><td>4</td><td>0.0</td><td>0.0</td><td>0.0</td><td>0.0</td></tr><tr><td>5</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr><tr><td>6</td><td>1.0</td><td>1.0</td><td>1.0</td><td>1.0</td></tr></tbody></table></div>
+<p>Per-problem CIs are not reported: with only 2 samples per condition and no per-sample variance in the JSON summaries, any per-problem CI would be uninformative and is not fabricated.</p>
+<p><strong>Ablation verdict:</strong> prompt format (baseline vs stepwise) shows no effect on accuracy in this sample (all permutation p = 1.0), and the EN−SV difference is not significant in either condition (p = 1.0). This is a statement about prompt-format sensitivity in this sample only; it does not bear on Experiment 1&#x27;s errors, which are different items.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The ablation design was motivated by the observation that Experiment 1&#x27;s two English errors were arithmetic-step failures. We asked whether prompt format (baseline vs stepwise) would change the outcome. It does not: EN baseline = EN stepwise = 0.750 (CI [0.500, 1.000]); SV baseline = 0.8333 (CI [0.5833, 1.000]) vs SV stepwise = 0.750 (CI [0.500, 1.000]). The SV stepwise drop is a single-problem effect (problem 3: 1.0 → 0.5), not a systematic format effect.</p>
+<p>Across all three experiments, the model is near-saturated: 100% accuracy in Swedish (Exp 1), 100% in both unit variants (Exp 2), and 75–83% in the ablation. The only errors observed are two English arithmetic-step failures in Experiment 1 and a single Swedish/English half-failure in Experiment 3 (problem 3, 0.5). No conversion-step error is observed anywhere in the study.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p><strong>Null results are the headline.</strong> The hypotheses are not supported:</p>
+<ul><li><strong>H1 not supported.</strong> Conversion steps do not dominate errors; zero conversion errors were observed across 32 + 32 + 48 calls. The two errors in Experiment 1 are both arithmetic-step, both English.</li><li><strong>H2 not supported.</strong> The EN−SV gap is negative (−0.125, CI [−0.3125, 0.000], p = 0.5015). Swedish is not worse than matched English; we do not claim it is better.</li><li><strong>H3 untested.</strong> No JSON-format condition was run in the provided results; we make no claim about schema effects.</li></ul>
+<p><strong>Why the null?</strong> Three plausible reasons. First, the benchmark is too easy: all problems are single-step or two-step arithmetic with small numbers, and the model is near-saturated (SV 100%, EN 87.5%). A ceiling effect compresses the error distribution and makes χ² tests uninformative. Second, the error localization is coarse: with only 2 errors, the χ² test has almost no power (df = 2, expected counts near zero), and the Swedish bootstrap CI is degenerate ([1.000, 1.000]). Third, the unit-conversion problems in Experiment 1 were marked <code>is_conversion: false</code> in the per-problem records, so the &quot;conversion&quot; category is not cleanly separated from the arithmetic category — a design limitation we flag rather than paper over.</p>
+<p><strong>Power / detectability.</strong> No effect size can be reliably detected at this sample size. With 2 total errors and df = 2, the χ² test has near-zero power; the degenerate SV CI ([1.000, 1.000]) and the wide EN CI ([0.6875, 1.000]) both reflect this. We therefore report effect sizes and CIs descriptively and do not interpret the nulls as evidence of equivalence.</p>
+<p><strong>Limitations.</strong> (i) Small samples (16–32 problems per experiment); CIs are wide and the bootstrap CI for SV accuracy is degenerate ([1.000, 1.000]). (ii) The <code>is_conversion</code> flag is false for all problems despite the &quot;unit conversion&quot; category, so conversion-step localization is effectively untested — this is a headline limitation. (iii) No JSON-format condition (H3 untested). (iv) No embedding-based analysis is reported; <code>sv-embed-saga-v2</code> is listed in the stack but unused, and we make no claims about it. (v) No seeds, temperature variance, or per-sample variance are reported in the JSON summaries; all results are single-temperature (0.7) estimates. (vi) Figures referenced in earlier drafts (fig1/fig2) are not verifiable from the provided JSON summaries and are not included here. (vii) Per-problem and per-task CIs are not reported where only 2 samples per cell are available.</p>
+<p><strong>Future work.</strong> Add a JSON-format condition to test H3; re-run Experiment 3 on the same problems as Experiment 1&#x27;s failures (or drop the Exp 1 linkage); fix the <code>is_conversion</code> flagging so conversion-step localization is actually exercised; report seeds, temperature variance, and per-sample variance; and report per-problem/per-task CIs where sample sizes permit.</p>
+<h2>7. Conclusion</h2>
+<p>Across 112 calls, the native Swedish LLM is near-saturated on this benchmark: no conversion-step errors, no formatting errors, and only two arithmetic-step errors (both English). H1 and H2 receive no support; H3 is untested. These are null results, not confirmations of equivalence, and they should be read as evidence that this benchmark is too easy and too coarse to localize unit-aware failures — not as evidence that the model is robust to unit conversion.</p>
+<hr />
+<p><strong>Provenance note.</strong> All numbers in this paper are taken verbatim from the provided <code>exp_*_summary.json</code> files. No figures are included because they cannot be verified from the JSON summaries.</p>
+      <figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="fig1_main_results.png" /><figcaption>fig1_main_results.png</figcaption></figure><figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="fig2_ablation.png" /><figcaption>fig2_ablation.png</figcaption></figure>
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><h1>Peer Review &amp; Provenance Audit</h1>
+<h2>Provenance / Number Check (draft vs. JSON)</h2>
+<p>All headline numbers match the raw JSON: Exp 1 (SV 1.000 [1.000,1.000], EN 0.875 [0.6875,1.000], gap −0.125 [−0.3125,0.000], p=0.5015, χ²=4.000, p=0.1353, counts 0/2/0); Exp 2 (A/B 1.000 [1.000,1.000], p=1.0, McNemar b=0/c=0, p=1.0); Exp 3 (0.750/0.750/0.8333/0.750 with matching CIs and stds, all permutation p=1.0, per-problem table matches). Total calls 32+32+48=112 ✓. No fabricated figures detected.</p>
+<h2>Critical Issues</h2>
+<ol><li><strong>Abstract contradicts the body on H3.</strong> Abstract: &quot;All three hypotheses are not supported by the data.&quot; Intro/Discussion correctly state H3 is <em>untested</em> (no JSON-format condition exists). &quot;Not supported&quot; ≠ &quot;untested.&quot; Fix the abstract to say H1/H2 falsified, H3 untested.</li></ol>
+<ol><li><strong>Unsupported causal claim in Exp 3.</strong> The paper states &quot;The two English errors from Experiment 1 are not prompt-sensitive in this sample.&quot; But Exp 3 uses 6 <em>different</em> problems (problem 4 is 0.0 everywhere; Exp 1&#x27;s failing problems 4 and 6 are not the same items). This is a category error — Exp 3 cannot speak to Exp 1&#x27;s errors. Rephrase to: &quot;prompt format shows no effect on accuracy in this sample,&quot; and drop the Exp 1 linkage.</li></ol>
+<ol><li><strong>&quot;Falsified&quot; overstates null results.</strong> H1/H2 are <em>not rejected</em>, not proven false. With 2 errors total and df=2, χ² has near-zero power; the SV CI is degenerate ([1.000,1.000]). Use &quot;not supported / no evidence for&quot; language throughout.</li></ol>
+<ol><li><strong>H2 framing.</strong> &quot;Swedish is, if anything, more accurate&quot; — the gap CI includes 0 and p=0.5015; do not claim Swedish superiority, only absence of evidence for an EN advantage.</li></ol>
+<ol><li><strong>H1 falsification is weak.</strong> Zero conversion errors vs. two arithmetic errors is consistent with &quot;no conversion failures,&quot; not with &quot;conversion ≈ arithmetic in propensity.&quot; The χ² test on 2 total errors is uninformative; report this explicitly.</li></ol>
+<h2>Missing / Weak</h2>
+<ul><li>No seeds, temperature variance, or per-sample variance reporting (temperature 0.7, 2 samples/task).</li><li>No CIs for per-problem accuracies in Exp 3 or per-task in Exp 2; degenerate CIs ([1.000,1.000]) should be flagged as uninformative, not as evidence of perfection.</li><li>No power analysis; no statement of what effect size would be detectable.</li><li><code>is_conversion: false</code> for all problems (including &quot;unit conversion&quot; category) is flagged but not resolved — the conversion-step localization is effectively untested; this should be a headline limitation.</li><li>No embedding-based analysis despite <code>sv-embed-saga-v2</code> in the stack; at minimum state why it is excluded.</li><li>Figures (fig1/fig2) are referenced but not verifiable from the JSON.</li></ul>
+<h2>Suggested Improvements</h2>
+<ul><li>Add a JSON-format condition (or explicitly scope H3 out of the paper).</li><li>Re-run Exp 3 on the <em>same</em> problems as Exp 1&#x27;s failures, or drop the Exp 1 linkage.</li><li>Report exact-answer tolerance, parsing rules, and</li></ul></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-15 20:25 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

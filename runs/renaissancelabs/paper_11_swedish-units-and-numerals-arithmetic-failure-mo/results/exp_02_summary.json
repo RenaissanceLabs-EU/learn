@@ -1,0 +1,145 @@
+{
+  "experiment": "exp_02_unit_decomposition",
+  "n_tasks": 8,
+  "samples_per_task": 2,
+  "total_calls": 32,
+  "variant_A": {
+    "n": 16,
+    "accuracy": 1.0,
+    "accuracy_ci": {
+      "n": 16,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "conversion_error_rate": 0.0,
+    "arithmetic_error_rate": 0.0,
+    "formatting_error_rate": 0.0
+  },
+  "variant_B": {
+    "n": 16,
+    "accuracy": 1.0,
+    "accuracy_ci": {
+      "n": 16,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "conversion_error_rate": 0.0,
+    "arithmetic_error_rate": 0.0,
+    "formatting_error_rate": 0.0
+  },
+  "paired_permutation_p_conversion_A_vs_B": 1.0,
+  "mcnemar": {
+    "b_A_err_B_ok": 0,
+    "c_A_ok_B_err": 0,
+    "p_value": 1.0
+  },
+  "chi2_conversion_vs_arithmetic": {
+    "conversion": 0,
+    "arithmetic": 0,
+    "formatting": 0,
+    "p_value": 1.0
+  },
+  "per_task": [
+    {
+      "task_id": 1,
+      "variant": "A",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 1,
+      "variant": "B",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 2,
+      "variant": "A",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 2,
+      "variant": "B",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 3,
+      "variant": "A",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 3,
+      "variant": "B",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 4,
+      "variant": "A",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 4,
+      "variant": "B",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 5,
+      "variant": "A",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 5,
+      "variant": "B",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 6,
+      "variant": "A",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 6,
+      "variant": "B",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 7,
+      "variant": "A",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 7,
+      "variant": "B",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 8,
+      "variant": "A",
+      "accuracy": 1.0,
+      "n": 2
+    },
+    {
+      "task_id": 8,
+      "variant": "B",
+      "accuracy": 1.0,
+      "n": 2
+    }
+  ],
+  "h1_verdict": "H1 falsified (conversion ≈ arithmetic)"
+}

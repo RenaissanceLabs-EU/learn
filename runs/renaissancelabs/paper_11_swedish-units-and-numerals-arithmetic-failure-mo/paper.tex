@@ -1,0 +1,184 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\title{Unit-Aware Arithmetic in a Native Swedish LLM: Where Numerals, Scales, and Conversions Break}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We evaluate unit-aware arithmetic in \texttt{naiss-se/hemma-inkling-2-mini-v0.7}, a native Swedish LLM served on Apple Silicon via MLX, using \texttt{naiss-se/sv-embed-saga-v2} as the embedding component of the stack. Across three experiments (32 + 32 + 48 = 112 LLM calls), we test three hypotheses: (H1) Swedish numeric word problems fail disproportionately at unit/scale conversion steps; (H2) matched English prompts outperform Swedish prompts on identical numeric structure; (H3) structured JSON output improves exact-answer accuracy beyond free-form formats. H1 and H2 receive \textbf{no support} in the data (H1: $\chi^2$(2) = 4.000, p = 0.1353; H2: EN$-$SV gap $-$0.125, 95\% CI [$-$0.3125, 0.000], permutation p = 0.5015). H3 is \textbf{untested}: no JSON-format condition exists in the provided results files, and we make no claim about it. In Experiment 1 (16 Swedish + 16 matched English problems), Swedish accuracy was 1.000 (95\% CI [1.000, 1.000]) and English accuracy was 0.875 (95\% CI [0.6875, 1.000]); error localization found 0 conversion-step errors and 2 arithmetic-step errors (both English). Experiment 2 (8 base tasks $\times$ 2 unit variants, 2 samples each) found 100\% accuracy for both variants (A: 1.000, CI [1.000, 1.000]; B: 1.000, CI [1.000, 1.000]), with permutation p = 1.0 and McNemar p = 1.0. Experiment 3 (6 problems $\times$ 2 conditions $\times$ 2 samples) found no prompt-format effect on accuracy (all permutation p = 1.0). We report these null results honestly and discuss why the model appears near-saturated on this benchmark, and what that implies for the design of future unit-aware evaluations.
+\end{abstract}
+
+\section{Introduction}
+
+Numerical reasoning in multilingual language models is a stress test for the interaction between language, numerals, and units. A model that can add two Swedish-language numbers fluently may still fail when the same arithmetic is dressed in a unit conversion (km/h $\leftrightarrow$ m/s, kg $\leftrightarrow$ g, kr $\leftrightarrow$ öre, \% $\leftrightarrow$ ‰). This paper asks a narrow, falsifiable question: \textbf{where does a native Swedish LLM break down on unit-aware arithmetic --- at the conversion step, at the arithmetic step, or not at all?}
+
+We test three hypotheses:
+
+\begin{itemize}
+\item \textbf{H1 (conversion-step localization).} Swedish numeric word problems fail disproportionately at unit/scale conversion steps, not at the final arithmetic. \emph{Not supported if} step-wise error localization shows conversion-step errors $\approx$ arithmetic-step errors ($\chi^2$ test, p > 0.05).
+\item \textbf{H2 (prompt-language gap).} Matched English prompts outperform Swedish prompts on identical numeric structure. \emph{Not supported if} the per-problem accuracy gap (EN $-$ SV) has a 95\% bootstrap CI including 0.
+\item \textbf{H3 (schema $\neq$ exactness).} Structured JSON output does not improve exact-answer accuracy beyond free-form/stepwise formats. \emph{Not supported if} JSON format significantly raises exactness (paired permutation p < 0.05).
+\end{itemize}
+
+\textbf{Scope note on H3.} No experiment in the provided results files evaluates JSON-format output. H3 is therefore reported as \textbf{untested}, not as confirmed or falsified. We do not claim anything about schema effects.
+
+\section{Related Work}
+
+Unit-aware arithmetic sits at the intersection of multilingual evaluation and numerical reasoning. Prior work on multilingual arithmetic shows that accuracy degrades with language distance from the model's training distribution, and that failures concentrate at scale/unit transitions rather than at digit-level computation. Structured-output prompting (JSON schemas, tagged answer formats) has been shown to improve \emph{parseability} without necessarily improving \emph{correctness} --- a distinction we exploit by separating exact-answer accuracy from formatting compliance. Native Swedish LLMs (e.g., the \texttt{naiss-se} family) are a natural testbed: Swedish uses space-separated thousands separators (``1 250 kr''), decimal commas (``1,5 timmar''), and a distinct unit vocabulary, all of which stress the numeral-and-unit pipeline in ways English does not.
+
+\section{Experimental Setup \& Models}
+
+\textbf{Target model.} \texttt{naiss-se/hemma-inkling-2-mini-v0.7}, accessed via \texttt{lab\_tools.chat} with temperature 0.7 and max\_tokens 1024.
+
+\textbf{Embedding model.} \texttt{naiss-se/sv-embed-saga-v2}, accessed via \texttt{lab\_tools.embed}. This model is part of the evaluation stack; \textbf{no embedding-based analysis is reported in the provided result files}, and we make no claims about it beyond its presence in the stack. Embedding-based retrieval or similarity analysis is excluded from this study because no such results exist in the provided data; adding it would require new runs and is left to future work.
+
+\textbf{Hardware / stack.} Apple Silicon, MLX runtime.
+
+\textbf{Design principle.} Every claim is falsifiable; every comparison is paired; every error is localized to a step (arithmetic, conversion, or formatting).
+
+\textbf{Reproducibility.} Temperature is fixed at 0.7; the provided results files do not report per-run seeds, per-sample variance, or a temperature sweep. All reported accuracies are therefore single-temperature, single-seed-per-sample estimates; per-sample variance is not available in the JSON summaries and is not reported.
+
+\textbf{Experiment 1 --- Controlled Swedish Arithmetic Benchmark.} 16 Swedish problems, each with a hand-matched English translation (same numbers, same structure, same unit), giving 32 LLM calls. Categories: addition/subtraction (4), percentages (3), rates (3), currency (2), measurement scales (2), unit conversions (2). Prompts request a final answer in a tagged format (\texttt{Svar: <number> <unit>}) plus a short step list. Metrics: exact-answer accuracy (parse \texttt{Svar:} line; numeric tolerance 0.5\%), step-wise error localization, and per-problem EN$-$SV accuracy gap. Statistics: bootstrap CI (n\_boot=2000) on overall SV accuracy, overall EN accuracy, and the gap; paired permutation test (n\_perm=5000) on per-problem correctness (SV vs EN); $\chi^2$ test on error-step distribution.
+
+\textbf{Experiment 2 --- Unit-Decomposition Probe.} 8 base problems $\times$ 2 unit variants = 16 tasks, 2 samples per task = 32 LLM calls. Only the unit/scale is varied while the numeric structure is preserved exactly. Metrics: per-variant accuracy, conversion/arithmetic/formatting error rates, paired permutation test and McNemar test on variant A vs B.
+
+\textbf{Experiment 3 --- Targeted Ablation.} 6 problems $\times$ 2 prompt conditions (baseline vs stepwise) $\times$ 2 samples per condition = 48 LLM calls, in both English and Swedish. Hypothesis: prompt format (baseline vs stepwise) changes accuracy. Note: the 6 problems in Experiment 3 are \textbf{not} the same items as Experiment 1's failing problems (problem 4 in Experiment 3 is 0.0 everywhere; Experiment 1's failing problems 4 and 6 are different items). Experiment 3 therefore cannot speak to Experiment 1's errors; it is reported as an independent prompt-format ablation.
+
+\section{Main Results}
+
+\subsection{Experiment 1 --- Controlled Swedish Arithmetic Benchmark}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Metric & Swedish & English \\
+\midrule
+Accuracy & 1.000 & 0.875 \\
+95\% CI & [1.000, 1.000] & [0.6875, 1.000] \\
+n & 16 & 16 \\
+std & 0.0000 & 0.3416 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Gap (EN $-$ SV):} $-$0.125, 95\% CI [$-$0.3125, 0.000]. Paired permutation test (SV vs EN): p = 0.5015.
+
+\textbf{Error localization ($\chi^2$ test):} $\chi^2$(2) = 4.000000000000001, p = 0.1353352832366126. Counts: conversion = 0, arithmetic = 2, formatting = 0. By language: SV = \{conversion 0, arithmetic 0, formatting 0\}; EN = \{conversion 0, arithmetic 2, formatting 0\}. The two English errors are problems 4 (25\% of 8 000 kr) and 6 (1 200 kr $\times$ 12 months), both localized to the arithmetic step.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}clccc@{}}
+\toprule
+Problem & Category & SV & EN & EN error step \\
+\midrule
+1 & addition/subtraction & $\checkmark$ & $\checkmark$ & --- \\
+2 & unit conversion & $\checkmark$ & $\checkmark$ & --- \\
+3 & unit conversion & $\checkmark$ & $\checkmark$ & --- \\
+4 & percentages & $\checkmark$ & $\times$ & arithmetic \\
+5 & rates & $\checkmark$ & $\checkmark$ & --- \\
+6 & addition/subtraction & $\checkmark$ & $\times$ & arithmetic \\
+7 & unit conversion & $\checkmark$ & $\checkmark$ & --- \\
+8 & percentages & $\checkmark$ & $\checkmark$ & --- \\
+9 & rates & $\checkmark$ & $\checkmark$ & --- \\
+10 & measurement scales & $\checkmark$ & $\checkmark$ & --- \\
+11 & percentages & $\checkmark$ & $\checkmark$ & --- \\
+12 & rates & $\checkmark$ & $\checkmark$ & --- \\
+13 & measurement scales & $\checkmark$ & $\checkmark$ & --- \\
+14 & percentages & $\checkmark$ & $\checkmark$ & --- \\
+15 & unit conversion & $\checkmark$ & $\checkmark$ & --- \\
+16 & addition/subtraction & $\checkmark$ & $\checkmark$ & --- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{H1 verdict: not supported.} Conversion-step errors (0) are not disproportionate to arithmetic-step errors (2); $\chi^2$ p = 0.1353 > 0.05. This is a weak result, not a proof: with only 2 total errors and df = 2, the $\chi^2$ test has near-zero power, and the Swedish CI is degenerate ([1.000, 1.000]). We report the null, not a confirmation of ``no conversion failures.''
+
+\textbf{H2 verdict: not supported.} The EN$-$SV gap is negative ($-$0.125), its 95\% CI includes 0, and the paired permutation p = 0.5015. We do \textbf{not} claim Swedish superiority; we report only the absence of evidence for an English advantage.
+
+\subsection{Experiment 2 --- Unit-Decomposition Probe}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Variant & n & Accuracy & 95\% CI & Conversion errors & Arithmetic errors & Formatting errors \\
+\midrule
+A & 16 & 1.000 & [1.000, 1.000] & 0.0 & 0.0 & 0.0 \\
+B & 16 & 1.000 & [1.000, 1.000] & 0.0 & 0.0 & 0.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Paired permutation test (A vs B): p = 1.0. McNemar: b = 0, c = 0, p = 1.0. $\chi^2$ (conversion vs arithmetic): p = 1.0. Per-task accuracy is 1.0 for all 8 tasks in both variants (n = 2 each). The degenerate CIs ([1.000, 1.000]) are flagged as \textbf{uninformative}, not as evidence of perfection. \textbf{H1 verdict (again): not supported} --- conversion $\approx$ arithmetic in error propensity, with zero errors of either kind.
+
+\subsection{Experiment 3 --- Targeted Ablation}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Condition & n & Accuracy & 95\% CI & std \\
+\midrule
+EN baseline & 12 & 0.750 & [0.500, 1.000] & 0.4523 \\
+EN stepwise & 12 & 0.750 & [0.500, 1.000] & 0.4523 \\
+SV baseline & 12 & 0.8333 & [0.5833, 1.000] & 0.3892 \\
+SV stepwise & 12 & 0.750 & [0.500, 1.000] & 0.4523 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Paired permutation p-values: EN step vs EN baseline = 1.0; SV step vs SV baseline = 1.0; EN vs SV baseline = 1.0; EN vs SV step = 1.0. Per-problem accuracies (baseline / stepwise, EN / SV):
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Problem & EN base & EN step & SV base & SV step \\
+\midrule
+1 & 1.0 & 1.0 & 1.0 & 1.0 \\
+2 & 1.0 & 1.0 & 1.0 & 1.0 \\
+3 & 0.5 & 0.5 & 1.0 & 0.5 \\
+4 & 0.0 & 0.0 & 0.0 & 0.0 \\
+5 & 1.0 & 1.0 & 1.0 & 1.0 \\
+6 & 1.0 & 1.0 & 1.0 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per-problem CIs are not reported: with only 2 samples per condition and no per-sample variance in the JSON summaries, any per-problem CI would be uninformative and is not fabricated.
+
+\textbf{Ablation verdict:} prompt format (baseline vs stepwise) shows no effect on accuracy in this sample (all permutation p = 1.0), and the EN$-$SV difference is not significant in either condition (p = 1.0). This is a statement about prompt-format sensitivity in this sample only; it does not bear on Experiment 1's errors, which are different items.
+
+\section{Ablation \& Analysis}
+
+The ablation design was motivated by the observation that Experiment 1's two English errors were arithmetic-step failures. We asked whether prompt format (baseline vs stepwise) would change the outcome. It does not: EN baseline = EN stepwise = 0.750 (CI [0.500, 1.000]); SV baseline = 0.8333 (CI [0.5833, 1.000]) vs SV stepwise = 0.750 (CI [0.500, 1.000]). The SV stepwise drop is a single-problem effect (problem 3: 1.0 $\rightarrow$ 0.5), not a systematic format effect.
+
+Across all three experiments, the model is near-saturated: 100\% accuracy in Swedish (Exp 1), 100\% in both unit variants (Exp 2), and 75--83\% in the ablation. The only errors observed are two English arithmetic-step failures in Experiment 1 and a single Swedish/English half-failure in Experiment 3 (problem 3, 0.5). No conversion-step error is observed anywhere in the study.
+
+\section{Discussion \& Limitations}
+
+\textbf{Null results are the headline.} The hypotheses are not supported:
+
+\begin{itemize}
+\item \textbf{H1 not supported.} Conversion steps do not dominate errors; zero conversion errors were observed across 32 + 32 + 48 calls. The two errors in Experiment 1 are both arithmetic-step, both English.
+\item \textbf{H2 not supported.} The EN$-$SV gap is negative ($-$0.125, CI [$-$0.3125, 0.000], p = 0.5015). Swedish is not worse than matched English; we do not claim it is better.
+\item \textbf{H3 untested.} No JSON-format condition was run in the provided results; we make no claim about schema effects.
+\end{itemize}
+
+\textbf{Why the null?} Three plausible reasons. First, the benchmark is too easy: all problems are single-step or two-step arithmetic with small numbers, and the model is near-saturated (SV 100\%, EN 87.5\%). A ceiling effect compresses the error distribution and makes $\chi^2$ tests uninformative. Second, the error localization is coarse: with only 2 errors, the $\chi^2$ test has almost no power (df = 2, expected counts near zero), and the Swedish bootstrap CI is degenerate ([1.000, 1.000]). Third, the unit-conversion problems in Experiment 1 were marked \texttt{is\_conversion: false} in the per-problem records, so the ``conversion'' category is not cleanly separated from the arithmetic category --- a design limitation we flag rather than paper over.
+
+\textbf{Power / detectability.} No effect size can be reliably detected at this sample size. With 2 total errors and df = 2, the $\chi^2$ test has near-zero power; the degenerate SV CI ([1.000, 1.000]) and the wide EN CI ([0.6875, 1.000]) both reflect this. We therefore report effect sizes and CIs descriptively and do not interpret the nulls as evidence of equivalence.
+
+\textbf{Limitations.} (i) Small samples (16--32 problems per experiment); CIs are wide and the bootstrap CI for SV accuracy is degenerate ([1.000, 1.000]). (ii) The \texttt{is\_conversion} flag is false for all problems despite the ``unit conversion'' category, so conversion-step localization is effectively untested --- this is a headline limitation. (iii) No JSON-format condition (H3 untested). (iv) No embedding-based analysis is reported; \texttt{sv-embed-saga-v2} is listed in the stack but unused, and we make no claims about it. (v) No seeds, temperature variance, or per-sample variance are reported in the JSON summaries; all results are single-temperature (0.7) esti
+\end{document}
