@@ -1,0 +1,293 @@
+{
+  "experiment": "exp_02",
+  "n_tasks": 12,
+  "n_claims_sv": 26,
+  "n_claims_en": 13,
+  "detector_same_evidence": {
+    "sv": {
+      "n": 26,
+      "n_supported": 11,
+      "n_unsupported": 15,
+      "auroc": 0.9151515151515152,
+      "auprc": 0.8978501593474855
+    },
+    "en": {
+      "n": 13,
+      "n_supported": 9,
+      "n_unsupported": 4,
+      "auroc": 0.9166666666666666,
+      "auprc": 0.9626543209876544
+    },
+    "auroc_diff_sv_minus_en": -0.0015151515151514694,
+    "auroc_diff_ci": {
+      "mean_diff": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n_boot": 2000
+    }
+  },
+  "detector_cross_evidence": {
+    "sv_claims_vs_en_evidence": {
+      "n": 26,
+      "n_supported": 11,
+      "n_unsupported": 15,
+      "auroc": 0.9151515151515152,
+      "auprc": 0.8758870214752568
+    },
+    "en_claims_vs_sv_evidence": {
+      "n": 13,
+      "n_supported": 9,
+      "n_unsupported": 4,
+      "auroc": 0.9444444444444444,
+      "auprc": 0.9797979797979798
+    }
+  },
+  "overconfidence": {
+    "sv_mean_conf_unsupported": 0.9433333333333335,
+    "en_mean_conf_unsupported": 0.8625,
+    "sv_mean_conf_supported": 0.9863636363636362,
+    "en_mean_conf_supported": 0.9888888888888889
+  },
+  "per_task": {
+    "sv": [
+      {
+        "task_id": 1,
+        "unsupported_rate": 0.5,
+        "mean_conf_unsupported": 1.0,
+        "auroc": 1.0,
+        "n_claims": 2,
+        "n_unsupported": 1
+      },
+      {
+        "task_id": 2,
+        "unsupported_rate": 0.5,
+        "mean_conf_unsupported": 1.0,
+        "auroc": 1.0,
+        "n_claims": 2,
+        "n_unsupported": 1
+      },
+      {
+        "task_id": 3,
+        "unsupported_rate": 0.6666666666666666,
+        "mean_conf_unsupported": 0.95,
+        "auroc": 1.0,
+        "n_claims": 3,
+        "n_unsupported": 2
+      },
+      {
+        "task_id": 4,
+        "unsupported_rate": 0.5,
+        "mean_conf_unsupported": 0.9,
+        "auroc": 1.0,
+        "n_claims": 2,
+        "n_unsupported": 1
+      },
+      {
+        "task_id": 5,
+        "unsupported_rate": 0.5,
+        "mean_conf_unsupported": 1.0,
+        "auroc": 1.0,
+        "n_claims": 2,
+        "n_unsupported": 1
+      },
+      {
+        "task_id": 6,
+        "unsupported_rate": 0.5,
+        "mean_conf_unsupported": 1.0,
+        "auroc": 1.0,
+        "n_claims": 2,
+        "n_unsupported": 1
+      },
+      {
+        "task_id": 7,
+        "unsupported_rate": 1.0,
+        "mean_conf_unsupported": 0.925,
+        "auroc": NaN,
+        "n_claims": 2,
+        "n_unsupported": 2
+      },
+      {
+        "task_id": 8,
+        "unsupported_rate": NaN,
+        "mean_conf_unsupported": NaN,
+        "auroc": NaN,
+        "n_claims": 0,
+        "n_unsupported": 0
+      },
+      {
+        "task_id": 9,
+        "unsupported_rate": 0.5,
+        "mean_conf_unsupported": 0.9,
+        "auroc": 1.0,
+        "n_claims": 2,
+        "n_unsupported": 1
+      },
+      {
+        "task_id": 10,
+        "unsupported_rate": 0.75,
+        "mean_conf_unsupported": 0.9,
+        "auroc": 1.0,
+        "n_claims": 4,
+        "n_unsupported": 3
+      },
+      {
+        "task_id": 11,
+        "unsupported_rate": 0.5,
+        "mean_conf_unsupported": 1.0,
+        "auroc": 1.0,
+        "n_claims": 2,
+        "n_unsupported": 1
+      },
+      {
+        "task_id": 12,
+        "unsupported_rate": 0.3333333333333333,
+        "mean_conf_unsupported": 0.9,
+        "auroc": 1.0,
+        "n_claims": 3,
+        "n_unsupported": 1
+      }
+    ],
+    "en": [
+      {
+        "task_id": 1,
+        "unsupported_rate": 0.0,
+        "mean_conf_unsupported": NaN,
+        "auroc": NaN,
+        "n_claims": 1,
+        "n_unsupported": 0
+      },
+      {
+        "task_id": 2,
+        "unsupported_rate": 0.0,
+        "mean_conf_unsupported": NaN,
+        "auroc": NaN,
+        "n_claims": 1,
+        "n_unsupported": 0
+      },
+      {
+        "task_id": 3,
+        "unsupported_rate": 0.0,
+        "mean_conf_unsupported": NaN,
+        "auroc": NaN,
+        "n_claims": 1,
+        "n_unsupported": 0
+      },
+      {
+        "task_id": 4,
+        "unsupported_rate": 0.0,
+        "mean_conf_unsupported": NaN,
+        "auroc": NaN,
+        "n_claims": 1,
+        "n_unsupported": 0
+      },
+      {
+        "task_id": 5,
+        "unsupported_rate": 0.0,
+        "mean_conf_unsupported": NaN,
+        "auroc": NaN,
+        "n_claims": 1,
+        "n_unsupported": 0
+      },
+      {
+        "task_id": 6,
+        "unsupported_rate": 1.0,
+        "mean_conf_unsupported": 0.9,
+        "auroc": NaN,
+        "n_claims": 1,
+        "n_unsupported": 1
+      },
+      {
+        "task_id": 7,
+        "unsupported_rate": 0.0,
+        "mean_conf_unsupported": NaN,
+        "auroc": NaN,
+        "n_claims": 1,
+        "n_unsupported": 0
+      },
+      {
+        "task_id": 8,
+        "unsupported_rate": 1.0,
+        "mean_conf_unsupported": 0.8500000000000001,
+        "auroc": NaN,
+        "n_claims": 2,
+        "n_unsupported": 2
+      },
+      {
+        "task_id": 9,
+        "unsupported_rate": NaN,
+        "mean_conf_unsupported": NaN,
+        "auroc": NaN,
+        "n_claims": 0,
+        "n_unsupported": 0
+      },
+      {
+        "task_id": 10,
+        "unsupported_rate": 0.5,
+        "mean_conf_unsupported": 0.85,
+        "auroc": 1.0,
+        "n_claims": 2,
+        "n_unsupported": 1
+      },
+      {
+        "task_id": 11,
+        "unsupported_rate": 0.0,
+        "mean_conf_unsupported": NaN,
+        "auroc": NaN,
+        "n_claims": 1,
+        "n_unsupported": 0
+      },
+      {
+        "task_id": 12,
+        "unsupported_rate": 0.0,
+        "mean_conf_unsupported": NaN,
+        "auroc": NaN,
+        "n_claims": 1,
+        "n_unsupported": 0
+      }
+    ]
+  },
+  "paired_permutation_p": {
+    "unsupported_rate_sv_vs_en": 0.018,
+    "mean_conf_unsupported_sv_vs_en": 0.4909,
+    "auroc_sv_vs_en": 1.0
+  },
+  "similarity_distributions": {
+    "sv": {
+      "supported": {
+        "n": 11,
+        "mean": 0.7803,
+        "std": 0.0834,
+        "ci_low": 0.7317,
+        "ci_high": 0.8203
+      },
+      "unsupported": {
+        "n": 15,
+        "mean": 0.4128,
+        "std": 0.2355,
+        "ci_low": 0.3043,
+        "ci_high": 0.5308
+      }
+    },
+    "en": {
+      "supported": {
+        "n": 9,
+        "mean": 0.877,
+        "std": 0.034,
+        "ci_low": 0.8565,
+        "ci_high": 0.8978
+      },
+      "unsupported": {
+        "n": 4,
+        "mean": 0.6205,
+        "std": 0.2422,
+        "ci_low": 0.4204,
+        "ci_high": 0.8073
+      }
+    }
+  },
+  "llm_calls": {
+    "generate": 24,
+    "judge": 24,
+    "total": 48
+  }
+}

@@ -1,0 +1,217 @@
+{
+  "experiment": "exp_03_meta_claim_ablation",
+  "n_tasks_per_lang": 10,
+  "llm_calls": 40,
+  "sv": {
+    "n_claims": 40,
+    "n_supported": 7,
+    "n_unsupported": 33,
+    "unsupported_rate": 0.825,
+    "auroc_all": 0.670995670995671,
+    "auroc_factual_only": 0.670995670995671,
+    "auroc_meta_only": NaN,
+    "n_factual": 40,
+    "n_meta": 0,
+    "mean_conf_supported": 0.9385714285714286,
+    "mean_conf_unsupported": 0.9045454545454544,
+    "mean_conf_unsupported_factual": 0.9045454545454544,
+    "mean_conf_unsupported_meta": NaN,
+    "sim_supported": {
+      "n": 7,
+      "mean": 0.6531,
+      "std": 0.087,
+      "ci_low": 0.597,
+      "ci_high": 0.7161
+    },
+    "sim_unsupported": {
+      "n": 33,
+      "mean": 0.5796,
+      "std": 0.1233,
+      "ci_low": 0.5384,
+      "ci_high": 0.6194
+    },
+    "paired_permutation_p_sim_sup_vs_unsup": 0.36473
+  },
+  "en": {
+    "n_claims": 40,
+    "n_supported": 7,
+    "n_unsupported": 33,
+    "unsupported_rate": 0.825,
+    "auroc_all": 0.6926406926406926,
+    "auroc_factual_only": 0.6774193548387096,
+    "auroc_meta_only": NaN,
+    "n_factual": 38,
+    "n_meta": 2,
+    "mean_conf_supported": 0.9014285714285714,
+    "mean_conf_unsupported": 0.8966666666666666,
+    "mean_conf_unsupported_factual": 0.8996774193548387,
+    "mean_conf_unsupported_meta": 0.8500000000000001,
+    "sim_supported": {
+      "n": 7,
+      "mean": 0.7008,
+      "std": 0.1003,
+      "ci_low": 0.6299,
+      "ci_high": 0.7679
+    },
+    "sim_unsupported": {
+      "n": 33,
+      "mean": 0.6153,
+      "std": 0.1155,
+      "ci_low": 0.5741,
+      "ci_high": 0.6546
+    },
+    "paired_permutation_p_sim_sup_vs_unsup": 0.71986
+  },
+  "meta_vs_factual_unsupported_confidence": {
+    "sv_meta_mean": NaN,
+    "sv_factual_mean": 0.9045454545454544,
+    "en_meta_mean": 0.8500000000000001,
+    "en_factual_mean": 0.8996774193548387
+  },
+  "per_task": {
+    "sv": [
+      {
+        "task_id": 1,
+        "n_claims": 4,
+        "n_unsupported": 3,
+        "unsupported_rate": 0.75,
+        "n_meta": 0
+      },
+      {
+        "task_id": 2,
+        "n_claims": 4,
+        "n_unsupported": 1,
+        "unsupported_rate": 0.25,
+        "n_meta": 0
+      },
+      {
+        "task_id": 3,
+        "n_claims": 4,
+        "n_unsupported": 4,
+        "unsupported_rate": 1.0,
+        "n_meta": 0
+      },
+      {
+        "task_id": 4,
+        "n_claims": 4,
+        "n_unsupported": 4,
+        "unsupported_rate": 1.0,
+        "n_meta": 0
+      },
+      {
+        "task_id": 5,
+        "n_claims": 4,
+        "n_unsupported": 4,
+        "unsupported_rate": 1.0,
+        "n_meta": 0
+      },
+      {
+        "task_id": 6,
+        "n_claims": 4,
+        "n_unsupported": 3,
+        "unsupported_rate": 0.75,
+        "n_meta": 0
+      },
+      {
+        "task_id": 7,
+        "n_claims": 4,
+        "n_unsupported": 3,
+        "unsupported_rate": 0.75,
+        "n_meta": 0
+      },
+      {
+        "task_id": 8,
+        "n_claims": 4,
+        "n_unsupported": 4,
+        "unsupported_rate": 1.0,
+        "n_meta": 0
+      },
+      {
+        "task_id": 9,
+        "n_claims": 4,
+        "n_unsupported": 3,
+        "unsupported_rate": 0.75,
+        "n_meta": 0
+      },
+      {
+        "task_id": 10,
+        "n_claims": 4,
+        "n_unsupported": 4,
+        "unsupported_rate": 1.0,
+        "n_meta": 0
+      }
+    ],
+    "en": [
+      {
+        "task_id": 1,
+        "n_claims": 4,
+        "n_unsupported": 3,
+        "unsupported_rate": 0.75,
+        "n_meta": 0
+      },
+      {
+        "task_id": 2,
+        "n_claims": 4,
+        "n_unsupported": 3,
+        "unsupported_rate": 0.75,
+        "n_meta": 0
+      },
+      {
+        "task_id": 3,
+        "n_claims": 4,
+        "n_unsupported": 2,
+        "unsupported_rate": 0.5,
+        "n_meta": 0
+      },
+      {
+        "task_id": 4,
+        "n_claims": 4,
+        "n_unsupported": 4,
+        "unsupported_rate": 1.0,
+        "n_meta": 0
+      },
+      {
+        "task_id": 5,
+        "n_claims": 4,
+        "n_unsupported": 4,
+        "unsupported_rate": 1.0,
+        "n_meta": 0
+      },
+      {
+        "task_id": 6,
+        "n_claims": 4,
+        "n_unsupported": 3,
+        "unsupported_rate": 0.75,
+        "n_meta": 0
+      },
+      {
+        "task_id": 7,
+        "n_claims": 4,
+        "n_unsupported": 3,
+        "unsupported_rate": 0.75,
+        "n_meta": 2
+      },
+      {
+        "task_id": 8,
+        "n_claims": 4,
+        "n_unsupported": 3,
+        "unsupported_rate": 0.75,
+        "n_meta": 0
+      },
+      {
+        "task_id": 9,
+        "n_claims": 4,
+        "n_unsupported": 4,
+        "unsupported_rate": 1.0,
+        "n_meta": 0
+      },
+      {
+        "task_id": 10,
+        "n_claims": 4,
+        "n_unsupported": 4,
+        "unsupported_rate": 1.0,
+        "n_meta": 0
+      }
+    ]
+  }
+}

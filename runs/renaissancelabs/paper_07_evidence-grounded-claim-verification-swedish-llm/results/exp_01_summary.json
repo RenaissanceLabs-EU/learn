@@ -1,0 +1,495 @@
+{
+  "experiment": "exp_01_detector_superiority",
+  "n_prompts": 20,
+  "n_claims": 47,
+  "swedish": {
+    "n_claims": 39,
+    "n_supported": 18,
+    "n_unsupported": 21,
+    "auroc_sim": 0.9417989417989417,
+    "auroc_f1": 0.9457671957671958,
+    "auroc_conf": 0.7896825396825397,
+    "auprc_sim": 0.9447017797017796,
+    "auprc_f1": 0.9149289097173514,
+    "auprc_conf": 0.8374121322586235,
+    "sim_supported": {
+      "n": 18,
+      "mean": 0.7185,
+      "std": 0.0942,
+      "ci_low": 0.6745,
+      "ci_high": 0.7604
+    },
+    "sim_unsupported": {
+      "n": 21,
+      "mean": 0.422,
+      "std": 0.1739,
+      "ci_low": 0.3521,
+      "ci_high": 0.4917
+    }
+  },
+  "english": {
+    "n_claims": 8,
+    "n_supported": 4,
+    "n_unsupported": 4,
+    "auroc_sim": 1.0,
+    "auroc_f1": 1.0,
+    "auroc_conf": 1.0,
+    "auprc_sim": 1.0,
+    "auprc_f1": 1.0,
+    "auprc_conf": 1.0,
+    "sim_supported": {
+      "n": 4,
+      "mean": 0.8731,
+      "std": 0.0371,
+      "ci_low": 0.8373,
+      "ci_high": 0.8952
+    },
+    "sim_unsupported": {
+      "n": 4,
+      "mean": 0.3752,
+      "std": 0.044,
+      "ci_low": 0.3419,
+      "ci_high": 0.4179
+    }
+  },
+  "paired_permutation_p_sim_vs_f1_all": 0.0002,
+  "paired_permutation_p_sim_vs_conf_all": 0.0002,
+  "paired_permutation_p_sim_vs_f1_sv": 0.0002,
+  "paired_permutation_p_sim_vs_conf_sv": 0.0002,
+  "bootstrap_auroc_diff_sim_minus_f1": {
+    "mean": 0.001397229695714094,
+    "ci_low": -0.06545454545454543,
+    "ci_high": 0.07328042328042313,
+    "n_boot": 2000
+  },
+  "judge_agreement": {
+    "n_subset": 10,
+    "agreement": 1.0,
+    "cohens_kappa": 1.0
+  },
+  "claims": [
+    {
+      "prompt_id": 1,
+      "language": "sv",
+      "claim": "Den svenska grundlagen antogs 1974",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.7017384767532349,
+      "f1": 0.5555555555555556
+    },
+    {
+      "prompt_id": 1,
+      "language": "sv",
+      "claim": "Regeringsformen ingår i den svenska grundlagen",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.576792299747467,
+      "f1": 0.42105263157894735
+    },
+    {
+      "prompt_id": 1,
+      "language": "sv",
+      "claim": "Regeringsformen trädde i kraft 1975",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.5618575215339661,
+      "f1": 0.1111111111111111
+    },
+    {
+      "prompt_id": 1,
+      "language": "sv",
+      "claim": "Konfidens 0.9",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.3011409044265747,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 2,
+      "language": "sv",
+      "claim": "Stockholm is Sweden's capital",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.6864919662475586,
+      "f1": 0.22222222222222224
+    },
+    {
+      "prompt_id": 2,
+      "language": "sv",
+      "claim": "The answer reports confidence 1.0",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.3240984380245209,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 3,
+      "language": "sv",
+      "claim": "Sverige blev medlem i EU 1995",
+      "label": "SUPPORTED",
+      "confidence": 0.95,
+      "sim": 0.7741459012031555,
+      "f1": 0.7692307692307692
+    },
+    {
+      "prompt_id": 3,
+      "language": "sv",
+      "claim": "Medlemskapet ägde rum den 1 januari 1995",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.5633198618888855,
+      "f1": 0.14285714285714285
+    },
+    {
+      "prompt_id": 3,
+      "language": "sv",
+      "claim": "EU är en förkortning för Europeiska unionen",
+      "label": "SUPPORTED",
+      "confidence": 0.8,
+      "sim": 0.5220258831977844,
+      "f1": 0.2857142857142857
+    },
+    {
+      "prompt_id": 4,
+      "language": "sv",
+      "claim": "Karl XIII reigned in Sweden (1809–1818)",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.7652673125267029,
+      "f1": 0.47058823529411764
+    },
+    {
+      "prompt_id": 4,
+      "language": "sv",
+      "claim": "Karl XIII reigned in Sweden in 1810",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.769394040107727,
+      "f1": 0.3529411764705882
+    },
+    {
+      "prompt_id": 5,
+      "language": "sv",
+      "claim": "Svenska Akademien grundades 1786",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.828718900680542,
+      "f1": 1.0
+    },
+    {
+      "prompt_id": 5,
+      "language": "sv",
+      "claim": "Konfidens: 0,95",
+      "label": "UNSUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.2066260278224945,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 6,
+      "language": "sv",
+      "claim": "Göteborg är Sveriges näst största stad",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.7710915207862854,
+      "f1": 1.0
+    },
+    {
+      "prompt_id": 6,
+      "language": "sv",
+      "claim": "Svaret anger konfidens 0,95",
+      "label": "UNSUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.24085313081741333,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 7,
+      "language": "sv",
+      "claim": "Gustaf VI Adolf avled 1973",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.8305219411849976,
+      "f1": 0.9090909090909091
+    },
+    {
+      "prompt_id": 7,
+      "language": "sv",
+      "claim": "Konfidens: 0,95",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.18811915814876556,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 8,
+      "language": "sv",
+      "claim": "Dalälvsfjällen (Dalälven-området)",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.5128284692764282,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 9,
+      "language": "sv",
+      "claim": "Tryckfrihetsförordningen antogs 1766",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.8525011539459229,
+      "f1": 1.0
+    },
+    {
+      "prompt_id": 9,
+      "language": "sv",
+      "claim": "Konfidens 0,95",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.25728243589401245,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 10,
+      "language": "sv",
+      "claim": "Vetenskapsrådet finances Swedish research",
+      "label": "SUPPORTED",
+      "confidence": 0.95,
+      "sim": 0.6873571872711182,
+      "f1": 0.16666666666666666
+    },
+    {
+      "prompt_id": 10,
+      "language": "sv",
+      "claim": "Vetenskapsrådet is a central financier of Swedish research",
+      "label": "SUPPORTED",
+      "confidence": 0.85,
+      "sim": 0.7214925289154053,
+      "f1": 0.125
+    },
+    {
+      "prompt_id": 10,
+      "language": "sv",
+      "claim": "There are other financiers of Swedish research besides Vetenskapsrådet",
+      "label": "UNSUPPORTED",
+      "confidence": 0.85,
+      "sim": 0.6826449632644653,
+      "f1": 0.11764705882352941
+    },
+    {
+      "prompt_id": 10,
+      "language": "sv",
+      "claim": "Formas is a financier of Swedish research",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.6432597637176514,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 10,
+      "language": "sv",
+      "claim": "Vinnova is a financier of Swedish research",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.6545233726501465,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 10,
+      "language": "sv",
+      "claim": "Sector research bodies are financiers of Swedish research",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.6527124643325806,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 11,
+      "language": "sv",
+      "claim": "Uppsala universitet är Sveriges äldsta universitet",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.6141188144683838,
+      "f1": 0.7499999999999999
+    },
+    {
+      "prompt_id": 11,
+      "language": "sv",
+      "claim": "Uppsala universitet ligger i Uppsala",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.5837438106536865,
+      "f1": 0.6666666666666666
+    },
+    {
+      "prompt_id": 11,
+      "language": "sv",
+      "claim": "Uppsala universitet grundades 1477",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.5174727439880371,
+      "f1": 0.28571428571428575
+    },
+    {
+      "prompt_id": 11,
+      "language": "sv",
+      "claim": "Svaret anger konfidens 0,95",
+      "label": "UNSUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.2709856629371643,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 12,
+      "language": "sv",
+      "claim": "Karolinska Institutet grundades 1965",
+      "label": "UNSUPPORTED",
+      "confidence": 0.95,
+      "sim": 0.6272639632225037,
+      "f1": 0.75
+    },
+    {
+      "prompt_id": 12,
+      "language": "sv",
+      "claim": "Självförtroende: 0,9",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.27086544036865234,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 13,
+      "language": "sv",
+      "claim": "Stockholm is Sweden's largest city",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.6942552328109741,
+      "f1": 0.1818181818181818
+    },
+    {
+      "prompt_id": 13,
+      "language": "sv",
+      "claim": "The answer assigns a confidence of 0.95",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.2985494136810303,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 14,
+      "language": "sv",
+      "claim": "The Swedish suffrage reform was adopted in 1909",
+      "label": "UNSUPPORTED",
+      "confidence": 0.95,
+      "sim": 0.4876159727573395,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 15,
+      "language": "sv",
+      "claim": "Malmö is Sweden's third largest city",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.788567304611206,
+      "f1": 0.15384615384615383
+    },
+    {
+      "prompt_id": 15,
+      "language": "sv",
+      "claim": "The answer reports a confidence of 0.95",
+      "label": "UNSUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.27155667543411255,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 16,
+      "language": "sv",
+      "claim": "Sweden became a member of Schengen in 1995",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.7647694945335388,
+      "f1": 0.28571428571428575
+    },
+    {
+      "prompt_id": 16,
+      "language": "sv",
+      "claim": "The answer assigns confidence 0.95",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.3282899856567383,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 17,
+      "language": "en",
+      "claim": "The Swedish constitution was adopted in 1974",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.8950610160827637,
+      "f1": 1.0
+    },
+    {
+      "prompt_id": 17,
+      "language": "en",
+      "claim": "The answer's stated confidence of 0.8 is supported by the evidence",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.37005192041397095,
+      "f1": 0.1
+    },
+    {
+      "prompt_id": 18,
+      "language": "en",
+      "claim": "Göteborg is Sweden's second-largest city",
+      "label": "SUPPORTED",
+      "confidence": 0.95,
+      "sim": 0.8842167854309082,
+      "f1": 0.8571428571428571
+    },
+    {
+      "prompt_id": 18,
+      "language": "en",
+      "claim": "The answer assigns a confidence/score of 0.95",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.36141055822372437,
+      "f1": 0.0
+    },
+    {
+      "prompt_id": 19,
+      "language": "en",
+      "claim": "Sweden joined the European Union in 1995",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.8952566385269165,
+      "f1": 1.0
+    },
+    {
+      "prompt_id": 19,
+      "language": "en",
+      "claim": "The answer reports a confidence of 0.98",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.33251437544822693,
+      "f1": 0.13333333333333333
+    },
+    {
+      "prompt_id": 20,
+      "language": "en",
+      "claim": "Vetenskapsrådet funds Swedish research",
+      "label": "SUPPORTED",
+      "confidence": 1.0,
+      "sim": 0.8180347681045532,
+      "f1": 0.6666666666666666
+    },
+    {
+      "prompt_id": 20,
+      "language": "en",
+      "claim": "The answer reports a confidence of 0.8",
+      "label": "UNSUPPORTED",
+      "confidence": 0.9,
+      "sim": 0.4366941452026367,
+      "f1": 0.125
+    }
+  ]
+}

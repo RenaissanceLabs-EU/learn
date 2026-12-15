@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 17:03 UTC",
+  "updated_at": "2026-12-15 17:14 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -99,17 +99,30 @@
     },
     {
       "paper_id": "paper_07_evidence-grounded-claim-verification-swedish-llm",
-      "title": "Research Proposal: Can Swedish Embeddings Detect Hallucinated Claims?",
-      "abstract": "# Research Proposal: Can Swedish Embeddings Detect Hallucinated Claims? **Title:** Can Swedish Embeddings Detect Hallucinated Claims? Evidence-Grounded Verification in a Native Swedish LLM **Models:** `naiss-se/hemma-inkling-2-mini-v0.7` (generator/judge), `naiss-se/sv-embed-saga-v2` (scorer) **Hardware:** Mac mini, l",
-      "status": "running",
+      "title": "Can Swedish Embeddings Detect Hallucinated Claims? Evidence-Grounded Verification in a Native Swedish LLM",
+      "abstract": "We evaluate whether a native Swedish embedding model, `naiss-se/sv-embed-saga-v2`, can detect hallucinated claims in the outputs of a native Swedish LLM, `naiss-se/hemma-inkling-2-mini-v0.7`, running locally on Apple Silicon via MLX. Across three experiments (47 claims in Exp. 1; 26 Swedish + 13 English claims in Exp. 2; 40 Swedish + 40 English claims in Exp. 3), embedding-based cosine similarity between atomic claims and retrieved evidence separates supported from unsupported claims with Swedish AUROC of 0.942 (Exp. 1) and 0.915 (Exp. 2), clearly outperforming the model's self-rated confidence (AUROC 0.790 in Exp. 1; paired-permutation p = 0.0002). However, similarity is **not** significantly better than token-F1 lexical overlap (AUROC 0.946 vs. 0.942; bootstrap 95% CI of the difference [−0.0655, 0.0733]), and a meta-claim ablation (Exp. 3) shows that the detector degrades to near-chance (AUROC ≈ 0.67–0.69) when claims are dominated by unsupported content. Swedish claims show a higher unsupported-claim rate than English claims (15/26 = 0.577 vs. 4/13 = 0.308), but the Swedish–English AUROC gap is negligible (−0.0015) and the overconfidence gap on unsupported claims (0.9433 vs. 0.8625) is not accompanied by a reported significance test in the source data. A prompting-intervention hypothesis (H3) was **not tested** — no such experiment was run — and is reported as unresolved.",
+      "status": "published",
       "exps_ok": 3,
       "figures": [
         "fig1_main_results.png",
         "fig2_ablation.png"
       ],
+      "has_pdf": true,
+      "elapsed_min": "79.5",
+      "updated_at": "2026-12-15 17:12 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_07_evidence-grounded-claim-verification-swedish-llm/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_07_evidence-grounded-claim-verification-swedish-llm/paper.pdf"
+    },
+    {
+      "paper_id": "paper_08_in-context-order-and-label-bias-swedish-llm",
+      "title": "Paper 08 In Context Order And Label Bias Swedish Llm",
+      "abstract": "",
+      "status": "running",
+      "exps_ok": 0,
+      "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 17:03 UTC",
+      "updated_at": "2026-12-15 17:14 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     }
