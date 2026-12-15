@@ -1,0 +1,292 @@
+{
+  "experiment": "exp_03",
+  "hypothesis": "Critique-then-revise degrades constrained writing by over-revising correct answers; a keep-if-correct guard should recover accuracy.",
+  "n_tasks": 12,
+  "n_calls": 48,
+  "accuracy": {
+    "zero_shot": {
+      "n": 12,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "revise_direct": {
+      "n": 12,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "critique_revise": {
+      "n": 12,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "guard": {
+      "n": 12,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    }
+  },
+  "paired_vs_zero_shot": {
+    "revise_direct": {
+      "net_gain": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "paired_permutation_p": 1.0,
+      "flips": {
+        "wrong_to_right": 0,
+        "right_to_wrong": 0
+      }
+    },
+    "critique_revise": {
+      "net_gain": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "paired_permutation_p": 1.0,
+      "flips": {
+        "wrong_to_right": 0,
+        "right_to_wrong": 0
+      }
+    },
+    "guard": {
+      "net_gain": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "paired_permutation_p": 1.0,
+      "flips": {
+        "wrong_to_right": 0,
+        "right_to_wrong": 0
+      }
+    }
+  },
+  "guard_kept_original_rate": 1.0,
+  "drift": {
+    "revise_direct": {
+      "cosine_orig_revised_mean": 0.8934943278630575,
+      "cosine_orig_revised_ci": {
+        "n": 12,
+        "mean": 0.8935,
+        "std": 0.1354,
+        "ci_low": 0.8145,
+        "ci_high": 0.9629
+      },
+      "sem_velocity_mean": 0.11195833333333333,
+      "sem_curvature_mean": 0.0,
+      "sem_efficiency_mean": 0.25
+    },
+    "critique_revise": {
+      "cosine_orig_revised_mean": 0.9488019198179245,
+      "cosine_orig_revised_ci": {
+        "n": 12,
+        "mean": 0.9488,
+        "std": 0.0938,
+        "ci_low": 0.8926,
+        "ci_high": 1.0
+      },
+      "sem_velocity_mean": 0.11343333333333333,
+      "sem_curvature_mean": 0.0,
+      "sem_efficiency_mean": 0.25
+    },
+    "guard": {
+      "cosine_orig_revised_mean": 0.9999999900658926,
+      "cosine_orig_revised_ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "sem_velocity_mean": 0.117425,
+      "sem_curvature_mean": 0.0,
+      "sem_efficiency_mean": 0.25
+    }
+  },
+  "per_task": {
+    "w_1": {
+      "zero_shot": {
+        "correct": true
+      },
+      "revise_direct": {
+        "correct": true
+      },
+      "critique_revise": {
+        "correct": true
+      },
+      "guard": {
+        "correct": true
+      }
+    },
+    "w_2": {
+      "zero_shot": {
+        "correct": true
+      },
+      "revise_direct": {
+        "correct": true
+      },
+      "critique_revise": {
+        "correct": true
+      },
+      "guard": {
+        "correct": true
+      }
+    },
+    "w_3": {
+      "zero_shot": {
+        "correct": true
+      },
+      "revise_direct": {
+        "correct": true
+      },
+      "critique_revise": {
+        "correct": true
+      },
+      "guard": {
+        "correct": true
+      }
+    },
+    "w_4": {
+      "zero_shot": {
+        "correct": true
+      },
+      "revise_direct": {
+        "correct": true
+      },
+      "critique_revise": {
+        "correct": true
+      },
+      "guard": {
+        "correct": true
+      }
+    },
+    "w_5": {
+      "zero_shot": {
+        "correct": true
+      },
+      "revise_direct": {
+        "correct": true
+      },
+      "critique_revise": {
+        "correct": true
+      },
+      "guard": {
+        "correct": true
+      }
+    },
+    "w_6": {
+      "zero_shot": {
+        "correct": true
+      },
+      "revise_direct": {
+        "correct": true
+      },
+      "critique_revise": {
+        "correct": true
+      },
+      "guard": {
+        "correct": true
+      }
+    },
+    "w_7": {
+      "zero_shot": {
+        "correct": true
+      },
+      "revise_direct": {
+        "correct": true
+      },
+      "critique_revise": {
+        "correct": true
+      },
+      "guard": {
+        "correct": true
+      }
+    },
+    "w_8": {
+      "zero_shot": {
+        "correct": true
+      },
+      "revise_direct": {
+        "correct": true
+      },
+      "critique_revise": {
+        "correct": true
+      },
+      "guard": {
+        "correct": true
+      }
+    },
+    "w_9": {
+      "zero_shot": {
+        "correct": true
+      },
+      "revise_direct": {
+        "correct": true
+      },
+      "critique_revise": {
+        "correct": true
+      },
+      "guard": {
+        "correct": true
+      }
+    },
+    "w_10": {
+      "zero_shot": {
+        "correct": true
+      },
+      "revise_direct": {
+        "correct": true
+      },
+      "critique_revise": {
+        "correct": true
+      },
+      "guard": {
+        "correct": true
+      }
+    },
+    "w_11": {
+      "zero_shot": {
+        "correct": true
+      },
+      "revise_direct": {
+        "correct": true
+      },
+      "critique_revise": {
+        "correct": true
+      },
+      "guard": {
+        "correct": true
+      }
+    },
+    "w_12": {
+      "zero_shot": {
+        "correct": true
+      },
+      "revise_direct": {
+        "correct": true
+      },
+      "critique_revise": {
+        "correct": true
+      },
+      "guard": {
+        "correct": true
+      }
+    }
+  }
+}

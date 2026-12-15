@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 12:50 UTC",
+  "updated_at": "2026-12-15 13:01 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -35,17 +35,30 @@
     },
     {
       "paper_id": "paper_03_sv-self-verification-vs-ensembling",
-      "title": "Research Proposal: When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning",
-      "abstract": "# Research Proposal: When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning **Models under test:** `naiss-se/hemma-inkling-2-mini-v0.7` (reasoning/chat, via `lab_tools.chat`), `naiss-se/sv-embed-saga-v2` (via `lab_tools.embed`, for semantic-drift control). **Hardware:** local Mac",
-      "status": "running",
+      "title": "When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning Models",
+      "abstract": "We test whether self-critique followed by one revision round improves accuracy over zero-shot single-pass generation in a Swedish reasoning model (`naiss-se/hemma-inkling-2-mini-v0.7`, served locally via Apple Silicon MLX), and whether this is outperformed by Best-of-3 selection. Across three experiments (16 + 11 + 12 tasks; 80 + 33 + 48 calls), self-critique is **net harmful** in the main controlled comparison (Exp 1): accuracy drops from 0.9375 (zero-shot) to 0.5625 (self-critique), with a net gain of −0.375 (95% bootstrap CI [−0.625, −0.125]) and 6 right→wrong flips vs. 0 wrong→right flips (McNemar p = 0.03125; paired permutation p = 0.03379). The harm concentrates in constrained writing (0.833 → 0.167) and grammar (1.000 → 0.667), while arithmetic is unaffected (1.000 → 1.000). Best-of-3 selection reaches 1.000 accuracy, but this is a descriptive gap, not a tested significance claim: the C vs A comparison is not significant (paired permutation p = 1.0) and no direct C vs B paired test is reported in the summaries. A keep-if-correct guard recovers nothing in Exp 3 because the zero-shot condition was already at ceiling (1.000). A structured checklist prompt is indistinguishable from open-ended critique (Exp 2), and the two arms returned identical results — a likely pipeline artifact we flag. We conclude that, for this model and task family, self-critique is a liability rather than a remedy, and Best-of-N selection is a plausible safer alternative whose superiority remains untested.",
+      "status": "published",
       "exps_ok": 3,
       "figures": [
         "fig1_main_results.png",
         "fig2_ablation.png"
       ],
+      "has_pdf": true,
+      "elapsed_min": "73.7",
+      "updated_at": "2026-12-15 12:57 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/paper.pdf"
+    },
+    {
+      "paper_id": "paper_04_swedish-calibration-selective-prediction",
+      "title": "Research Proposal: Knowing When to Abstain — Calibration and Selective Prediction in Swedish vs. English",
+      "abstract": "# Research Proposal: Knowing When to Abstain — Calibration and Selective Prediction in Swedish vs. English **Model:** `naiss-se/hemma-inkling-2-mini-v0.7` (local, `http://127.0.0.1:8089/v1/chat/completions`) **Embeddings (auxiliary):** `naiss-se/sv-embed-saga-v2` via `lab_tools.embed` **RQ:** Does hemma-inkling-2-mini",
+      "status": "running",
+      "exps_ok": 0,
+      "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 12:50 UTC",
+      "updated_at": "2026-12-15 13:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     }

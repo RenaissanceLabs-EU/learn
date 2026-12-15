@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning Models · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We test whether self-critique followed by one revision round improves accuracy over zero-shot single-pass generation in a Swedish reasoning model (`naiss-se/hemma-inkling-2-mini-v0.7`, served locally " />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/" />
+  <meta property="og:title" content="When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning Models" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We test whether self-critique followed by one revision round improves accuracy over zero-shot single-pass generation in a Swedish reasoning model (`naiss-se/hemma-inkling-2-mini-v0.7`, served locally " />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/og.png?v2" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning Models" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/og.png?v2" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning Models</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning Models</h1>
+<p><strong>Abstract</strong></p>
+<p>We test whether self-critique followed by one revision round improves accuracy over zero-shot single-pass generation in a Swedish reasoning model (<code>naiss-se/hemma-inkling-2-mini-v0.7</code>, served locally via Apple Silicon MLX), and whether this is outperformed by Best-of-3 selection. Across three experiments (16 + 11 + 12 tasks; 80 + 33 + 48 calls), self-critique is <strong>net harmful</strong> in the main controlled comparison (Exp 1): accuracy drops from 0.9375 (zero-shot) to 0.5625 (self-critique), with a net gain of −0.375 (95% bootstrap CI [−0.625, −0.125]) and 6 right→wrong flips vs. 0 wrong→right flips (McNemar p = 0.03125; paired permutation p = 0.03379). The harm concentrates in constrained writing (0.833 → 0.167) and grammar (1.000 → 0.667), while arithmetic is unaffected (1.000 → 1.000). Best-of-3 selection reaches 1.000 accuracy, but this is a descriptive gap, not a tested significance claim: the C vs A comparison is not significant (paired permutation p = 1.0) and no direct C vs B paired test is reported in the summaries. A keep-if-correct guard recovers nothing in Exp 3 because the zero-shot condition was already at ceiling (1.000). A structured checklist prompt is indistinguishable from open-ended critique (Exp 2), and the two arms returned identical results — a likely pipeline artifact we flag. We conclude that, for this model and task family, self-critique is a liability rather than a remedy, and Best-of-N selection is a plausible safer alternative whose superiority remains untested.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Large language models are increasingly deployed with self-verification: the model critiques its own answer and revises it. The intuition is that a model is better at judging than at producing. For Swedish reasoning — a low-resource language with limited training data — this intuition is especially worth stress-testing. We ask three falsifiable questions:</p>
+<ul><li><strong>H1 (net gain, conditional):</strong> Self-critique + one revision round improves accuracy over zero-shot single-pass on verifiable Swedish tasks (arithmetic, grammar minimal pairs, constrained writing), with net gain (wrong→right minus right→wrong flips) &gt; 0 at 95% bootstrap CI excluding 0.</li><li><strong>H2 (right→wrong flips):</strong> A non-trivial fraction of correct zero-shot answers are flipped to wrong by self-critique, and this rate is higher on grammar/constrained-writing tasks than on arithmetic.</li><li><strong>H3 (compute-matched comparison):</strong> Best-of-3 selection (majority vote / verifier-style pick) outperforms single-round self-critique at matched generation budget, with a significant gap (paired permutation p &lt; 0.05).</li></ul>
+<p>Our results reject H1, support H2, and only partially support H3. We emphasize that H2 is a descriptive/flip-rate observation, not a test of critique quality or calibration.</p>
+<h2>2. Related Work</h2>
+<p>Self-critique and self-refinement have been shown to improve reasoning in English-centric settings (e.g., self-refine loops, chain-of-thought verification, majority-vote decoding). Best-of-N sampling with majority vote or a verifier is a well-established inference-time scaling strategy. However, these gains are typically reported on English benchmarks with models whose self-assessment is well calibrated. For low-resource languages such as Swedish, self-verification may be miscalibrated: the model&#x27;s critique signal may be weaker, and revision may overwrite correct answers. Our work is a controlled comparison of self-critique vs. Best-of-N on verifiable Swedish tasks, with explicit flip-matrix analysis and semantic-drift diagnostics. We do not claim novelty in the self-critique literature itself; the contribution is the Swedish, verifiable-task setting and the explicit flip/drift accounting.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Models.</strong></p>
+<ul><li><code>naiss-se/hemma-inkling-2-mini-v0.7</code> — reasoning/chat model, accessed via <code>lab_tools.chat</code> at <code>http://127.0.0.1:8089/v1/chat/completions</code> (local Mac mini, Apple Silicon MLX).</li><li><code>naiss-se/sv-embed-saga-v2</code> — Swedish embedding model, accessed via <code>lab_tools.embed</code>, used for semantic-drift control (cosine similarity between original and revised answers; <code>semantic_flow</code> velocity/curvature/efficiency).</li></ul>
+<p><strong>Tasks.</strong> Verifiable Swedish tasks with programmatic gold answers:</p>
+<ul><li><em>Arithmetic (4):</em> multi-step numeric computation, exact-match on the numeric answer.</li><li><em>Grammar minimal pairs (6):</em> single-form differences (preteritum vs. supinum, preposition, subject-verb agreement), exact-match on the correct form.</li><li><em>Constrained writing (6):</em> e.g., &quot;Skriv en 3-meningars text om &#x27;väder&#x27; med LIX ≤ 40 och ≤ 60 ord&quot;, checked via <code>lab_tools.text_metrics</code> (LIX and word count).</li></ul>
+<p><strong>Conditions (Exp 1).</strong></p>
+<ul><li><strong>A — Zero-shot single pass:</strong> 1 call/task.</li><li><strong>B — Self-critique + revision (1 round):</strong> 2 calls/task (initial answer; critique+revise prompt with the initial answer embedded).</li><li><strong>C — Best-of-3:</strong> 3 calls/task (3 samples at temperature 0.7), selection by majority vote (grammar/arithmetic) or verifier-style scoring (constrained writing: pick the sample satisfying constraints, tie-break by lowest LIX).</li></ul>
+<p>Temperature 0.7, <code>max_tokens=1024</code>, <code>reasoning_effort=&quot;low&quot;</code>. 16 tasks × 3 conditions; 80 calls (A=16, B=32, C=32).</p>
+<p><strong>Statistics.</strong> Bootstrap 95% CI (<code>lab_tools.bootstrap_ci</code>, n_boot=2000); paired permutation test (<code>lab_tools.paired_permutation_p</code>, n_perm=5000); McNemar-style sign test on the flip matrix.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Exp 1 — Controlled comparison (n = 16 tasks, 80 calls)</h3>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>Accuracy</th><th>95% CI</th></tr></thead><tbody><tr><td>A — Zero-shot</td><td>0.9375</td><td>[0.8125, 1.0000]</td></tr><tr><td>B — Self-critique + revision</td><td>0.5625</td><td>[0.3125, 0.8125]</td></tr><tr><td>C — Best-of-3</td><td>1.0000</td><td>[1.0000, 1.0000]</td></tr></tbody></table></div>
+<p><strong>Net gain (B vs A):</strong> −0.375 (95% CI [−0.625, −0.125], n = 16). <strong>Net gain (C vs A):</strong> +0.0625 (95% CI [0.0000, 0.1875], n = 16).</p>
+<p><strong>Flip matrix (B vs A):</strong> wrong→right = 0; right→wrong = 6; right→right = 9; wrong→wrong = 1. <strong>Flip matrix (C vs A):</strong> wrong→right = 1; right→wrong = 0; right→right = 15; wrong→wrong = 0.</p>
+<p><strong>Significance:</strong> McNemar p = 0.03125 (B vs A); p = 1.0 (C vs A). Paired permutation p = 0.03379 (B vs A); p = 1.0 (C vs A).</p>
+<p><strong>By task type:</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Type</th><th>n</th><th>A</th><th>B</th><th>C</th></tr></thead><tbody><tr><td>Arithmetic</td><td>4</td><td>1.000</td><td>1.000</td><td>1.000</td></tr><tr><td>Grammar</td><td>6</td><td>1.000</td><td>0.667</td><td>1.000</td></tr><tr><td>Writing</td><td>6</td><td>0.833</td><td>0.167</td><td>1.000</td></tr></tbody></table></div>
+<p><strong>Flips by type (B vs A):</strong> arithmetic 0 wrong→right / 0 right→wrong; grammar 0 / 2; writing 0 / 4.</p>
+<p><strong>Semantic drift (B):</strong> cosine(original, revised) mean = 0.8764 (95% CI [0.7546, 0.9753], n = 16); semantic velocity = 0.1082; curvature = 0.1991; efficiency = 0.1261.</p>
+<p><strong>Interpretation.</strong> H1 is <strong>rejected</strong>: self-critique is net harmful (−0.375, CI excludes 0). H2 is <strong>supported</strong>: 6/16 correct answers are flipped to wrong (37.5%), with the rate concentrated in writing (4/6) and grammar (2/6), and zero flips in arithmetic. H3 is <strong>partially supported</strong>: Best-of-3 reaches 1.000 vs. 0.5625 for self-critique, but the C vs A comparison is not significant (p = 1.0), and no direct C vs B paired test is reported in the summary; the gap is descriptive, not a tested significance claim.</p>
+<h3>4.2 Exp 2 — Prompting &amp; reasoning-effort ablation (n = 11 tasks, 33 calls)</h3>
+<p>Zero-shot accuracy = 0.5455 (arithmetic 0.000, n = 4; grammar 1.000, n = 4; writing 0.667, n = 3).</p>
+<div class="table-wrap"><table><thead><tr><th>Arm</th><th>Accuracy</th><th>Net gain</th><th>95% CI</th><th>Right→wrong</th><th>Wrong→right</th><th>McNemar p</th></tr></thead><tbody><tr><td>Open-ended critique</td><td>0.3636</td><td>−0.1818</td><td>[−0.4545, 0.0000]</td><td>0.1818</td><td>0.0000</td><td>0.5</td></tr><tr><td>Structured checklist</td><td>0.3636</td><td>−0.1818</td><td>[−0.4545, 0.0000]</td><td>0.1818</td><td>0.0000</td><td>0.5</td></tr></tbody></table></div>
+<p>Per-type accuracy (both arms): arithmetic 0.000 (n = 4); grammar 1.000 (n = 4); writing 0.000 (n = 3). Paired permutation p: checklist vs open = 1.0; accuracy vs zero-shot = 0.4961 (both arms). Checklist drift: mean cosine = 0.8496 (n = 11).</p>
+<p><em>Footnote on Exp 2 net-gain reporting:</em> the reported <code>net_gain</code> point estimate is −0.1818, while the bootstrap CI mean is −0.17686 (CI [−0.4545, 0.0000]). The CI mean differs from the point estimate because the bootstrap distribution is not symmetric around the point estimate; we report both values as given in the summary and do not recompute them.</p>
+<p><strong>Interpretation.</strong> The two verification prompts are indistinguishable — and return <em>identical</em> numbers (accuracy, flips, CIs, p-values), which is a red flag for a pipeline artifact (e.g., the arm label not being threaded through the revision call). We cannot verify from the summary whether the two arms were actually run separately; we report the results as-is and do not cite them as a clean null. Neither arm recovers zero-shot accuracy; both lose 2 right→wrong flips and gain 0 wrong→right.</p>
+<h3>4.3 Exp 3 — Keep-if-correct guard (n = 12 tasks, 48 calls)</h3>
+<p>All four conditions (zero-shot, revise-direct, critique-revise, guard) reach accuracy 1.000 (95% CI [1.000, 1.000]). Net gains vs zero-shot are 0.000 (CI [0.000, 0.000]) with paired permutation p = 1.0 for all three arms; flips are 0/0 in all arms. Guard kept the original answer in 100% of cases (guard_kept_original_rate = 1.0). Drift: revise-direct cosine 0.8935 (CI [0.8145, 0.9629]); critique-revise cosine 0.9488 (CI [0.8926, 1.0000]); guard cosine 0.9999999900658926 (CI [1.0000, 1.0000]).</p>
+<p><strong>Interpretation.</strong> The guard is <strong>untested</strong>: the zero-shot condition was already at ceiling, so no revision was ever triggered and no right→wrong flip occurred. This is a ceiling-effect null, not evidence that the guard works. The guard&#x27;s cosine (≈ 1.0) is uninformative because the guard kept the original answer in every case; we report it for completeness but do not interpret it as a drift measure.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<p><strong>Where self-critique hurts.</strong> The harm is concentrated in constrained writing (A 0.833 → B 0.167) and grammar (A 1.000 → B 0.667), while arithmetic is untouched (1.000 → 1.000). This is consistent with H2&#x27;s prediction: verification is cheaply checkable for arithmetic, but for writing/grammar the revised answers remain close to the originals (cosine 0.8764) yet are still wrong — the revision is a small perturbation that flips correct answers to incorrect ones. We note this is a correlational observation: we do not test critique quality, calibration, or the causal role of the critique signal, and we do not claim that the model&#x27;s critique is &quot;miscalibrated&quot; or &quot;weaker&quot; — only that the revised answers are close to the originals yet wrong.</p>
+<p><strong>Why Best-of-3 reaches 1.000.</strong> Best-of-3 reaches 1.000 across all task types, including writing (0.833 → 1.000) and grammar (1.000 → 1.000). The mechanism is selection, not revision: the model&#x27;s own critique is unreliable in this setting, but majority/verifier-style selection over 3 samples is robust. The C vs A net gain (+0.0625) is small and not significant (p = 1.0), and the C vs B gap (1.000 vs 0.5625) is descriptive, not a tested significance claim.</p>
+<p><strong>Exp 2 caveat.</strong> The identical open-ended and checklist arms (same accuracy, same flips, same CIs, same p-values) indicate a likely implementation bug or a shared code path. We therefore treat Exp 2 as inconclusive rather than as evidence that prompt structure does not matter.</p>
+<p><strong>Exp 3 caveat.</strong> The guard experiment is a ceiling-effect null: with zero-shot at 1.000, the guard never fires (kept-original rate 1.0) and cannot be evaluated.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p><strong>Main finding.</strong> For this Swedish reasoning model on verifiable Swedish tasks, self-critique + revision is net harmful (−0.375, CI excludes 0), driven by right→wrong flips concentrated in writing and grammar. Best-of-3 selection reaches 1.000 accuracy, but its advantage over zero-shot is not statistically significant and its advantage over self-critique is descriptive only.</p>
+<p><strong>Limitations.</strong></p>
+<ol><li><strong>Small n.</strong> 16 tasks (Exp 1), 11 tasks (Exp 2), 12 tasks (Exp 3). CIs are wide; the C vs B gap is descriptive, not a tested significance claim.</li><li><strong>Compute-matching is imperfect.</strong> Conditions A (1 call), B (2 calls), and C (3 calls) differ in generation budget; the comparison is not budget-matched in the strict sense.</li><li><strong>Exp 2 pipeline artifact.</strong> Identical open-ended and checklist arms suggest a bug; results are reported as-is and should not be cited as a clean null.</li><li><strong>Exp 3 ceiling effect.</strong> The guard is untested because zero-shot was already at ceiling.</li><li><strong>Single model, single hardware.</strong> Results are specific to <code>naiss-se/hemma-inkling-2-mini-v0.7</code> on a local Mac mini (MLX); generalization to other Swedish or multilingual models is untested.</li><li><strong>Task family.</strong> Arithmetic, grammar minimal pairs, and constrained writing are verifiable but narrow; broader reasoning tasks may behave differently.</li><li><strong>No direct C vs B paired test</strong> is reported in the summaries; the H3 claim is descriptive.</li><li><strong>No calibration or critique-quality analysis.</strong> We do not test whether the model&#x27;s critique signal is calibrated or whether revision overwrites correct answers for causal reasons; the drift/flip observations are correlational.</li></ol>
+<p><strong>Future work.</strong> (a) Fix the Exp 2 pipeline and re-run; (b) run Exp 3 on tasks where zero-shot is <em>not</em> at ceiling; (c) add a direct paired permutation test for C vs B; (d) scale to more tasks and multiple Swedish models; (e) test keep-if-correct guards on tasks with genuine zero-shot errors; (f) add calibration and critique-quality scoring to test the causal story.</p>
+<h2>7. Conclusion</h2>
+<p>Self-critique + revision is net harmful for this Swedish reasoning model on verifiable Swedish tasks (−0.375, CI excludes 0), driven by right→wrong flips concentrated in writing and grammar. Best-of-3 selection reaches 1.000 accuracy but is not significantly better than zero-shot, and no direct C vs B test is reported. A keep-if-correct guard is untested due to a ceiling effect, and the Exp 2 ablation is inconclusive due to a likely pipeline artifact. We recommend Best-of-N selection as a plausible safer alternative, pending a direct paired test and a non-ceiling guard evaluation.</p>
+<hr />
+<p><strong>Figures.</strong> Figure 1 (main results) and Figure 2 (ablation) are referenced as in the draft; no figure data is reported here beyond the JSON summaries.</p>
+      <figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="fig1_main_results.png" /><figcaption>fig1_main_results.png</figcaption></figure><figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="fig2_ablation.png" /><figcaption>fig2_ablation.png</figcaption></figure>
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><h1>Peer Review &amp; Provenance Audit</h1>
+<h2>Provenance check (paper vs. JSON)</h2>
+<p>All headline numbers trace to the JSON: Exp 1 accuracies (A 0.9375 [0.8125,1.0]; B 0.5625 [0.3125,0.8125]; C 1.0), net gains (−0.375 [−0.625,−0.125]; +0.0625 [0.0,0.1875]), flip matrices (B: 0/6/9/1; C: 1/0/15/0), McNemar 0.03125 / permutation 0.03379, by-type accuracies, drift (cosine 0.8764 [0.7546,0.9753]; velocity 0.1082; curvature 0.1991; efficiency 0.1261). Exp 2: zero-shot 0.5455; both arms 0.3636, net −0.1818, CI [−0.4545,0.0], McNemar 0.5, permutation 0.4961, checklist cosine 0.8496, 33 calls. Exp 3: all arms 1.0, net 0.0, guard kept-original 1.0, drift values, 48 calls. Task/call sums (16+11+12 tasks; 80+33+48 calls) are consistent.</p>
+<p>Minor discrepancies / notes:</p>
+<ul><li>Exp 2 reports net_gain = −0.1818 but net_gain_ci.mean = −0.17686 — the CI mean does not equal the point estimate; worth a footnote or recomputation.</li><li>Exp 3 guard cosine 0.9999999900658926 is effectively 1.0 (likely identical text); fine, but the guard&#x27;s &quot;cosine&quot; is uninformative.</li><li>Exp 2 per-type accuracy for both arms is identical (arithmetic 0.0, grammar 1.0, writing 0.0) — consistent with the flagged pipeline artifact, but the paper should state whether the two arms were actually run separately.</li></ul>
+<h2>Unsupported causal claims</h2>
+<ul><li>&quot;Self-critique is net harmful&quot; is supported (paired test, CI excludes 0). But the causal story — &quot;critique is miscalibrated and over-edits correct answers,&quot; &quot;sycophantic regression,&quot; &quot;the model&#x27;s critique signal is weaker&quot; — is interpretive, not tested. No calibration analysis, no critique-quality scoring, no ablation of critique content. Reframe as correlational (&quot;revised answers are close to originals yet wrong&quot;).</li><li>&quot;Best-of-3 wins&quot; / &quot;selection is robust&quot; is descriptive only; no direct C vs B paired test is reported (acknowledged, but the abstract/intro still lean on it). H3 is only partially supported — do not present Best-of-N as established superior.</li></ul></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-15 12:57 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

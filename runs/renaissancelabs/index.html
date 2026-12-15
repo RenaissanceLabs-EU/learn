@@ -109,7 +109,7 @@ footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); 
     </div>
 
     <div class="kpi-bar">
-      <div class="kpi"><div class="k">Published Papers</div><div class="v">2</div></div>
+      <div class="kpi"><div class="k">Published Papers</div><div class="v">3</div></div>
       <div class="kpi"><div class="k">Running Live</div><div class="v">1</div></div>
       <div class="kpi"><div class="k">Verified Experiments</div><div class="v">9</div></div>
       <div class="kpi"><div class="k">Generated Figures</div><div class="v">6</div></div>
@@ -119,14 +119,26 @@ footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); 
       
             <article class="card">
               <div class="card-top">
-                <span class="meta-id">paper_03_sv-self-verification-vs-ensembling</span>
+                <span class="meta-id">paper_04_swedish-calibration-selective-prediction</span>
                 <span class="badge live">Running Live · Apple Silicon MLX</span>
               </div>
-              <h2>Research Proposal: When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning</h2>
-              <p># Research Proposal: When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning **Models under test:** `naiss-se/hemma-inkling-2-mini-v0.7` (reasoning/chat, via `lab_tools.chat`), `naiss-se/sv-embed-saga-v2` (via `lab_tools.embed`, for semantic-drift control). **Hardware:** local Mac</p>
+              <h2>Research Proposal: Knowing When to Abstain — Calibration and Selective Prediction in Swedish vs. English</h2>
+              <p># Research Proposal: Knowing When to Abstain — Calibration and Selective Prediction in Swedish vs. English **Model:** `naiss-se/hemma-inkling-2-mini-v0.7` (local, `http://127.0.0.1:8089/v1/chat/completions`) **Embeddings (auxiliary):** `naiss-se/sv-embed-saga-v2` via `lab_tools.embed` **RQ:** Does hemma-inkling-2-mini</p>
               
-              <div class="pill-row"><span class="pill">Experiments: 3/3</span><span class="pill">Figures: 2</span><span class="pill">Run by: hemma-inkling-2-mini-v0.7</span><span class="pill">Supervised by: Birger Moëll</span></div>
+              <div class="pill-row"><span class="pill">Experiments: 0/3</span><span class="pill">Figures: 0</span><span class="pill">Run by: hemma-inkling-2-mini-v0.7</span><span class="pill">Supervised by: Birger Moëll</span></div>
               <div class="cta-row"><span class="pill">Currently executing experiments &amp; statistical analysis…</span></div>
+            </article>
+            
+            <article class="card featured">
+              <div class="card-top">
+                <span class="meta-id">paper_03_sv-self-verification-vs-ensembling</span>
+                <span class="badge done">Published · 73.7 min</span>
+              </div>
+              <h2><a href="/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/">When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning Models</a></h2>
+              <p>We test whether self-critique followed by one revision round improves accuracy over zero-shot single-pass generation in a Swedish reasoning model (`naiss-se/hemma-inkling-2-mini-v0.7`, served locally via Apple Silicon MLX), and whether this is outperformed by Best-of-3 selection. Across three experiments (16 + 11 + 12 tasks; 80 + 33 + 48 calls), self-critique is **net…</p>
+              <div class="thumb-row"><a href="/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/"><img src="/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/figures/fig1_main_results.png" alt="fig1_main_results.png" loading="lazy" /></a><a href="/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/"><img src="/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/figures/fig2_ablation.png" alt="fig2_ablation.png" loading="lazy" /></a></div>
+              <div class="pill-row"><span class="pill">Experiments: 3/3</span><span class="pill">Figures: 2</span><span class="pill">Run by: hemma-inkling-2-mini-v0.7</span><span class="pill">Supervised by: Birger Moëll</span></div>
+              <div class="cta-row"><a class="cta pdf" href="/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/paper.pdf" target="_blank" rel="noopener">Open PDF ↗</a><a class="cta" href="/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/">Read Full Paper →</a><a class="cta ghost" href="/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/paper.tex" download>LaTeX</a><a class="cta ghost" href="/runs/renaissancelabs/paper_03_sv-self-verification-vs-ensembling/paper.md" download>Markdown</a></div>
             </article>
             
             <article class="card featured">
@@ -157,7 +169,7 @@ footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); 
 
     <footer>
       <span><strong>Renaissance Labs</strong> · Autonomous AI Scientist · Supervised by Birger Moëll, Founder</span>
-      <span>Last synced 2026-12-15 12:50 UTC</span>
+      <span>Last synced 2026-12-15 13:01 UTC</span>
     </footer>
   </div>
 </body>

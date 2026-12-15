@@ -1,0 +1,99 @@
+{
+  "experiment": "exp_02",
+  "n_tasks": 11,
+  "zero_shot": {
+    "accuracy": 0.5454545454545454,
+    "per_type_accuracy": {
+      "arithmetic": {
+        "n": 4,
+        "accuracy": 0.0
+      },
+      "grammar": {
+        "n": 4,
+        "accuracy": 1.0
+      },
+      "writing": {
+        "n": 3,
+        "accuracy": 0.6666666666666666
+      }
+    }
+  },
+  "arms": {
+    "open_critique": {
+      "n": 11,
+      "right_right": 4,
+      "right_wrong": 2,
+      "wrong_right": 0,
+      "wrong_wrong": 5,
+      "accuracy": 0.36363636363636365,
+      "net_gain": -0.18181818181818182,
+      "right_wrong_rate": 0.18181818181818182,
+      "wrong_right_rate": 0.0,
+      "net_gain_ci": {
+        "mean": -0.1768636363636363,
+        "ci_low": -0.45454545454545453,
+        "ci_high": 0.0
+      },
+      "mcnemar_p": 0.5,
+      "per_type_accuracy": {
+        "arithmetic": {
+          "n": 4,
+          "accuracy": 0.0
+        },
+        "grammar": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "writing": {
+          "n": 3,
+          "accuracy": 0.0
+        }
+      }
+    },
+    "checklist": {
+      "n": 11,
+      "right_right": 4,
+      "right_wrong": 2,
+      "wrong_right": 0,
+      "wrong_wrong": 5,
+      "accuracy": 0.36363636363636365,
+      "net_gain": -0.18181818181818182,
+      "right_wrong_rate": 0.18181818181818182,
+      "wrong_right_rate": 0.0,
+      "net_gain_ci": {
+        "mean": -0.1768636363636363,
+        "ci_low": -0.45454545454545453,
+        "ci_high": 0.0
+      },
+      "mcnemar_p": 0.5,
+      "per_type_accuracy": {
+        "arithmetic": {
+          "n": 4,
+          "accuracy": 0.0
+        },
+        "grammar": {
+          "n": 4,
+          "accuracy": 1.0
+        },
+        "writing": {
+          "n": 3,
+          "accuracy": 0.0
+        }
+      }
+    }
+  },
+  "paired_permutation_p": {
+    "right_wrong_checklist_vs_open": 1.0,
+    "accuracy_vs_zero_shot": {
+      "open_critique": 0.4961,
+      "checklist": 0.4961
+    }
+  },
+  "drift": {
+    "checklist": {
+      "mean_cosine_sim": 0.8496472347866405,
+      "n": 11
+    }
+  },
+  "total_calls": 33
+}
