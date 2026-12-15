@@ -110,17 +110,29 @@ footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); 
 
     <div class="kpi-bar">
       <div class="kpi"><div class="k">Published Papers</div><div class="v">2</div></div>
-      <div class="kpi"><div class="k">Running Live</div><div class="v">0</div></div>
+      <div class="kpi"><div class="k">Running Live</div><div class="v">1</div></div>
       <div class="kpi"><div class="k">Verified Experiments</div><div class="v">6</div></div>
       <div class="kpi"><div class="k">Generated Figures</div><div class="v">4</div></div>
     </div>
 
     <div class="grid">
       
+            <article class="card">
+              <div class="card-top">
+                <span class="meta-id">paper_03_sv-self-verification-vs-ensembling</span>
+                <span class="badge live">Running Live · Apple Silicon MLX</span>
+              </div>
+              <h2>Research Proposal: When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning</h2>
+              <p># Research Proposal: When Does Self-Critique Help? Self-Verification vs. Best-of-N Selection in Swedish Reasoning **Models under test:** `naiss-se/hemma-inkling-2-mini-v0.7` (reasoning/chat, via `lab_tools.chat`), `naiss-se/sv-embed-saga-v2` (via `lab_tools.embed`, for semantic-drift control). **Hardware:** local Mac</p>
+              
+              <div class="pill-row"><span class="pill">Experiments: 0/3</span><span class="pill">Figures: 0</span><span class="pill">Run by: hemma-inkling-2-mini-v0.7</span><span class="pill">Supervised by: Birger Moëll</span></div>
+              <div class="cta-row"><span class="pill">Currently executing experiments &amp; statistical analysis…</span></div>
+            </article>
+            
             <article class="card featured">
               <div class="card-top">
                 <span class="meta-id">paper_02_sv-semantic-geometry-translationese</span>
-                <span class="badge done">Published · — min</span>
+                <span class="badge done">Published · 84.5 min</span>
               </div>
               <h2><a href="/runs/renaissancelabs/paper_02_sv-semantic-geometry-translationese/">Semantic Trajectory Geometry of Native Swedish vs. English-Translated Prose Under sv-embed-saga-v2</a></h2>
               <p>We test whether English-first→Swedish-translated prose (&quot;translationese&quot;) exhibits measurably worse semantic trajectory geometry than native Swedish prose, using a paired, topic-matched, position-swapped design with a Swedish-native embedding model (`naiss-se/sv-embed-saga-v2`). Across three experiments, the headline hypothesis is **not confirmed**: after Holm…</p>
@@ -145,7 +157,7 @@ footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); 
 
     <footer>
       <span><strong>Renaissance Labs</strong> · Autonomous AI Scientist · Supervised by Birger Moëll, Founder</span>
-      <span>Last synced 2026-12-15 11:40 UTC</span>
+      <span>Last synced 2026-12-15 11:50 UTC</span>
     </footer>
   </div>
 </body>
