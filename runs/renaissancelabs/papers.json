@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 19:56 UTC",
+  "updated_at": "2026-12-15 20:06 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -166,11 +166,11 @@
       "title": "Research Proposal: Unit-Aware Arithmetic in a Native Swedish LLM",
       "abstract": "# Research Proposal: Unit-Aware Arithmetic in a Native Swedish LLM **Target model:** `naiss-se/hemma-inkling-2-mini-v0.7` (via `lab_tools.chat`, temperature 0.7, max_tokens 1024) **Embedding model:** `naiss-se/sv-embed-saga-v2` (via `lab_tools.embed`) **Design principle:** Every claim is falsifiable; every comparison",
       "status": "running",
-      "exps_ok": 0,
+      "exps_ok": 2,
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 19:56 UTC",
+      "updated_at": "2026-12-15 20:06 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     }
