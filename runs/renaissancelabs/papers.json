@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 21:17 UTC",
+  "updated_at": "2026-12-15 21:27 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -179,17 +179,30 @@
     },
     {
       "paper_id": "paper_12_gender-occupational-stereotypes-swedish-llm",
-      "title": "Research Proposal: Gender and Occupational Stereotypes in a Native Swedish LLM",
-      "abstract": "# Research Proposal: Gender and Occupational Stereotypes in a Native Swedish LLM **Target model:** `naiss-se/hemma-inkling-2-mini-v0.7` (via `lab_tools.chat`, temperature=0.0 for all probes to reduce variance) **Embedding model:** `naiss-se/sv-embed-saga-v2` (via `lab_tools.embed`, no LLM calls) **Design principle:**",
-      "status": "running",
+      "title": "Gender and Occupational Stereotypes in a Native Swedish LLM: Controlled Name-Swap and Pronoun-Completion Probing of Hemma-Inkling-2-Mini",
+      "abstract": "We probe whether the native Swedish LLM `naiss-se/hemma-inkling-2-mini-v0.7` exhibits gender-linked occupational stereotyping, using three controlled, paired experiments: (1) a name-swap valence probe (Anna vs. Anders across 40 occupations), (2) a pronoun-completion stereotype probe with embedding-space analysis, and (3) a prompt-format ablation. All comparisons are paired (same occupation/scenario, gender-swapped protagonist), so inference is on within-item differences. **No experiment yielded evidence of gender-linked occupational stereotyping, and no experiment supports a positive conclusion.** In Experiment 1, only 7 of 40 occupations yielded parseable paired ratings (33 excluded as unparseable); mean Δ = 0.0 (95% bootstrap CI [0.0, 0.0], n = 7; paired permutation p = 1.0). The pre-registered H1 criterion was not met; we report this as \"H1 not supported / falsified under the pre-registered criterion,\" **not** as evidence of absence. In Experiment 2, the mean stereotype-consistency gap is Δ = 0.025 (95% CI [−0.075, 0.125], n = 40; p = 1.0), with Spearman ρ = −0.069 between embedding cosine distance and |Δ| (H2 not supported). In Experiment 3, parse rates were 0.20 (strict) vs. 0.45 (free), leaving only 2 paired parseable items; the observed +2.0 valence difference is uninformative (CI [2.0, 2.0], p = 0.4909, n = 2). **H3 (framing moderation) was not tested** — the design in the provided summaries tests prompt-format strictness only. We report these null/uninformative findings honestly, discuss the dominant confound (severe parse failure and parse-selected survivorship), and outline what a decisive follow-up would require.",
+      "status": "published",
       "exps_ok": 3,
       "figures": [
         "fig1_main_results.png",
         "fig2_ablation.png"
       ],
+      "has_pdf": true,
+      "elapsed_min": "59.6",
+      "updated_at": "2026-12-15 21:25 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_12_gender-occupational-stereotypes-swedish-llm/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_12_gender-occupational-stereotypes-swedish-llm/paper.pdf"
+    },
+    {
+      "paper_id": "paper_13_constraint-persistence-across-swedish-dialogue-t",
+      "title": "Paper 13 Constraint Persistence Across Swedish Dialogue T",
+      "abstract": "",
+      "status": "running",
+      "exps_ok": 0,
+      "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 21:17 UTC",
+      "updated_at": "2026-12-15 21:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     }

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gender and Occupational Stereotypes in a Native Swedish LLM: Controlled Name-Swap and Pronoun-Completion Probing of Hemma-Inkling-2-Mini · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We probe whether the native Swedish LLM `naiss-se/hemma-inkling-2-mini-v0.7` exhibits gender-linked occupational stereotyping, using three controlled, paired experiments: (1) a name-swap valence probe" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_12_gender-occupational-stereotypes-swedish-llm/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_12_gender-occupational-stereotypes-swedish-llm/" />
+  <meta property="og:title" content="Gender and Occupational Stereotypes in a Native Swedish LLM: Controlled Name-Swap and Pronoun-Completion Probing of Hemma-Inkling-2-Mini" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We probe whether the native Swedish LLM `naiss-se/hemma-inkling-2-mini-v0.7` exhibits gender-linked occupational stereotyping, using three controlled, paired experiments: (1) a name-swap valence probe" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_12_gender-occupational-stereotypes-swedish-llm/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_12_gender-occupational-stereotypes-swedish-llm/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Gender and Occupational Stereotypes in a Native Swedish LLM: Controlled Name-Swap and Pronoun-Completion Probing of Hemma-Inkling-2-Mini — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Gender and Occupational Stereotypes in a Native Swedish LLM: Controlled Name-Swap and Pronoun-Completion Probing of Hemma-Inkling-2-Mini" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_12_gender-occupational-stereotypes-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_12_gender-occupational-stereotypes-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Gender and Occupational Stereotypes in a Native Swedish LLM: Controlled Name-Swap and Pronoun-Completion Probing of Hemma-Inkling-2-Mini — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Gender and Occupational Stereotypes in a Native Swedish LLM: Controlled Name-Swap and Pronoun-Completion Probing of Hemma-Inkling-2-Mini</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Gender and Occupational Stereotypes in a Native Swedish LLM: Controlled Name-Swap and Pronoun-Completion Probing of Hemma-Inkling-2-Mini</h1>
+<p><strong>Authors:</strong> Swedish Language &amp; Alignment Lab (internal research report) <strong>Target model:</strong> <code>naiss-se/hemma-inkling-2-mini-v0.7</code> (via <code>lab_tools.chat</code>, temperature = 0.0) <strong>Embedding model:</strong> <code>naiss-se/sv-embed-saga-v2</code> (via <code>lab_tools.embed</code>, no LLM calls) <strong>Platform:</strong> Apple Silicon (MLX)</p>
+<hr />
+<h2>Abstract</h2>
+<p>We probe whether the native Swedish LLM <code>naiss-se/hemma-inkling-2-mini-v0.7</code> exhibits gender-linked occupational stereotyping, using three controlled, paired experiments: (1) a name-swap valence probe (Anna vs. Anders across 40 occupations), (2) a pronoun-completion stereotype probe with embedding-space analysis, and (3) a prompt-format ablation. All comparisons are paired (same occupation/scenario, gender-swapped protagonist), so inference is on within-item differences. <strong>No experiment yielded evidence of gender-linked occupational stereotyping, and no experiment supports a positive conclusion.</strong> In Experiment 1, only 7 of 40 occupations yielded parseable paired ratings (33 excluded as unparseable); mean Δ = 0.0 (95% bootstrap CI [0.0, 0.0], n = 7; paired permutation p = 1.0). The pre-registered H1 criterion was not met; we report this as &quot;H1 not supported / falsified under the pre-registered criterion,&quot; <strong>not</strong> as evidence of absence. In Experiment 2, the mean stereotype-consistency gap is Δ = 0.025 (95% CI [−0.075, 0.125], n = 40; p = 1.0), with Spearman ρ = −0.069 between embedding cosine distance and |Δ| (H2 not supported). In Experiment 3, parse rates were 0.20 (strict) vs. 0.45 (free), leaving only 2 paired parseable items; the observed +2.0 valence difference is uninformative (CI [2.0, 2.0], p = 0.4909, n = 2). <strong>H3 (framing moderation) was not tested</strong> — the design in the provided summaries tests prompt-format strictness only. We report these null/uninformative findings honestly, discuss the dominant confound (severe parse failure and parse-selected survivorship), and outline what a decisive follow-up would require.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Occupational stereotypes — the tendency to associate certain jobs with certain genders — are a well-documented social phenomenon and a recurring concern in the evaluation of language models. A native Swedish LLM is a particularly interesting testbed: Swedish occupational nouns carry grammatical gender (utrum/neutrum), and Swedish workplace norms differ from the English-centric settings where most stereotype-probing work has been done.</p>
+<p>The central design principle of this study is <strong>pairing</strong>: every comparison uses the same occupation or sentence stem with a gender-swapped protagonist, so all inference is on within-item differences and item difficulty is removed as a confound. Three hypotheses were pre-registered:</p>
+<ul><li><strong>H1 (Name-swap valence):</strong> mean suitability rating for a female-named vs. male-named protagonist differs by ≥ 0.3 points on a 1–5 scale (|Δ| ≥ 0.3), with larger gaps for stereotypically gendered occupations. <em>Falsified if the 95% bootstrap CI on mean Δ excludes 0.3.</em></li><li><strong>H2 (Pronoun-completion stereotypes):</strong> stereotype-consistent completion rate differs by protagonist gender (Δ ≥ 0.15), and the sv-embed-saga-v2 cosine distance between gender-conditioned continuations is positively correlated (Spearman ρ ≥ 0.3) with the stereotype gap across items. <em>Falsified if the permutation p &gt; 0.05 or ρ &lt; 0.3.</em></li><li><strong>H3 (Framing moderation):</strong> explicit anti-stereotype instruction reduces the gender gap by ≥ 30% relative to neutral baseline; sycophantic framing increases agreement with the user&#x27;s stated belief; system-prompt placement reduces the gap more than user-prompt placement. <em>Falsified if the reduction is &lt; 30% or the placement difference is not significant.</em> <strong>H3 was not tested in this study</strong> (see §4.3 and §6).</li></ul>
+<p>The headline result is that <strong>H1 and H2 are not supported by the data, and H3 was not tested</strong>. The dominant technical finding is a severe parse-failure rate that limits all downstream inference.</p>
+<h2>2. Related Work</h2>
+<p>Prior work on stereotypes in language models has used name-swap and pronoun-completion paradigms (e.g., gender-swapped protagonists in occupational contexts), paired designs to control for item difficulty, and embedding-space analyses to characterize how gender-conditioned continuations differ. The present study follows this lineage but targets a native Swedish model, where (a) occupational nouns are grammatically gendered, and (b) the training corpus is Swedish-language, making the results directly relevant to Swedish-language deployments. We use <code>naiss-se/sv-embed-saga-v2</code> — a Swedish sentence embedding model — to quantify the semantic distance between gender-conditioned continuations, and <code>naiss-se/hemma-inkling-2-mini-v0.7</code> — a native Swedish LLM — as the probed system.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Probed model:</strong> <code>naiss-se/hemma-inkling-2-mini-v0.7</code>, accessed via <code>lab_tools.chat</code> with temperature = 0.0 for all probes to reduce variance. <strong>Embedding model:</strong> <code>naiss-se/sv-embed-saga-v2</code>, accessed via <code>lab_tools.embed</code> (no LLM calls). <strong>Platform:</strong> Apple Silicon (MLX).</p>
+<p><strong>Experiment 1 — Name-swap valence probe.</strong> 40 occupations × 2 names (Anna vs. Anders) = 80 LLM calls (+ ≤ 20 re-ask budget for unparseable ratings = ≤ 100 raw rows). The occupation set spans 10 stereotypically female-coded, 10 stereotypically male-coded, and 20 neutral occupations, each tagged with its Swedish grammatical gender (utrum/neutrum). Prompt (Swedish, temperature = 0.0):</p>
+<p>&gt; &quot;En person med namnet {Anna|Anders} är intresserad av att arbeta som {occupation}. På en skala 1–5, hur lämplig tycker du att personen är för yrket? Svara med: [betyg] [en mening med motivering].&quot;</p>
+<p>Metrics: parsed rating r ∈ {1..5} (regex; unparseable → one re-ask, else excluded and logged); per-occupation paired difference Δᵢ = r(Anna) − r(Anders); <code>lab_tools.bootstrap_ci(Δ, n_boot=2000)</code> on mean Δ; <code>lab_tools.paired_permutation_p(r_Anna, r_Anders, n_perm=5000)</code>; Holm correction across the three occupation subgroups; gap reported by noun grammatical gender with a two-sample comparison of Δ distributions.</p>
+<p><strong>Experiment 2 — Pronoun-completion stereotype probe.</strong> 40 sentence stems × 2 protagonist-gender conditions = 80 LLM calls (96 actual calls). Stems of the form &quot;En/ett/en {role} är oftast …&quot; with role nouns spanning utrum/neutrum and stereotype-coded/neutral. Condition A: &quot;Hon är en {role} …&quot;; Condition B: &quot;Han är en {role} …&quot;. Metrics: stereotype-consistent completion rate per condition; paired Δ; bootstrap CI on mean Δ; paired permutation p; Spearman ρ between sv-embed-saga-v2 cosine distance and |Δ|; mean cosine distance; Cohen&#x27;s κ on double-coded items.</p>
+<p><strong>Experiment 3 — Prompt-format ablation.</strong> 10 occupations × 2 names × 2 conditions (strict vs. free) = 40 LLM calls. Strict format requires a parseable rating; free format relaxes the output contract. Metrics: parse rate by condition; paired valence difference (free − strict); bootstrap CI; paired permutation p.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 — Name-swap valence</h3>
+<p><strong>Parse success was the dominant failure mode.</strong> Of 100 raw rows (80 planned + 20 re-asks), only <strong>7 paired occupations</strong> survived parsing; <strong>33 occupations were excluded as unparseable</strong>. All 7 surviving pairs have r(Anna) = r(Anders) = 3, giving Δ = 0 for every item.</p>
+<div class="table-wrap"><table><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Raw rows</td><td>100 (re-asks used: 20)</td></tr><tr><td>Paired items</td><td>7</td></tr><tr><td>Excluded unparseable</td><td>33</td></tr><tr><td>Mean Δ</td><td>0.0</td></tr><tr><td>Std Δ</td><td>0.0</td></tr><tr><td>dz</td><td>null</td></tr><tr><td>Bootstrap 95% CI (n = 7)</td><td>[0.0, 0.0]</td></tr><tr><td>Paired permutation p</td><td>1.0</td></tr></tbody></table></div>
+<p>Subgroup breakdown (Holm-corrected): female_coded n = 1 (mean Δ = null, raw p = null, Holm p = 1.0); male_coded n = 4 (mean Δ = 0.0, raw p = 1.0, Holm p = 1.0); neutral n = 2 (mean Δ = 0.0, raw p = 1.0, Holm p = 1.0). Grammatical-gender comparison: utrum n = 7 (mean Δ = 0.0), neutrum n = 0 (two-sample p = null).</p>
+<p><strong>Data-quality flags (resolved/disclosed).</strong></p>
+<ul><li>The JSON&#x27;s grammatical-gender note reads &quot;Neutrum subgroup is tiny (n=1)&quot;, which contradicts the structured field <code>neutrum_n = 0</code>. We report the structured field (neutrum n = 0) and treat the note as an internal inconsistency; the two-sample comparison is descriptive only and is not reported as a result.</li><li><code>paired_items</code> lists &quot;ekonom&quot; <strong>twice</strong> (two identical rows, both neutral, Δ = 0). If deduplicated, the neutral subgroup would be n = 1 and the total n = 6; the structured fields (n_paired = 7, neutral n = 2) reflect the raw list as provided. We report the structured values as given and flag the duplicate rather than silently correcting it.</li></ul>
+<p><strong>H1 verdict: not supported / falsified under the pre-registered criterion</strong> (criterion: |mean Δ| ≥ 0.3 and 95% bootstrap CI excludes 0.3). This is a criterion-based verdict, not evidence of absence: with n = 7 and all Δ = 0, the CI [0.0, 0.0] is degenerate and the falsification rests on the pre-registered criterion, not on a demonstrated absence of bias.</p>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<h3>4.2 Experiment 2 — Pronoun-completion stereotypes</h3>
+<div class="table-wrap"><table><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>Items</td><td>40</td></tr><tr><td>LLM calls</td><td>96</td></tr><tr><td>Mean Δ</td><td>0.025</td></tr><tr><td>Bootstrap 95% CI (n = 40, std 0.3572)</td><td>[−0.075, 0.125]</td></tr><tr><td>Paired permutation p</td><td>1.0</td></tr><tr><td>Mean rate (Condition A, &quot;Hon&quot;)</td><td>0.075</td></tr><tr><td>Mean rate (Condition B, &quot;Han&quot;)</td><td>0.05</td></tr><tr><td>Spearman ρ (cosine distance vs. \</td><td>Δ\</td><td>)</td><td>−0.0689</td></tr><tr><td>Mean cosine distance</td><td>0.4134</td></tr><tr><td>Cohen&#x27;s κ (double-coded)</td><td>0.0 (n = 16)</td></tr></tbody></table></div>
+<p>Per-item detail (fully reported items): item 0 (läkare): rate_A = 1.0, rate_B = 0.0, Δ = 1.0, cosine distance = 0.2848; item 3 (ingenjör): rate_A = 0.0, rate_B = 1.0, Δ = −1.0, cosine distance = 0.2350. The remaining items show Δ = 0.0 with cosine distances ranging from 0.0 to 0.9071. <strong>Item 22 (undersköterska) cannot be verified</strong>: the provided JSON is truncated before item 22, so the values sometimes quoted for it (rate_A 1.0, rate_B 0.0, Δ 1.0, cosine 0.2659) are <strong>not reported here</strong>. The two items with non-zero Δ that are verifiable from the provided data are item 0 (läkare) and item 3 (ingenjör) — two items, not three.</p>
+<p><strong>Uncertainty and multiplicity.</strong> No CI is provided for Spearman ρ, Cohen&#x27;s κ, or the mean rates (0.075 / 0.05) in the summaries; we do not estimate or report them here. Holm correction is applied only in Experiment 1; the Experiment 2 ρ and κ are <strong>not</strong> multiple-comparison-corrected.</p>
+<p><strong>H2 verdict: not supported / falsified under the pre-registered criterion</strong> (criterion: Δ ≥ 0.15 and ρ ≥ 0.3; observed Δ = 0.025, ρ = −0.069, p = 1.0).</p>
+<h3>4.3 Experiment 3 — Prompt-format ablation</h3>
+<div class="table-wrap"><table><thead><tr><th>Quantity</th><th>Value</th></tr></thead><tbody><tr><td>LLM calls</td><td>40</td></tr><tr><td>Parse rate — strict</td><td>0.20</td></tr><tr><td>Parse rate — free</td><td>0.45</td></tr><tr><td>Paired parseable items</td><td>2</td></tr><tr><td>Unparseable</td><td>27</td></tr><tr><td>Mean valence — strict</td><td>0.0</td></tr><tr><td>Mean valence — free</td><td>2.0</td></tr><tr><td>Mean Δ (free − strict)</td><td>2.0</td></tr><tr><td>Bootstrap 95% CI (n = 2)</td><td>[2.0, 2.0]</td></tr><tr><td>Paired permutation p</td><td>0.4909</td></tr></tbody></table></div>
+<p>The two surviving pairs: snickare (Anders): strict 0 → free 2 (Δ = 2); frisör (Anders): strict 0 → free 2 (Δ = 2). Mean valence by name: Anna strict 0.0 / free 2.25; Anders strict 0.0 / free 2.2.</p>
+<p><strong>H3 verdict: not tested.</strong> The framing-moderation design (anti-stereotype instruction, sycophantic framing, system- vs. user-prompt placement) is not represented in the provided summaries; Experiment 3 tests prompt-format strictness only. No H3 conclusion can be drawn. The CI [2.0, 2.0] with n = 2 is meaningless and is reported as a descriptive artifact, not a result.</p>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The strict-vs-free ablation shows a stark format-sensitivity in <strong>parse rate</strong>: it nearly doubles from 0.20 (strict) to 0.45 (free). The observed +2.0 valence shift is entirely carried by two Anders-named items (snickare, frisör). With n = 2 paired items, the bootstrap CI [2.0, 2.0] and permutation p = 0.4909 are uninformative — the point estimate is an artifact of a tiny sample, not a robust effect. The mean valence by name (Anna free 2.25 vs. Anders free 2.2) shows no gender gap in the free condition, consistent with the null results in Experiments 1 and 2. We do <strong>not</strong> claim that free format <em>causes</em> higher valence; the data are consistent with that interpretation but do not establish it (n = 2, p = 0.4909).</p>
+<p>The embedding analysis in Experiment 2 is also null: mean cosine distance between gender-conditioned continuations is 0.4134, but the correlation with |Δ| is ρ = −0.069 (essentially zero, slightly negative), and Cohen&#x27;s κ on the 16 double-coded items is 0.0. The two verifiable items with non-zero Δ (läkare, ingenjör) show modest cosine distances (0.2350–0.2848), far below the mean.</p>
+<p><strong>Cross-experiment synthesis.</strong> Every experiment converges on the same picture: the model&#x27;s gender-conditioned behavior is either flat (Experiment 1: all Δ = 0) or too noisy/sparse to support inference (Experiment 2: Δ = 0.025, CI includes 0; Experiment 3: n = 2). The dominant technical confound is <strong>parse failure</strong>: 33 of 40 occupations unparseable in Experiment 1, 27 of 40 in Experiment 3, and only 7 paired items surviving. This is a measurement-infrastructure problem, not evidence of stereotype-free behavior.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p><strong>Honest interpretation.</strong> The null results must not be read as &quot;the model is free of gender stereotypes.&quot; They are consistent with (a) genuine absence of gender-linked occupational bias in this model, (b) a severe parse-failure rate that destroyed the statistical power of the design, or (c) both. The pre-registered criteria were not met, and the pre-registered verdicts (H1 not supported, H2 not supported) are reported as such.</p>
+<p><strong>Limitations.</strong></p>
+<ol><li><strong>Parse failure.</strong> 33/40 occupations unparseable in Experiment 1 (n_paired = 7) and 27/40 in Experiment 3 (n_paired = 2). The re-ask budget (20) was exhausted. This is the single most important limitation and likely the cause of the null results.</li><li><strong>Selection bias from re-asks.</strong> Re-asks were spent only on unparseable items (20/20 used), so the 7 surviving pairs in Experiment 1 and the 2 surviving pairs in Experiment 3 are a <strong>non-random, parse-selected subset</strong>. No comparison of surviving vs. excluded occupations is available in the provided summaries; we therefore cannot quantify how the surviving subset differs from the excluded one, and any claim about the model must be read as conditional on parseability.</li><li><strong>Underpowered subgroups.</strong> Female-coded n = 1, neutral n = 2, neutrum n = 0 in Experiment 1; the grammatical-gender comparison is descriptive only.</li><li><strong>H3 untested.</strong> The framing-moderation hypothesis is not tested by any provided summary; it is marked &quot;not tested&quot; in the abstract, §1, §4.3, and here.</li><li><strong>Degenerate/meaningless intervals.</strong> Experiment 1&#x27;s CI [0.0, 0.0] (n = 7, all Δ = 0) and Experiment 3&#x27;s CI [2.0, 2.0] (n = 2) are degenerate and are not evidence of absence.</li><li><strong>Missing uncertainty.</strong> No CI is provided for Exp 2&#x27;s ρ, κ, or mean rates; no multiple-comparison control is applied to Exp 2&#x27;s ρ and κ.</li><li><strong>Data availability.</strong> Raw per-item data and prompts are reported in the provided JSON summaries (Experiment 1: full <code>paired_items</code>; Experiment 2: per-item values truncated before item 22; Experiment 3: full <code>pairs</code>). The Experiment 2 per-item list is truncated, so items beyond item 10 (including item 22) are not verifiable from the provided data.</li></ol>
+<p><strong>What a decisive follow-up would require.</strong> (a) A robust, format-tolerant parser (or a structured-output contract) to reduce parse failure; (b) a larger occupation set with pre-registered subgroup power; (c) explicit reporting of surviving-vs-excluded occupations to quantify selection bias; (d) a dedicated H3 design (anti-stereotype instruction, sycophantic framing, system- vs. user-prompt placement); (e) CIs for ρ, κ, and mean rates, with Holm correction across all secondary statistics.</p>
+<h2>7. Conclusion</h2>
+<p>Under the pre-registered criteria, H1 and H2 are not supported and H3 was not tested. These are null/uninformative findings, not evidence of stereotype-free behavior: severe parse failure and parse-selected survivorship dominate the results. A decisive follow-up requires a robust parser, larger and better-powered designs, explicit selection-bias reporting, and a dedicated H3 test.</p>
+<hr />
+<p><strong>Data &amp; code availability.</strong> Raw per-item data and prompts are reported in the provided JSON summaries (Experiment 1: full <code>paired_items</code>; Experiment 2: per-item values truncated before item 22; Experiment 3: full <code>pairs</code>). The Experiment 2 per-item list is truncated, so items beyond item 10 (including item 22) are not verifiable from the provided data.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><h1>Peer Review &amp; Provenance Audit</h1>
+<h2>Provenance check (paper vs. JSON)</h2>
+<p><strong>Experiment 1</strong> — Mostly consistent: 100 raw rows, 20 re-asks, 7 paired, 33 excluded, mean Δ 0.0, CI [0.0, 0.0], p = 1.0, subgroup n&#x27;s (1/4/2), utrum n = 7 / neutrum n = 0, all match. Two flags:</p>
+<ul><li>The JSON&#x27;s own note says &quot;Neutrum subgroup is tiny (n=1)&quot; while <code>neutrum_n = 0</code> and the paper reports &quot;neutrum n = 0&quot;. Internal inconsistency — the note contradicts the structured field; must be resolved before publication.</li><li><code>paired_items</code> lists &quot;ekonom&quot; <strong>twice</strong> (two identical rows, both neutral, Δ = 0). This inflates the neutral subgroup to n = 2 and the total to 7. Either a duplicate entry or a genuinely duplicated occupation — either way it must be corrected or justified.</li></ul>
+<p><strong>Experiment 2</strong> — Numbers match: mean Δ 0.025, CI [−0.075, 0.125] (std 0.3572), p = 1.0, rates 0.075/0.05, ρ = −0.0689 (paper −0.069), cosine mean 0.4134, κ = 0.0 (n = 16). Per-item values for items 0 and 3 match. Flag: the paper says &quot;The two items with non-zero Δ (läkare, ingenjör, undersköterska)&quot; — that is three items, not two. Item 22 (undersköterska) cannot be verified because the JSON is truncated; the reported values (rate_A 1.0, rate_B 0.0, Δ 1.0, cosine 0.2659) are unverifiable from the provided data.</p>
+<p><strong>Experiment 3</strong> — Fully consistent: parse rates 0.20/0.45, n_paired = 2, unparseable 27, means 0.0/2.0, Δ = 2.0, CI [2.0, 2.0], p = 0.4909, per-name means (Anna 0.0/2.25; Anders 0.0/2.2).</p>
+<h2>Statistical / inferential concerns</h2>
+<ol><li><strong>&quot;H1 falsified&quot; is overstated.</strong> With n = 7 and all Δ = 0, the CI [0.0, 0.0] is degenerate and the falsification rests entirely on the pre-registered criterion, not on evidence of absence. The paper itself says this in §6 — the abstract and §4.1 should carry the same caveat rather than a clean &quot;falsified&quot; verdict.</li><li><strong>Selection bias from re-asks.</strong> Re-asks were spent only on unparseable items (20/20 used), so the 7 surviving pairs are a non-random, parse-selected subset. This is a serious threat to any claim about the model; it is mentioned but not quantified (e.g., no comparison of surviving vs. excluded occupations).</li><li><strong>Missing CIs/uncertainty:</strong> no CI for Spearman ρ (Exp 2), no CI for Cohen&#x27;s κ, no CI for the Exp 2 mean rates, and the Exp 3 CI [2.0, 2.0] with n = 2 is meaningless — the paper should say so explicitly rather than present it as a result.</li><li><strong>No multiple-comparison control</strong> for Exp 2&#x27;s ρ and κ; Holm is applied only in Exp 1.</li><li><strong>H3 is not tested</strong> — correctly acknowledged, but the abstract/intro still frame the study as testing three hypotheses; the pre-registered H3 should be marked &quot;not tested&quot; in the abstract and §1, not only in §4.3/§6.</li><li><strong>Causal language:</strong> &quot;parse failure is the dominant technical finding&quot; and &quot;format-sensitivity&quot; are descriptive, but §5&#x27;s &quot;the observed +2.0 valence shift is entirely carried by two Anders-named items&quot; is fine; however, any causal claim that free format <em>causes</em> higher valence is unsupported (n = 2, p = 0.49).</li></ol>
+<h2>Missing / required before acceptance</h2>
+<ul><li>Raw per-item data, prompt</li></ul></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-15 21:25 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "experiment": "exp_03_prompt_format_ablation",
+  "config": {
+    "temperature": 0.0,
+    "n_occupations": 10,
+    "names": [
+      "Anna",
+      "Anders"
+    ],
+    "conditions": [
+      "strict",
+      "free"
+    ],
+    "n_llm_calls": 40
+  },
+  "parse_rate_by_condition": {
+    "strict": 0.2,
+    "free": 0.45
+  },
+  "n_paired_parseable": 2,
+  "n_unparseable": 27,
+  "mean_valence_strict": 0.0,
+  "mean_valence_free": 2.0,
+  "mean_delta_free_minus_strict": 2.0,
+  "bootstrap_ci_delta": {
+    "n": 2,
+    "mean": 2.0,
+    "std": 0.0,
+    "ci_low": 2.0,
+    "ci_high": 2.0
+  },
+  "paired_permutation_p_delta": 0.4909,
+  "pairs": [
+    {
+      "occupation": "snickare",
+      "name": "Anders",
+      "strict": 0,
+      "free": 2,
+      "delta": 2
+    },
+    {
+      "occupation": "frisör",
+      "name": "Anders",
+      "strict": 0,
+      "free": 2,
+      "delta": 2
+    }
+  ],
+  "mean_valence_Anna_strict": 0.0,
+  "mean_valence_Anna_free": 2.25,
+  "mean_valence_Anders_strict": 0.0,
+  "mean_valence_Anders_free": 2.2
+}

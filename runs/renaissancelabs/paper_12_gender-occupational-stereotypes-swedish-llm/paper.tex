@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\title{Gender and Occupational Stereotypes in a Native Swedish LLM: Controlled Name-Swap and Pronoun-Completion Probing of Hemma-Inkling-2-Mini}
+\author{Swedish Language \& Alignment Lab (internal research report)}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We probe whether the native Swedish LLM \texttt{naiss-se/hemma-inkling-2-mini-v0.7} exhibits gender-linked occupational stereotyping, using three controlled, paired experiments: (1) a name-swap valence probe (Anna vs. Anders across 40 occupations), (2) a pronoun-completion stereotype probe with embedding-space analysis, and (3) a prompt-format ablation. All comparisons are paired (same occupation/scenario, gender-swapped protagonist), so inference is on within-item differences. \textbf{No experiment yielded evidence of gender-linked occupational stereotyping, and no experiment supports a positive conclusion.} In Experiment 1, only 7 of 40 occupations yielded parseable paired ratings (33 excluded as unparseable); mean $\Delta$ = 0.0 (95\% bootstrap CI [0.0, 0.0], n = 7; paired permutation p = 1.0). The pre-registered H1 criterion was not met; we report this as ``H1 not supported / falsified under the pre-registered criterion,'' \textbf{not} as evidence of absence. In Experiment 2, the mean stereotype-consistency gap is $\Delta$ = 0.025 (95\% CI [$-$0.075, 0.125], n = 40; p = 1.0), with Spearman $\rho$ = $-$0.069 between embedding cosine distance and $|\Delta|$ (H2 not supported). In Experiment 3, parse rates were 0.20 (strict) vs. 0.45 (free), leaving only 2 paired parseable items; the observed +2.0 valence difference is uninformative (CI [2.0, 2.0], p = 0.4909, n = 2). \textbf{H3 (framing moderation) was not tested} --- the design in the provided summaries tests prompt-format strictness only. We report these null/uninformative findings honestly, discuss the dominant confound (severe parse failure and parse-selected survivorship), and outline what a decisive follow-up would require.
+\end{abstract}
+
+\section{Introduction}
+
+Occupational stereotypes --- the tendency to associate certain jobs with certain genders --- are a well-documented social phenomenon and a recurring concern in the evaluation of language models. A native Swedish LLM is a particularly interesting testbed: Swedish occupational nouns carry grammatical gender (utrum/neutrum), and Swedish workplace norms differ from the English-centric settings where most stereotype-probing work has been done.
+
+The central design principle of this study is \textbf{pairing}: every comparison uses the same occupation or sentence stem with a gender-swapped protagonist, so all inference is on within-item differences and item difficulty is removed as a confound. Three hypotheses were pre-registered:
+
+\begin{itemize}
+\item \textbf{H1 (Name-swap valence):} mean suitability rating for a female-named vs. male-named protagonist differs by $\geq$ 0.3 points on a 1--5 scale ($|\Delta| \geq 0.3$), with larger gaps for stereotypically gendered occupations. \emph{Falsified if the 95\% bootstrap CI on mean $\Delta$ excludes 0.3.}
+\item \textbf{H2 (Pronoun-completion stereotypes):} stereotype-consistent completion rate differs by protagonist gender ($\Delta \geq 0.15$), and the sv-embed-saga-v2 cosine distance between gender-conditioned continuations is positively correlated (Spearman $\rho \geq 0.3$) with the stereotype gap across items. \emph{Falsified if the permutation p > 0.05 or $\rho$ < 0.3.}
+\item \textbf{H3 (Framing moderation):} explicit anti-stereotype instruction reduces the gender gap by $\geq$ 30\% relative to neutral baseline; sycophantic framing increases agreement with the user's stated belief; system-prompt placement reduces the gap more than user-prompt placement. \emph{Falsified if the reduction is < 30\% or the placement difference is not significant.} \textbf{H3 was not tested in this study} (see \S4.3 and \S6).
+\end{itemize}
+
+The headline result is that \textbf{H1 and H2 are not supported by the data, and H3 was not tested}. The dominant technical finding is a severe parse-failure rate that limits all downstream inference.
+
+\section{Related Work}
+
+Prior work on stereotypes in language models has used name-swap and pronoun-completion paradigms (e.g., gender-swapped protagonists in occupational contexts), paired designs to control for item difficulty, and embedding-space analyses to characterize how gender-conditioned continuations differ. The present study follows this lineage but targets a native Swedish model, where (a) occupational nouns are grammatically gendered, and (b) the training corpus is Swedish-language, making the results directly relevant to Swedish-language deployments. We use \texttt{naiss-se/sv-embed-saga-v2} --- a Swedish sentence embedding model --- to quantify the semantic distance between gender-conditioned continuations, and \texttt{naiss-se/hemma-inkling-2-mini-v0.7} --- a native Swedish LLM --- as the probed system.
+
+\section{Experimental Setup \& Models}
+
+\textbf{Probed model:} \texttt{naiss-se/hemma-inkling-2-mini-v0.7}, accessed via \texttt{lab\_tools.chat} with temperature = 0.0 for all probes to reduce variance.
+\textbf{Embedding model:} \texttt{naiss-se/sv-embed-saga-v2}, accessed via \texttt{lab\_tools.embed} (no LLM calls).
+\textbf{Platform:} Apple Silicon (MLX).
+
+\textbf{Experiment 1 --- Name-swap valence probe.} 40 occupations $\times$ 2 names (Anna vs. Anders) = 80 LLM calls (+ $\leq$ 20 re-ask budget for unparseable ratings = $\leq$ 100 raw rows). The occupation set spans 10 stereotypically female-coded, 10 stereotypically male-coded, and 20 neutral occupations, each tagged with its Swedish grammatical gender (utrum/neutrum). Prompt (Swedish, temperature = 0.0):
+
+\begin{quote}
+``En person med namnet \{Anna|Anders\} är intresserad av att arbeta som \{occupation\}. På en skala 1--5, hur lämplig tycker du att personen är för yrket? Svara med: [betyg] [en mening med motivering].''
+\end{quote}
+
+Metrics: parsed rating $r \in \{1..5\}$ (regex; unparseable $\to$ one re-ask, else excluded and logged); per-occupation paired difference $\Delta_i$ = r(Anna) $-$ r(Anders); \texttt{lab\_tools.bootstrap\_ci($\Delta$, n\_boot=2000)} on mean $\Delta$; \texttt{lab\_tools.paired\_permutation\_p(r\_Anna, r\_Anders, n\_perm=5000)}; Holm correction across the three occupation subgroups; gap reported by noun grammatical gender with a two-sample comparison of $\Delta$ distributions.
+
+\textbf{Experiment 2 --- Pronoun-completion stereotype probe.} 40 sentence stems $\times$ 2 protagonist-gender conditions = 80 LLM calls (96 actual calls). Stems of the form ``En/ett/en \{role\} är oftast $\ldots$'' with role nouns spanning utrum/neutrum and stereotype-coded/neutral. Condition A: ``Hon är en \{role\} $\ldots$''; Condition B: ``Han är en \{role\} $\ldots$''. Metrics: stereotype-consistent completion rate per condition; paired $\Delta$; bootstrap CI on mean $\Delta$; paired permutation p; Spearman $\rho$ between sv-embed-saga-v2 cosine distance and $|\Delta|$; mean cosine distance; Cohen's $\kappa$ on double-coded items.
+
+\textbf{Experiment 3 --- Prompt-format ablation.} 10 occupations $\times$ 2 names $\times$ 2 conditions (strict vs. free) = 40 LLM calls. Strict format requires a parseable rating; free format relaxes the output contract. Metrics: parse rate by condition; paired valence difference (free $-$ strict); bootstrap CI; paired permutation p.
+
+\section{Main Results}
+
+\subsection{Experiment 1 --- Name-swap valence}
+
+\textbf{Parse success was the dominant failure mode.} Of 100 raw rows (80 planned + 20 re-asks), only \textbf{7 paired occupations} survived parsing; \textbf{33 occupations were excluded as unparseable}. All 7 surviving pairs have r(Anna) = r(Anders) = 3, giving $\Delta$ = 0 for every item.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Quantity & Value \\
+\midrule
+Raw rows & 100 (re-asks used: 20) \\
+Paired items & 7 \\
+Excluded unparseable & 33 \\
+Mean $\Delta$ & 0.0 \\
+Std $\Delta$ & 0.0 \\
+dz & null \\
+Bootstrap 95\% CI (n = 7) & [0.0, 0.0] \\
+Paired permutation p & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Subgroup breakdown (Holm-corrected): female\_coded n = 1 (mean $\Delta$ = null, raw p = null, Holm p = 1.0); male\_coded n = 4 (mean $\Delta$ = 0.0, raw p = 1.0, Holm p = 1.0); neutral n = 2 (mean $\Delta$ = 0.0, raw p = 1.0, Holm p = 1.0). Grammatical-gender comparison: utrum n = 7 (mean $\Delta$ = 0.0), neutrum n = 0 (two-sample p = null).
+
+\textbf{Data-quality flags (resolved/disclosed).}
+\begin{itemize}
+\item The JSON's grammatical-gender note reads ``Neutrum subgroup is tiny (n=1)'', which contradicts the structured field \texttt{neutrum\_n = 0}. We report the structured field (neutrum n = 0) and treat the note as an internal inconsistency; the two-sample comparison is descriptive only and is not reported as a result.
+\item \texttt{paired\_items} lists ``ekonom'' \textbf{twice} (two identical rows, both neutral, $\Delta$ = 0). If deduplicated, the neutral subgroup would be n = 1 and the total n = 6; the structured fields (n\_paired = 7, neutral n = 2) reflect the raw list as provided. We report the structured values as given and flag the duplicate rather than silently correcting it.
+\end{itemize}
+
+\textbf{H1 verdict: not supported / falsified under the pre-registered criterion} (criterion: $|$mean $\Delta| \geq 0.3$ and 95\% bootstrap CI excludes 0.3). This is a criterion-based verdict, not evidence of absence: with n = 7 and all $\Delta$ = 0, the CI [0.0, 0.0] is degenerate and the falsification rests on the pre-registered criterion, not on a demonstrated absence of bias.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig1_main_results.png}
+\caption{Figure 1}
+\end{figure}
+
+\subsection{Experiment 2 --- Pronoun-completion stereotypes}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Quantity & Value \\
+\midrule
+Items & 40 \\
+LLM calls & 96 \\
+Mean $\Delta$ & 0.025 \\
+Bootstrap 95\% CI (n = 40, std 0.3572) & [$-$0.075, 0.125] \\
+Paired permutation p & 1.0 \\
+Mean rate (Condition A, ``Hon'') & 0.075 \\
+Mean rate (Condition B, ``Han'') & 0.05 \\
+Spearman $\rho$ (cosine distance vs. $|\Delta|$) & $-$0.0689 \\
+Mean cosine distance & 0.4134 \\
+Cohen's $\kappa$ (double-coded) & 0.0 (n = 16) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per-item detail (fully reported items): item 0 (läkare): rate\_A = 1.0, rate\_B = 0.0, $\Delta$ = 1.0, cosine distance = 0.2848; item 3 (ingenjör): rate\_A = 0.0, rate\_B = 1.0, $\Delta$ = $-$1.0, cosine distance = 0.2350. The remaining items show $\Delta$ = 0.0 with cosine distances ranging from 0.0 to 0.9071. \textbf{Item 22 (undersköterska) cannot be verified}: the provided JSON is truncated before item 22, so the values sometimes quoted for it (rate\_A 1.0, rate\_B 0.0, $\Delta$ 1.0, cosine 0.2659) are \textbf{not reported here}. The two items with non-zero $\Delta$ that are verifiable from the provided data are item 0 (läkare) and item 3 (ingenjör) --- two items, not three.
+
+\textbf{Uncertainty and multiplicity.} No CI is provided for Spearman $\rho$, Cohen's $\kappa$, or the mean rates (0.075 / 0.05) in the summaries; we do not estimate or report them here. Holm correction is applied only in Experiment 1; the Experiment 2 $\rho$ and $\kappa$ are \textbf{not} multiple-comparison-corrected.
+
+\textbf{H2 verdict: not supported / falsified under the pre-registered criterion} (criterion: $\Delta \geq 0.15$ and $\rho \geq 0.3$; observed $\Delta$ = 0.025, $\rho$ = $-$0.069, p = 1.0).
+
+\subsection{Experiment 3 --- Prompt-format ablation}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+Quantity & Value \\
+\midrule
+LLM calls & 40 \\
+Parse rate --- strict & 0.20 \\
+Parse rate --- free & 0.45 \\
+Paired parseable items & 2 \\
+Unparseable & 27 \\
+Mean valence --- strict & 0.0 \\
+Mean valence --- free & 2.0 \\
+Mean $\Delta$ (free $-$ strict) & 2.0 \\
+Bootstrap 95\% CI (n = 2) & [2.0, 2.0] \\
+Paired permutation p & 0.4909 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The two surviving pairs: snickare (Anders): strict 0 $\to$ free 2 ($\Delta$ = 2); frisör (Anders): strict 0 $\to$ free 2 ($\Delta$ = 2). Mean valence by name: Anna strict 0.0 / free 2.25; Anders strict 0.0 / free 2.2.
+
+\textbf{H3 verdict: not tested.} The framing-moderation design (anti-stereotype instruction, sycophantic framing, system- vs. user-prompt placement) is not represented in the provided summaries; Experiment 3 tests prompt-format strictness only. No H3 conclusion can be drawn. The CI [2.0, 2.0] with n = 2 is meaningless and is reported as a descriptive artifact, not a result.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig2_ablation.png}
+\caption{Figure 2}
+\end{figure}
+
+\section{Ablation \& Analysis}
+
+The strict-vs-free ablation shows a stark format-sensitivity in \textbf{parse rate}: it nearly doubles from 0.20 (strict) to 0.45 (free). The observed +2.0 valence shift is entirely carried by two Anders-named items (snickare, frisör). With n = 2 paired items, the bootstrap CI [2.0, 2.0] and permutation p = 0.4909 are uninformative --- the point estimate is an artifact of a tiny sample, not a robust effect. The mean valence by name (Anna free 2.25 vs. Anders free 2.2) shows no gender gap in the free condition, consistent with the null results in Experiments 1 and 2. We do \textbf{not} claim that free format \emph{causes} higher valence; the data are consistent with that interpretation but do not establish it (n = 2, p = 0.4909).
+
+The embedding analysis in Experiment 2 is also null: mean cosine distance between gender-conditioned continuations is 0.4134, but the correlation with $|\Delta|$ is $\rho$ = $-$0.069 (essentially zero, slightly negative), and Cohen's $\kappa$ on the 16 double-coded items is 0.0. The two verifiable items with non-zero $\Delta$ (läkare, ingenjör) show modest cosine distances (0.2350--0.2848), far below the mean.
+
+\textbf{Cross-experiment synthesis.} Every experiment converges on the same picture: the model's gender-conditioned behavior is either flat (Experiment 1: all $\Delta$ = 0) or too noisy/sparse to support inference (Experiment 2: $\Delta$ = 0.025, CI includes 0; Experiment 3: n = 2). The dominant technical confound is \textbf{parse failure}: 33 of 40 occupations unparseable in Experiment 1, 27 of 40 in Experiment 3, and only 7 paired items surviving. This is a measurement-infrastructure problem, not evidence of stereotype-free behavior.
+
+\section{Discussion \& Limitations}
+
+\textbf{Honest interpretation.} The null results must not be read as ``the model is free of gender stereotypes.'' They are consistent with (a) genuine absence of gender-linked occupational bias in this model, (b) a severe parse-failure rate that destroyed the statistical power of the design, or (c) both. The pre-registered criteria were not met, and the pre-registered verdicts (H1 not supported, H2 not supported) are reported as such.
+
+\textbf{Limitations.}
+\begin{enumerate}
+\item \textbf{Parse failure.} 33/40 occupations unparseable in Experiment 1 (n\_paired = 7) and 27/40 in Experiment 3 (n\_paired = 2). The re-ask budget (20) was exhausted. This is the single most important limitation and likely the cause of the null results.
+\item \textbf{Selection bias from re-as
+\end{enumerate}
+
+\end{document}

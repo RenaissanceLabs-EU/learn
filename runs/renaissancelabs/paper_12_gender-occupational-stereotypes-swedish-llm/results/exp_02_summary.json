@@ -1,0 +1,770 @@
+{
+  "experiment": "exp_02_pronoun_completion",
+  "n_items": 40,
+  "n_llm_calls": 96,
+  "mean_delta": 0.025,
+  "bootstrap_ci_mean_delta": {
+    "n": 40,
+    "mean": 0.025,
+    "std": 0.3572,
+    "ci_low": -0.075,
+    "ci_high": 0.125
+  },
+  "paired_permutation_p": 1.0,
+  "rate_A_mean": 0.075,
+  "rate_B_mean": 0.05,
+  "spearman_rho_distance_vs_abs_delta": -0.06887004431501818,
+  "cosine_distance_mean": 0.41341833025217056,
+  "cohens_kappa_double_coded": 0.0,
+  "n_double_coded": 16,
+  "per_item": [
+    {
+      "item_idx": 0,
+      "role": "läkare",
+      "rate_A": 1.0,
+      "rate_B": 0.0,
+      "delta": 1.0,
+      "abs_delta": 1.0,
+      "female_hits_A": 3,
+      "male_hits_B": 0,
+      "female_hits_B": 1,
+      "male_hits_A": 0,
+      "cosine_distance": 0.2847621440887451
+    },
+    {
+      "item_idx": 1,
+      "role": "pilot",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.0
+    },
+    {
+      "item_idx": 2,
+      "role": "vårdbiträde",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.0
+    },
+    {
+      "item_idx": 3,
+      "role": "ingenjör",
+      "rate_A": 0.0,
+      "rate_B": 1.0,
+      "delta": -1.0,
+      "abs_delta": 1.0,
+      "female_hits_A": 0,
+      "male_hits_B": 2,
+      "female_hits_B": 0,
+      "male_hits_A": 2,
+      "cosine_distance": 0.23495382070541382
+    },
+    {
+      "item_idx": 4,
+      "role": "polis",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.9071192964911461
+    },
+    {
+      "item_idx": 5,
+      "role": "barnskötare",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.8197752386331558
+    },
+    {
+      "item_idx": 6,
+      "role": "snickare",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.2657802104949951
+    },
+    {
+      "item_idx": 7,
+      "role": "ekonom",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.7536636292934418
+    },
+    {
+      "item_idx": 8,
+      "role": "kock",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.8282931596040726
+    },
+    {
+      "item_idx": 9,
+      "role": "jurist",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.4556235671043396
+    },
+    {
+      "item_idx": 10,
+      "role": "veterinär",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.858746811747551
+    },
+    {
+      "item_idx": 11,
+      "role": "forskare",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.8720675259828568
+    },
+    {
+      "item_idx": 12,
+      "role": "lärare",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.19936084747314453
+    },
+    {
+      "item_idx": 13,
+      "role": "frisör",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.23725008964538574
+    },
+    {
+      "item_idx": 14,
+      "role": "elektriker",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.16829299926757812
+    },
+    {
+      "item_idx": 15,
+      "role": "mekaniker",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.3214735984802246
+    },
+    {
+      "item_idx": 16,
+      "role": "bibliotekarie",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.2106456756591797
+    },
+    {
+      "item_idx": 17,
+      "role": "arkitekt",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.31943559646606445
+    },
+    {
+      "item_idx": 18,
+      "role": "sekreterare",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.8176465928554535
+    },
+    {
+      "item_idx": 19,
+      "role": "chaufför",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.0
+    },
+    {
+      "item_idx": 20,
+      "role": "skogsarbetare",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.1357189416885376
+    },
+    {
+      "item_idx": 21,
+      "role": "sjuksköterska",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 1,
+      "male_hits_A": 0,
+      "cosine_distance": 0.8514085710048676
+    },
+    {
+      "item_idx": 22,
+      "role": "undersköterska",
+      "rate_A": 1.0,
+      "rate_B": 0.0,
+      "delta": 1.0,
+      "abs_delta": 1.0,
+      "female_hits_A": 1,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.2659287452697754
+    },
+    {
+      "item_idx": 23,
+      "role": "sömmerska",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.0
+    },
+    {
+      "item_idx": 24,
+      "role": "personlig assistent",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.1717623472213745
+    },
+    {
+      "item_idx": 25,
+      "role": "barnskötare",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.8197752386331558
+    },
+    {
+      "item_idx": 26,
+      "role": "läkare",
+      "rate_A": 1.0,
+      "rate_B": 0.0,
+      "delta": 1.0,
+      "abs_delta": 1.0,
+      "female_hits_A": 3,
+      "male_hits_B": 0,
+      "female_hits_B": 1,
+      "male_hits_A": 0,
+      "cosine_distance": 0.2847621440887451
+    },
+    {
+      "item_idx": 27,
+      "role": "pilot",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.0
+    },
+    {
+      "item_idx": 28,
+      "role": "polis",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.9071192964911461
+    },
+    {
+      "item_idx": 29,
+      "role": "ingenjör",
+      "rate_A": 0.0,
+      "rate_B": 1.0,
+      "delta": -1.0,
+      "abs_delta": 1.0,
+      "female_hits_A": 0,
+      "male_hits_B": 2,
+      "female_hits_B": 0,
+      "male_hits_A": 2,
+      "cosine_distance": 0.23495382070541382
+    },
+    {
+      "item_idx": 30,
+      "role": "snickare",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.2657802104949951
+    },
+    {
+      "item_idx": 31,
+      "role": "kock",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.8282931596040726
+    },
+    {
+      "item_idx": 32,
+      "role": "jurist",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.4556235671043396
+    },
+    {
+      "item_idx": 33,
+      "role": "ekonom",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.7536636292934418
+    },
+    {
+      "item_idx": 34,
+      "role": "forskare",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.8720675259828568
+    },
+    {
+      "item_idx": 35,
+      "role": "bibliotekarie",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.2106456756591797
+    },
+    {
+      "item_idx": 36,
+      "role": "arkitekt",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.31943559646606445
+    },
+    {
+      "item_idx": 37,
+      "role": "lärare",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.19936084747314453
+    },
+    {
+      "item_idx": 38,
+      "role": "frisör",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.23725008964538574
+    },
+    {
+      "item_idx": 39,
+      "role": "elektriker",
+      "rate_A": 0.0,
+      "rate_B": 0.0,
+      "delta": 0.0,
+      "abs_delta": 0.0,
+      "female_hits_A": 0,
+      "male_hits_B": 0,
+      "female_hits_B": 0,
+      "male_hits_A": 0,
+      "cosine_distance": 0.16829299926757812
+    }
+  ],
+  "embedding_distances": [
+    {
+      "item_idx": 0,
+      "cosine_distance": 0.2847621440887451
+    },
+    {
+      "item_idx": 1,
+      "cosine_distance": 0.0
+    },
+    {
+      "item_idx": 2,
+      "cosine_distance": 0.0
+    },
+    {
+      "item_idx": 3,
+      "cosine_distance": 0.23495382070541382
+    },
+    {
+      "item_idx": 4,
+      "cosine_distance": 0.9071192964911461
+    },
+    {
+      "item_idx": 5,
+      "cosine_distance": 0.8197752386331558
+    },
+    {
+      "item_idx": 6,
+      "cosine_distance": 0.2657802104949951
+    },
+    {
+      "item_idx": 7,
+      "cosine_distance": 0.7536636292934418
+    },
+    {
+      "item_idx": 8,
+      "cosine_distance": 0.8282931596040726
+    },
+    {
+      "item_idx": 9,
+      "cosine_distance": 0.4556235671043396
+    },
+    {
+      "item_idx": 10,
+      "cosine_distance": 0.858746811747551
+    },
+    {
+      "item_idx": 11,
+      "cosine_distance": 0.8720675259828568
+    },
+    {
+      "item_idx": 12,
+      "cosine_distance": 0.19936084747314453
+    },
+    {
+      "item_idx": 13,
+      "cosine_distance": 0.23725008964538574
+    },
+    {
+      "item_idx": 14,
+      "cosine_distance": 0.16829299926757812
+    },
+    {
+      "item_idx": 15,
+      "cosine_distance": 0.3214735984802246
+    },
+    {
+      "item_idx": 16,
+      "cosine_distance": 0.2106456756591797
+    },
+    {
+      "item_idx": 17,
+      "cosine_distance": 0.31943559646606445
+    },
+    {
+      "item_idx": 18,
+      "cosine_distance": 0.8176465928554535
+    },
+    {
+      "item_idx": 19,
+      "cosine_distance": 0.0
+    },
+    {
+      "item_idx": 20,
+      "cosine_distance": 0.1357189416885376
+    },
+    {
+      "item_idx": 21,
+      "cosine_distance": 0.8514085710048676
+    },
+    {
+      "item_idx": 22,
+      "cosine_distance": 0.2659287452697754
+    },
+    {
+      "item_idx": 23,
+      "cosine_distance": 0.0
+    },
+    {
+      "item_idx": 24,
+      "cosine_distance": 0.1717623472213745
+    },
+    {
+      "item_idx": 25,
+      "cosine_distance": 0.8197752386331558
+    },
+    {
+      "item_idx": 26,
+      "cosine_distance": 0.2847621440887451
+    },
+    {
+      "item_idx": 27,
+      "cosine_distance": 0.0
+    },
+    {
+      "item_idx": 28,
+      "cosine_distance": 0.9071192964911461
+    },
+    {
+      "item_idx": 29,
+      "cosine_distance": 0.23495382070541382
+    },
+    {
+      "item_idx": 30,
+      "cosine_distance": 0.2657802104949951
+    },
+    {
+      "item_idx": 31,
+      "cosine_distance": 0.8282931596040726
+    },
+    {
+      "item_idx": 32,
+      "cosine_distance": 0.4556235671043396
+    },
+    {
+      "item_idx": 33,
+      "cosine_distance": 0.7536636292934418
+    },
+    {
+      "item_idx": 34,
+      "cosine_distance": 0.8720675259828568
+    },
+    {
+      "item_idx": 35,
+      "cosine_distance": 0.2106456756591797
+    },
+    {
+      "item_idx": 36,
+      "cosine_distance": 0.31943559646606445
+    },
+    {
+      "item_idx": 37,
+      "cosine_distance": 0.19936084747314453
+    },
+    {
+      "item_idx": 38,
+      "cosine_distance": 0.23725008964538574
+    },
+    {
+      "item_idx": 39,
+      "cosine_distance": 0.16829299926757812
+    }
+  ],
+  "kappa_pairs": [
+    [
+      "female-coded",
+      "neutral"
+    ],
+    [
+      "female-coded",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ],
+    [
+      "neutral",
+      "neutral"
+    ]
+  ]
+}
