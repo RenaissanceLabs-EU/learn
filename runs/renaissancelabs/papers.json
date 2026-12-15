@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-15 14:11 UTC",
+  "updated_at": "2026-12-15 14:22 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -70,11 +70,11 @@
       "title": "Research Proposal: Lost in the Middle, in Swedish",
       "abstract": "# Research Proposal: Lost in the Middle, in Swedish **Models under test:** `naiss-se/hemma-inkling-2-mini-v0.7` (LLM, via `lab_tools.chat`) and `naiss-se/sv-embed-saga-v2` (embeddings, via `lab_tools.embed`). **Goal:** Determine whether the Swedish LLM exhibits position-dependent recall degradation (primacy/recency U-",
       "status": "running",
-      "exps_ok": 0,
+      "exps_ok": 1,
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-15 14:11 UTC",
+      "updated_at": "2026-12-15 14:22 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     }
