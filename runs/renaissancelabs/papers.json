@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-16 22:00 UTC",
+  "updated_at": "2026-12-16 22:11 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -202,7 +202,7 @@
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-16 22:00 UTC",
+      "updated_at": "2026-12-16 22:11 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     },
@@ -217,7 +217,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-16 22:00 UTC",
+      "updated_at": "2026-12-16 22:11 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_01_sv-kommun-finans-rl/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_01_sv-kommun-finans-rl/paper.pdf"
     }
