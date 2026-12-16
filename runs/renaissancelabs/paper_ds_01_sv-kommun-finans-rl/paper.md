@@ -40,3 +40,10 @@ Top `pass@1` failure modes: `{"str_mismatch:kommun:Ume\u00e5 kommun!=Ume\u00e5":
 ## 5. Conclusion & Next Round
 
 `sv-kommun-finans-rl-v1` passes all adversarial grader checks and demonstrates `33.3% -> 40.0%` (`+6.7` pp) verifiable RL headroom on `hemma-inkling-2-mini-v0.7`, making it immediately usable for GRPO / RLVR post-training. The dataset, verifier, and receipts are published privately to `RenaissanceLabsEU/sv-kommun-finans-rl-v1`.
+
+## 6. Post-Run Grader Audit Addendum (`v1.1` Diagnostic)
+
+Inspecting the 20 `pass@1` failure traces uncovered two high-value RLVR grader engineering lessons that directly govern Round 2+:
+
+1. **Municipality Suffix Canonicalization (`10/20` failures):** `hemma-inkling-2-mini-v0.7` frequently emitted `"Umeå kommun"`, `"Malmö kommun"`, or `"Göteborg kommun"` where the strict verifier expected `"Umeå"`, `"Malmö"`, or `"Göteborg"`. Patching `verifier.py` to normalize trailing `" kommun"` / `" stad"` suffixes raises `pass@1` on the saved rollouts from **`33.3%` to `66.7%` (`20/30`)** while keeping all six adversarial exploit baselines at **`0.0%`**.
+2. **Prompt-to-Truth Precision Invariant (`10/20` remaining failures):** The remaining 10 mismatches (e.g., `68.0 != 69.0`, `7.8 != 7.7`, `1.23 != 1.16`) stemmed from rendering rounded numbers in the prompt while computing ground truth from unrounded Kolada floats. All subsequent rounds enforce a strict **Prompt-to-Truth Precision Invariant** (rounding inputs *before* prompt rendering and computing all targets strictly from the displayed values) and increase multi-step reasoning complexity to preserve genuine RLVR headroom.

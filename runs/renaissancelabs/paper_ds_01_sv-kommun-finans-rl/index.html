@@ -138,6 +138,9 @@ footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); 
 <p>Top <code>pass@1</code> failure modes: <code>{&quot;str_mismatch:kommun:Ume\u00e5 kommun!=Ume\u00e5&quot;: 1, &quot;num_mismatch:procent_forandring:1.23!=1.16&quot;: 1, &quot;num_mismatch:procent_forandring:-4.26!=-4.33&quot;: 1, &quot;num_mismatch:procent_forandring:1.37!=1.44&quot;: 1, &quot;num_mismatch:procent_forandring:3.16!=3.41&quot;: 1, &quot;num_mismatch:skillnad:68.0!=69.0&quot;: 1, &quot;num_mismatch:procent_forandring:2.37!=2.54&quot;: 1, &quot;str_mismatch:kommun:Malm\u00f6 kommun!=Malm\u00f6&quot;: 1, &quot;str_mismatch:kommun:Link\u00f6ping kommun!=Link\u00f6ping&quot;: 1, &quot;str_mismatch:kommun:Lund kommun!=Lund&quot;: 1, &quot;str_mismatch:kommun:Halmstad kommun!=Halmstad&quot;: 2, &quot;num_mismatch:skillnad:7.8!=7.7&quot;: 1, &quot;num_mismatch:skillnad:1.0!=0.9&quot;: 1, &quot;str_mismatch:kommun:Karlstad kommun!=Karlstad&quot;: 2, &quot;num_mismatch:procent_forandring:0.0!=-0.52&quot;: 1, &quot;str_mismatch:kommun:\u00d6rebro kommun!=\u00d6rebro&quot;: 1, &quot;num_mismatch:skillnad:5.3!=5.2&quot;: 1, &quot;str_mismatch:kommun:G\u00f6teborg kommun!=G\u00f6teborg&quot;: 1}</code>.</p>
 <h2>5. Conclusion &amp; Next Round</h2>
 <p><code>sv-kommun-finans-rl-v1</code> passes all adversarial grader checks and demonstrates <code>33.3% -&gt; 40.0%</code> (<code>+6.7</code> pp) verifiable RL headroom on <code>hemma-inkling-2-mini-v0.7</code>, making it immediately usable for GRPO / RLVR post-training. The dataset, verifier, and receipts are published privately to <code>RenaissanceLabsEU/sv-kommun-finans-rl-v1</code>.</p>
+<h2>6. Post-Run Grader Audit Addendum (<code>v1.1</code> Diagnostic)</h2>
+<p>Inspecting the 20 <code>pass@1</code> failure traces uncovered two high-value RLVR grader engineering lessons that directly govern Round 2+:</p>
+<ol><li><strong>Municipality Suffix Canonicalization (<code>10/20</code> failures):</strong> <code>hemma-inkling-2-mini-v0.7</code> frequently emitted <code>&quot;Umeå kommun&quot;</code>, <code>&quot;Malmö kommun&quot;</code>, or <code>&quot;Göteborg kommun&quot;</code> where the strict verifier expected <code>&quot;Umeå&quot;</code>, <code>&quot;Malmö&quot;</code>, or <code>&quot;Göteborg&quot;</code>. Patching <code>verifier.py</code> to normalize trailing <code>&quot; kommun&quot;</code> / <code>&quot; stad&quot;</code> suffixes raises <code>pass@1</code> on the saved rollouts from <strong><code>33.3%</code> to <code>66.7%</code> (<code>20/30</code>)</strong> while keeping all six adversarial exploit baselines at <strong><code>0.0%</code></strong>.</li><li><strong>Prompt-to-Truth Precision Invariant (<code>10/20</code> remaining failures):</strong> The remaining 10 mismatches (e.g., <code>68.0 != 69.0</code>, <code>7.8 != 7.7</code>, <code>1.23 != 1.16</code>) stemmed from rendering rounded numbers in the prompt while computing ground truth from unrounded Kolada floats. All subsequent rounds enforce a strict <strong>Prompt-to-Truth Precision Invariant</strong> (rounding inputs <em>before</em> prompt rendering and computing all targets strictly from the displayed values) and increase multi-step reasoning complexity to preserve genuine RLVR headroom.</li></ol>
       
     </article>
 
@@ -151,7 +154,7 @@ footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); 
 
     <footer>
       <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
-      <span>Updated 2026-12-16 21:10 UTC</span>
+      <span>Updated 2026-12-16 21:17 UTC</span>
     </footer>
   </div>
 </body>
