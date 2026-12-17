@@ -1,0 +1,375 @@
+{
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "temperatures": [
+    0.1,
+    0.4,
+    0.7,
+    0.9
+  ],
+  "conditions": [
+    "purity_instructed",
+    "flow_instructed"
+  ],
+  "n_prompts": 5,
+  "cells": {
+    "purity_instructed|T=0.1": {
+      "n": 5,
+      "purity": {
+        "n": 5,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "flow": {
+        "n": 5,
+        "mean": 0.3039,
+        "std": 0.0646,
+        "ci_low": 0.2588,
+        "ci_high": 0.3593
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 5,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "sem_velocity": {
+        "n": 5,
+        "mean": 0.4518,
+        "std": 0.0535,
+        "ci_low": 0.4109,
+        "ci_high": 0.4939
+      },
+      "sem_efficiency": {
+        "n": 5,
+        "mean": 0.156,
+        "std": 0.0775,
+        "ci_low": 0.1072,
+        "ci_high": 0.2237
+      }
+    },
+    "purity_instructed|T=0.4": {
+      "n": 5,
+      "purity": {
+        "n": 5,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "flow": {
+        "n": 5,
+        "mean": 0.3019,
+        "std": 0.0602,
+        "ci_low": 0.2626,
+        "ci_high": 0.3514
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 5,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "sem_velocity": {
+        "n": 5,
+        "mean": 0.4472,
+        "std": 0.0555,
+        "ci_low": 0.4039,
+        "ci_high": 0.4891
+      },
+      "sem_efficiency": {
+        "n": 5,
+        "mean": 0.1566,
+        "std": 0.0866,
+        "ci_low": 0.1108,
+        "ci_high": 0.2322
+      }
+    },
+    "purity_instructed|T=0.7": {
+      "n": 5,
+      "purity": {
+        "n": 5,
+        "mean": 0.986,
+        "std": 0.0313,
+        "ci_low": 0.958,
+        "ci_high": 1.0
+      },
+      "flow": {
+        "n": 5,
+        "mean": 0.313,
+        "std": 0.0529,
+        "ci_low": 0.2834,
+        "ci_high": 0.3594
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 5,
+        "mean": 0.14,
+        "std": 0.313,
+        "ci_low": 0.0,
+        "ci_high": 0.42
+      },
+      "sem_velocity": {
+        "n": 5,
+        "mean": 0.4691,
+        "std": 0.0343,
+        "ci_low": 0.4425,
+        "ci_high": 0.4939
+      },
+      "sem_efficiency": {
+        "n": 5,
+        "mean": 0.1568,
+        "std": 0.0798,
+        "ci_low": 0.112,
+        "ci_high": 0.229
+      }
+    },
+    "purity_instructed|T=0.9": {
+      "n": 5,
+      "purity": {
+        "n": 5,
+        "mean": 0.9916,
+        "std": 0.0188,
+        "ci_low": 0.9748,
+        "ci_high": 1.0
+      },
+      "flow": {
+        "n": 5,
+        "mean": 0.294,
+        "std": 0.0554,
+        "ci_low": 0.2633,
+        "ci_high": 0.3438
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 5,
+        "mean": 0.084,
+        "std": 0.1878,
+        "ci_low": 0.0,
+        "ci_high": 0.252
+      },
+      "sem_velocity": {
+        "n": 5,
+        "mean": 0.4385,
+        "std": 0.047,
+        "ci_low": 0.399,
+        "ci_high": 0.4705
+      },
+      "sem_efficiency": {
+        "n": 5,
+        "mean": 0.1495,
+        "std": 0.0911,
+        "ci_low": 0.0969,
+        "ci_high": 0.228
+      }
+    },
+    "flow_instructed|T=0.1": {
+      "n": 5,
+      "purity": {
+        "n": 5,
+        "mean": 0.9912,
+        "std": 0.0197,
+        "ci_low": 0.9736,
+        "ci_high": 1.0
+      },
+      "flow": {
+        "n": 5,
+        "mean": 0.2838,
+        "std": 0.0142,
+        "ci_low": 0.2731,
+        "ci_high": 0.2946
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 5,
+        "mean": 0.088,
+        "std": 0.1968,
+        "ci_low": 0.0,
+        "ci_high": 0.264
+      },
+      "sem_velocity": {
+        "n": 5,
+        "mean": 0.5043,
+        "std": 0.0247,
+        "ci_low": 0.4854,
+        "ci_high": 0.5232
+      },
+      "sem_efficiency": {
+        "n": 5,
+        "mean": 0.0633,
+        "std": 0.009,
+        "ci_low": 0.0563,
+        "ci_high": 0.071
+      }
+    },
+    "flow_instructed|T=0.4": {
+      "n": 5,
+      "purity": {
+        "n": 5,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "flow": {
+        "n": 5,
+        "mean": 0.2832,
+        "std": 0.0269,
+        "ci_low": 0.2601,
+        "ci_high": 0.3027
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 5,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "sem_velocity": {
+        "n": 5,
+        "mean": 0.4963,
+        "std": 0.0525,
+        "ci_low": 0.4531,
+        "ci_high": 0.5309
+      },
+      "sem_efficiency": {
+        "n": 5,
+        "mean": 0.0701,
+        "std": 0.0138,
+        "ci_low": 0.0604,
+        "ci_high": 0.0814
+      }
+    },
+    "flow_instructed|T=0.7": {
+      "n": 5,
+      "purity": {
+        "n": 5,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "flow": {
+        "n": 5,
+        "mean": 0.2708,
+        "std": 0.0138,
+        "ci_low": 0.2609,
+        "ci_high": 0.2813
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 5,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "sem_velocity": {
+        "n": 5,
+        "mean": 0.4778,
+        "std": 0.0272,
+        "ci_low": 0.4602,
+        "ci_high": 0.4989
+      },
+      "sem_efficiency": {
+        "n": 5,
+        "mean": 0.0638,
+        "std": 0.0046,
+        "ci_low": 0.0613,
+        "ci_high": 0.0678
+      }
+    },
+    "flow_instructed|T=0.9": {
+      "n": 5,
+      "purity": {
+        "n": 5,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "flow": {
+        "n": 5,
+        "mean": 0.2805,
+        "std": 0.0107,
+        "ci_low": 0.2712,
+        "ci_high": 0.2875
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 5,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "sem_velocity": {
+        "n": 5,
+        "mean": 0.4931,
+        "std": 0.0245,
+        "ci_low": 0.4726,
+        "ci_high": 0.5094
+      },
+      "sem_efficiency": {
+        "n": 5,
+        "mean": 0.068,
+        "std": 0.0047,
+        "ci_low": 0.0643,
+        "ci_high": 0.0716
+      }
+    }
+  },
+  "paired_diffs": {
+    "T=0.1": {
+      "n_pairs": 5,
+      "purity_diff_purity_minus_flow": {
+        "mean_diff": 0.008800000000000007,
+        "p_value": 1.0
+      },
+      "flow_diff_purity_minus_flow": {
+        "mean_diff": 0.020069999999999994,
+        "p_value": 0.67327
+      }
+    },
+    "T=0.4": {
+      "n_pairs": 5,
+      "purity_diff_purity_minus_flow": {
+        "mean_diff": 0.0,
+        "p_value": 1.0
+      },
+      "flow_diff_purity_minus_flow": {
+        "mean_diff": 0.018700000000000012,
+        "p_value": 0.55469
+      }
+    },
+    "T=0.7": {
+      "n_pairs": 5,
+      "purity_diff_purity_minus_flow": {
+        "mean_diff": -0.01399999999999999,
+        "p_value": 1.0
+      },
+      "flow_diff_purity_minus_flow": {
+        "mean_diff": 0.0422,
+        "p_value": 0.05659
+      }
+    },
+    "T=0.9": {
+      "n_pairs": 5,
+      "purity_diff_purity_minus_flow": {
+        "mean_diff": -0.008400000000000008,
+        "p_value": 1.0
+      },
+      "flow_diff_purity_minus_flow": {
+        "mean_diff": 0.013449999999999995,
+        "p_value": 0.94221
+      }
+    }
+  },
+  "n_errors": 0
+}

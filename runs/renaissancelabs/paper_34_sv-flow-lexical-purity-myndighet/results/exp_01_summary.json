@@ -1,0 +1,565 @@
+{
+  "models": [
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+    "naiss-se/hemma-gemma-4-12b-v0.7"
+  ],
+  "temperatures": [
+    0.1,
+    0.4,
+    0.7,
+    0.9
+  ],
+  "n_prompts": 4,
+  "cells": {
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow|T=0.1": {
+      "n": 4,
+      "en_bleed_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "kanslisvenska_per_100w": {
+        "n": 4,
+        "mean": 0.805,
+        "std": 0.7968,
+        "ci_low": 0.2125,
+        "ci_high": 1.5325
+      },
+      "lix": {
+        "n": 4,
+        "mean": 49.13,
+        "std": 11.4771,
+        "ci_low": 38.115,
+        "ci_high": 56.51
+      },
+      "ttr": {
+        "n": 4,
+        "mean": 0.6183,
+        "std": 0.0835,
+        "ci_low": 0.5527,
+        "ci_high": 0.6912
+      },
+      "sv_diacritics_per_100w": {
+        "n": 4,
+        "mean": 32.85,
+        "std": 6.8974,
+        "ci_low": 27.7875,
+        "ci_high": 39.6425
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.406,
+        "std": 0.0668,
+        "ci_low": 0.3508,
+        "ci_high": 0.4693
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.0878,
+        "std": 0.012,
+        "ci_low": 0.0794,
+        "ci_high": 0.0997
+      },
+      "sem_curvature": {
+        "n": 4,
+        "mean": 0.6531,
+        "std": 0.012,
+        "ci_low": 0.6453,
+        "ci_high": 0.6652
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow|T=0.4": {
+      "n": 4,
+      "en_bleed_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "kanslisvenska_per_100w": {
+        "n": 4,
+        "mean": 0.2825,
+        "std": 0.3353,
+        "ci_low": 0.0,
+        "ci_high": 0.565
+      },
+      "lix": {
+        "n": 4,
+        "mean": 51.81,
+        "std": 11.3633,
+        "ci_low": 40.74,
+        "ci_high": 58.74
+      },
+      "ttr": {
+        "n": 4,
+        "mean": 0.6298,
+        "std": 0.0702,
+        "ci_low": 0.5762,
+        "ci_high": 0.6887
+      },
+      "sv_diacritics_per_100w": {
+        "n": 4,
+        "mean": 36.93,
+        "std": 9.1429,
+        "ci_low": 29.1575,
+        "ci_high": 45.7425
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.4272,
+        "std": 0.075,
+        "ci_low": 0.3664,
+        "ci_high": 0.4879
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.0996,
+        "std": 0.0302,
+        "ci_low": 0.0747,
+        "ci_high": 0.1245
+      },
+      "sem_curvature": {
+        "n": 4,
+        "mean": 0.6529,
+        "std": 0.0215,
+        "ci_low": 0.6339,
+        "ci_high": 0.6683
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow|T=0.7": {
+      "n": 4,
+      "en_bleed_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "kanslisvenska_per_100w": {
+        "n": 4,
+        "mean": 0.295,
+        "std": 0.3544,
+        "ci_low": 0.0,
+        "ci_high": 0.59
+      },
+      "lix": {
+        "n": 4,
+        "mean": 50.835,
+        "std": 11.7682,
+        "ci_low": 39.005,
+        "ci_high": 58.965
+      },
+      "ttr": {
+        "n": 4,
+        "mean": 0.6119,
+        "std": 0.0742,
+        "ci_low": 0.5388,
+        "ci_high": 0.6703
+      },
+      "sv_diacritics_per_100w": {
+        "n": 4,
+        "mean": 34.6825,
+        "std": 7.5132,
+        "ci_low": 28.2825,
+        "ci_high": 40.305
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.3967,
+        "std": 0.0786,
+        "ci_low": 0.3332,
+        "ci_high": 0.4602
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.1018,
+        "std": 0.0229,
+        "ci_low": 0.0795,
+        "ci_high": 0.1182
+      },
+      "sem_curvature": {
+        "n": 4,
+        "mean": 0.6484,
+        "std": 0.0173,
+        "ci_low": 0.634,
+        "ci_high": 0.6628
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow|T=0.9": {
+      "n": 4,
+      "en_bleed_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "kanslisvenska_per_100w": {
+        "n": 4,
+        "mean": 0.5325,
+        "std": 0.4776,
+        "ci_low": 0.13,
+        "ci_high": 0.9825
+      },
+      "lix": {
+        "n": 4,
+        "mean": 53.145,
+        "std": 14.561,
+        "ci_low": 38.935,
+        "ci_high": 63.43
+      },
+      "ttr": {
+        "n": 4,
+        "mean": 0.64,
+        "std": 0.0669,
+        "ci_low": 0.5845,
+        "ci_high": 0.6954
+      },
+      "sv_diacritics_per_100w": {
+        "n": 4,
+        "mean": 34.49,
+        "std": 5.6333,
+        "ci_low": 31.0275,
+        "ci_high": 40.0325
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.3869,
+        "std": 0.0937,
+        "ci_low": 0.3132,
+        "ci_high": 0.4606
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.1115,
+        "std": 0.0392,
+        "ci_low": 0.0787,
+        "ci_high": 0.1432
+      },
+      "sem_curvature": {
+        "n": 4,
+        "mean": 0.6422,
+        "std": 0.018,
+        "ci_low": 0.6282,
+        "ci_high": 0.6569
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.7|T=0.1": {
+      "n": 4,
+      "en_bleed_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "kanslisvenska_per_100w": {
+        "n": 4,
+        "mean": 0.245,
+        "std": 0.283,
+        "ci_low": 0.0,
+        "ci_high": 0.49
+      },
+      "lix": {
+        "n": 4,
+        "mean": 49.985,
+        "std": 13.231,
+        "ci_low": 37.725,
+        "ci_high": 59.16
+      },
+      "ttr": {
+        "n": 4,
+        "mean": 0.5805,
+        "std": 0.059,
+        "ci_low": 0.5464,
+        "ci_high": 0.6382
+      },
+      "sv_diacritics_per_100w": {
+        "n": 4,
+        "mean": 38.5025,
+        "std": 7.6898,
+        "ci_low": 31.9475,
+        "ci_high": 44.545
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.4247,
+        "std": 0.0779,
+        "ci_low": 0.3582,
+        "ci_high": 0.4856
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.0822,
+        "std": 0.009,
+        "ci_low": 0.0751,
+        "ci_high": 0.0896
+      },
+      "sem_curvature": {
+        "n": 4,
+        "mean": 0.6575,
+        "std": 0.0135,
+        "ci_low": 0.6454,
+        "ci_high": 0.6672
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.7|T=0.4": {
+      "n": 4,
+      "en_bleed_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "kanslisvenska_per_100w": {
+        "n": 4,
+        "mean": 0.585,
+        "std": 0.8641,
+        "ci_low": 0.0,
+        "ci_high": 1.3725
+      },
+      "lix": {
+        "n": 4,
+        "mean": 45.2975,
+        "std": 8.4617,
+        "ci_low": 36.8725,
+        "ci_high": 51.6
+      },
+      "ttr": {
+        "n": 4,
+        "mean": 0.5843,
+        "std": 0.0634,
+        "ci_low": 0.5328,
+        "ci_high": 0.6403
+      },
+      "sv_diacritics_per_100w": {
+        "n": 4,
+        "mean": 36.9775,
+        "std": 6.3509,
+        "ci_low": 31.32,
+        "ci_high": 42.6525
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.4293,
+        "std": 0.0511,
+        "ci_low": 0.3934,
+        "ci_high": 0.4754
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.0824,
+        "std": 0.0143,
+        "ci_low": 0.0723,
+        "ci_high": 0.0954
+      },
+      "sem_curvature": {
+        "n": 4,
+        "mean": 0.6566,
+        "std": 0.0023,
+        "ci_low": 0.6552,
+        "ci_high": 0.6589
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.7|T=0.7": {
+      "n": 4,
+      "en_bleed_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "kanslisvenska_per_100w": {
+        "n": 4,
+        "mean": 0.1575,
+        "std": 0.315,
+        "ci_low": 0.0,
+        "ci_high": 0.4725
+      },
+      "lix": {
+        "n": 4,
+        "mean": 49.2825,
+        "std": 9.9611,
+        "ci_low": 39.7875,
+        "ci_high": 57.635
+      },
+      "ttr": {
+        "n": 4,
+        "mean": 0.6189,
+        "std": 0.0774,
+        "ci_low": 0.556,
+        "ci_high": 0.6854
+      },
+      "sv_diacritics_per_100w": {
+        "n": 4,
+        "mean": 37.8975,
+        "std": 5.3322,
+        "ci_low": 32.6925,
+        "ci_high": 42.105
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.4353,
+        "std": 0.0966,
+        "ci_low": 0.3725,
+        "ci_high": 0.5287
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.1023,
+        "std": 0.0309,
+        "ci_low": 0.0832,
+        "ci_high": 0.1321
+      },
+      "sem_curvature": {
+        "n": 4,
+        "mean": 0.6653,
+        "std": 0.0095,
+        "ci_low": 0.6572,
+        "ci_high": 0.6735
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.7|T=0.9": {
+      "n": 4,
+      "en_bleed_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "kanslisvenska_per_100w": {
+        "n": 4,
+        "mean": 0.17,
+        "std": 0.34,
+        "ci_low": 0.0,
+        "ci_high": 0.51
+      },
+      "lix": {
+        "n": 4,
+        "mean": 54.75,
+        "std": 10.9333,
+        "ci_low": 44.13,
+        "ci_high": 62.42
+      },
+      "ttr": {
+        "n": 4,
+        "mean": 0.5978,
+        "std": 0.0613,
+        "ci_low": 0.5395,
+        "ci_high": 0.642
+      },
+      "sv_diacritics_per_100w": {
+        "n": 4,
+        "mean": 35.745,
+        "std": 7.5685,
+        "ci_low": 30.45,
+        "ci_high": 42.71
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.4229,
+        "std": 0.0869,
+        "ci_low": 0.3473,
+        "ci_high": 0.5032
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.1051,
+        "std": 0.0307,
+        "ci_low": 0.0811,
+        "ci_high": 0.1346
+      },
+      "sem_curvature": {
+        "n": 4,
+        "mean": 0.6561,
+        "std": 0.0287,
+        "ci_low": 0.6326,
+        "ci_high": 0.6795
+      }
+    }
+  },
+  "paired_diffs_v0.8_minus_v0.7": {
+    "T=0.1": {
+      "n_pairs": 4,
+      "sem_velocity_diff_v08_minus_v07": {
+        "mean_diff": -0.018724999999999978,
+        "p_value": 0.25695
+      },
+      "sem_efficiency_diff_v08_minus_v07": {
+        "mean_diff": 0.005649999999999999,
+        "p_value": 0.5123
+      },
+      "kanslisvenska_diff_v08_minus_v07": {
+        "mean_diff": 0.5599999999999999,
+        "p_value": 0.24055
+      },
+      "en_bleed_diff_v08_minus_v07": {
+        "mean_diff": 0.0,
+        "p_value": 1.0
+      }
+    },
+    "T=0.4": {
+      "n_pairs": 4,
+      "sem_velocity_diff_v08_minus_v07": {
+        "mean_diff": -0.002125000000000002,
+        "p_value": 0.87902
+      },
+      "sem_efficiency_diff_v08_minus_v07": {
+        "mean_diff": 0.017224999999999994,
+        "p_value": 0.24055
+      },
+      "kanslisvenska_diff_v08_minus_v07": {
+        "mean_diff": -0.3025,
+        "p_value": 1.0
+      },
+      "en_bleed_diff_v08_minus_v07": {
+        "mean_diff": 0.0,
+        "p_value": 1.0
+      }
+    },
+    "T=0.7": {
+      "n_pairs": 4,
+      "sem_velocity_diff_v08_minus_v07": {
+        "mean_diff": -0.038599999999999995,
+        "p_value": 0.24055
+      },
+      "sem_efficiency_diff_v08_minus_v07": {
+        "mean_diff": -0.00042500000000000177,
+        "p_value": 1.0
+      },
+      "kanslisvenska_diff_v08_minus_v07": {
+        "mean_diff": 0.13749999999999998,
+        "p_value": 0.4923
+      },
+      "en_bleed_diff_v08_minus_v07": {
+        "mean_diff": 0.0,
+        "p_value": 1.0
+      }
+    },
+    "T=0.9": {
+      "n_pairs": 4,
+      "sem_velocity_diff_v08_minus_v07": {
+        "mean_diff": -0.03599999999999999,
+        "p_value": 0.4919
+      },
+      "sem_efficiency_diff_v08_minus_v07": {
+        "mean_diff": 0.006475000000000005,
+        "p_value": 0.87802
+      },
+      "kanslisvenska_diff_v08_minus_v07": {
+        "mean_diff": 0.3625,
+        "p_value": 0.24055
+      },
+      "en_bleed_diff_v08_minus_v07": {
+        "mean_diff": 0.0,
+        "p_value": 1.0
+      }
+    }
+  }
+}

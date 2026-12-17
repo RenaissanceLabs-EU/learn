@@ -1,0 +1,285 @@
+{
+  "models": [
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+    "naiss-se/hemma-gemma-4-12b-v0.7"
+  ],
+  "temperatures": [
+    0.1,
+    0.4,
+    0.7,
+    0.9
+  ],
+  "n_prompts": 7,
+  "by_model_temp": {
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow|T=0.1": {
+      "purity": {
+        "n": 7,
+        "mean": 0.9701428571428572,
+        "ci_low": 0.9493,
+        "ci_high": 0.989,
+        "std": 0.0304
+      },
+      "flow": {
+        "n": 7,
+        "mean": 0.4958142857142857,
+        "ci_low": 0.4568,
+        "ci_high": 0.541,
+        "std": 0.0651
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 7,
+        "mean": 0.29857142857142854,
+        "ci_low": 0.11,
+        "ci_high": 0.5086,
+        "std": 0.3044
+      },
+      "lix": {
+        "n": 7,
+        "mean": 48.45285714285715,
+        "ci_low": 45.5943,
+        "ci_high": 51.2371
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow|T=0.4": {
+      "purity": {
+        "n": 7,
+        "mean": 0.971,
+        "ci_low": 0.945,
+        "ci_high": 0.9939,
+        "std": 0.0392
+      },
+      "flow": {
+        "n": 7,
+        "mean": 0.49407142857142855,
+        "ci_low": 0.4498,
+        "ci_high": 0.5392,
+        "std": 0.0663
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 7,
+        "mean": 0.29,
+        "ci_low": 0.0614,
+        "ci_high": 0.55,
+        "std": 0.3918
+      },
+      "lix": {
+        "n": 7,
+        "mean": 47.54,
+        "ci_low": 44.7214,
+        "ci_high": 50.5457
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow|T=0.7": {
+      "purity": {
+        "n": 7,
+        "mean": 0.9635714285714286,
+        "ci_low": 0.917,
+        "ci_high": 1.0,
+        "std": 0.0655
+      },
+      "flow": {
+        "n": 7,
+        "mean": 0.4793857142857143,
+        "ci_low": 0.433,
+        "ci_high": 0.5317,
+        "std": 0.0775
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 7,
+        "mean": 0.36428571428571427,
+        "ci_low": 0.0,
+        "ci_high": 0.83,
+        "std": 0.655
+      },
+      "lix": {
+        "n": 7,
+        "mean": 50.43,
+        "ci_low": 47.5857,
+        "ci_high": 53.7643
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow|T=0.9": {
+      "purity": {
+        "n": 7,
+        "mean": 0.9832857142857143,
+        "ci_low": 0.9616,
+        "ci_high": 1.0,
+        "std": 0.0303
+      },
+      "flow": {
+        "n": 7,
+        "mean": 0.4927714285714286,
+        "ci_low": 0.4485,
+        "ci_high": 0.5423,
+        "std": 0.071
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 7,
+        "mean": 0.16714285714285712,
+        "ci_low": 0.0,
+        "ci_high": 0.3843,
+        "std": 0.3028
+      },
+      "lix": {
+        "n": 7,
+        "mean": 49.451428571428565,
+        "ci_low": 46.65,
+        "ci_high": 51.9429
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.7|T=0.1": {
+      "purity": {
+        "n": 7,
+        "mean": 0.9720000000000001,
+        "ci_low": 0.9464,
+        "ci_high": 0.9939,
+        "std": 0.0369
+      },
+      "flow": {
+        "n": 7,
+        "mean": 0.47109999999999996,
+        "ci_low": 0.4335,
+        "ci_high": 0.5258,
+        "std": 0.0715
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 7,
+        "mean": 0.27999999999999997,
+        "ci_low": 0.0614,
+        "ci_high": 0.5357,
+        "std": 0.3692
+      },
+      "lix": {
+        "n": 7,
+        "mean": 47.83571428571429,
+        "ci_low": 45.4771,
+        "ci_high": 49.56
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.7|T=0.4": {
+      "purity": {
+        "n": 7,
+        "mean": 0.9508571428571428,
+        "ci_low": 0.9079,
+        "ci_high": 0.9873,
+        "std": 0.0596
+      },
+      "flow": {
+        "n": 7,
+        "mean": 0.4957142857142857,
+        "ci_low": 0.4591,
+        "ci_high": 0.5543,
+        "std": 0.0785
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 7,
+        "mean": 0.49142857142857144,
+        "ci_low": 0.1271,
+        "ci_high": 0.93,
+        "std": 0.596
+      },
+      "lix": {
+        "n": 7,
+        "mean": 51.44714285714286,
+        "ci_low": 49.2357,
+        "ci_high": 53.86
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.7|T=0.7": {
+      "purity": {
+        "n": 7,
+        "mean": 0.9692857142857143,
+        "ci_low": 0.9371,
+        "ci_high": 0.9944,
+        "std": 0.0488
+      },
+      "flow": {
+        "n": 7,
+        "mean": 0.46621428571428575,
+        "ci_low": 0.4343,
+        "ci_high": 0.5042,
+        "std": 0.0524
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 7,
+        "mean": 0.3071428571428571,
+        "ci_low": 0.0557,
+        "ci_high": 0.6771,
+        "std": 0.4878
+      },
+      "lix": {
+        "n": 7,
+        "mean": 47.98142857142857,
+        "ci_low": 43.8314,
+        "ci_high": 51.0757
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.7|T=0.9": {
+      "purity": {
+        "n": 7,
+        "mean": 0.9835714285714285,
+        "ci_low": 0.9636,
+        "ci_high": 1.0,
+        "std": 0.029
+      },
+      "flow": {
+        "n": 7,
+        "mean": 0.48865714285714285,
+        "ci_low": 0.4372,
+        "ci_high": 0.5401,
+        "std": 0.0773
+      },
+      "en_bleed_rate": 0.0,
+      "kanslisvenska_per_100w": {
+        "n": 7,
+        "mean": 0.16428571428571428,
+        "ci_low": 0.0,
+        "ci_high": 0.3643,
+        "std": 0.2897
+      },
+      "lix": {
+        "n": 7,
+        "mean": 49.54857142857143,
+        "ci_low": 45.5057,
+        "ci_high": 52.6986
+      }
+    }
+  },
+  "paired_diffs": {
+    "T=0.1": {
+      "purity_diff_mean": -0.0018571428571428747,
+      "purity_diff_p": 0.61928,
+      "flow_diff_mean": 0.024714285714285706,
+      "flow_diff_p": 0.06539,
+      "n": 7
+    },
+    "T=0.4": {
+      "purity_diff_mean": 0.02014285714285716,
+      "purity_diff_p": 0.25215,
+      "flow_diff_mean": -0.0016428571428571523,
+      "flow_diff_p": 0.96661,
+      "n": 7
+    },
+    "T=0.7": {
+      "purity_diff_mean": -0.005714285714285704,
+      "purity_diff_p": 0.75065,
+      "flow_diff_mean": 0.013171428571428603,
+      "flow_diff_p": 0.39912,
+      "n": 7
+    },
+    "T=0.9": {
+      "purity_diff_mean": -0.00028571428571428595,
+      "purity_diff_p": 1.0,
+      "flow_diff_mean": 0.004114285714285737,
+      "flow_diff_p": 0.91082,
+      "n": 7
+    }
+  }
+}
