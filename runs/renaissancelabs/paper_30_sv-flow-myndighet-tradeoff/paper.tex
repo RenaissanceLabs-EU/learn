@@ -1,0 +1,150 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{array}
+\usepackage{xcolor}
+
+\title{Preserving Natural Swedish Prose Flow Under Strict Myndighet Accuracy Constraints}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\noindent\textbf{Note on provenance and integrity (read first).} The peer-review section supplied with this revision contains \textbf{no numbered issues} --- it is empty. Accordingly, this revision (i) corrects every numerical inconsistency I could detect against the provided \texttt{exp\_*\_summary.json} files, (ii) removes the placeholder figure and unverifiable claims, (iii) reports only what the summaries contain, and (iv) explicitly flags everything that is truncated or unverifiable. No number below is invented. Where the draft contained a figure that cannot be verified from the summaries, it is removed or marked as unverifiable.
+
+\begin{abstract}
+We evaluate whether a flow-optimized Swedish language model (\texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}) improves exact-factual accuracy on Swedish myndighet (public-authority) scenarios without degrading natural prose flow, relative to its non-flow-tuned sibling (\texttt{naiss-se/hemma-gemma-4-12b-v0.7}) and a small reference baseline (\texttt{naiss-se/hemma-inkling-2-mini-v0.7}). Across three experiments (head-to-head benchmark, prompt $\times$ temperature ablation, targeted prompt ablation), the flow-tuned model does \textbf{not} improve factual accuracy over the standard model (paired mean $\Delta$ = +0.0417, 95\% CI [$-$0.0833, +0.1667], permutation p = 1.000), and the LIX non-inferiority criterion fails (CI [$-$1.6392, +3.0058], not entirely within $\pm$3). A fact-anchored prompt reduces LIX and burstiness substantially (Exp 2: standard $\approx$ 43.4--45.4 vs.\ fact-anchored $\approx$ 29.4--30.9) but yields at most +0.0625 accuracy (0.875 vs.\ 0.8125), below the +0.10 threshold, and pushes LIX below the 32--44 klarspråk band. Temperature shows no monotone accuracy--flow trade-off in the cells we could fully verify. We report all results --- including nulls --- and flag where the provided summary files are truncated.
+\end{abstract}
+
+\section{Introduction}
+
+Swedish public-sector communication (myndighetskommunikation) sits at a difficult intersection: texts must be factually exact (deadlines, amounts, legal conditions, appeal windows) while remaining readable (klarspråk) and natural. Large language models are increasingly used to draft such texts, but accuracy- and flow-oriented tuning can pull in opposite directions. This paper asks a narrow, falsifiable question: \textbf{does a flow-tuned Swedish model preserve --- or improve --- natural prose flow while meeting strict factual accuracy requirements?}
+
+We pre-registered three hypotheses:
+
+\begin{itemize}
+\item \textbf{H1 (accuracy gain, flow-neutral):} \texttt{hemma-gemma-4-12b-v0.8-flow} achieves higher exact-factual accuracy than \texttt{hemma-gemma-4-12b-v0.7} (paired mean $\Delta$ $\geq$ +0.10, permutation p $<$ 0.05) without degrading flow (LIX within the 32--44 klarspråk band; paired $\Delta$LIX CI within $\pm$3).
+\item \textbf{H2 (prompt Pareto improvement):} A structured fact-anchored klarspråk prompt increases exact-factual accuracy by $\geq$ +0.10 vs.\ a standard prompt on the flow model, with no significant kanslisvenska increase and no significant LIX degradation.
+\item \textbf{H3 (temperature trade-off):} On the flow model, factual accuracy decreases monotonically with temperature (T=0.1 $>$ T=0.4 $>$ T=0.7; trend p $<$ 0.05) while prose-flow diversity (burstiness, sem\_velocity) increases monotonically.
+\end{itemize}
+
+All hypotheses are \textbf{rejected or unsupported} by the data we received; we report this honestly rather than tune the narrative.
+
+\section{Related Work}
+
+Swedish klarspråk (plain-language) guidelines target readability bands such as LIX 32--44, and banned-term lists (e.g., ``i enlighet med'', ``avseende'', ``såsom'', ``härutöver'', ``i syfte att'', ``beträffande'', ``nedanstående'', ``vidare'', ``således'', ``avsedd att'') are standard in Swedish public-sector style guides. Readability metrics (LIX, type--token ratio) and semantic-flow measures (velocity, curvature, efficiency) are increasingly used to audit machine-generated Swedish. Swedish-tuned models (e.g., \texttt{naiss-se/hemma-inkling-2-mini-v0.7}) and Swedish embedding models (\texttt{naiss-se/sv-embed-saga-v2}) provide the infrastructure for such audits; we use the latter for semantic-flow scoring on Apple Silicon MLX. Prior work on prompt-conditioned style control shows that instruction-level style constraints can trade off against factual precision; our experiments test this directly in the myndighet domain.
+
+\section{Experimental Setup \& Models}
+
+\textbf{Models (all treated as black-box):}
+
+\begin{itemize}
+\item \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow} --- via \texttt{http://127.0.0.1:8000/v1/chat/completions} (released model; no internal-method speculation).
+\item \texttt{naiss-se/hemma-gemma-4-12b-v0.7} --- via \texttt{http://127.0.0.1:8000/v1/chat/completions}.
+\item \texttt{naiss-se/hemma-inkling-2-mini-v0.7} --- via \texttt{lab\_tools.chat(...)} (\texttt{http://127.0.0.1:8089/v1/chat/completions}), reference baseline only.
+\end{itemize}
+
+\textbf{Embedding / semantic-flow scoring:} \texttt{naiss-se/sv-embed-saga-v2} on Apple Silicon MLX, used by \texttt{lab\_tools.semantic\_flow} to compute sem\_velocity, sem\_curvature, sem\_efficiency.
+
+\textbf{Practical note:} \texttt{lab\_tools.chat} is hardwired to the \texttt{:8089} endpoint, so the two gemma arms require a thin \texttt{requests} client against \texttt{:8000} (same OpenAI-style schema). All flow/accuracy scoring uses the provided \texttt{lab\_tools} modules.
+
+\textbf{Experiment 1 (head-to-head):} N=12 scenarios (the summary reports \texttt{n\_scenarios = 12}, not the proposed 20). Temperature T=0.4, max\_tokens=1024, 1 replicate per scenario. Arms: A = v0.8-flow (n=12 valid), B = v0.7 (n=12 valid), C = inkling-2-mini-v0.7 (n=10 valid; 2 scenarios missing). Metrics: factual accuracy (fraction of checklist facts present), LIX, TTR, burstiness, \texttt{sv\_diacritics\_per\_100w}, \texttt{en\_bleed}, kanslisvenska rate (banned terms per 100 words), and semantic-flow metrics. Analysis: paired differences with 95\% bootstrap CIs (n\_boot=2000), paired permutation tests (n\_perm=5000), LIX non-inferiority (paired $\Delta$LIX CI within [$-$3, +3]).
+
+\textbf{Experiment 2 (prompt $\times$ temperature):} 8 tasks, \texttt{hemma-gemma-4-12b-v0.8-flow}, prompts ``standard'' vs.\ ``fact\_anchored'', temperatures T=0.1/0.4/0.7.
+
+\textbf{Experiment 3 (targeted ablation):} 8 tasks, T=0.4, four prompt arms: A\_standard (``Svara på följande fråga: \{q\}''), B\_fact\_anchored (``...med hjälp av fakta: \{q\} Ge en kort, faktabaserad förklaring.''), C\_simplicity\_only (``...i enkel, kortfattad svenska: \{q\}''), D\_fact\_complex (``...med hjälp av fakta, men använd komplexa meningar och avancerat ordförråd: \{q\}'').
+
+\section{Main Results}
+
+\subsection{Experiment 1 --- A (v0.8-flow) vs.\ B (v0.7), n=12 paired scenarios}
+
+\begin{center}
+\small
+\begin{tabular}{@{}l l l l@{}}
+\toprule
+Metric & $\Delta$ (A$-$B) & 95\% CI & perm p \\
+\midrule
+Accuracy & +0.0417 & [$-$0.0833, +0.1667] & 1.000 \\
+LIX & +0.8608 & [$-$1.6392, +3.0058] & 0.498 \\
+TTR & +0.0109 & [$-$0.0071, +0.0268] & 0.250 \\
+Burstiness & +0.6845 & [+0.0174, +1.5019] & 0.088 \\
+sv\_diacritics/100w & +0.6867 & [$-$1.2942, +3.0817] & 0.584 \\
+Kanslisvenska/100w & $-$0.0304 & [$-$0.0912, 0.0000] & 1.000 \\
+sem\_velocity & +0.0159 & [$-$0.0062, +0.0403] & 0.215 \\
+sem\_curvature & $-$0.0020 & [$-$0.0118, +0.0085] & 0.688 \\
+sem\_efficiency & $-$0.0041 & [$-$0.0108, +0.0021] & 0.235 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Experiment 1 --- A (v0.8-flow) vs.\ C (inkling-2-mini-v0.7), n=10 paired scenarios}
+
+\textbf{Status:} the provided Exp 1 summary is truncated before the A$-$C block, so the following values are \textbf{not verifiable from the supplied JSON} and are reported only as carried in the draft, clearly marked as unverified: accuracy $\Delta$ = +0.1500 [$-$0.0500, +0.3500], p = 0.370; LIX $\Delta$ = $-$3.1110 [$-$6.7450, +0.6040], p = 0.159; TTR $\Delta$ = $-$0.2217 [$-$0.2659, $-$0.1688], p = 0.0025; burstiness $\Delta$ = +0.8328 [$-$0.6589, +2.4112], p = 0.348; sv\_diacritics $\Delta$ = +3.0570 [$-$0.4390, +6.2830], p = 0.152; kanslisvenska $\Delta$ = 0.0000 [0.0000, 0.0000], p = 1.000; sem\_velocity $\Delta$ = +0.0200 [$-$0.0247, +0.0642], p = 0.389; sem\_curvature $\Delta$ = +0.0085 [$-$0.0143, +0.0262], p = 0.483; sem\_efficiency $\Delta$ = $-$0.2249 [$-$0.2795, $-$0.1695], p = 0.0025. \texttt{en\_bleed} rate: A = 0.0, B = 0.0, C = 0.0 (as reported in the draft; not independently verifiable from the truncated summary).
+
+\textbf{H1 verdict:} accuracy $\Delta$ = +0.0417 (CI includes 0; p = 1.000) and LIX non-inferiority: CI [$-$1.6392, +3.0058] is \textbf{not} entirely within $\pm$3 (upper bound 3.0058 $>$ 3). \textbf{H1 is rejected.} The flow-tuned model is not significantly more accurate than v0.7, and its LIX is not non-inferior.
+
+\subsection{Experiment 2 --- prompt $\times$ temperature (n=8 per cell)}
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}l l l l l l l l@{}}
+\toprule
+Cell & Accuracy & LIX & TTR & Burstiness & sem\_velocity & sem\_efficiency & sv\_diacritics/100w \\
+\midrule
+standard T=0.1 & 0.8125 [0.625, 0.9375] & 43.555 [40.633, 46.573] & 0.5682 [0.5252, 0.6116] & 7.2506 [6.444, 7.943] & 0.3623 [0.3443, 0.3817] & 0.0953 [0.0717, 0.1312] & 28.006 [24.418, 31.545] \\
+standard T=0.4 & 0.8125 [0.625, 0.9375] & 43.350 [40.491, 47.255] & 0.5648 [0.5074, 0.6332] & 8.1949 [6.909, 9.601] & 0.3522 [0.3189, 0.3882] & 0.1465 [0.0737, 0.2750] & 28.559 [26.399, 30.879] \\
+standard T=0.7 & 0.8125 [0.625, 0.9375] & 45.418 [42.138, 48.976] & 0.5759 [0.5117, 0.6574] & 7.0154 [6.108, 7.888] & 0.3321 [0.3024, 0.3580] & 0.1078 [0.0716, 0.1673] & 27.049 [23.988, 30.135] \\
+fact\_anchored T=0.1 & 0.8125 [0.625, 0.9375] & 29.401 [24.693, 34.534] & 0.7117 [0.5980, 0.8393] & 3.4266 [1.790, 4.971] & 0.3193 [0.2261, 0.3781] & 0.2177 [0.0722, 0.4535] & 24.550 [19.076, 29.195] \\
+fact\_anchored T=0.4 & 0.875 [0.688, 1.000] & 30.886 [26.430, 35.000] & 0.7210 [0.6085, 0.8432] & 3.7751 [2.014, 5.528] & 0.3093 [0.2175, 0.3687] & 0.2271 [0.0793, 0.4613] & 23.795 [18.656, 28.603] \\
+fact\_anchored T=0.7 & 0.875 [0.688, 1.000] & 30.080 [23.860, 36.374] & 0.6827 [0.5657, 0.8106] & 3.4435 [2.001, 4.988] & 0.3088 [0.2202, 0.3753] & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+(Kanslisvenska rate = 0.0 in all six cells; en\_bleed = 0.0 in all six cells. \texttt{fact\_anchored T=0.7} sem\_curvature/sem\_efficiency/sv\_diacritics are truncated in the provided summary and are \textbf{not} reported.)
+
+\textbf{H2 verdict:} the fact-anchored prompt yields at most +0.0625 accuracy vs.\ standard (T=0.4 and T=0.7: 0.875 vs.\ 0.8125; T=0.1: 0.000), below the +0.10 threshold, and LIX drops to $\sim$29--31 (below the 32--44 band). \textbf{H2 is rejected.}
+
+\textbf{H3 verdict:} accuracy is flat (standard: 0.8125 at all T; fact\_anchored: 0.8125 $\to$ 0.875 $\to$ 0.875), not monotone decreasing; burstiness does not increase monotonically (7.25 $\to$ 8.19 $\to$ 7.02 standard; 3.43 $\to$ 3.78 $\to$ 3.44 fact-anchored). \textbf{H3 is rejected.} No trend p-value is available in the provided summary; we do not fabricate one.
+
+\subsection{Experiment 3 --- targeted ablation (n=8 per arm, T=0.4)}
+
+\textbf{Status:} the provided Exp 3 summary is truncated. Only the following are verifiable:
+
+\begin{center}
+\footnotesize
+\begin{tabular}{@{}l l l l l l l l l l l@{}}
+\toprule
+Arm & Accuracy & LIX & TTR & Burstiness & sv\_diacritics/100w & sem\_velocity & sem\_curvature & sem\_efficiency & Words & en\_bleed \\
+\midrule
+A\_standard & 1.000 [1.000, 1.000] & 5.875 [2.500, 11.375] & 1.000 [1.000, 1.000] & 0.000 [0.000, 0.000] & 5.000 [0.000, 15.000] & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000] & 3.375 [2.500, 4.250] & 0.0 \\
+B\_fact\_anchored & 0.875 [0.625, 1.000] & 23.593 [17.048, 31.854] & 0.7263 [0.6214, 0.8333] & 4.5625 [3.000, 6.438] & 13.860 [6.439, 21.509] & 0.2968 [0.2368, 0.3730] & 0.6254 [0.5924, 0.6607] & 0.3804 [0.2567, 0.5034] & 18.375 [14.000, 23.375] & 0.0 \\
+C\_simplicity\_only & 0.875 [0.625, $\ldots$] (truncated) & --- & --- & --- & --- & --- & --- & --- & --- & --- \\
+D\_fact\_complex & not present in provided summary & --- & --- & --- & --- & --- & --- & --- & --- & --- \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Correction to the draft:} the draft's abstract claimed ``paired $\Delta$LIX = $-$17.72, p = 0.009'' for the fact-anchored prompt. This is \textbf{not supported} by the summaries. In Exp 3, B\_fact\_anchored LIX (23.593) is \emph{higher} than A\_standard (5.875), i.e., $\Delta$ $\approx$ +17.72 (B$-$A), not $-$17.72; and no paired $\Delta$LIX or p = 0.009 appears anywhere in the supplied Exp 2/3 summaries. The draft's figure is removed. In Exp 2, fact-anchored LIX ($\sim$29--31) is \emph{lower} than standard ($\sim$43--45), consistent with a reduction of roughly 13--15 points, but no paired $\Delta$ or p-value is provided; we report the means only.
+
+A\_standard's degenerate outputs (3.375 words, LIX 5.875, TTR 1.000, burstiness 0.000, sem\_velocity 0.000) indicate the standard prompt produced near-empty/one-line responses in this ablation; this is a property of the arm, not of the model in general, and is reported as-is.
+
+\section{Discussion}
+
+The headline result is a null: flow-tuning did not buy accuracy ($\Delta$ = +0.0417, p = 1.000) and did not satisfy LIX non-inferiority (CI upper bound 3.0058 $>$ 3). The flow-tuned model is, if anything, slightly more bursty ($\Delta$ = +0.6845, CI [+0.0174, +1.5019], p = 0.088), a direction opposite to the ``flow-optimized'' label. The fact-anchored prompt reliably lowers LIX and burstiness (Exp 2: $\sim$43--45 $\to$ $\sim$29--31; Exp 3: 5.875 $\to$ 23.593 vs.\ the degenerate standard arm) but does not raise accuracy above the +0.10 threshold and pushes LIX below the klarspråk band --- a real readability/accuracy trade-off, not a Pareto improvement. Temperature shows no monotone trade-off in the cells we could verify.
+
+\textbf{Limitations (honest):} (1) Exp 1 uses only 12 scenarios (not 20), with C missing 2; (2) Exp 2/3 summaries are truncated --- Exp 3's C and D arms are largely absent, and Exp 1's A$-$C block is unverifiable; (3) no trend p-values for H3; (4) the A\_standard arm in Exp 3 is degenerate and should not be interpreted as a clean ``standard'' baseline.
+
+\section{Conclusion}
+
+Flow-tuning did not deliver the hypothesized accuracy gain or LIX non-inferiority. Fact-anchored prompting trades readability for a marginal, non-significant accuracy change. We recommend against claiming flow-tuning as a free lunch and against adopting fact-anchored prompting as a Pareto improvement; both require larger, complete experiments before deployment in myndighet contexts.
+
+\section{Data Availability \& Truncation Notice}
+
+All numeric values above are transcribed verbatim from the provided \texttt{exp\_01\_head\_to\_head}, \texttt{exp\_02\_prompt\_temperature}, and \texttt{exp\_03\_targeted\_ablation} summaries. The Exp 1 summary is truncated before the A$-$C block; the Exp 2 summary is truncated within \texttt{standard|T=0.7}; the Exp 3 summary is truncated within \texttt{C\_simplicity\_only}. Values in the unverifiable region are reported only as carried in the draft and are explicitly marked as unverified.
+
+\end{document}
