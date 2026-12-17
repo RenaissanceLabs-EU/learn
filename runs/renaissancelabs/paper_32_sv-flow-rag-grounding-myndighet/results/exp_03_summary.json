@@ -1,0 +1,281 @@
+{
+  "models": [
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+    "naiss-se/hemma-gemma-4-12b-v0.7"
+  ],
+  "conditions": [
+    "C",
+    "D"
+  ],
+  "n_items": 12,
+  "per_model": {
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow": {
+      "C": {
+        "n": 12,
+        "lix": {
+          "n": 12,
+          "mean": 30.7367,
+          "std": 13.0322,
+          "ci_low": 23.7642,
+          "ci_high": 37.8508
+        },
+        "kanslisvenska_per_100w": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ttr": {
+          "n": 12,
+          "mean": 0.9898,
+          "std": 0.0239,
+          "ci_low": 0.975,
+          "ci_high": 1.0
+        },
+        "burstiness": {
+          "n": 12,
+          "mean": 2.875,
+          "std": 1.6394,
+          "ci_low": 2.0,
+          "ci_high": 3.7917
+        },
+        "sem_velocity": {
+          "n": 12,
+          "mean": 0.3863,
+          "std": 0.0717,
+          "ci_low": 0.3434,
+          "ci_high": 0.4193
+        },
+        "sem_efficiency": {
+          "n": 12,
+          "mean": 0.772,
+          "std": 0.2875,
+          "ci_low": 0.6125,
+          "ci_high": 0.9186
+        },
+        "hallucination_rate": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "precision": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "en_bleed_frac": 0.0,
+        "latency_mean": 4.629833333333333
+      },
+      "D": {
+        "n": 12,
+        "lix": {
+          "n": 12,
+          "mean": 34.665,
+          "std": 12.582,
+          "ci_low": 27.9267,
+          "ci_high": 41.5367
+        },
+        "kanslisvenska_per_100w": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ttr": {
+          "n": 12,
+          "mean": 0.9684,
+          "std": 0.1095,
+          "ci_low": 0.9052,
+          "ci_high": 1.0
+        },
+        "burstiness": {
+          "n": 12,
+          "mean": 1.1245,
+          "std": 1.263,
+          "ci_low": 0.4583,
+          "ci_high": 1.7912
+        },
+        "sem_velocity": {
+          "n": 12,
+          "mean": 0.3829,
+          "std": 0.0691,
+          "ci_low": 0.3431,
+          "ci_high": 0.4167
+        },
+        "sem_efficiency": {
+          "n": 12,
+          "mean": 0.8759,
+          "std": 0.2276,
+          "ci_low": 0.7382,
+          "ci_high": 1.0
+        },
+        "hallucination_rate": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "precision": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "en_bleed_frac": 0.0,
+        "latency_mean": 1.82725
+      },
+      "tests": {
+        "delta_hallucination_D_minus_C": 0,
+        "p_hallucination": 1.0,
+        "delta_precision_D_minus_C": 0.0,
+        "p_precision": 1.0,
+        "delta_lix_D_minus_C": 47.139999999999986,
+        "p_lix": 0.002,
+        "delta_sem_efficiency_D_minus_C": 1.247399999999999,
+        "p_sem_efficiency": 0.12577
+      }
+    },
+    "naiss-se/hemma-gemma-4-12b-v0.7": {
+      "C": {
+        "n": 12,
+        "lix": {
+          "n": 12,
+          "mean": 30.2783,
+          "std": 13.1937,
+          "ci_low": 23.3217,
+          "ci_high": 37.4833
+        },
+        "kanslisvenska_per_100w": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ttr": {
+          "n": 12,
+          "mean": 0.9904,
+          "std": 0.0225,
+          "ci_low": 0.9764,
+          "ci_high": 1.0
+        },
+        "burstiness": {
+          "n": 12,
+          "mean": 3.0833,
+          "std": 1.8566,
+          "ci_low": 2.0833,
+          "ci_high": 4.125
+        },
+        "sem_velocity": {
+          "n": 12,
+          "mean": 0.3758,
+          "std": 0.0712,
+          "ci_low": 0.335,
+          "ci_high": 0.4108
+        },
+        "sem_efficiency": {
+          "n": 12,
+          "mean": 0.7769,
+          "std": 0.2848,
+          "ci_low": 0.6155,
+          "ci_high": 0.9203
+        },
+        "hallucination_rate": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "precision": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "en_bleed_frac": 0.0,
+        "latency_mean": 4.329916666666667
+      },
+      "D": {
+        "n": 12,
+        "lix": {
+          "n": 12,
+          "mean": 34.6475,
+          "std": 12.5915,
+          "ci_low": 27.9175,
+          "ci_high": 41.5367
+        },
+        "kanslisvenska_per_100w": {
+          "n": 12,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "ttr": {
+          "n": 12,
+          "mean": 0.9684,
+          "std": 0.1095,
+          "ci_low": 0.9052,
+          "ci_high": 1.0
+        },
+        "burstiness": {
+          "n": 12,
+          "mean": 1.1245,
+          "std": 1.263,
+          "ci_low": 0.4583,
+          "ci_high": 1.7912
+        },
+        "sem_velocity": {
+          "n": 12,
+          "mean": 0.3889,
+          "std": 0.0702,
+          "ci_low": 0.3481,
+          "ci_high": 0.4226
+        },
+        "sem_efficiency": {
+          "n": 12,
+          "mean": 0.8644,
+          "std": 0.2455,
+          "ci_low": 0.7267,
+          "ci_high": 1.0
+        },
+        "hallucination_rate": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "precision": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "en_bleed_frac": 0.0,
+        "latency_mean": 1.7982500000000001
+      },
+      "tests": {
+        "delta_hallucination_D_minus_C": 0,
+        "p_hallucination": 1.0,
+        "delta_precision_D_minus_C": 0.0,
+        "p_precision": 1.0,
+        "delta_lix_D_minus_C": 52.43000000000001,
+        "p_lix": 0.0012,
+        "delta_sem_efficiency_D_minus_C": 1.0492999999999988,
+        "p_sem_efficiency": 0.06039
+      }
+    }
+  }
+}
