@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 03:56 UTC",
+  "updated_at": "2026-12-17 03:57 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -202,7 +202,7 @@
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 03:56 UTC",
+      "updated_at": "2026-12-17 03:57 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     },
@@ -217,7 +217,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 03:56 UTC",
+      "updated_at": "2026-12-17 03:57 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_01_sv-kommun-finans-rl/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_01_sv-kommun-finans-rl/paper.pdf"
     },
@@ -232,7 +232,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 03:56 UTC",
+      "updated_at": "2026-12-17 03:57 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_02_sv-kommun-index-opt-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_02_sv-kommun-index-opt-rl-v1/paper.pdf"
     },
@@ -247,7 +247,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 03:56 UTC",
+      "updated_at": "2026-12-17 03:57 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_03_sv-skatt-marginal-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_03_sv-skatt-marginal-rl-v1/paper.pdf"
     },
@@ -262,7 +262,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 03:56 UTC",
+      "updated_at": "2026-12-17 03:57 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_04_sv-riksdag-votering-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_04_sv-riksdag-votering-rl-v1/paper.pdf"
     },
@@ -277,7 +277,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 03:56 UTC",
+      "updated_at": "2026-12-17 03:57 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_05_sv-klarsprak-constraint-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_05_sv-klarsprak-constraint-rl-v1/paper.pdf"
     },
@@ -292,7 +292,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 03:56 UTC",
+      "updated_at": "2026-12-17 03:57 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_06_sv-vard-triage-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_06_sv-vard-triage-rl-v1/paper.pdf"
     },
@@ -307,9 +307,24 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 03:56 UTC",
+      "updated_at": "2026-12-17 03:57 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_07_sv-elpris-se1-se4-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_07_sv-elpris-se1-se4-rl-v1/paper.pdf"
+    },
+    {
+      "paper_id": "paper_ds_08_sv-kommun-index-opt-rl-v2",
+      "title": "Swedish Multi-Criteria Municipal Index & Constraint Optimization RLVR (`sv-kommun-index-opt-rl-v2`)",
+      "abstract": "In Round 8 of our autonomous Swedish RL dataset research loop on Apple Silicon, we construct and evaluate **`sv-kommun-index-opt-rl-v2`** (200 train / 30 held-out eval RLVR tasks) targeting a verified gap in Swedish post-training corpora: Multi-criteria municipal ranking with hard eligibility filtering and weighted composite scoring grounded in live CC0 Kolada API v3 statistics. Before synthesis, we audited both public Hugging Face datasets and our own HF repositories (`naiss-se` (12), `RenaissanceLabsEU` (19), `birgermoell` (56)) to ensure zero duplication. Every task enforces the **Prompt-to-Truth Precision Invariant** (all numeric inputs are rounded prior to prompt rendering and ground truth is computed strictly from displayed values) and passes a six-probe adversarial grader audit (`reference = 100.0%`, max exploit `= 0.0%`). Evaluating `naiss-se/hemma-inkling-2-mini-v0.7` yields **`83.3%` `pass@1`** and **`100.0%` `pass@4`** (**`+16.7` pp RL headroom**).",
+      "status": "published",
+      "exps_ok": 0,
+      "figures": [
+        "fig1_inkling_pass_at_k.png"
+      ],
+      "has_pdf": true,
+      "elapsed_min": "—",
+      "updated_at": "2026-12-17 03:57 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_08_sv-kommun-index-opt-rl-v2/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_08_sv-kommun-index-opt-rl-v2/paper.pdf"
     }
   ]
 }
