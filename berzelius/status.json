@@ -1,0 +1,55 @@
+{
+  "cluster": "Berzelius",
+  "provider": "NSC / NAISS",
+  "source_url": "https://www.nsc.liu.se/systemstatus/",
+  "mode": "public-only",
+  "status": "down",
+  "headline": "Berzelius temporarily closed!",
+  "partitions": {
+    "ampere": {
+      "label": "Berzelius Ampere (A100)",
+      "status": "down"
+    },
+    "hopper": {
+      "label": "Berzelius Hopper (H100)",
+      "status": "down"
+    }
+  },
+  "busyness": {
+    "available": false,
+    "reason": "NSC does not publish public GPU utilization or Slurm queue metrics for Berzelius. For safety and privacy, this page uses zero SSH keys or private cluster queries."
+  },
+  "active_alerts": [
+    {
+      "when": "2026-12-16T20:30 - ONGOING",
+      "title": "Berzelius temporarily closed!",
+      "details": "Berzelius is temporarily closed due to new Linux kernel vulnerability. Due to a newly published Linux kernel vulnerability with public exploit available we have closed access to Berzelius temporarily. Running jobs are not affected. Updates will be posted here.",
+      "severity": "down",
+      "partitions": [
+        "ampere",
+        "hopper"
+      ]
+    }
+  ],
+  "ongoing_notes": [],
+  "planned_maintenance": [],
+  "recent_resolved": [
+    "2026-12-15 15:00-17:15 CET: Upgrade and reboot of Berzelius’ login and compute nodes.",
+    "2026-12-09 14:00-17:00 CET: Rolling restart of Berzelius Hopper’s login and system nodes, bringing back IPv6.",
+    "2026-12-08 14:00-16:30 CET: Berzelius Ampere unavailable due to a security update, bringing back IPv6.",
+    "2026-11-11 14:00-15:00: Staggered restart of Berzelius Ampere’s login nodes.",
+    "2026-11-10 14:00-16:00: Staggered restart of Berzelius Hopper’s login nodes.",
+    "2026-11-04 16:00-17:00: Planned rolling reboot of login- and system nodes to apply a Linux kernel security update.",
+    "2026-11-04 15:00-16:00: Planned downtime to apply a Linux kernel security update."
+  ],
+  "other_nsc_alerts_count": 1,
+  "checked_at": "2026-12-17T19:22:56Z",
+  "last_changed_at": "2026-12-17T19:22:56Z",
+  "history": [
+    {
+      "at": "2026-12-17T19:22:56Z",
+      "status": "down",
+      "headline": "Berzelius temporarily closed!"
+    }
+  ]
+}
