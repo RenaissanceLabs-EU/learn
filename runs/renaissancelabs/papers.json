@@ -287,6 +287,19 @@
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_34_sv-flow-lexical-purity-myndighet/paper.pdf"
     },
     {
+      "paper_id": "paper_35_sv-flow-calibrated-abstention-myndighet",
+      "title": "Paper 35 Sv Flow Calibrated Abstention Myndighet",
+      "abstract": "",
+      "status": "running",
+      "exps_ok": 0,
+      "figures": [],
+      "has_pdf": false,
+      "elapsed_min": "—",
+      "updated_at": "2026-12-17 23:58 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
+      "pdf_url": ""
+    },
+    {
       "paper_id": "paper_ds_01_sv-kommun-finans-rl",
       "title": "Automated Gap-Filling for Swedish RLVR: Municipal Finance & Policy-Threshold Verification (`sv-kommun-finans-rl-v1`)",
       "abstract": "We introduce an autonomous, skills-driven dataset research round on Apple Silicon that identifies gaps in open Swedish reinforcement learning (RLVR) corpora, constructs a 100% Python-verified dataset grounded in official Swedish open statistics (Kolada API v3), audits its grader against six adversarial reward-hacking strategies, and measures real RL headroom on `naiss-se/hemma-inkling-2-mini-v0.7`. In Round 1, we construct **`sv-kommun-finans-rl-v1`** (200 train / 30 held-out eval tasks) spanning multi-municipality spread computation and year-over-year policy-threshold decisions. The deterministic verifier passes all reference solutions (`100.0%`) while rejecting all six adversarial baselines (`0.0%` exploit rate). On held-out evaluation, `hemma-inkling-2-mini-v0.7` achieves **`33.3%` `pass@1`** and **`40.0%` `pass@4`** (**`+6.7` pp RL headroom**), confirming that `sv-kommun-finans-rl-v1` sits cleanly in the trainable RLVR Goldilocks zone.",
