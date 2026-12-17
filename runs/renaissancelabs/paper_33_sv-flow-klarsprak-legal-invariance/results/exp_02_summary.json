@@ -1,0 +1,78 @@
+{
+  "experiment": "exp_02_closed_loop_invariance_checker",
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_tasks": 12,
+  "task_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14
+  ],
+  "condition_A_unconstrained": {
+    "preservation_rate": {
+      "n": 12,
+      "mean": 0.8472,
+      "std": 0.1941,
+      "ci_low": 0.7361,
+      "ci_high": 0.9444
+    },
+    "lix_lt_40_rate": {
+      "n": 12,
+      "mean": 0.5,
+      "std": 0.5222,
+      "ci_low": 0.25,
+      "ci_high": 0.75
+    },
+    "lix_mean": 37.99166666666667,
+    "sem_efficiency_mean": 0.509825,
+    "sem_velocity_mean": 0.38847499999999996,
+    "cosine_sim_mean": 0.8978067686160406,
+    "drift_rate": 0.4166666666666667
+  },
+  "condition_B_closed_loop": {
+    "preservation_rate": {
+      "n": 12,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "lix_lt_40_rate": {
+      "n": 12,
+      "mean": 0.4167,
+      "std": 0.5149,
+      "ci_low": 0.1667,
+      "ci_high": 0.6667
+    },
+    "lix_mean": 38.3575,
+    "sem_efficiency_mean": 0.5098166666666667,
+    "sem_velocity_mean": 0.3979416666666667,
+    "cosine_sim_mean": 0.8974309066931406,
+    "drift_rate": 0.0,
+    "revision_iterations_mean": 0.4166666666666667,
+    "revision_iterations_max": 1,
+    "tasks_with_revision": 5
+  },
+  "paired_comparisons": {
+    "preservation_B_minus_A": 0.1527777777777778,
+    "preservation_p_value": 0.06759,
+    "sem_efficiency_B_minus_A": -8.333333333337042e-06,
+    "sem_efficiency_p_value": 1.0,
+    "sem_velocity_B_minus_A": 0.009466666666666674,
+    "sem_velocity_p_value": 0.19556,
+    "lix_B_minus_A": 0.3658333333333337,
+    "lix_lt_40_B_minus_A": -0.08333333333333333,
+    "lix_lt_40_p_value": 1.0,
+    "cosine_sim_B_minus_A": -0.000375861922899882
+  },
+  "total_llm_calls": 29,
+  "total_latency_s": 176.0754108428955
+}

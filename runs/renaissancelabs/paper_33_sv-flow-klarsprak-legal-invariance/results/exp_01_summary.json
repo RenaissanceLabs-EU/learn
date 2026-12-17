@@ -1,0 +1,61 @@
+{
+  "experiment": "exp_01",
+  "models": {
+    "flow": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+    "control": "naiss-se/hemma-gemma-4-12b-v0.7"
+  },
+  "n_decisions": 16,
+  "flow": {
+    "n": 16,
+    "preservation_mean": 0.765625,
+    "preservation_ci": {
+      "n": 16,
+      "mean": 0.7656,
+      "std": 0.2091,
+      "ci_low": 0.6667,
+      "ci_high": 0.8646
+    },
+    "lix40_rate": 0.5625,
+    "lix40_ci": {
+      "n": 16,
+      "mean": 0.5625,
+      "std": 0.5123,
+      "ci_low": 0.3125,
+      "ci_high": 0.8125
+    },
+    "drift_rate": 0.625,
+    "lix_mean": 36.37625,
+    "sem_efficiency_mean": 0.4841,
+    "sem_velocity_mean": 0.4001,
+    "cosine_mean": 0.8895446360111237
+  },
+  "control": {
+    "n": 16,
+    "preservation_mean": 0.84375,
+    "preservation_ci": {
+      "n": 16,
+      "mean": 0.8438,
+      "std": 0.1873,
+      "ci_low": 0.75,
+      "ci_high": 0.9271
+    },
+    "lix40_rate": 0.4375,
+    "lix40_ci": {
+      "n": 16,
+      "mean": 0.4375,
+      "std": 0.5123,
+      "ci_low": 0.1875,
+      "ci_high": 0.6875
+    },
+    "drift_rate": 0.4375,
+    "lix_mean": 37.144375,
+    "sem_efficiency_mean": 0.49508125,
+    "sem_velocity_mean": 0.39521875,
+    "cosine_mean": 0.8960540369153023
+  },
+  "paired_diff_preservation_flow_minus_control": -0.078125,
+  "paired_diff_lix40_flow_minus_control": 0.125,
+  "paired_permutation_p_preservation": 0.31514,
+  "paired_permutation_p_lix40": 0.4939,
+  "errors": 0
+}

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17 22:18 UTC",
+  "updated_at": "2026-12-17 22:29 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -202,7 +202,7 @@
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     },
@@ -234,7 +234,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_31_sv-flow-verify-then-polish-myndighet/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_31_sv-flow-verify-then-polish-myndighet/paper.pdf"
     },
@@ -256,18 +256,19 @@
     },
     {
       "paper_id": "paper_33_sv-flow-klarsprak-legal-invariance",
-      "title": "Research Proposal: The Klarspråk–Legal-Precision Frontier",
-      "abstract": "# Research Proposal: The Klarspråk–Legal-Precision Frontier **Title:** The Klarspråk–Legal-Precision Frontier: When Simplifying Swedish Myndighet Text Alters Legal Meaning **Research Question:** Under Sweden's Språklagen (11 §) klarspråk mandate, how often does rewriting dense myndighet decisions for high readability",
-      "status": "running",
+      "title": "The Klarspråk–Legal-Precision Frontier: When Simplifying Swedish Myndighet Text Alters Legal Meaning",
+      "abstract": "Sweden’s Språklagen (11 §) mandates clear language (*klarspråk*) in official myndighet communication, yet the legal force of bureaucratic decisions rests on modality (*ska* vs. *bör*), deadlines, appeal rights, and exception clauses — elements that are invisible to readability metrics. We evaluate whether flow-optimized rewriting of dense Swedish myndighet decisions (target LIX < 40) silently alters legally binding content, comparing `naiss-se/hemma-gemma-4-12b-v0.8-flow` against its control `naiss-se/hemma-gemma-4-12b-v0.7`, and test whether a deterministic modality-and-deadline invariance checker with a targeted revision loop restores legal fidelity without degrading flow. Across 16 paired decisions, the flow-optimized model reaches LIX < 40 in 56.25% of rewrites (95% CI [31.25%, 81.25%]) vs. 43.75% (95% CI [18.75%, 68.75%]) for the control (paired permutation p = 0.4939), while preserving invariants in 76.56% (95% CI [66.67%, 86.46%]) vs. 84.38% (95% CI [75.00%, 92.71%]) of rewrites (paired permutation p = 0.3151) — the flow-optimized model is *less* invariant-preserving, though not significantly so. A closed-loop checker (12 tasks) raises preservation to 100.0% (95% CI [100.0%, 100.0%], degenerate/zero-variance) from 84.72% (95% CI [73.61%, 94.44%]), but this gain is not significant (p = 0.0676); flow efficiency is unchanged (Δ sem_efficiency = 0.0, p = 1.0) and sem_velocity is unchanged (Δ = 0.0095, p = 0.1956). A second ablation (12 tasks, both models) reaches significance: preservation rises from 25.0%/33.3% to 91.67% (p = 0.0074 / p = 0.0146), with no significant LIX change and no significant sem_efficiency loss, but with a significant sem_velocity increase (p = 0.0252 / p = 0.022). We conclude that readability optimization and legal precision are not aligned objectives, and that deterministic invariance checking is a cheap guardrail whose effect size is sensitive to task set and condition definition.",
+      "status": "published",
       "exps_ok": 3,
       "figures": [
-        "fig1_main_results.png"
+        "fig1_main_results.png",
+        "fig2_ablation.png"
       ],
-      "has_pdf": false,
+      "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
-      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
-      "pdf_url": ""
+      "updated_at": "2026-12-17 22:29 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_33_sv-flow-klarsprak-legal-invariance/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_33_sv-flow-klarsprak-legal-invariance/paper.pdf"
     },
     {
       "paper_id": "paper_ds_01_sv-kommun-finans-rl",
@@ -280,7 +281,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_01_sv-kommun-finans-rl/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_01_sv-kommun-finans-rl/paper.pdf"
     },
@@ -295,7 +296,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_02_sv-kommun-index-opt-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_02_sv-kommun-index-opt-rl-v1/paper.pdf"
     },
@@ -310,7 +311,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_03_sv-skatt-marginal-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_03_sv-skatt-marginal-rl-v1/paper.pdf"
     },
@@ -325,7 +326,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_04_sv-riksdag-votering-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_04_sv-riksdag-votering-rl-v1/paper.pdf"
     },
@@ -340,7 +341,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_05_sv-klarsprak-constraint-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_05_sv-klarsprak-constraint-rl-v1/paper.pdf"
     },
@@ -355,7 +356,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_06_sv-vard-triage-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_06_sv-vard-triage-rl-v1/paper.pdf"
     },
@@ -370,7 +371,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_07_sv-elpris-se1-se4-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_07_sv-elpris-se1-se4-rl-v1/paper.pdf"
     },
@@ -385,7 +386,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_08_sv-kommun-index-opt-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_08_sv-kommun-index-opt-rl-v2/paper.pdf"
     },
@@ -400,7 +401,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_09_sv-skatt-marginal-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_09_sv-skatt-marginal-rl-v2/paper.pdf"
     },
@@ -415,7 +416,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_10_sv-riksdag-votering-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_10_sv-riksdag-votering-rl-v2/paper.pdf"
     },
@@ -430,7 +431,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_11_sv-klarsprak-constraint-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_11_sv-klarsprak-constraint-rl-v2/paper.pdf"
     },
@@ -445,7 +446,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_12_sv-vard-triage-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_12_sv-vard-triage-rl-v2/paper.pdf"
     },
@@ -460,7 +461,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_13_sv-elpris-se1-se4-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_13_sv-elpris-se1-se4-rl-v2/paper.pdf"
     },
@@ -475,7 +476,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_14_sv-kommun-index-opt-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_14_sv-kommun-index-opt-rl-v3/paper.pdf"
     },
@@ -490,7 +491,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_15_sv-skatt-marginal-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_15_sv-skatt-marginal-rl-v3/paper.pdf"
     },
@@ -505,7 +506,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_16_sv-riksdag-votering-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_16_sv-riksdag-votering-rl-v3/paper.pdf"
     },
@@ -520,7 +521,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-17 22:18 UTC",
+      "updated_at": "2026-12-17 22:29 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_17_sv-klarsprak-constraint-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_17_sv-klarsprak-constraint-rl-v3/paper.pdf"
     }
