@@ -1,0 +1,214 @@
+{
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "judge": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 4,
+  "conditions": {
+    "A": {
+      "n": 4,
+      "factual_retention": {
+        "n": 4,
+        "mean": 0.75,
+        "std": 0.5,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "joint_score": {
+        "n": 4,
+        "mean": 0.6857,
+        "std": 0.3371,
+        "ci_low": 0.3523,
+        "ci_high": 0.9374
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.2291,
+        "std": 0.1433,
+        "ci_low": 0.1437,
+        "ci_high": 0.3718
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.4069,
+        "std": 0.0846,
+        "ci_low": 0.3403,
+        "ci_high": 0.4734
+      },
+      "lix_mean": 40.06,
+      "en_bleed_rate": 0.0
+    },
+    "B": {
+      "n": 4,
+      "factual_retention": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "joint_score": {
+        "n": 4,
+        "mean": 0.7857,
+        "std": 0.0965,
+        "ci_low": 0.7247,
+        "ci_high": 0.8836
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.1625,
+        "std": 0.0845,
+        "ci_low": 0.1091,
+        "ci_high": 0.2482
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.4334,
+        "std": 0.0292,
+        "ci_low": 0.4081,
+        "ci_high": 0.46
+      },
+      "lix_mean": 37.525,
+      "en_bleed_rate": 0.0
+    },
+    "B_draft": {
+      "n": 4,
+      "factual_retention": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "joint_score": {
+        "n": 4,
+        "mean": 0.7079,
+        "std": 0.0273,
+        "ci_low": 0.6843,
+        "ci_high": 0.7282
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.0944,
+        "std": 0.0239,
+        "ci_low": 0.0737,
+        "ci_high": 0.1121
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.4549,
+        "std": 0.03,
+        "ci_low": 0.4348,
+        "ci_high": 0.483
+      },
+      "lix_mean": 39.1175,
+      "en_bleed_rate": 0.0
+    },
+    "C": {
+      "n": 4,
+      "factual_retention": {
+        "n": 4,
+        "mean": 0.8875,
+        "std": 0.1315,
+        "ci_low": 0.775,
+        "ci_high": 1.0
+      },
+      "joint_score": {
+        "n": 4,
+        "mean": 0.6729,
+        "std": 0.0847,
+        "ci_low": 0.604,
+        "ci_high": 0.7418
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.1229,
+        "std": 0.0188,
+        "ci_low": 0.1076,
+        "ci_high": 0.1382
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.3998,
+        "std": 0.0174,
+        "ci_low": 0.3869,
+        "ci_high": 0.4172
+      },
+      "lix_mean": 39.425,
+      "en_bleed_rate": 0.0
+    },
+    "C_nocheck": {
+      "n": 4,
+      "factual_retention": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "joint_score": {
+        "n": 4,
+        "mean": 0.7284,
+        "std": 0.0322,
+        "ci_low": 0.7056,
+        "ci_high": 0.7575
+      },
+      "sem_efficiency": {
+        "n": 4,
+        "mean": 0.1124,
+        "std": 0.0282,
+        "ci_low": 0.0924,
+        "ci_high": 0.1379
+      },
+      "sem_velocity": {
+        "n": 4,
+        "mean": 0.4099,
+        "std": 0.0356,
+        "ci_low": 0.3815,
+        "ci_high": 0.4383
+      },
+      "lix_mean": 39.7575,
+      "en_bleed_rate": 0.0
+    }
+  },
+  "paired": {
+    "B_vs_B_draft_factual": {
+      "mean_diff": 0.0,
+      "p_value": 1.0,
+      "n": 4
+    },
+    "B_vs_B_draft_joint": {
+      "mean_diff": 0.07774285714285714,
+      "p_value": 0.12557,
+      "n": 4
+    },
+    "C_vs_C_nocheck_factual": {
+      "mean_diff": -0.11249999999999999,
+      "p_value": 0.4935,
+      "n": 4
+    },
+    "C_vs_C_nocheck_joint": {
+      "mean_diff": -0.05550000000000002,
+      "p_value": 0.36213,
+      "n": 4
+    },
+    "B_vs_C_factual": {
+      "mean_diff": 0.11249999999999999,
+      "p_value": 0.4935,
+      "n": 4
+    },
+    "B_vs_C_joint": {
+      "mean_diff": 0.11272857142857143,
+      "p_value": 0.4935,
+      "n": 4
+    },
+    "A_vs_B_joint": {
+      "mean_diff": -0.09997142857142857,
+      "p_value": 1.0,
+      "n": 4
+    },
+    "A_vs_C_joint": {
+      "mean_diff": 0.01275714285714287,
+      "p_value": 0.88502,
+      "n": 4
+    }
+  }
+}

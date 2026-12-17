@@ -1,0 +1,19 @@
+1. **Sign-convention inconsistency in paired diffs (Exp 1 vs Exp 2/3).** Exp 1 reports "A vs. B mean diff 0.5833" (= B−A) and "B vs. C mean diff −0.7500" (= C−B), while Exp 3 reports "A vs. B joint mean diff −0.1000" (= A−B) and Exp 2 reports "B vs. A factual mean diff 0.05" (= B−A). The paper quotes the JSON verbatim but never defines the diff direction; readers cannot tell which condition is larger. Fix: state the convention (e.g., "diff = second − first") and re-label consistently.
+
+2. **Exp 3 judge mismatch.** The Exp 3 JSON includes `"judge":"hemma-inkling-2-mini-v0.7"`, but the paper states the judge is "Exp 2 only" and never reports Exp 3 naturalness/clarity. Either the judge was used in Exp 3 (and results are missing) or the JSON field is spurious. Fix: clarify in §3/§7 and report Exp 3 judge outputs or remove the field.
+
+3. **Causal overreach on the audit/checklist steps.** §5 claims the audit step "does not measurably improve factual retention" and that the checklist "appears to hurt" C — both are causal claims from n = 4 with p = 1.0/0.4935 (non-significant). Fix: reframe as "no detectable effect at n = 4" and avoid causal language; note the audit-step joint-score gain (0.0777, p = 0.1256) is also non-significant.
+
+4. **H1/H2/H3 verdicts are under-supported.** H1 is "supported for B but not C" in Exp 1 (p = 0.0612), yet the abstract/discussion lean on B as "most reliable" while Exp 2/3 show C ≥ B on factual retention (1.000/0.8875 vs 0.950/1.000) with no significant differences. H2 is rejected in Exp 1 (p = 0.001) but supported in Exp 2 (C joint 0.7667, p = 0.0609). Fix: report per-experiment verdicts rather than a single global verdict; do not claim C is "fragile" as an intrinsic property — the Exp 1 failure is a pipeline/prompt-level artifact, as the paper itself notes.
+
+5. **Missing confidence intervals / small-n caveats.** Exp 1 LIX/sem-eff/sem-vel/kanslisvenska/latency/tokens are reported as bare means with no CIs (unlike factual/joint). Exp 2/3 CIs are wide (e.g., Exp 2 kanslisvenska C 0.000–1.122). Fix: add CIs or state they are omitted; emphasize n = 4/5 limits.
+
+6. **Exp 2 naturalness/clarity entirely absent.** Judge returned zero valid ratings (n = 0, NaN); H3 is untestable and the paper acknowledges this, but the abstract still says "no significant naturalness advantage for either ordering" — this is a null-measurement, not a result. Fix: state explicitly that H3 is untested and do not present it as a finding.
+
+7. **Exp 1 C failure not validated.** The 0.0000 factual retention (CI 0.0000–0.0000) is attributed to "checklist extraction producing unverifiable or empty facts" with no evidence in the JSON (no extraction-quality diagnostic). Fix: add a checklist-extraction validation diagnostic or mark Exp 1 C as a failed measurement, not a pipeline result.
+
+8. **Joint-score normalization sensitivity.** The paper notes min–max normalization per task distorts Exp 1 (C = 0.0 factual), but does not quantify how much. Fix: report unnormalized joint components or a sensitivity analysis.
+
+9. **Minor:** Exp 1 abstract says "paired p = 0.001" for single-pass vs B — correct (A vs B), but the same p is reused for "B vs C" (0.0008) and joint (0.001); ensure the abstract does not conflate them. Exp 3 LIX values (37.53, 39.12, 39.43, 39.76) are quoted as 37.53/39.12/39.43/39.76 vs JSON 37.525/39.1175/39.425/39.7575 — fine, but note rounding. English bleed = 0.0 everywhere is reported but carries no discriminating information (acknowledged); consider dropping it from tables.
+
+10. **Reproducibility gap.** Figures are "expected to be generated" but not shown; raw per-task data are not referenced. Fix: link per-task CSVs and confirm figures are generated from the same summaries.

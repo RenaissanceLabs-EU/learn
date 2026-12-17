@@ -1,0 +1,113 @@
+{
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_tasks": 12,
+  "conditions": {
+    "A": {
+      "n": 12,
+      "factual_retention": {
+        "n": 12,
+        "mean": 0.1667,
+        "std": 0.2219,
+        "ci_low": 0.0625,
+        "ci_high": 0.2917
+      },
+      "mean_lix": 49.96,
+      "mean_sem_efficiency": 0.06485833333333334,
+      "mean_sem_velocity": 0.41165,
+      "mean_kanslisvenska_per_100w": 0.1875,
+      "en_bleed_rate": 0.0,
+      "mean_latency_s": 34.87725,
+      "mean_tokens": 671.75,
+      "joint_score": {
+        "n": 12,
+        "mean": 0.2465,
+        "std": 0.2335,
+        "ci_low": 0.1333,
+        "ci_high": 0.3814
+      }
+    },
+    "B": {
+      "n": 12,
+      "factual_retention": {
+        "n": 12,
+        "mean": 0.75,
+        "std": 0.2611,
+        "ci_low": 0.6042,
+        "ci_high": 0.8958
+      },
+      "mean_lix": 48.98916666666667,
+      "mean_sem_efficiency": 0.091175,
+      "mean_sem_velocity": 0.41291666666666665,
+      "mean_kanslisvenska_per_100w": 0.09250000000000001,
+      "en_bleed_rate": 0.0,
+      "mean_latency_s": 60.10708333333333,
+      "mean_tokens": 1675.5,
+      "joint_score": {
+        "n": 12,
+        "mean": 0.7097,
+        "std": 0.168,
+        "ci_low": 0.6094,
+        "ci_high": 0.7888
+      }
+    },
+    "C": {
+      "n": 12,
+      "factual_retention": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "mean_lix": 52.30583333333333,
+      "mean_sem_efficiency": 0.33945833333333336,
+      "mean_sem_velocity": 0.46249999999999997,
+      "mean_kanslisvenska_per_100w": 0.11916666666666666,
+      "en_bleed_rate": 0.0,
+      "mean_latency_s": 18.057,
+      "mean_tokens": 638.75,
+      "joint_score": {
+        "n": 12,
+        "mean": 0.3667,
+        "std": 0.1354,
+        "ci_low": 0.2923,
+        "ci_high": 0.4376
+      }
+    }
+  },
+  "paired_factual_retention": {
+    "A_vs_B": {
+      "n": 12,
+      "p_value": 0.001,
+      "mean_diff": 0.5833333333333334
+    },
+    "A_vs_C": {
+      "n": 12,
+      "p_value": 0.06119,
+      "mean_diff": -0.16666666666666666
+    },
+    "B_vs_C": {
+      "n": 12,
+      "p_value": 0.0008,
+      "mean_diff": -0.75
+    }
+  },
+  "paired_joint_score": {
+    "A_vs_B": {
+      "n": 12,
+      "p_value": 0.0026,
+      "mean_diff": 0.4631924258685103
+    },
+    "A_vs_C": {
+      "n": 12,
+      "p_value": 0.20636,
+      "mean_diff": 0.12013182619370665
+    },
+    "B_vs_C": {
+      "n": 12,
+      "p_value": 0.001,
+      "mean_diff": -0.3430605996748037
+    }
+  },
+  "errors": []
+}
