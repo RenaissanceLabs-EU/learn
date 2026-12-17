@@ -33,15 +33,21 @@ jobs:
             --output berzelius/status.json \
             --heartbeat-hours 6
 
-      - name: Commit and push if updated
+      - name: Render updated OG social card and commit if changed
         run: |
           if git diff --quiet berzelius/status.json; then
             echo "No status change to commit."
             exit 0
           fi
+          python3 -m pip install --quiet pillow
+          python3 berzelius/render_og.py \
+            --status berzelius/status.json \
+            --out berzelius/og.png \
+            --html berzelius/index.html \
+            --mark assets/mark.png
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add berzelius/status.json
+          git add berzelius/status.json berzelius/og.png berzelius/index.html
           STATUS=$(python3 -c 'import json; d=json.load(open("berzelius/status.json")); print(d.get("status","unknown"))')
           git commit -m "Berzelius status update: ${STATUS}"
           git pull --rebase origin main
