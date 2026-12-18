@@ -2,24 +2,46 @@
 """Fetch and parse public NSC operational status for Berzelius (Ampere & Hopper).
 
 Public-only & safe by design:
-- Reads only the public HTML page https://www.nsc.liu.se/systemstatus/
+- Reads the public HTML page https://www.nsc.liu.se/systemstatus/ (and its Last-Modified header)
+- Optionally performs unauthenticated TCP + SSH-2.0 banner probes on public login nodes (port 22)
 - Uses Python standard library only (zero third-party dependencies)
 - Requires zero credentials, SSH keys, or cluster queries
 """
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
+import email.utils
 from html.parser import HTMLParser
 import json
 from pathlib import Path
 import re
+import socket
 import sys
 from typing import Any
 import urllib.request
 
 NSC_STATUS_URL = "https://www.nsc.liu.se/systemstatus/"
-USER_AGENT = "berzelius-status-page/1.0 (+https://learn.renaissancelabs.eu/berzelius/)"
+USER_AGENT = "berzelius-status-page/1.1 (+https://learn.renaissancelabs.eu/berzelius/)"
+
+SSH_ENDPOINTS: dict[str, list[str]] = {
+    "ampere": [
+        "berzelius.nsc.liu.se",
+        "berzelius1.nsc.liu.se",
+        "berzelius2.nsc.liu.se",
+    ],
+    "hopper": [
+        "berzelius-hopper.nsc.liu.se",
+        "berzelius-hopper1.nsc.liu.se",
+        "berzelius-hopper2.nsc.liu.se",
+        "berzelius-hopper3.nsc.liu.se",
+        "berzelius-hopper4.nsc.liu.se",
+        "berzelius-hopper5.nsc.liu.se",
+        "berzelius-hopper6.nsc.liu.se",
+        "berzelius-hopper-thinlinc.nsc.liu.se",
+    ],
+}
 
 DOWN_RE = re.compile(
     r"\b(closed|down|unavailable|outage|offline|inaccessible|stopped|emergency\s+stop)\b",
@@ -224,7 +246,75 @@ def classify_severity(title: str, details: str) -> str:
     return "degraded"
 
 
-def parse_nsc_status(html: str) -> dict[str, Any]:
+def probe_ssh_host(host: str, port: int = 22, timeout_s: float = 4.0) -> dict[str, Any]:
+    """Unauthenticated TCP + SSH-2.0 banner check (zero login/auth packets)."""
+    try:
+        with socket.create_connection((host, port), timeout=timeout_s) as sock:
+            sock.settimeout(min(2.5, timeout_s))
+            raw = sock.recv(128)
+        line = raw.decode("utf-8", errors="replace").splitlines()[0].strip() if raw else ""
+        if line.startswith("SSH-"):
+            return {"host": host, "reachable": True, "banner": line}
+        return {"host": host, "reachable": False, "banner": None, "error": "no SSH banner"}
+    except Exception as exc:
+        return {"host": host, "reachable": False, "banner": None, "error": type(exc).__name__}
+
+
+def probe_ssh_partitions(timeout_s: float = 4.0) -> dict[str, Any]:
+    """Probe all public Ampere & Hopper login nodes concurrently."""
+    all_hosts = [(part, host) for part, hosts in SSH_ENDPOINTS.items() for host in hosts]
+    results_by_part: dict[str, list[dict[str, Any]]] = {p: [] for p in SSH_ENDPOINTS}
+
+    with ThreadPoolExecutor(max_workers=len(all_hosts)) as pool:
+        futs = [(part, host, pool.submit(probe_ssh_host, host, 22, timeout_s)) for part, host in all_hosts]
+        for part, _host, fut in futs:
+            results_by_part[part].append(fut.result())
+
+    summary: dict[str, Any] = {
+        "enabled": True,
+        "method": "Unauthenticated TCP + SSH-2.0 banner check on port 22 (zero credentials or login attempts).",
+        "caveat": "Confirms login hosts and sshd are reachable; cannot detect /etc/nologin or paused Slurm.",
+    }
+    for part, nodes in results_by_part.items():
+        reachable = sum(1 for n in nodes if n["reachable"])
+        total = len(nodes)
+        if reachable == total:
+            p_status = "up"
+        elif reachable > 0:
+            p_status = "partial"
+        else:
+            p_status = "down"
+        summary[part] = {
+            "reachable": reachable,
+            "total": total,
+            "status": p_status,
+            "nodes": nodes,
+        }
+    return summary
+
+
+def combine_partition_status(nsc_status: str, probe_status: str | None) -> str:
+    """Combine official NSC notice status with live SSH probe reachability."""
+    if not probe_status:
+        return nsc_status
+    if nsc_status == "down":
+        # NSC still lists a closure, but login nodes are answering on SSH -> amber/degraded
+        return "degraded" if probe_status in ("up", "partial") else "down"
+    if nsc_status == "degraded":
+        return "down" if probe_status == "down" else "degraded"
+    # nsc_status == "operational"
+    if probe_status == "up":
+        return "operational"
+    if probe_status == "partial":
+        return "degraded"
+    return "down"
+
+
+def parse_nsc_status(
+    html: str,
+    nsc_last_modified: str | None = None,
+    ssh_probes: dict[str, Any] | None = None,
+) -> dict[str, Any]:
     article = extract_article_html(html)
     parser = NSCArticleParser()
     parser.feed(article)
@@ -255,32 +345,83 @@ def parse_nsc_status(html: str) -> dict[str, Any]:
     # Show newest first
     resolved_berzelius = list(reversed(resolved_berzelius))
 
-    # Determine overall + per-partition status
-    part_status = {"ampere": "operational", "hopper": "operational"}
+    # Determine official NSC status per partition
+    nsc_part_status = {"ampere": "operational", "hopper": "operational"}
     rank = {"operational": 0, "degraded": 1, "down": 2}
     for alert in berzelius_alerts:
         sev = alert["severity"]
         for p in alert["partitions"]:
-            if rank[sev] > rank[part_status[p]]:
-                part_status[p] = sev
+            if rank[sev] > rank[nsc_part_status[p]]:
+                nsc_part_status[p] = sev
 
     for note in ongoing_berzelius:
         sev = classify_severity(note, "")
         for p in affected_partitions(note):
-            if rank[sev] > rank[part_status[p]]:
-                part_status[p] = sev
+            if rank[sev] > rank[nsc_part_status[p]]:
+                nsc_part_status[p] = sev
+
+    nsc_overall = "operational"
+    for p_st in nsc_part_status.values():
+        if rank[p_st] > rank[nsc_overall]:
+            nsc_overall = p_st
+
+    # Combine with live SSH probes when enabled
+    probes_enabled = bool(ssh_probes and ssh_probes.get("enabled"))
+    part_status: dict[str, str] = {}
+    for p in ("ampere", "hopper"):
+        p_probe = (ssh_probes or {}).get(p, {}).get("status") if probes_enabled else None
+        part_status[p] = combine_partition_status(nsc_part_status[p], p_probe)
 
     overall = "operational"
     for p_st in part_status.values():
         if rank[p_st] > rank[overall]:
             overall = p_st
 
-    if overall == "down":
+    amp_probe = (ssh_probes or {}).get("ampere") if probes_enabled else None
+    hop_probe = (ssh_probes or {}).get("hopper") if probes_enabled else None
+    amp_up = bool(amp_probe and amp_probe.get("reachable", 0) > 0)
+    hop_up = bool(hop_probe and hop_probe.get("reachable", 0) > 0)
+
+    status_note = ""
+    if probes_enabled and nsc_overall == "down" and (amp_up or hop_up):
+        headline = "Login nodes reachable · NSC closure notice unresolved"
+        mod_hint = f" (last updated {nsc_last_modified[:16].replace('T', ' ')} UTC)" if nsc_last_modified else ""
+        status_note = (
+            f"Live SSH banner probes succeeded on Ampere ({amp_probe['reachable']}/{amp_probe['total']}) "
+            f"and Hopper ({hop_probe['reachable']}/{hop_probe['total']}), though nsc.liu.se/systemstatus "
+            f"still lists a closure alert{mod_hint}."
+        )
+    elif probes_enabled and nsc_overall == "operational" and overall == "down":
+        headline = "Berzelius login nodes unreachable"
+        status_note = (
+            f"No active outage is listed on nsc.liu.se/systemstatus, but SSH login probes failed "
+            f"(Ampere {amp_probe['reachable']}/{amp_probe['total']}, Hopper {hop_probe['reachable']}/{hop_probe['total']})."
+        )
+    elif probes_enabled and nsc_overall == "operational" and overall == "degraded":
+        headline = "Some Berzelius login nodes unreachable"
+        status_note = (
+            f"No active outage is listed on nsc.liu.se/systemstatus, but only Ampere "
+            f"{amp_probe['reachable']}/{amp_probe['total']} and Hopper {hop_probe['reachable']}/{hop_probe['total']} "
+            f"login nodes responded on SSH."
+        )
+    elif overall == "down":
         headline = berzelius_alerts[0]["title"] if berzelius_alerts else "Berzelius unavailable"
     elif overall == "degraded":
         headline = berzelius_alerts[0]["title"] if berzelius_alerts else "Ongoing Berzelius notice"
     else:
         headline = "No active Berzelius outages reported by NSC"
+
+    def _part_entry(key: str, label: str) -> dict[str, Any]:
+        entry: dict[str, Any] = {
+            "label": label,
+            "status": part_status[key],
+            "nsc_status": nsc_part_status[key],
+        }
+        if probes_enabled and ssh_probes and key in ssh_probes:
+            entry["ssh_reachable"] = ssh_probes[key]["reachable"]
+            entry["ssh_total"] = ssh_probes[key]["total"]
+            entry["ssh_status"] = ssh_probes[key]["status"]
+        return entry
 
     return {
         "cluster": "Berzelius",
@@ -288,11 +429,15 @@ def parse_nsc_status(html: str) -> dict[str, Any]:
         "source_url": NSC_STATUS_URL,
         "mode": "public-only",
         "status": overall,
+        "nsc_status": nsc_overall,
+        "nsc_last_modified": nsc_last_modified,
         "headline": headline,
+        "status_note": status_note,
         "partitions": {
-            "ampere": {"label": "Berzelius Ampere (A100)", "status": part_status["ampere"]},
-            "hopper": {"label": "Berzelius Hopper (H100)", "status": part_status["hopper"]},
+            "ampere": _part_entry("ampere", "Berzelius Ampere (A100)"),
+            "hopper": _part_entry("hopper", "Berzelius Hopper (H100)"),
         },
+        "ssh_probes": ssh_probes or {"enabled": False},
         "busyness": {
             "available": False,
             "reason": (
@@ -308,10 +453,18 @@ def parse_nsc_status(html: str) -> dict[str, Any]:
     }
 
 
-def fetch_html(url: str = NSC_STATUS_URL, timeout_s: float = 20.0) -> str:
+def fetch_html(url: str = NSC_STATUS_URL, timeout_s: float = 20.0) -> tuple[str, str | None]:
     req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT, "Accept": "text/html"})
     with urllib.request.urlopen(req, timeout=timeout_s) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+        raw_lm = resp.headers.get("Last-Modified")
+        lm_iso: str | None = None
+        if raw_lm:
+            try:
+                lm_dt = email.utils.parsedate_to_datetime(raw_lm).astimezone(dt.timezone.utc)
+                lm_iso = iso_utc(lm_dt)
+            except Exception:
+                lm_iso = None
+        return resp.read().decode("utf-8", errors="replace"), lm_iso
 
 
 def semantic_fingerprint(payload: dict[str, Any]) -> dict[str, Any]:
@@ -332,6 +485,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description="Fetch public NSC Berzelius operational status into JSON.")
     ap.add_argument("--output", type=Path, default=Path("berzelius/status.json"))
     ap.add_argument("--input-html", type=Path, default=None, help="Optional local HTML file for offline parsing/testing.")
+    ap.add_argument("--skip-probes", action="store_true", help="Skip live unauthenticated SSH port-22 probes.")
+    ap.add_argument("--probe-timeout", type=float, default=4.0, help="Per-host TCP/SSH probe timeout in seconds.")
     ap.add_argument(
         "--heartbeat-hours",
         type=float,
@@ -352,10 +507,13 @@ def main() -> int:
 
     if args.input_html is not None:
         html = args.input_html.read_text(encoding="utf-8", errors="replace")
+        nsc_last_modified = None
+        ssh_probes = {"enabled": False}
     else:
-        html = fetch_html(NSC_STATUS_URL)
+        html, nsc_last_modified = fetch_html(NSC_STATUS_URL)
+        ssh_probes = {"enabled": False} if args.skip_probes else probe_ssh_partitions(timeout_s=args.probe_timeout)
 
-    parsed = parse_nsc_status(html)
+    parsed = parse_nsc_status(html, nsc_last_modified=nsc_last_modified, ssh_probes=ssh_probes)
 
     changed = semantic_fingerprint(parsed) != semantic_fingerprint(existing) if existing else True
     prev_checked = parse_iso(str(existing.get("checked_at", "")))

@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Berzelius Status · NSC / NAISS</title>
   <!-- OG:START -->
-  <meta name="description" content="Berzelius temporarily closed! (Ampere: Temporarily Closed, Hopper: Temporarily Closed). Live public status sourced from nsc.liu.se." />
+  <meta name="description" content="Live SSH banner probes succeeded on Ampere (3/3) and Hopper (8/8), though nsc.liu.se/systemstatus still lists a closure alert (last updated 2026-12-16 19:38 UTC)." />
   <link rel="canonical" href="https://learn.renaissancelabs.eu/berzelius/" />
   <meta property="og:site_name" content="Renaissance Labs · Learn" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://learn.renaissancelabs.eu/berzelius/" />
-  <meta property="og:title" content="Berzelius Status: Temporarily Closed · NSC / NAISS" />
-  <meta property="og:description" content="Berzelius temporarily closed! (Ampere: Temporarily Closed, Hopper: Temporarily Closed). Live public status sourced from nsc.liu.se." />
-  <meta property="og:image" content="https://learn.renaissancelabs.eu/berzelius/og.png?v=202612180201" />
-  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/berzelius/og.png?v=202612180201" />
+  <meta property="og:title" content="Berzelius Status: Degraded · NSC / NAISS" />
+  <meta property="og:description" content="Live SSH banner probes succeeded on Ampere (3/3) and Hopper (8/8), though nsc.liu.se/systemstatus still lists a closure alert (last updated 2026-12-16 19:38 UTC)." />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/berzelius/og.png?v=202612180800" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/berzelius/og.png?v=202612180800" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Berzelius Status card showing Temporarily Closed — Berzelius temporarily closed!" />
+  <meta property="og:image:alt" content="Berzelius Status card showing Degraded — Login nodes reachable · NSC closure notice unresolved" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Berzelius Status: Temporarily Closed · NSC / NAISS" />
-  <meta name="twitter:description" content="Berzelius temporarily closed! (Ampere: Temporarily Closed, Hopper: Temporarily Closed). Live public status sourced from nsc.liu.se." />
-  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/berzelius/og.png?v=202612180201" />
-  <meta name="twitter:image:alt" content="Berzelius Status card showing Temporarily Closed — Berzelius temporarily closed!" />
-  <meta name="theme-color" content="#150a0e" />
+  <meta name="twitter:title" content="Berzelius Status: Degraded · NSC / NAISS" />
+  <meta name="twitter:description" content="Live SSH banner probes succeeded on Ampere (3/3) and Hopper (8/8), though nsc.liu.se/systemstatus still lists a closure alert (last updated 2026-12-16 19:38 UTC)." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/berzelius/og.png?v=202612180800" />
+  <meta name="twitter:image:alt" content="Berzelius Status card showing Degraded — Login nodes reachable · NSC closure notice unresolved" />
+  <meta name="theme-color" content="#141008" />
   <!-- OG:END -->
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -336,6 +336,13 @@
       font-variant-numeric: tabular-nums;
     }
     .tele-v a { color: #93c5fd; }
+    .tele-sub {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 450;
+      color: #94a3b8;
+      margin-top: 2px;
+    }
 
     /* ---- Main Content ---- */
     main {
@@ -446,6 +453,50 @@
     .badge.degraded    { color: var(--warn); background: var(--warn-bg); border-color: var(--warn-border); }
     .badge.down        { color: var(--down); background: var(--down-bg); border-color: var(--down-border); }
     .badge.unknown     { color: var(--unknown); background: var(--unknown-bg); border-color: var(--unknown-border); }
+
+    /* Live SSH Probes Card */
+    .probe-group { margin-bottom: 12px; }
+    .probe-group:last-of-type { margin-bottom: 10px; }
+    .probe-group-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .probe-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .probe-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      padding: 4px 9px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .probe-pill.up   { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok); }
+    .probe-pill.down { border-color: var(--down-border); background: var(--down-bg); color: var(--down); }
+    .probe-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+    .probe-caveat {
+      margin: 8px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
 
     /* Active Alerts */
     .alert-box {
@@ -671,7 +722,10 @@
           </div>
           <div class="tele-cell">
             <div class="tele-k">Official Source</div>
-            <div class="tele-v"><a href="https://www.nsc.liu.se/systemstatus/" target="_blank" rel="noopener noreferrer">nsc.liu.se ↗</a></div>
+            <div class="tele-v">
+              <a href="https://www.nsc.liu.se/systemstatus/" target="_blank" rel="noopener noreferrer">nsc.liu.se ↗</a>
+              <span id="nscUpdated" class="tele-sub"></span>
+            </div>
           </div>
         </div>
       </section>
@@ -686,7 +740,7 @@
             <div class="rack-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div>
               <div class="part-name">Berzelius Ampere</div>
-              <div class="part-sub">NVIDIA A100 partition · NSC Linköping</div>
+              <div id="ampereSub" class="part-sub">NVIDIA A100 partition · NSC Linköping</div>
             </div>
           </div>
           <span id="ampereBadge" class="badge unknown">—</span>
@@ -696,11 +750,20 @@
             <div class="rack-icon" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
             <div>
               <div class="part-name">Berzelius Hopper</div>
-              <div class="part-sub">NVIDIA H100 partition · NSC Linköping</div>
+              <div id="hopperSub" class="part-sub">NVIDIA H100 partition · NSC Linköping</div>
             </div>
           </div>
           <span id="hopperBadge" class="badge unknown">—</span>
         </div>
+      </section>
+
+      <section id="probesCard" class="card hidden">
+        <div class="section-head">
+          <h2>Live Login Node Probes</h2>
+          <span id="probesSummary" class="badge unknown">—</span>
+        </div>
+        <div id="probesBody"></div>
+        <p id="probesCaveat" class="probe-caveat"></p>
       </section>
 
       <section id="alertsCard" class="card hidden">
@@ -764,7 +827,8 @@
       <footer>
         <div>
           Polled politely every 15 min via GitHub Actions from
-          <a href="https://www.nsc.liu.se/systemstatus/" target="_blank" rel="noopener noreferrer">nsc.liu.se/systemstatus</a>.
+          <a href="https://www.nsc.liu.se/systemstatus/" target="_blank" rel="noopener noreferrer">nsc.liu.se/systemstatus</a>
+          + unauthenticated SSH banner probes.
         </div>
         <div>
           <a href="./status.json">status.json</a> ·
@@ -796,12 +860,25 @@
       return node;
     }
 
-    function setPartition(cardId, badgeId, status) {
+    function setPartition(cardId, badgeId, subId, baseLabel, partObj) {
+      const status = partObj && partObj.status;
       const s = LABELS[status] ? status : "unknown";
       document.getElementById(cardId).setAttribute("data-status", s);
       const badge = document.getElementById(badgeId);
       badge.className = "badge " + s;
-      badge.textContent = SHORT_LABELS[s];
+      if (partObj && partObj.nsc_status === "down" && (partObj.ssh_reachable || 0) > 0) {
+        badge.textContent = "SSH Reachable";
+      } else {
+        badge.textContent = SHORT_LABELS[s];
+      }
+      const sub = document.getElementById(subId);
+      if (sub) {
+        if (partObj && typeof partObj.ssh_reachable === "number" && typeof partObj.ssh_total === "number") {
+          sub.textContent = baseLabel + " · SSH " + partObj.ssh_reachable + "/" + partObj.ssh_total + " reachable";
+        } else {
+          sub.textContent = baseLabel + " · NSC Linköping";
+        }
+      }
     }
 
     function formatTime(iso) {
@@ -841,7 +918,9 @@
 
       const alerts = data.active_alerts || [];
       const heroSub = document.getElementById("heroSub");
-      if (alerts.length > 0 && alerts[0].details) {
+      if (data.status_note) {
+        heroSub.textContent = data.status_note;
+      } else if (alerts.length > 0 && alerts[0].details) {
         heroSub.textContent = alerts[0].details;
       } else if (st === "operational") {
         heroSub.textContent = "All Berzelius partitions (Ampere A100 and Hopper H100) are reporting normal operation with no active NSC alerts.";
@@ -852,10 +931,56 @@
       document.getElementById("checkedAt").textContent = formatTime(data.checked_at);
       document.getElementById("changedAt").textContent = formatTime(data.last_changed_at);
       document.getElementById("alertCount").textContent = alerts.length === 0 ? "0 active" : alerts.length + " active";
+      const nscUpd = document.getElementById("nscUpdated");
+      if (nscUpd) {
+        nscUpd.textContent = data.nsc_last_modified ? "Edited " + formatTime(data.nsc_last_modified) : "";
+      }
 
       const parts = data.partitions || {};
-      setPartition("ampereCard", "ampereBadge", parts.ampere && parts.ampere.status);
-      setPartition("hopperCard", "hopperBadge", parts.hopper && parts.hopper.status);
+      setPartition("ampereCard", "ampereBadge", "ampereSub", "NVIDIA A100 partition", parts.ampere);
+      setPartition("hopperCard", "hopperBadge", "hopperSub", "NVIDIA H100 partition", parts.hopper);
+
+      // Live SSH probes card
+      const probes = data.ssh_probes;
+      const probesCard = document.getElementById("probesCard");
+      const probesBody = document.getElementById("probesBody");
+      const probesSummary = document.getElementById("probesSummary");
+      const probesCaveat = document.getElementById("probesCaveat");
+      probesBody.replaceChildren();
+      if (probes && probes.enabled && (probes.ampere || probes.hopper)) {
+        probesCard.classList.remove("hidden");
+        let totalUp = 0, totalNodes = 0;
+        const groups = [
+          ["Ampere (A100)", probes.ampere],
+          ["Hopper (H100)", probes.hopper]
+        ];
+        for (const [label, grp] of groups) {
+          if (!grp || !grp.nodes) continue;
+          totalUp += grp.reachable || 0;
+          totalNodes += grp.total || 0;
+          const wrap = el("div", "probe-group");
+          const head = el("div", "probe-group-head");
+          head.appendChild(el("span", "", label));
+          head.appendChild(el("span", "", (grp.reachable || 0) + "/" + (grp.total || 0) + " responding"));
+          wrap.appendChild(head);
+          const pills = el("div", "probe-pills");
+          for (const n of grp.nodes) {
+            const pill = el("span", "probe-pill " + (n.reachable ? "up" : "down"));
+            pill.title = n.reachable ? (n.banner || "SSH reachable") : (n.error || "Unreachable");
+            pill.appendChild(el("span", "probe-dot"));
+            pill.appendChild(document.createTextNode(n.host.replace(".nsc.liu.se", "")));
+            pills.appendChild(pill);
+          }
+          wrap.appendChild(pills);
+          probesBody.appendChild(wrap);
+        }
+        const sumClass = totalUp === totalNodes && totalNodes > 0 ? "operational" : (totalUp > 0 ? "degraded" : "down");
+        probesSummary.className = "badge " + sumClass;
+        probesSummary.textContent = totalUp + "/" + totalNodes + " SSH reachable";
+        probesCaveat.textContent = (probes.method ? probes.method + " " : "") + (probes.caveat || "");
+      } else {
+        probesCard.classList.add("hidden");
+      }
 
       if (data.busyness && data.busyness.reason) {
         document.getElementById("busynessReason").textContent = data.busyness.reason;

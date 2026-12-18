@@ -228,16 +228,29 @@ def render_og_image(data: dict[str, Any], out_path: Path, mark_path: Path | None
 
     # Partition glass cards (Ampere & Hopper) shapes
     parts = data.get("partitions") or {}
+    amp_part = parts.get("ampere") or {}
+    hop_part = parts.get("hopper") or {}
+
+    def _part_sub(base: str, part: dict[str, Any]) -> str:
+        if isinstance(part.get("ssh_reachable"), int) and isinstance(part.get("ssh_total"), int):
+            return f"{base} · SSH {part['ssh_reachable']}/{part['ssh_total']}"
+        return base
+
+    def _part_badge(part: dict[str, Any], cpal: dict[str, Any]) -> str:
+        if part.get("nsc_status") == "down" and (part.get("ssh_reachable") or 0) > 0:
+            return "SSH REACHABLE"
+        return cpal["short"].upper()
+
     card_specs = [
-        ("Berzelius Ampere", "NVIDIA A100 Partition", (parts.get("ampere") or {}).get("status", status)),
-        ("Berzelius Hopper", "NVIDIA H100 Partition", (parts.get("hopper") or {}).get("status", status)),
+        ("Berzelius Ampere", _part_sub("NVIDIA A100", amp_part), amp_part.get("status", status), amp_part),
+        ("Berzelius Hopper", _part_sub("NVIDIA H100", hop_part), hop_part.get("status", status), hop_part),
     ]
     card_y = 858
     card_w = 740
     card_h = 174
     card_gap = 40
     card_layouts = []
-    for idx, (cname, csub, cst) in enumerate(card_specs):
+    for idx, (cname, csub, cst, cpart) in enumerate(card_specs):
         cx1 = pad_x + idx * (card_w + card_gap)
         cpal = PALETTES.get(str(cst).lower(), PALETTES["unknown"])
         ud.rounded_rectangle(
@@ -248,7 +261,7 @@ def render_og_image(data: dict[str, Any], out_path: Path, mark_path: Path | None
             width=2,
         )
         ud.rounded_rectangle((cx1 + 22, card_y + 34, cx1 + 32, card_y + card_h - 34), radius=6, fill=(*cpal["accent"], 255))
-        btxt = cpal["short"].upper()
+        btxt = _part_badge(cpart, cpal)
         bbox = ud.textbbox((0, 0), btxt, font=f_card_badge)
         bw = bbox[2] - bbox[0]
         bh = bbox[3] - bbox[1]
@@ -286,9 +299,12 @@ def render_og_image(data: dict[str, Any], out_path: Path, mark_path: Path | None
         d.text((pad_x, cur_y), line, font=f_title, fill=(248, 250, 252, 255))
         cur_y += 116
 
-    # Subtitle (prefer clean complete sentence if first sentence is informative)
+    # Subtitle (prefer status_note when probes disagree with NSC, else clean first sentence)
     alerts = data.get("active_alerts") or []
-    if alerts and alerts[0].get("details"):
+    status_note = str(data.get("status_note") or "").strip()
+    if status_note:
+        sub_text = status_note
+    elif alerts and alerts[0].get("details"):
         raw_sub = str(alerts[0]["details"]).strip()
         first_sent = raw_sub.split(". ")[0].strip()
         if 35 <= len(first_sent) <= 135:
@@ -341,8 +357,11 @@ def sync_html_og_meta(data: dict[str, Any], html_path: Path) -> bool:
     amp_st = PALETTES.get(str((parts.get("ampere") or {}).get("status", status)).lower(), PALETTES["unknown"])["short"]
     hop_st = PALETTES.get(str((parts.get("hopper") or {}).get("status", status)).lower(), PALETTES["unknown"])["short"]
 
+    status_note = str(data.get("status_note") or "").strip()
     og_title = f"Berzelius Status: {pal['short']} · NSC / NAISS"
-    if status == "operational":
+    if status_note:
+        og_desc = status_note
+    elif status == "operational":
         og_desc = f"All systems operational (Ampere: {amp_st}, Hopper: {hop_st}). Public-only live status tracker sourced from nsc.liu.se."
     else:
         og_desc = f"{headline} (Ampere: {amp_st}, Hopper: {hop_st}). Live public status sourced from nsc.liu.se."

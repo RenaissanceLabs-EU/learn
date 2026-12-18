@@ -3,16 +3,101 @@
   "provider": "NSC / NAISS",
   "source_url": "https://www.nsc.liu.se/systemstatus/",
   "mode": "public-only",
-  "status": "down",
-  "headline": "Berzelius temporarily closed!",
+  "status": "degraded",
+  "nsc_status": "down",
+  "nsc_last_modified": "2026-12-16T19:38:48Z",
+  "headline": "Login nodes reachable · NSC closure notice unresolved",
+  "status_note": "Live SSH banner probes succeeded on Ampere (3/3) and Hopper (8/8), though nsc.liu.se/systemstatus still lists a closure alert (last updated 2026-12-16 19:38 UTC).",
   "partitions": {
     "ampere": {
       "label": "Berzelius Ampere (A100)",
-      "status": "down"
+      "status": "degraded",
+      "nsc_status": "down",
+      "ssh_reachable": 3,
+      "ssh_total": 3,
+      "ssh_status": "up"
     },
     "hopper": {
       "label": "Berzelius Hopper (H100)",
-      "status": "down"
+      "status": "degraded",
+      "nsc_status": "down",
+      "ssh_reachable": 8,
+      "ssh_total": 8,
+      "ssh_status": "up"
+    }
+  },
+  "ssh_probes": {
+    "enabled": true,
+    "method": "Unauthenticated TCP + SSH-2.0 banner check on port 22 (zero credentials or login attempts).",
+    "caveat": "Confirms login hosts and sshd are reachable; cannot detect /etc/nologin or paused Slurm.",
+    "ampere": {
+      "reachable": 3,
+      "total": 3,
+      "status": "up",
+      "nodes": [
+        {
+          "host": "berzelius.nsc.liu.se",
+          "reachable": true,
+          "banner": "SSH-2.0-OpenSSH_8.0"
+        },
+        {
+          "host": "berzelius1.nsc.liu.se",
+          "reachable": true,
+          "banner": "SSH-2.0-OpenSSH_8.0"
+        },
+        {
+          "host": "berzelius2.nsc.liu.se",
+          "reachable": true,
+          "banner": "SSH-2.0-OpenSSH_8.0"
+        }
+      ]
+    },
+    "hopper": {
+      "reachable": 8,
+      "total": 8,
+      "status": "up",
+      "nodes": [
+        {
+          "host": "berzelius-hopper.nsc.liu.se",
+          "reachable": true,
+          "banner": "SSH-2.0-OpenSSH_9.9"
+        },
+        {
+          "host": "berzelius-hopper1.nsc.liu.se",
+          "reachable": true,
+          "banner": "SSH-2.0-OpenSSH_9.9"
+        },
+        {
+          "host": "berzelius-hopper2.nsc.liu.se",
+          "reachable": true,
+          "banner": "SSH-2.0-OpenSSH_9.9"
+        },
+        {
+          "host": "berzelius-hopper3.nsc.liu.se",
+          "reachable": true,
+          "banner": "SSH-2.0-OpenSSH_9.9"
+        },
+        {
+          "host": "berzelius-hopper4.nsc.liu.se",
+          "reachable": true,
+          "banner": "SSH-2.0-OpenSSH_9.9"
+        },
+        {
+          "host": "berzelius-hopper5.nsc.liu.se",
+          "reachable": true,
+          "banner": "SSH-2.0-OpenSSH_9.9"
+        },
+        {
+          "host": "berzelius-hopper6.nsc.liu.se",
+          "reachable": true,
+          "banner": "SSH-2.0-OpenSSH_9.9"
+        },
+        {
+          "host": "berzelius-hopper-thinlinc.nsc.liu.se",
+          "reachable": true,
+          "banner": "SSH-2.0-OpenSSH_9.9"
+        }
+      ]
     }
   },
   "busyness": {
@@ -43,9 +128,14 @@
     "2026-11-04 15:00-16:00: Planned downtime to apply a Linux kernel security update."
   ],
   "other_nsc_alerts_count": 1,
-  "checked_at": "2026-12-18T02:01:48Z",
-  "last_changed_at": "2026-12-17T19:22:56Z",
+  "checked_at": "2026-12-18T08:00:33Z",
+  "last_changed_at": "2026-12-18T08:00:33Z",
   "history": [
+    {
+      "at": "2026-12-18T08:00:33Z",
+      "status": "degraded",
+      "headline": "Login nodes reachable · NSC closure notice unresolved"
+    },
     {
       "at": "2026-12-17T19:22:56Z",
       "status": "down",
