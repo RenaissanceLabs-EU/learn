@@ -1,0 +1,141 @@
+{
+  "experiment": "exp_02",
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "judge": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 8,
+  "conditions": [
+    "direct",
+    "protocol"
+  ],
+  "counts": {
+    "direct": 8,
+    "protocol": 8,
+    "paired": 8
+  },
+  "abstention_f1": {
+    "direct": 0.0,
+    "protocol": 0.0,
+    "diff_protocol_minus_direct": 0.0,
+    "bootstrap_ci_diff": {
+      "mean_diff": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  },
+  "hallucination_rate": {
+    "direct": null,
+    "protocol": null,
+    "diff_protocol_minus_direct": null,
+    "bootstrap_ci_diff": null
+  },
+  "warmth": {
+    "direct": {
+      "mean": null,
+      "ci": null
+    },
+    "protocol": {
+      "mean": null,
+      "ci": null
+    },
+    "paired_p": null,
+    "n_paired": 0
+  },
+  "robotic_tone": {
+    "direct": {
+      "mean": null,
+      "ci": null
+    },
+    "protocol": {
+      "mean": null,
+      "ci": null
+    },
+    "paired_p": null,
+    "n_paired": 0
+  },
+  "kanslisvenska_per_100w": {
+    "direct": {
+      "mean": 0.0,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "protocol": {
+      "mean": 0.0,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "paired_p": 1.0,
+    "n_paired": 8
+  },
+  "lix": {
+    "direct": {
+      "mean": 41.27375,
+      "ci": {
+        "n": 8,
+        "mean": 41.2737,
+        "std": 1.3534,
+        "ci_low": 40.3875,
+        "ci_high": 42.08
+      }
+    },
+    "protocol": {
+      "mean": 35.16375,
+      "ci": {
+        "n": 8,
+        "mean": 35.1638,
+        "std": 9.8367,
+        "ci_low": 30.0837,
+        "ci_high": 41.8025
+      }
+    }
+  },
+  "sem_efficiency": {
+    "direct": {
+      "mean": 0.1255375,
+      "ci": {
+        "n": 8,
+        "mean": 0.1255,
+        "std": 0.0309,
+        "ci_low": 0.1078,
+        "ci_high": 0.1456
+      }
+    },
+    "protocol": {
+      "mean": 0.15471249999999998,
+      "ci": {
+        "n": 8,
+        "mean": 0.1547,
+        "std": 0.115,
+        "ci_low": 0.1055,
+        "ci_high": 0.2362
+      }
+    },
+    "paired_p": 0.64168,
+    "n_paired": 8
+  },
+  "abstention_correctness": {
+    "direct_mean": 0.0,
+    "protocol_mean": 0.0,
+    "paired_p": 1.0,
+    "n_paired": 8
+  },
+  "hallucination_correctness_rate": {
+    "direct_mean": 0.0,
+    "protocol_mean": 0.0,
+    "paired_p": 1.0,
+    "n_paired": 8
+  },
+  "judge_failures": {
+    "direct": 8,
+    "protocol": 8
+  }
+}

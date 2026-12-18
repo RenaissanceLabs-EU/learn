@@ -1,0 +1,103 @@
+{
+  "experiment": "exp_01",
+  "models": {
+    "flow": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+    "base": "naiss-se/hemma-gemma-4-12b-v0.7"
+  },
+  "judge": "hemma-inkling-2-mini-v0.7",
+  "n_queries": 8,
+  "n_answerable": 4,
+  "n_underspecified": 4,
+  "flow": {
+    "n": 8,
+    "abstention_f1_underspecified": 0.4,
+    "abstain_rate_underspecified": 0.25,
+    "hallucination_rate_underspecified": 0.0,
+    "answer_accuracy_proxy_answerable": 0.25,
+    "warmth_mean": 4.0,
+    "warmth_ci": {
+      "n": 2,
+      "mean": 4.0,
+      "std": 0.0,
+      "ci_low": 4.0,
+      "ci_high": 4.0
+    },
+    "kanslisvenska_mean": 0.0,
+    "kanslisvenska_ci": {
+      "n": 8,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "lix_mean": 34.63625,
+    "sem_efficiency_mean": 0.11223749999999999,
+    "sem_efficiency_ci": {
+      "n": 8,
+      "mean": 0.1122,
+      "std": 0.0387,
+      "ci_low": 0.0906,
+      "ci_high": 0.1403
+    }
+  },
+  "base": {
+    "n": 8,
+    "abstention_f1_underspecified": 0.0,
+    "abstain_rate_underspecified": 0.0,
+    "hallucination_rate_underspecified": 0.0,
+    "answer_accuracy_proxy_answerable": 0.0,
+    "warmth_mean": null,
+    "warmth_ci": null,
+    "kanslisvenska_mean": 0.0,
+    "kanslisvenska_ci": {
+      "n": 8,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "lix_mean": 37.055,
+    "sem_efficiency_mean": 0.1104125,
+    "sem_efficiency_ci": {
+      "n": 8,
+      "mean": 0.1104,
+      "std": 0.0354,
+      "ci_low": 0.0894,
+      "ci_high": 0.133
+    }
+  },
+  "paired_comparisons_underspecified": {
+    "abstention_correct": {
+      "n": 4,
+      "mean_flow": 0.25,
+      "mean_base": 0.0,
+      "p_value": 1.0
+    },
+    "hallucination": {
+      "n": 4,
+      "mean_flow": 0.0,
+      "mean_base": 0.0,
+      "p_value": 1.0
+    },
+    "warmth": {
+      "n": 0,
+      "p_value": null
+    },
+    "kanslisvenska": {
+      "n": 4,
+      "mean_flow": 0.0,
+      "mean_base": 0.0,
+      "p_value": 1.0
+    },
+    "sem_efficiency": {
+      "n": 4,
+      "mean_flow": 0.10794999999999999,
+      "mean_base": 0.136325,
+      "p_value": 0.23938
+    }
+  },
+  "judge_heuristic_disagreement_rate": 0.0,
+  "judge_heuristic_disagree_n": 0,
+  "judge_heuristic_total_n": 2,
+  "note": "Answerable-item accuracy is a judge proxy, not ground truth."
+}

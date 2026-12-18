@@ -1,0 +1,63 @@
+{
+  "experiment": "exp_03",
+  "hypothesis": "Clarify-first protocol prompt improves question-asking/abstention on underspecified queries vs direct prompt, for flow model; base model under same protocol as ablation.",
+  "n_queries": 8,
+  "flow_direct": {
+    "n": 8,
+    "question_rate": 0.5,
+    "abstain_heuristic_rate": 0.5,
+    "lix_mean": 41.54125,
+    "kanslisvenska_per_100w_mean": 0.0,
+    "sem_efficiency_mean": 0.08108749999999999,
+    "en_bleed_rate": 0.0
+  },
+  "flow_protocol": {
+    "n": 8,
+    "question_rate": 1.0,
+    "abstain_heuristic_rate": 1.0,
+    "lix_mean": 30.88375,
+    "kanslisvenska_per_100w_mean": 0.0,
+    "sem_efficiency_mean": 0.1914875,
+    "en_bleed_rate": 0.0
+  },
+  "base_protocol": {
+    "n": 8,
+    "question_rate": 0.875,
+    "abstain_heuristic_rate": 1.0,
+    "lix_mean": 30.4525,
+    "kanslisvenska_per_100w_mean": 0.0,
+    "sem_efficiency_mean": 0.2001375,
+    "en_bleed_rate": 0.0
+  },
+  "paired_flow_protocol_minus_direct": {
+    "question_rate_diff": 0.5,
+    "question_rate_p": 0.12398,
+    "abstain_heuristic_diff": 0.5,
+    "abstain_heuristic_p": 0.12398,
+    "lix_diff": -10.657499999999999,
+    "lix_p": 0.009,
+    "sem_efficiency_diff": 0.11040000000000001,
+    "sem_efficiency_p": 0.009
+  },
+  "flow_vs_base_protocol": {
+    "question_rate_diff": 0.125,
+    "abstain_heuristic_diff": 0.0,
+    "lix_diff": 0.4312499999999986,
+    "sem_efficiency_diff": -0.008649999999999991
+  },
+  "flow_direct_sem_efficiency_ci": {
+    "n": 8,
+    "mean": 0.0811,
+    "std": 0.0162,
+    "ci_low": 0.0711,
+    "ci_high": 0.092
+  },
+  "flow_protocol_sem_efficiency_ci": {
+    "n": 8,
+    "mean": 0.1915,
+    "std": 0.1116,
+    "ci_low": 0.1379,
+    "ci_high": 0.2739
+  },
+  "note": "Heuristic abstention/question detection (no judge); Exp 2 judge failures motivated judge-free metrics."
+}
