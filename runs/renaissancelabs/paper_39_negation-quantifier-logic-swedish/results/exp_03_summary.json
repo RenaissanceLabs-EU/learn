@@ -1,0 +1,101 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_calls": 32,
+  "overall_accuracy": 0.78125,
+  "overall_ci": {
+    "n": 32,
+    "mean": 0.7812,
+    "std": 0.42,
+    "ci_low": 0.625,
+    "ci_high": 0.9062
+  },
+  "cells": {
+    "sv_zero-shot": {
+      "n": 8,
+      "accuracy": 0.75,
+      "ci": {
+        "n": 8,
+        "mean": 0.75,
+        "std": 0.4629,
+        "ci_low": 0.375,
+        "ci_high": 1.0
+      }
+    },
+    "sv_few-shot": {
+      "n": 8,
+      "accuracy": 0.75,
+      "ci": {
+        "n": 8,
+        "mean": 0.75,
+        "std": 0.4629,
+        "ci_low": 0.375,
+        "ci_high": 1.0
+      }
+    },
+    "en_zero-shot": {
+      "n": 8,
+      "accuracy": 0.875,
+      "ci": {
+        "n": 8,
+        "mean": 0.875,
+        "std": 0.3536,
+        "ci_low": 0.625,
+        "ci_high": 1.0
+      }
+    },
+    "en_few-shot": {
+      "n": 8,
+      "accuracy": 0.75,
+      "ci": {
+        "n": 8,
+        "mean": 0.75,
+        "std": 0.4629,
+        "ci_low": 0.375,
+        "ci_high": 1.0
+      }
+    }
+  },
+  "per_type_accuracy": {
+    "conditional": {
+      "n": 8,
+      "accuracy": 1.0
+    },
+    "double_negation": {
+      "n": 4,
+      "accuracy": 0.0
+    },
+    "negation_initial": {
+      "n": 4,
+      "accuracy": 1.0
+    },
+    "negation_internal": {
+      "n": 4,
+      "accuracy": 1.0
+    },
+    "quantifier_negation": {
+      "n": 4,
+      "accuracy": 1.0
+    },
+    "quantifier_scope": {
+      "n": 8,
+      "accuracy": 0.625
+    }
+  },
+  "sv_accuracy": 0.75,
+  "en_accuracy": 0.8125,
+  "paired_tests": {
+    "sv_vs_en_p": 1.0,
+    "sv_zero_vs_few_p": 1.0,
+    "mean_sv": 0.75,
+    "mean_en": 0.8125,
+    "mean_sv_zero": 0.75,
+    "mean_sv_few": 0.75
+  },
+  "flow_metrics": {
+    "mean_sem_velocity": 0.0,
+    "mean_lix": 1.0,
+    "mean_kanslisvenska_per_100w": 0.0,
+    "en_bleed_count": 0
+  },
+  "n_unparsed": 0
+}

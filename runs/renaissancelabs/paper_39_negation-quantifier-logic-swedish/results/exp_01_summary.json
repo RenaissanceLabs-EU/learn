@@ -1,0 +1,140 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_calls": 48,
+  "overall_accuracy": 0.9791666666666666,
+  "overall_ci": {
+    "n": 48,
+    "mean": 0.9792,
+    "std": 0.1443,
+    "ci_low": 0.9375,
+    "ci_high": 1.0
+  },
+  "cells": {
+    "SV_zero-shot": {
+      "n": 12,
+      "accuracy": 0.9166666666666666,
+      "ci": {
+        "n": 12,
+        "mean": 0.9167,
+        "std": 0.2887,
+        "ci_low": 0.75,
+        "ci_high": 1.0
+      }
+    },
+    "SV_few-shot": {
+      "n": 12,
+      "accuracy": 1.0,
+      "ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "EN_zero-shot": {
+      "n": 12,
+      "accuracy": 1.0,
+      "ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "EN_few-shot": {
+      "n": 12,
+      "accuracy": 1.0,
+      "ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    }
+  },
+  "per_type_accuracy": {
+    "negation": {
+      "n": 12,
+      "accuracy": 0.9166666666666666,
+      "ci": {
+        "n": 12,
+        "mean": 0.9167,
+        "std": 0.2887,
+        "ci_low": 0.75,
+        "ci_high": 1.0
+      }
+    },
+    "double_negation": {
+      "n": 12,
+      "accuracy": 1.0,
+      "ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "quantifier": {
+      "n": 12,
+      "accuracy": 1.0,
+      "ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "conditional": {
+      "n": 12,
+      "accuracy": 1.0,
+      "ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    }
+  },
+  "per_item_accuracy": {
+    "N1": 1.0,
+    "N2": 1.0,
+    "N3": 0.75,
+    "D1": 1.0,
+    "D2": 1.0,
+    "D3": 1.0,
+    "Q1": 1.0,
+    "Q2": 1.0,
+    "Q3": 1.0,
+    "C1": 1.0,
+    "C2": 1.0,
+    "C3": 1.0
+  },
+  "paired_tests": {
+    "H3_SV_vs_EN": {
+      "p": 1.0,
+      "mean_sv": 0.9583333333333334,
+      "mean_en": 1.0
+    },
+    "H2_negation_vs_quantifier_conditional": {
+      "p": 1.0,
+      "mean_neg": 0.9583333333333334,
+      "mean_qc": 1.0
+    },
+    "regime_zero_vs_few_shot": {
+      "p": 1.0,
+      "mean_zero": 0.9583333333333334,
+      "mean_few": 1.0
+    }
+  },
+  "taxonomy_counts_errors": {
+    "negation-blindness": 1
+  },
+  "n_errors": 1,
+  "n_unparsed": 0
+}
