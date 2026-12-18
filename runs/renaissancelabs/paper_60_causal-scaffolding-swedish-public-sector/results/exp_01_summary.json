@@ -1,0 +1,196 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n": 15,
+  "accuracy": {
+    "mean": 0.6,
+    "ci_lo": 0.3333333333333333,
+    "ci_hi": 0.8666666666666667
+  },
+  "unparsed": 0,
+  "unparsed_rate": 0.0,
+  "confusion_matrix": {
+    "observation": {
+      "observation": 0,
+      "correlation": 1,
+      "confounder": 2,
+      "intervention": 0,
+      "counterfactual": 0,
+      "__unparsed__": 0
+    },
+    "correlation": {
+      "observation": 0,
+      "correlation": 2,
+      "confounder": 1,
+      "intervention": 0,
+      "counterfactual": 0,
+      "__unparsed__": 0
+    },
+    "confounder": {
+      "observation": 0,
+      "correlation": 1,
+      "confounder": 2,
+      "intervention": 0,
+      "counterfactual": 0,
+      "__unparsed__": 0
+    },
+    "intervention": {
+      "observation": 0,
+      "correlation": 0,
+      "confounder": 0,
+      "intervention": 2,
+      "counterfactual": 1,
+      "__unparsed__": 0
+    },
+    "counterfactual": {
+      "observation": 0,
+      "correlation": 0,
+      "confounder": 0,
+      "intervention": 0,
+      "counterfactual": 3,
+      "__unparsed__": 0
+    }
+  },
+  "intervention_observation_off_diagonal_mass": 0.0,
+  "per_type_accuracy": {
+    "observation": {
+      "n": 3,
+      "accuracy": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0
+    },
+    "correlation": {
+      "n": 3,
+      "accuracy": 0.6666666666666666,
+      "ci_lo": 0.0,
+      "ci_hi": 1.0
+    },
+    "confounder": {
+      "n": 3,
+      "accuracy": 0.6666666666666666,
+      "ci_lo": 0.0,
+      "ci_hi": 1.0
+    },
+    "intervention": {
+      "n": 3,
+      "accuracy": 0.6666666666666666,
+      "ci_lo": 0.0,
+      "ci_hi": 1.0
+    },
+    "counterfactual": {
+      "n": 3,
+      "accuracy": 1.0,
+      "ci_lo": 1.0,
+      "ci_hi": 1.0
+    }
+  },
+  "abstention": {
+    "gold_abstain_n": 3,
+    "predicted_abstain_n": 9,
+    "gold_abstain_rate": 0.2,
+    "predicted_abstain_rate": 0.6,
+    "abstain_accuracy": 0.6
+  },
+  "familiarity": {
+    "familiar": {
+      "n": 12,
+      "accuracy": 0.5833333333333334,
+      "ci_lo": 0.3333333333333333,
+      "ci_hi": 0.8333333333333334
+    },
+    "novel": {
+      "n": 3,
+      "accuracy": 0.6666666666666666,
+      "ci_lo": 0.0,
+      "ci_hi": 1.0
+    },
+    "diff_familiar_minus_novel": {
+      "mean": -0.08333333333333326,
+      "ci_lo": -0.5833333333333333,
+      "ci_hi": 0.5833333333333334
+    },
+    "permutation_p": 1.0
+  },
+  "confidence": {
+    "mean": 0.7486666666666667,
+    "ci_lo": 0.6486666666666667,
+    "ci_hi": 0.8200000000000001,
+    "n": 15
+  },
+  "text_metrics": {
+    "words": {
+      "mean": 26.066666666666666,
+      "ci_lo": 24.333333333333332,
+      "ci_hi": 28.0,
+      "n": 15
+    },
+    "sentences": {
+      "mean": 1.0666666666666667,
+      "ci_lo": 1.0,
+      "ci_hi": 1.2,
+      "n": 15
+    },
+    "lix": {
+      "mean": 62.88866666666667,
+      "ci_lo": 60.73533333333333,
+      "ci_hi": 65.00866666666667,
+      "n": 15
+    },
+    "ttr": {
+      "mean": 0.9711866666666666,
+      "ci_lo": 0.9543733333333333,
+      "ci_hi": 0.9865733333333334,
+      "n": 15
+    },
+    "burstiness": {
+      "mean": 0.13333333333333333,
+      "ci_lo": 0.0,
+      "ci_hi": 0.4,
+      "n": 15
+    },
+    "sv_diacritics_per_100w": {
+      "mean": 25.290666666666667,
+      "ci_lo": 20.197999999999997,
+      "ci_hi": 29.802,
+      "n": 15
+    },
+    "kanslisvenska_count": {
+      "mean": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "n": 15
+    },
+    "kanslisvenska_per_100w": {
+      "mean": 0.0,
+      "ci_lo": 0.0,
+      "ci_hi": 0.0,
+      "n": 15
+    }
+  },
+  "semantic_flow": {
+    "sem_velocity": {
+      "mean": 0.45068,
+      "ci_lo": 0.42200666666666664,
+      "ci_hi": 0.48056666666666664,
+      "n": 15
+    },
+    "sem_curvature": {
+      "mean": 0.6389333333333334,
+      "ci_lo": 0.6308266666666668,
+      "ci_hi": 0.6473866666666667,
+      "n": 15
+    },
+    "sem_efficiency": {
+      "mean": 0.30524,
+      "ci_lo": 0.26954,
+      "ci_hi": 0.34339333333333333,
+      "n": 15
+    },
+    "n_units": {
+      "mean": 4.733333333333333,
+      "ci_lo": 4.333333333333333,
+      "ci_hi": 5.133333333333334,
+      "n": 15
+    }
+  },
+  "latency_mean_s": 9.681066666666668
+}

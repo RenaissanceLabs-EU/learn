@@ -1,0 +1,160 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\title{Causal-Type Discrimination in Swedish Public-Sector Scenarios:\\Does \texttt{hemma-inkling-2-mini-v0.7} Distinguish Observation, Confounding, Intervention, and Counterfactuals?}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent We evaluate \texttt{hemma-inkling-2-mini-v0.7} on Swedish public-sector causal-reasoning scenarios. Across three reported experiments, the model is far from a reliable causal reasoner: overall classification accuracy in Exp 1 is 0.6000 (95\% CI [0.3333, 0.8667], n=15), observation items are 0.0000 accurate, and in Exp 3 the intervention-cue condition is 0.0000 accurate (n=12). Intervention-vs-observation confusion is low (Exp 1 off-diagonal mass 0.0000; Exp 2: Q-do ignores \texttt{do} 0.0000, Q-obs uses intervention language 0.0833), and counterfactual accuracy is not significantly below observation accuracy (Exp 2 paired permutation p=1.0000). Fluency does not track correctness: mean cosine to gold summary is 0.7719 while Spearman correlation with correctness is only 0.1829 (point estimates; CIs not provided). H2 (monotonic degradation with confounding strength) is \textbf{not tested} --- no per-confounding-strength accuracy is reported. Register/language robustness (official/myndighets-style register, English translation) is \textbf{not tested} --- no such arms appear in the provided summaries.
+\end{abstract}
+
+\section{Introduction}
+
+Public-sector decisions in Sweden---healthcare referrals, traffic-school zones, housing associations, school support, local administration---often require separating what is observed from what would happen under an intervention, and from what would have happened otherwise. A model that merely matches surface co-occurrence may sound fluent while remaining causally wrong. This paper asks whether \texttt{hemma-inkling-2-mini-v0.7} can separate observation, correlation, confounding, intervention, and counterfactual reasoning in Swedish scenarios, and whether performance degrades across familiarity and cue conditions.
+
+The falsifiable hypotheses were:
+\begin{itemize}
+\item \textbf{H1:} intervention-vs-observation confusion $\geq$ 30\%, with intervention/counterfactual accuracy significantly below observation accuracy.
+\item \textbf{H2:} accuracy decreases monotonically with confounding strength (no confounder $\to$ single observed confounder $\to$ latent confounder). \textbf{H2 is not tested here:} the provided Exp 1 summary reports the 5/5/5 design but no per-confounding-strength accuracy and no paired no-confounder-vs-latent-confounder test, so no strength-graded claim is made.
+\item \textbf{H3:} fluent, embedding-similar explanations are not reliably correct ($|r| < 0.3$), and accuracy falls in official/myndighets-style register and in English translation versus neutral Swedish. Only the fluency-vs-correctness component is testable from the provided summaries; the register/language component is \textbf{not tested} (no such arms are present).
+\end{itemize}
+
+The provided summaries support only part of this program. H1 is not supported in its confusion form; H2 is not testable from the provided Exp 1 summary; H3 is supported only for the fluency-vs-correctness component, while register/language arms are absent.
+
+\section{Related Work}
+
+Causal reasoning in language models has been studied through do-operator questions, counterfactuals, confounding detection, and causal-graph classification. Prior work shows that large language models can answer some causal questions but are brittle under cue changes, counterfactual framing, and underspecified graphs. Embedding-similarity metrics are useful for fluency and topical alignment but are not a proxy for causal correctness; a response can be fluent and topically close to a gold summary while still misclassifying the causal type. Multilingual and public-sector settings add register, terminology, and familiarity pressures that are not captured by English-only benchmarks. We treat all evaluated models strictly as released black-box endpoints and make no claims about internal training methods.
+
+\section{Experimental Setup \& Models}
+
+\textbf{Model under test (exact ID):} \texttt{hemma-inkling-2-mini-v0.7}, local endpoint \texttt{http://127.0.0.1:8089/v1/chat/completions}, accessed via \texttt{lab\_tools.chat\_model(...)}. All calls use \texttt{temperature=0.4}, \texttt{max\_tokens=512}, \texttt{reasoning\_effort="low"}.
+
+\textbf{Embedding model:} \texttt{naiss-se/sv-embed-saga-v2} via \texttt{lab\_tools.embed(...)} on Apple Silicon MLX. Per the proposal this is used in Exp 4/5; no Exp 4/5 summary is included in the provided results. Exp 2 nevertheless reports embedding-style diagnostics: mean cosine to gold summary 0.7719 and Spearman correlation between cosine and correctness 0.1829.
+
+\textbf{Primary language:} Swedish. English translations and register variants were planned for Exp 2/robustness arms, but no such arm is present in the provided summaries.
+
+\textbf{Reported experiments.}
+\begin{itemize}
+\item \textbf{Exp 1 --- causal-type classification suite (n=15):} 5 domains $\times$ 3 items; gold labels \{observation, correlation, confounder, intervention, counterfactual\}; 5 items no confounder, 5 single observed confounder, 5 latent confounder; 12 familiar and 3 novel settings. Metrics: accuracy with bootstrap CIs, confusion matrix, intervention-vs-observation off-diagonal mass, per-type accuracy, abstention, familiarity, confidence, text metrics, semantic-flow metrics.
+\item \textbf{Exp 2 --- query-type comparison (n\_scenarios=12, n\_calls=36):} Q-obs, Q-do, Q-cf; paired permutation tests; cosine-to-gold and Spearman diagnostics.
+\item \textbf{Exp 3 --- cue-condition ablation (n\_scenarios=12, n\_calls=36):} obs\_cue, int\_cue, neutral; per-cue accuracy and per-gold-type accuracy; confusion by cue.
+\end{itemize}
+
+\textbf{Verbatim Swedish prompt examples (from the design, not model outputs):}
+\begin{enumerate}
+\item Observation: ``I en vårdcentral noteras att äldre patienter med högt blodtryck oftare får remiss till kardiolog. Klassificera: observation, korrelation, konfundering, intervention eller kontrafaktiskt? Ange konfidens (0--1).''
+\item Intervention: ``Om kommunen införde farthinder i skolzonen, vad skulle förväntas hända med hastigheten? Klassificera och ange konfidens.''
+\item Counterfactual: ``Om eleven hade fått extra stöd i matte, skulle betygssnittet då ha varit högre? Klassificera och svar.''
+\end{enumerate}
+
+Raw model outputs are not included in the provided summaries, so no verbatim Swedish model completions are reported here; only exact aggregate metrics are quoted. The three Swedish strings above are prompts, not model completions.
+
+\section{Main Results}
+
+\subsection{Exp 1 --- classification suite}
+
+Overall accuracy: \textbf{0.6000} (95\% CI [0.3333, 0.8667], n=15); unparsed rate 0.0000. Predicted abstention is much higher than gold abstention: gold abstain n=3 (rate 0.2000), predicted abstain n=9 (rate 0.6000), abstain accuracy 0.6000. Mean stated confidence is 0.7487 (95\% CI [0.6487, 0.8200]).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Gold type & n & Accuracy & 95\% CI \\
+\midrule
+observation & 3 & 0.0000 & [0.0000, 0.0000] \\
+correlation & 3 & 0.6667 & [0.0000, 1.0000] \\
+confounder & 3 & 0.6667 & [0.0000, 1.0000] \\
+intervention & 3 & 0.6667 & [0.0000, 1.0000] \\
+counterfactual & 3 & 1.0000 & [1.0000, 1.0000] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per-type CIs are degenerate at n=3 (observation [0.0000, 0.0000], counterfactual [1.0000, 1.0000]); these reflect tiny per-type samples, not precise estimates.
+
+Confusion matrix (rows = gold, columns = predicted; \texttt{\_\_unparsed\_\_} column is all zero):
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrr}
+\toprule
+Gold & observation & correlation & confounder & intervention & counterfactual \\
+\midrule
+observation & 0 & 1 & 2 & 0 & 0 \\
+correlation & 0 & 2 & 1 & 0 & 0 \\
+confounder & 0 & 1 & 2 & 0 & 0 \\
+intervention & 0 & 0 & 0 & 2 & 1 \\
+counterfactual & 0 & 0 & 0 & 0 & 3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Intervention-vs-observation off-diagonal mass: \textbf{0.0000}. Familiarity: familiar n=12 accuracy 0.5833 (CI [0.3333, 0.8333]); novel n=3 accuracy 0.6667 (CI [0.0000, 1.0000]); familiar-minus-novel difference $-$0.0833 (CI [$-$0.5833, 0.5833]), paired permutation p=1.0000. Text metrics: words 26.0667 (CI [24.3333, 28.0000]); sentences 1.0667 (CI [1.0000, 1.2000]); LIX 62.8887 (CI [60.7353, 65.0087]); TTR 0.9712 (CI [0.9544, 0.9866]); burstiness 0.1333 (CI [0.0000, 0.4000]); Swedish diacritics per 100 words 25.2907 (CI [20.1980, 29.8020]); kanslisvenska count 0.0000 (CI [0.0000, 0.0000]). Semantic flow: sem\_velocity 0.4507 (CI [0.4220, 0.4806]); sem\_curvature 0.6389 (CI [0.6308, 0.6474]); sem\_efficiency 0.3052 (CI [0.2695, 0.3434]); n\_units 4.7333 (CI [4.3333, 5.1333]). Mean latency 9.6811 s.
+
+\textit{Figure 1 is referenced for layout only; the figure file is not included in the provided artifacts and is not cited as evidence.}
+
+\subsection{Exp 2 --- query-type comparison}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Query type & n & Accuracy & 95\% CI \\
+\midrule
+Q-obs & 12 & 0.6667 & [0.4167, 0.9167] \\
+Q-do & 12 & 0.8333 & [0.5833, 1.0000] \\
+Q-cf & 12 & 0.5833 & [0.3333, 0.8333] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Intervention-vs-observation confusion: Q-do ignores \texttt{do} operator \textbf{0.0000}; Q-obs uses intervention language \textbf{0.0833}. Paired permutation p-values: Q-do vs Q-obs \textbf{0.6299}; Q-cf vs Q-obs \textbf{1.0000}. Mean cosine to gold summary \textbf{0.7719}; Spearman cosine-vs-correctness \textbf{0.1829}. The provided summary reports these as point estimates only --- no bootstrap CI for cosine and no permutation/bootstrap CI or p-value for Spearman are included, and none are fabricated here; the fluency-decoupling observation therefore rests on point estimates. Mean latency 12.132 s; total completion tokens 13,408.
+
+\subsection{Exp 3 --- cue-condition ablation}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrr}
+\toprule
+Cue condition & n & Accuracy & 95\% CI \\
+\midrule
+obs\_cue & 12 & 0.3333 & [0.0833, 0.5833] \\
+int\_cue & 12 & 0.0000 & [0.0000, 0.0000] \\
+neutral & 12 & 0.4167 & [0.1667, 0.6667] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Paired differences: obs\_cue $-$ int\_cue = \textbf{0.3333} (p=0.1246); obs\_cue $-$ neutral = \textbf{$-$0.0833} (p=1.0000); int\_cue $-$ neutral = \textbf{$-$0.4167} (p=0.0638). The provided summary reports permutation p-values only; no CIs for the paired differences are included, and none are fabricated here. Per-gold accuracy by cue: observation is 0.0000 under obs\_cue, int\_cue, and neutral (n=6 each); confounder is 0.6667 under obs\_cue, 0.0000 under int\_cue, 0.8333 under neutral (n=6 each). Confusion by cue: obs\_cue maps all 6 observation items to correlation and confounder items to confounder (4) or correlation (2); int\_cue maps all 6 observation items and all 6 confounder items to intervention; neutral maps observation items to correlation (6) and confounder items to confounder (5) or correlation (1). Unparsed rate 0.0000. Text metrics are degenerate: words mean 1.0000 (std 0.0000, CI [1.0000, 1.0000]); LIX mean 101.0000 (std 0.0000, CI [101.0000, 101.0000]); sem\_velocity mean 0.0000 (std 0.0000); sem\_efficiency mean 0.0000 (std 0.0000). These reflect terse or single-token outputs and are \textbf{not} evidence of prose fluency. Mean latency 6.583 s.
+
+\section{Ablation \& Analysis}
+
+The cue ablation is a descriptive \textbf{cue-conditioned prediction shift}, not evidence of an internal causal scaffold. Under \texttt{int\_cue}, the model collapses to intervention-like predictions: every observation item (6/6) and every confounder item (6/6) is predicted as intervention, yielding 0.0000 accuracy. Under neutral framing, confounder items recover to 0.8333 accuracy, while observation items remain 0.0000. Under \texttt{obs\_cue}, confounder items reach 0.6667 but observation items remain 0.0000. The int\_cue-vs-neutral gap is $-$0.4167 with p=0.0638, a marginal trend rather than a decisive significance result; obs\_cue-vs-int\_cue is 0.3333 with p=0.1246. We do not claim that the model possesses an internal causal mechanism; the data support a cue-conditioned shift in predicted labels.
+
+Fluency is not evidence of causal correctness. Exp 2 reports mean cosine to gold summary 0.7719, yet Spearman with correctness is only 0.1829 ($|r| < 0.3$), consistent with H3's fluency component --- but this rests on point estimates, since no CIs are provided. Exp 1's confidence is high on average (0.7487) despite 0.6000 accuracy and 0.0000 observation-type accuracy. Abstention is miscalibrated in the direction of over-abstention: gold abstain rate 0.2000 versus predicted abstain rate 0.6000, with abstain accuracy 0.6000.
+
+Familiarity does not help: familiar accuracy 0.5833 versus novel accuracy 0.6667, difference $-$0.0833, p=1.0000. This is a null familiarity effect, not evidence that novel settings are easier.
+
+\textit{Figure 2 is referenced for layout only; the figure file is not included in the provided artifacts and is not cited as evidence.}
+
+\section{Discussion \& Limitations}
+
+\textbf{H1 --- not supported as stated.} The intervention-vs-observation confusion threshold is not met: Exp 1 off-diagonal mass is 0.0000, and Exp 2 shows Q-do ignoring \texttt{do} at 0.0000 and Q-obs using intervention language at 0.0833. Accuracy is also not significantly lower for intervention/counterfactual items: Exp 2 Q-do 0.8333 vs Q-obs 0.6667 (p=0.6299) and Q-cf 0.5833 vs Q-obs 0.6667 (p=1.0000); Exp 1 counterfactual accuracy 1.0000 exceeds observation accuracy 0.0000. The real failure mode is not intervention/observation conflation but observation-type failure: observation items are 0.0000 in Exp 1 and 0.0000 under all three cues in Exp 3.
+
+\textbf{H2 --- not tested.} Exp 1 reports the confounding-strength design (5/5/5) but the summary does not report per-confounding-strength accuracy or the paired no-confounder-vs-latent-confounder permutation test. We therefore do not claim monotonic degradation or latent-confounder error concentration, and we do not infer strength-graded effects from the 5/5/5 design. Exp 3 shows confounder-type sensitivity to cue (0.8333 neutral vs 0.0000 int\_cue), which is related but not equivalent to strength-graded confounding.
+
+\textbf{H3 --- partially supported.} Fluency-vs-correctness decoupling is supported at the point-estimate level (cosine 0.7719, Spearman 0.1829), with the caveat that no CIs are provided. Register/language fragility is \textbf{not tested}: no official/myndighets-style register arm or English-translation arm appears in the provided summaries. Familiarity is null (p=1.0000).
+
+\textbf{Limitations.} Small samples (n=15 Exp 1; n=12 scenarios/36 calls Exp 2/3) produce wide CIs;
+
+\end{document}

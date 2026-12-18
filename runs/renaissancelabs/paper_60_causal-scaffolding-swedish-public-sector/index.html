@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Causal-Type Discrimination in Swedish Public-Sector Scenarios: Does Hemma-Inkling-2-Mini Distinguish Observation, Confounding, Intervention, and Counterfactuals? · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="Causal-Type Discrimination in Swedish Public-Sector Scenarios: Does Hemma-Inkling-2-Mini Distinguish Observation, Confounding, Intervention, and Counterfactuals?" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_60_causal-scaffolding-swedish-public-sector/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_60_causal-scaffolding-swedish-public-sector/" />
+  <meta property="og:title" content="Causal-Type Discrimination in Swedish Public-Sector Scenarios: Does Hemma-Inkling-2-Mini Distinguish Observation, Confounding, Intervention, and Counterfactuals?" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. Causal-Type Discrimination in Swedish Public-Sector Scenarios: Does Hemma-Inkling-2-Mini Distinguish Observation, Confounding, Intervention, and Counterfactuals?" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_60_causal-scaffolding-swedish-public-sector/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_60_causal-scaffolding-swedish-public-sector/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Causal-Type Discrimination in Swedish Public-Sector Scenarios: Does Hemma-Inkling-2-Mini Distinguish Observation, Confounding, Intervention, and Counterfactuals? — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Causal-Type Discrimination in Swedish Public-Sector Scenarios: Does Hemma-Inkling-2-Mini Distinguish Observation, Confounding, Intervention, and Counterfactuals?" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_60_causal-scaffolding-swedish-public-sector/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_60_causal-scaffolding-swedish-public-sector/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Causal-Type Discrimination in Swedish Public-Sector Scenarios: Does Hemma-Inkling-2-Mini Distinguish Observation, Confounding, Intervention, and Counterfactuals? — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Causal-Type Discrimination in Swedish Public-Sector Scenarios: Does Hemma-Inkling-2-Mini Distinguish Observation, Confounding, Intervention, and Counterfactuals?</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Causal-Type Discrimination in Swedish Public-Sector Scenarios: Does Hemma-Inkling-2-Mini Distinguish Observation, Confounding, Intervention, and Counterfactuals?</h1>
+<p><strong>Abstract.</strong> We evaluate <code>hemma-inkling-2-mini-v0.7</code> on Swedish public-sector causal-reasoning scenarios. Across three reported experiments, the model is far from a reliable causal reasoner: overall classification accuracy in Exp 1 is 0.6000 (95% CI [0.3333, 0.8667], n=15), observation items are 0.0000 accurate, and in Exp 3 the intervention-cue condition is 0.0000 accurate (n=12). Intervention-vs-observation confusion is low (Exp 1 off-diagonal mass 0.0000; Exp 2: Q-do ignores <code>do</code> 0.0000, Q-obs uses intervention language 0.0833), and counterfactual accuracy is not significantly below observation accuracy (Exp 2 paired permutation p=1.0000). Fluency does not track correctness: mean cosine to gold summary is 0.7719 while Spearman correlation with correctness is only 0.1829 (point estimates; CIs not provided). H2 (monotonic degradation with confounding strength) is <strong>not tested</strong> — no per-confounding-strength accuracy is reported. Register/language robustness (official/myndighets-style register, English translation) is <strong>not tested</strong> — no such arms appear in the provided summaries.</p>
+<h2>1. Introduction</h2>
+<p>Public-sector decisions in Sweden—healthcare referrals, traffic-school zones, housing associations, school support, local administration—often require separating what is observed from what would happen under an intervention, and from what would have happened otherwise. A model that merely matches surface co-occurrence may sound fluent while remaining causally wrong. This paper asks whether <code>hemma-inkling-2-mini-v0.7</code> can separate observation, correlation, confounding, intervention, and counterfactual reasoning in Swedish scenarios, and whether performance degrades across familiarity and cue conditions.</p>
+<p>The falsifiable hypotheses were:</p>
+<ul><li><strong>H1:</strong> intervention-vs-observation confusion ≥ 30%, with intervention/counterfactual accuracy significantly below observation accuracy.</li><li><strong>H2:</strong> accuracy decreases monotonically with confounding strength (no confounder → single observed confounder → latent confounder). <strong>H2 is not tested here:</strong> the provided Exp 1 summary reports the 5/5/5 design but no per-confounding-strength accuracy and no paired no-confounder-vs-latent-confounder test, so no strength-graded claim is made.</li><li><strong>H3:</strong> fluent, embedding-similar explanations are not reliably correct (|r| &lt; 0.3), and accuracy falls in official/myndighets-style register and in English translation versus neutral Swedish. Only the fluency-vs-correctness component is testable from the provided summaries; the register/language component is <strong>not tested</strong> (no such arms are present).</li></ul>
+<p>The provided summaries support only part of this program. H1 is not supported in its confusion form; H2 is not testable from the provided Exp 1 summary; H3 is supported only for the fluency-vs-correctness component, while register/language arms are absent.</p>
+<h2>2. Related Work</h2>
+<p>Causal reasoning in language models has been studied through do-operator questions, counterfactuals, confounding detection, and causal-graph classification. Prior work shows that large language models can answer some causal questions but are brittle under cue changes, counterfactual framing, and underspecified graphs. Embedding-similarity metrics are useful for fluency and topical alignment but are not a proxy for causal correctness; a response can be fluent and topically close to a gold summary while still misclassifying the causal type. Multilingual and public-sector settings add register, terminology, and familiarity pressures that are not captured by English-only benchmarks. We treat all evaluated models strictly as released black-box endpoints and make no claims about internal training methods.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Model under test (exact ID):</strong> <code>hemma-inkling-2-mini-v0.7</code>, local endpoint <code>http://127.0.0.1:8089/v1/chat/completions</code>, accessed via <code>lab_tools.chat_model(...)</code>. All calls use <code>temperature=0.4</code>, <code>max_tokens=512</code>, <code>reasoning_effort=&quot;low&quot;</code>.</p>
+<p><strong>Embedding model:</strong> <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed(...)</code> on Apple Silicon MLX. Per the proposal this is used in Exp 4/5; no Exp 4/5 summary is included in the provided results. Exp 2 nevertheless reports embedding-style diagnostics: mean cosine to gold summary 0.7719 and Spearman correlation between cosine and correctness 0.1829.</p>
+<p><strong>Primary language:</strong> Swedish. English translations and register variants were planned for Exp 2/robustness arms, but no such arm is present in the provided summaries.</p>
+<p><strong>Reported experiments.</strong></p>
+<ul><li><strong>Exp 1 — causal-type classification suite (n=15):</strong> 5 domains × 3 items; gold labels {observation, correlation, confounder, intervention, counterfactual}; 5 items no confounder, 5 single observed confounder, 5 latent confounder; 12 familiar and 3 novel settings. Metrics: accuracy with bootstrap CIs, confusion matrix, intervention-vs-observation off-diagonal mass, per-type accuracy, abstention, familiarity, confidence, text metrics, semantic-flow metrics.</li><li><strong>Exp 2 — query-type comparison (n_scenarios=12, n_calls=36):</strong> Q-obs, Q-do, Q-cf; paired permutation tests; cosine-to-gold and Spearman diagnostics.</li><li><strong>Exp 3 — cue-condition ablation (n_scenarios=12, n_calls=36):</strong> obs_cue, int_cue, neutral; per-cue accuracy and per-gold-type accuracy; confusion by cue.</li></ul>
+<p><strong>Verbatim Swedish prompt examples (from the design, not model outputs):</strong></p>
+<ol><li>Observation: “I en vårdcentral noteras att äldre patienter med högt blodtryck oftare får remiss till kardiolog. Klassificera: observation, korrelation, konfundering, intervention eller kontrafaktiskt? Ange konfidens (0–1).”</li><li>Intervention: “Om kommunen införde farthinder i skolzonen, vad skulle förväntas hända med hastigheten? Klassificera och ange konfidens.”</li><li>Counterfactual: “Om eleven hade fått extra stöd i matte, skulle betygssnittet då ha varit högre? Klassificera och svar.”</li></ol>
+<p>Raw model outputs are not included in the provided summaries, so no verbatim Swedish model completions are reported here; only exact aggregate metrics are quoted. The three Swedish strings above are prompts, not model completions.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Exp 1 — classification suite</h3>
+<p>Overall accuracy: <strong>0.6000</strong> (95% CI [0.3333, 0.8667], n=15); unparsed rate 0.0000. Predicted abstention is much higher than gold abstention: gold abstain n=3 (rate 0.2000), predicted abstain n=9 (rate 0.6000), abstain accuracy 0.6000. Mean stated confidence is 0.7487 (95% CI [0.6487, 0.8200]).</p>
+<div class="table-wrap"><table><thead><tr><th>Gold type</th><th>n</th><th>Accuracy</th><th>95% CI</th></tr></thead><tbody><tr><td>observation</td><td>3</td><td>0.0000</td><td>[0.0000, 0.0000]</td></tr><tr><td>correlation</td><td>3</td><td>0.6667</td><td>[0.0000, 1.0000]</td></tr><tr><td>confounder</td><td>3</td><td>0.6667</td><td>[0.0000, 1.0000]</td></tr><tr><td>intervention</td><td>3</td><td>0.6667</td><td>[0.0000, 1.0000]</td></tr><tr><td>counterfactual</td><td>3</td><td>1.0000</td><td>[1.0000, 1.0000]</td></tr></tbody></table></div>
+<p>Per-type CIs are degenerate at n=3 (observation [0.0000, 0.0000], counterfactual [1.0000, 1.0000]); these reflect tiny per-type samples, not precise estimates.</p>
+<p>Confusion matrix (rows = gold, columns = predicted; <code>__unparsed__</code> column is all zero):</p>
+<div class="table-wrap"><table><thead><tr><th>Gold</th><th>observation</th><th>correlation</th><th>confounder</th><th>intervention</th><th>counterfactual</th></tr></thead><tbody><tr><td>observation</td><td>0</td><td>1</td><td>2</td><td>0</td><td>0</td></tr><tr><td>correlation</td><td>0</td><td>2</td><td>1</td><td>0</td><td>0</td></tr><tr><td>confounder</td><td>0</td><td>1</td><td>2</td><td>0</td><td>0</td></tr><tr><td>intervention</td><td>0</td><td>0</td><td>0</td><td>2</td><td>1</td></tr><tr><td>counterfactual</td><td>0</td><td>0</td><td>0</td><td>0</td><td>3</td></tr></tbody></table></div>
+<p>Intervention-vs-observation off-diagonal mass: <strong>0.0000</strong>. Familiarity: familiar n=12 accuracy 0.5833 (CI [0.3333, 0.8333]); novel n=3 accuracy 0.6667 (CI [0.0000, 1.0000]); familiar-minus-novel difference −0.0833 (CI [−0.5833, 0.5833]), paired permutation p=1.0000. Text metrics: words 26.0667 (CI [24.3333, 28.0000]); sentences 1.0667 (CI [1.0000, 1.2000]); LIX 62.8887 (CI [60.7353, 65.0087]); TTR 0.9712 (CI [0.9544, 0.9866]); burstiness 0.1333 (CI [0.0000, 0.4000]); Swedish diacritics per 100 words 25.2907 (CI [20.1980, 29.8020]); kanslisvenska count 0.0000 (CI [0.0000, 0.0000]). Semantic flow: sem_velocity 0.4507 (CI [0.4220, 0.4806]); sem_curvature 0.6389 (CI [0.6308, 0.6474]); sem_efficiency 0.3052 (CI [0.2695, 0.3434]); n_units 4.7333 (CI [4.3333, 5.1333]). Mean latency 9.6811 s.</p>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p><em>Figure 1 is referenced for layout only; the figure file is not included in the provided artifacts and is not cited as evidence.</em></p>
+<h3>4.2 Exp 2 — query-type comparison</h3>
+<div class="table-wrap"><table><thead><tr><th>Query type</th><th>n</th><th>Accuracy</th><th>95% CI</th></tr></thead><tbody><tr><td>Q-obs</td><td>12</td><td>0.6667</td><td>[0.4167, 0.9167]</td></tr><tr><td>Q-do</td><td>12</td><td>0.8333</td><td>[0.5833, 1.0000]</td></tr><tr><td>Q-cf</td><td>12</td><td>0.5833</td><td>[0.3333, 0.8333]</td></tr></tbody></table></div>
+<p>Intervention-vs-observation confusion: Q-do ignores <code>do</code> operator <strong>0.0000</strong>; Q-obs uses intervention language <strong>0.0833</strong>. Paired permutation p-values: Q-do vs Q-obs <strong>0.6299</strong>; Q-cf vs Q-obs <strong>1.0000</strong>. Mean cosine to gold summary <strong>0.7719</strong>; Spearman cosine-vs-correctness <strong>0.1829</strong>. The provided summary reports these as point estimates only — no bootstrap CI for cosine and no permutation/bootstrap CI or p-value for Spearman are included, and none are fabricated here; the fluency-decoupling observation therefore rests on point estimates. Mean latency 12.132 s; total completion tokens 13,408.</p>
+<h3>4.3 Exp 3 — cue-condition ablation</h3>
+<div class="table-wrap"><table><thead><tr><th>Cue condition</th><th>n</th><th>Accuracy</th><th>95% CI</th></tr></thead><tbody><tr><td>obs_cue</td><td>12</td><td>0.3333</td><td>[0.0833, 0.5833]</td></tr><tr><td>int_cue</td><td>12</td><td>0.0000</td><td>[0.0000, 0.0000]</td></tr><tr><td>neutral</td><td>12</td><td>0.4167</td><td>[0.1667, 0.6667]</td></tr></tbody></table></div>
+<p>Paired differences: obs_cue − int_cue = <strong>0.3333</strong> (p=0.1246); obs_cue − neutral = <strong>−0.0833</strong> (p=1.0000); int_cue − neutral = <strong>−0.4167</strong> (p=0.0638). The provided summary reports permutation p-values only; no CIs for the paired differences are included, and none are fabricated here. Per-gold accuracy by cue: observation is 0.0000 under obs_cue, int_cue, and neutral (n=6 each); confounder is 0.6667 under obs_cue, 0.0000 under int_cue, 0.8333 under neutral (n=6 each). Confusion by cue: obs_cue maps all 6 observation items to correlation and confounder items to confounder (4) or correlation (2); int_cue maps all 6 observation items and all 6 confounder items to intervention; neutral maps observation items to correlation (6) and confounder items to confounder (5) or correlation (1). Unparsed rate 0.0000. Text metrics are degenerate: words mean 1.0000 (std 0.0000, CI [1.0000, 1.0000]); LIX mean 101.0000 (std 0.0000, CI [101.0000, 101.0000]); sem_velocity mean 0.0000 (std 0.0000); sem_efficiency mean 0.0000 (std 0.0000). These reflect terse or single-token outputs and are <strong>not</strong> evidence of prose fluency. Mean latency 6.583 s.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The cue ablation is a descriptive <strong>cue-conditioned prediction shift</strong>, not evidence of an internal causal scaffold. Under <code>int_cue</code>, the model collapses to intervention-like predictions: every observation item (6/6) and every confounder item (6/6) is predicted as intervention, yielding 0.0000 accuracy. Under neutral framing, confounder items recover to 0.8333 accuracy, while observation items remain 0.0000. Under <code>obs_cue</code>, confounder items reach 0.6667 but observation items remain 0.0000. The int_cue-vs-neutral gap is −0.4167 with p=0.0638, a marginal trend rather than a decisive significance result; obs_cue-vs-int_cue is 0.3333 with p=0.1246. We do not claim that the model possesses an internal causal mechanism; the data support a cue-conditioned shift in predicted labels.</p>
+<p>Fluency is not evidence of causal correctness. Exp 2 reports mean cosine to gold summary 0.7719, yet Spearman with correctness is only 0.1829 (|r| &lt; 0.3), consistent with H3’s fluency component — but this rests on point estimates, since no CIs are provided. Exp 1’s confidence is high on average (0.7487) despite 0.6000 accuracy and 0.0000 observation-type accuracy. Abstention is miscalibrated in the direction of over-abstention: gold abstain rate 0.2000 versus predicted abstain rate 0.6000, with abstain accuracy 0.6000.</p>
+<p>Familiarity does not help: familiar accuracy 0.5833 versus novel accuracy 0.6667, difference −0.0833, p=1.0000. This is a null familiarity effect, not evidence that novel settings are easier.</p>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p><em>Figure 2 is referenced for layout only; the figure file is not included in the provided artifacts and is not cited as evidence.</em></p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p><strong>H1 — not supported as stated.</strong> The intervention-vs-observation confusion threshold is not met: Exp 1 off-diagonal mass is 0.0000, and Exp 2 shows Q-do ignoring <code>do</code> at 0.0000 and Q-obs using intervention language at 0.0833. Accuracy is also not significantly lower for intervention/counterfactual items: Exp 2 Q-do 0.8333 vs Q-obs 0.6667 (p=0.6299) and Q-cf 0.5833 vs Q-obs 0.6667 (p=1.0000); Exp 1 counterfactual accuracy 1.0000 exceeds observation accuracy 0.0000. The real failure mode is not intervention/observation conflation but observation-type failure: observation items are 0.0000 in Exp 1 and 0.0000 under all three cues in Exp 3.</p>
+<p><strong>H2 — not tested.</strong> Exp 1 reports the confounding-strength design (5/5/5) but the summary does not report per-confounding-strength accuracy or the paired no-confounder-vs-latent-confounder permutation test. We therefore do not claim monotonic degradation or latent-confounder error concentration, and we do not infer strength-graded effects from the 5/5/5 design. Exp 3 shows confounder-type sensitivity to cue (0.8333 neutral vs 0.0000 int_cue), which is related but not equivalent to strength-graded confounding.</p>
+<p><strong>H3 — partially supported.</strong> Fluency-vs-correctness decoupling is supported at the point-estimate level (cosine 0.7719, Spearman 0.1829), with the caveat that no CIs are provided. Register/language fragility is <strong>not tested</strong>: no official/myndighets-style register arm or English-translation arm appears in the provided summaries. Familiarity is null (p=1.0000).</p>
+<p><strong>Limitations.</strong> Small samples (n=15 Exp 1; n=12 scenarios/36 calls Exp 2/3) produce wide CIs; Exp 1 observation CI [0.0000, 0.0000] and counterfactual CI [1.0000, 1.0000] reflect tiny n=3 per-type samples. Exp 3 text/semantic metrics are degenerate (words 1.0000, LIX 101.0000, sem_velocity 0.0000, sem_efficiency 0.0000), suggesting terse or single-token outputs; these metrics should not be interpreted as normal prose fluency. No raw outputs, seeds, or Exp 4/5 summaries are provided, so exact reproducibility of individual completions is limited. Embedding-based diagnostics are reported for Exp 2, but the proposal assigns <code>naiss-se/sv-embed-saga-v2</code> to Exp 4/5, which are absent.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>Exact model: <code>hemma-inkling-2-mini-v0.7</code>; endpoint <code>http://127.0.0.1:8089/v1/chat/completions</code>; client <code>lab_tools.chat_model(...)</code>; decoding <code>temperature=0.4</code>, <code>max_tokens=512</code>, <code>reasoning_effort=&quot;low&quot;</code>. Embedding model: <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed(...)</code> on Apple Silicon MLX. Reported statistics derive from <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>; Exp 1 uses bootstrap CIs and paired permutation tests as specified in the proposal. Figures referenced as <code>figures/fig1_main_results.png</code> and <code>figures/fig2_ablation.png</code> are not reproduced here and are not cited as evidence. Raw completions, seeds, and Exp 4/5 artifacts are not included in the provided summaries and are therefore not claimed; no verbatim Swedish model outputs are reported.</p>
+<p><strong>Appendix — raw-output availability.</strong> No raw model completions, seeds, or per-item records are included in the provided summaries. Consequently, no verbatim Swedish model outputs are quoted in this paper; the only Swedish strings reported are the three prompt examples in Section 3, which are design prompts, not model completions. Any claim about individual completions would be unsupported and is therefore omitted.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Exp 1 numbers check out</strong> (accuracy 0.6000 [0.3333, 0.8667], per-type accuracies, confusion matrix, abstention 3→9, confidence 0.7487 [0.6487, 0.8200], familiarity 0.5833 vs 0.6667, diff −0.0833 p=1.0000, text/semantic-flow metrics, latency 9.6811 s) — all match <code>exp_01_summary.json</code>. No numeric mismatch found.</li></ol>
+<ol><li><strong>Exp 2 numbers check out</strong> (Q-obs 0.6667, Q-do 0.8333, Q-cf 0.5833; p=0.6299/1.0000; cosine 0.7719; Spearman 0.1829; latency 12.132 s; 13,408 tokens) — all match <code>exp_02_summary.json</code>. However, the mean cosine 0.7719 and Spearman 0.1829 are reported <strong>without CIs or p-values</strong>; add a bootstrap CI for cosine and a permutation/bootstrap CI for Spearman before leaning on the fluency-decoupling claim.</li></ol>
+<ol><li><strong>Exp 3 numbers check out</strong> (obs_cue 0.3333, int_cue 0.0000, neutral 0.4167; diffs 0.3333/−0.0833/−0.4167 with p=0.1246/1.0000/0.0638; per-gold observation 0.0000 across cues; confounder 0.6667/0.0000/0.8333; degenerate text metrics) — all match <code>exp_03_summary.json</code>. Paired differences have <strong>no CIs</strong>, only permutation p-values; report CIs or note their absence.</li></ol>
+<ol><li><strong>Unsupported causal framing:</strong> &quot;The cue ablation is the strongest causal-scaffolding signal&quot; and &quot;int_cue collapses to intervention-like behavior&quot; are interpretive. The data support a cue-conditioned prediction-shift observation, not a causal mechanism; soften to &quot;cue-conditioned prediction shift&quot; and avoid claiming the model has an internal causal scaffold.</li></ol>
+<ol><li><strong>H2 remains untestable</strong> — the draft correctly says so, but the abstract/intro still list H2 as a hypothesis; keep it explicitly marked &quot;not tested&quot; throughout and do not imply confounding-strength gradients from the 5/5/5 design.</li></ol>
+<ol><li><strong>Missing arms:</strong> no register/myndighets-style or English-translation arms, no Exp 4/5 summaries, no raw outputs/seeds — the draft is honest about this, but the abstract and H3 should not be read as testing register/language robustness; keep the &quot;not tested&quot; caveat prominent.</li></ol>
+<ol><li><strong>Small-sample caveats:</strong> Exp 1 n=15 (per-type n=3) yields degenerate CIs (observation [0,0], counterfactual [1,1]); Exp 3 n=12/36 with degenerate text metrics (words 1.0000, LIX 101.0000, sem_velocity 0.0000). State that Exp 3 text/semantic metrics reflect terse/single-token outputs and are not prose-fluency evidence.</li></ol>
+<ol><li><strong>Figures referenced but not provided</strong> (<code>figures/fig1_main_results.png</code>, <code>figures/fig2_ablation.png</code>) — either include them or remove the references; do not cite them as evidence.</li></ol>
+<ol><li><strong>Fixes:</strong> add bootstrap CIs for Exp 2 cosine/Spearman and Exp 3 paired diffs; add per-confounding-strength accuracy (or explicitly drop H2); add a raw-output appendix or state reproducibility limits; revise the &quot;causal-scaffolding signal&quot; wording to descriptive cue-sensitivity language.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 21:58 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

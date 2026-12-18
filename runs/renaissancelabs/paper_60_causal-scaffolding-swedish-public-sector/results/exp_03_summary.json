@@ -1,0 +1,136 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_scenarios": 12,
+  "n_calls": 36,
+  "cue_conditions": [
+    "obs_cue",
+    "int_cue",
+    "neutral"
+  ],
+  "accuracy_by_cue": {
+    "obs_cue": {
+      "n": 12,
+      "accuracy": 0.3333,
+      "ci_low": 0.0833,
+      "ci_high": 0.5833
+    },
+    "int_cue": {
+      "n": 12,
+      "accuracy": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "neutral": {
+      "n": 12,
+      "accuracy": 0.4167,
+      "ci_low": 0.1667,
+      "ci_high": 0.6667
+    }
+  },
+  "paired_diffs": {
+    "obs_cue_minus_int_cue": {
+      "mean_diff": 0.3333333333333333,
+      "permutation_p": 0.12458
+    },
+    "obs_cue_minus_neutral": {
+      "mean_diff": -0.08333333333333333,
+      "permutation_p": 1.0
+    },
+    "int_cue_minus_neutral": {
+      "mean_diff": -0.4166666666666667,
+      "permutation_p": 0.06379
+    }
+  },
+  "per_gold_accuracy_by_cue": {
+    "observation": {
+      "obs_cue": {
+        "n": 6,
+        "accuracy": 0.0
+      },
+      "int_cue": {
+        "n": 6,
+        "accuracy": 0.0
+      },
+      "neutral": {
+        "n": 6,
+        "accuracy": 0.0
+      }
+    },
+    "confounder": {
+      "obs_cue": {
+        "n": 6,
+        "accuracy": 0.6666666666666666
+      },
+      "int_cue": {
+        "n": 6,
+        "accuracy": 0.0
+      },
+      "neutral": {
+        "n": 6,
+        "accuracy": 0.8333333333333334
+      }
+    }
+  },
+  "confusion_by_cue": {
+    "obs_cue": {
+      "observation": {
+        "correlation": 6
+      },
+      "confounder": {
+        "confounder": 4,
+        "correlation": 2
+      }
+    },
+    "int_cue": {
+      "observation": {
+        "intervention": 6
+      },
+      "confounder": {
+        "intervention": 6
+      }
+    },
+    "neutral": {
+      "observation": {
+        "correlation": 6
+      },
+      "confounder": {
+        "confounder": 5,
+        "correlation": 1
+      }
+    }
+  },
+  "unparsed_rate": 0.0,
+  "text_metrics": {
+    "words": {
+      "n": 36,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "lix": {
+      "n": 36,
+      "mean": 101.0,
+      "std": 0.0,
+      "ci_low": 101.0,
+      "ci_high": 101.0
+    }
+  },
+  "semantic_flow": {
+    "sem_velocity": {
+      "n": 36,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "sem_efficiency": {
+      "n": 36,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  },
+  "mean_latency_s": 6.583
+}
