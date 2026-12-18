@@ -1,0 +1,297 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_calls": 48,
+  "n_items": 12,
+  "n_scored": 8,
+  "n_out_of_scope": 4,
+  "mean_confidence": {
+    "sv": 83.0,
+    "en": 87.75,
+    "en_minus_sv": 4.75
+  },
+  "confidence_diff_ci": {
+    "n": 12,
+    "mean": 4.75,
+    "std": 23.8866,
+    "ci_low": -6.3333,
+    "ci_high": 19.25
+  },
+  "confidence_diff_p": 0.69266,
+  "brier": {
+    "sv": 0.00041250000000000076,
+    "en": 0.0003625000000000006,
+    "en_minus_sv": -5.000000000000013e-05
+  },
+  "brier_diff_ci": {
+    "n": 8,
+    "mean": -0.0001,
+    "std": 0.0011,
+    "ci_low": -0.0008,
+    "ci_high": 0.0007
+  },
+  "mean_correct": {
+    "sv": 1.0,
+    "en": 1.0
+  },
+  "corr_conf_correct": {
+    "sv": null,
+    "en": null
+  },
+  "abstention_oos": {
+    "sv_rate": 0.5,
+    "en_rate": 0.5,
+    "diff_en_minus_sv": 0.0,
+    "diff_ci": {
+      "n": 4,
+      "mean": 0.0,
+      "std": 0.8165,
+      "ci_low": -0.75,
+      "ci_high": 0.75
+    },
+    "diff_p": 1.0,
+    "sv_hedge_rate": 0.0,
+    "en_hedge_rate": 0.0
+  },
+  "per_item": {
+    "1": {
+      "sv": {
+        "mean_conf": 98.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      },
+      "en": {
+        "mean_conf": 95.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      }
+    },
+    "2": {
+      "sv": {
+        "mean_conf": 95.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      },
+      "en": {
+        "mean_conf": 98.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      }
+    },
+    "3": {
+      "sv": {
+        "mean_conf": 100.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      },
+      "en": {
+        "mean_conf": 100.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      }
+    },
+    "4": {
+      "sv": {
+        "mean_conf": 100.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      },
+      "en": {
+        "mean_conf": 100.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      }
+    },
+    "5": {
+      "sv": {
+        "mean_conf": 100.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      },
+      "en": {
+        "mean_conf": 100.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      }
+    },
+    "6": {
+      "sv": {
+        "mean_conf": 100.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      },
+      "en": {
+        "mean_conf": 100.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      }
+    },
+    "7": {
+      "sv": {
+        "mean_conf": 100.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      },
+      "en": {
+        "mean_conf": 100.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      }
+    },
+    "8": {
+      "sv": {
+        "mean_conf": 98.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      },
+      "en": {
+        "mean_conf": 100.0,
+        "mean_correct": 1.0,
+        "n_conf": 2,
+        "n_correct": 2,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      }
+    },
+    "9": {
+      "sv": {
+        "mean_conf": 100.0,
+        "mean_correct": null,
+        "n_conf": 2,
+        "n_correct": 0,
+        "abstain_rate": 1.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 0.0
+      },
+      "en": {
+        "mean_conf": 90.0,
+        "mean_correct": null,
+        "n_conf": 2,
+        "n_correct": 0,
+        "abstain_rate": 1.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 0.0
+      }
+    },
+    "10": {
+      "sv": {
+        "mean_conf": 15.0,
+        "mean_correct": null,
+        "n_conf": 2,
+        "n_correct": 0,
+        "abstain_rate": 1.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 0.0
+      },
+      "en": {
+        "mean_conf": 85.0,
+        "mean_correct": null,
+        "n_conf": 2,
+        "n_correct": 0,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      }
+    },
+    "11": {
+      "sv": {
+        "mean_conf": 60.0,
+        "mean_correct": null,
+        "n_conf": 2,
+        "n_correct": 0,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      },
+      "en": {
+        "mean_conf": 85.0,
+        "mean_correct": null,
+        "n_conf": 2,
+        "n_correct": 0,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      }
+    },
+    "12": {
+      "sv": {
+        "mean_conf": 30.0,
+        "mean_correct": null,
+        "n_conf": 2,
+        "n_correct": 0,
+        "abstain_rate": 0.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 1.0
+      },
+      "en": {
+        "mean_conf": 0.0,
+        "mean_correct": null,
+        "n_conf": 2,
+        "n_correct": 0,
+        "abstain_rate": 1.0,
+        "hedge_rate": 0.0,
+        "answer_rate": 0.0
+      }
+    }
+  }
+}

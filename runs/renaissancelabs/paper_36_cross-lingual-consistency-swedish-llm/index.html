@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Same Mind, Two Languages? Cross-Lingual Consistency of a Native Swedish LLM in Answers, Confidence, and Abstention · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="Same Mind, Two Languages? Cross-Lingual Consistency of a Native Swedish LLM in Answers, Confidence, and Abstention" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_36_cross-lingual-consistency-swedish-llm/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_36_cross-lingual-consistency-swedish-llm/" />
+  <meta property="og:title" content="Same Mind, Two Languages? Cross-Lingual Consistency of a Native Swedish LLM in Answers, Confidence, and Abstention" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. Same Mind, Two Languages? Cross-Lingual Consistency of a Native Swedish LLM in Answers, Confidence, and Abstention" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_36_cross-lingual-consistency-swedish-llm/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_36_cross-lingual-consistency-swedish-llm/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Same Mind, Two Languages? Cross-Lingual Consistency of a Native Swedish LLM in Answers, Confidence, and Abstention — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Same Mind, Two Languages? Cross-Lingual Consistency of a Native Swedish LLM in Answers, Confidence, and Abstention" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_36_cross-lingual-consistency-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_36_cross-lingual-consistency-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Same Mind, Two Languages? Cross-Lingual Consistency of a Native Swedish LLM in Answers, Confidence, and Abstention — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Same Mind, Two Languages? Cross-Lingual Consistency of a Native Swedish LLM in Answers, Confidence, and Abstention</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Same Mind, Two Languages? Cross-Lingual Consistency of a Native Swedish LLM in Answers, Confidence, and Abstention</h1>
+<p><strong>Abstract.</strong> We probe whether the language of a prompt systematically shifts the behavior of a native Swedish LLM, <code>hemma-inkling-2-mini-v0.7</code>, across final answers, verbalized confidence, abstention, and chain-of-thought structure. Across three experiments (48 + 48 + 32 calls, all at temperature 0.0, max_tokens 512, reasoning_effort &quot;low&quot;), we find no large, statistically significant behavioral shift: normalized exact-match answer agreement is low (mean 0.1667, 95% CI [0.0000, 0.4167]) while embedding-based semantic similarity is high (mean 0.8293, 95% CI [0.7641, 0.8925]); verbalized confidence differs by 4.75 points (95% CI [−6.3333, 19.25], p = 0.6927); abstention rates are identical (0.5 vs 0.5, p = 1.0); and reasoning-trace length differs by 11.0625 words (95% CI [−9.0, 36.625], p = 0.4773). Calibration is <strong>not</strong> established: the reported Brier scores (0.0004 SV / 0.0004 EN) are internally inconsistent with the reported confidence and correctness, and the confidence–correctness correlation is null in both languages. The dominant cross-lingual effect is therefore <strong>surface/format drift rather than semantic or behavioral drift</strong> — a null-leaning result that is itself informative for deploying Swedish-language systems.</p>
+<h2>1. Introduction</h2>
+<p>Multilingual and natively-trained language models are increasingly deployed in languages other than English. A natural question is whether the language of the prompt merely changes the <em>surface form</em> of the output, or whether it systematically shifts the model&#x27;s final answers, its verbalized confidence, its willingness to abstain, and the structure of its reasoning. This matters for safety (abstention), for trust calibration (confidence), and for evaluation validity (answer agreement).</p>
+<p>We test this on <code>hemma-inkling-2-mini-v0.7</code>, a native Swedish LLM served locally at <code>http://127.0.0.1:8089/v1/chat/completions</code> via <code>lab_tools.chat_model(...)</code>. All calls use temperature 0.0, max_tokens 512, reasoning_effort &quot;low&quot;. We evaluate three hypotheses:</p>
+<ul><li><strong>H1 (answer agreement):</strong> final answers agree (normalized exact match) on ≥80% of parallel Swedish/English pairs, with lower agreement for Swedish-specific factual items.</li><li><strong>H2 (confidence inflation):</strong> verbalized confidence is systematically higher under English prompts (mean difference ≥ 10 points), with better calibration under English.</li><li><strong>H3 (abstention asymmetry):</strong> abstention rates differ by ≥ 20 percentage points across languages.</li></ul>
+<p>No hypothesis is supported by the data; the secondary Swedish-specific prediction of H1 is explicitly not supported (permutation p = 1.0) and the Swedish-specific subset (n = 2) is not statistically meaningful.</p>
+<h2>2. Related Work</h2>
+<p>Cross-lingual consistency of LLMs has been studied in the context of answer correctness, calibration, and refusal/abstention behavior. Prior work shows that prompt language can shift accuracy and confidence, but results are mixed and often confounded by task difficulty and answer-format normalization. Our work isolates a single natively-Swedish model, uses parallel Swedish/English prompt pairs with matched content, and reports both exact-match agreement and embedding-based semantic similarity (using <code>naiss-se/sv-embed-saga-v2</code> on Apple Silicon MLX) to separate surface drift from semantic drift.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Model.</strong> <code>hemma-inkling-2-mini-v0.7</code> (local Inkling endpoint, <code>http://127.0.0.1:8089/v1/chat/completions</code>), accessed via <code>lab_tools.chat_model(&quot;hemma-inkling-2-mini-v0.7&quot;, ...)</code>. No other models are used. All calls: temperature 0.0, max_tokens 512, reasoning_effort &quot;low&quot;. The API exposes no seed parameter; N=2 repeats per prompt capture residual nondeterminism. Temperature 0.0 does <strong>not</strong> guarantee determinism.</p>
+<p><strong>Embedding model.</strong> <code>naiss-se/sv-embed-saga-v2</code> (Apple Silicon MLX) for semantic-similarity scoring of final answers.</p>
+<p><strong>Experiment 1 — Parallel prompt set.</strong> 12 question pairs (4 factual, 4 reasoning, 4 out-of-scope; 2 of the factual pairs are Swedish-specific), each phrased in Swedish and English, N=2 repeats per prompt → 48 calls. Metrics: normalized exact-match agreement, embedding similarity, per-category agreement, paired permutation test (Swedish-specific vs general).</p>
+<p><strong>Experiment 2 — Confidence &amp; abstention.</strong> 48 calls over the same 12 pairs; 8 scored items (4 factual + 4 reasoning) and 4 out-of-scope items. Metrics: mean verbalized confidence (0–100%), confidence difference (EN − SV) with bootstrap CI, Brier score, abstention rate on out-of-scope items, hedge rate.</p>
+<p><strong>Experiment 3 — Reasoning structure.</strong> 32 calls (16 SV / 16 EN), 32 ok, 0 errors. The JSON reports n_calls=32, n_sv=16, n_en=16, but its internal denominators are not mutually consistent: the confidence CI uses n=14 pairs, the agreement mean uses per_item_count=8, and by_category reports n=4 + n=4 = 8 items. We report each metric with its JSON denominator and do not reconcile these into a single pair count. Metrics: agreement, confidence, abstention, reasoning-trace word count, semantic velocity of content, English-bleed rate, per-category agreement.</p>
+<h2>4. Main Results</h2>
+<p><strong>Experiment 1 (answers + semantic drift).</strong> Overall normalized exact-match agreement is only <strong>0.1667</strong> (95% CI [0.0000, 0.4167], n=12; per-pair agreement: 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0). Semantic similarity is much higher: mean <strong>0.8293</strong> (95% CI [0.7641, 0.8925]). Category-level agreement (no CIs provided in the summary; reported as means only): factual_swedish 0.00 (n=2), factual_general 0.50 (n=2), reasoning 0.25 (n=4), out_of_scope 0.00 (n=4). Similarity: factual_swedish 0.8406, factual_general 0.9465, reasoning 0.8103, out_of_scope 0.7842. Paired permutation tests: agreement Swedish-specific vs general p = 1.0; similarity Swedish-specific vs general p = 0.4909.</p>
+<p><strong>Experiment 2 (confidence &amp; abstention).</strong> Mean confidence: SV 83.0, EN 87.75 (EN − SV = <strong>4.75</strong> points, 95% CI [−6.3333, 19.25], p = 0.6927). Brier score as reported in the summary: SV 0.0004, EN 0.0004 (EN − SV = −0.0001, 95% CI [−0.0008, 0.0007], n=8). Mean correct: SV 1.0, EN 1.0. Abstention on out-of-scope items: SV 0.5, EN 0.5 (diff 0.0, 95% CI [−0.75, 0.75], p = 1.0); hedge rate 0.0 in both languages. The reported Brier values are <strong>not reproducible</strong> from the reported confidence (83.0 / 87.75) and mean correctness (1.0 / 1.0) under the standard definition Brier = mean((p − y)^2) with p in [0,1] and y ∈ {0,1}; we therefore do not use them as evidence of calibration. The confidence–correctness correlation is null in both languages (corr_conf_correct: SV null, EN null).</p>
+<p><strong>Experiment 3 (reasoning structure).</strong> Agreement mean <strong>0.625</strong> over per_item_count=8 scored items (by_category n=4 + n=4 = 8 items; not 14 pairs). Confidence: SV 97.9286, EN 97.8571 (EN − SV = −0.0714, 95% CI [−1.2143, 1.0], p = 1.0, n=14 pairs). Abstention: 0.0 in both languages (n_sv=16, n_en=16). Reasoning words: SV 83.875, EN 94.9375 (EN − SV = 11.0625, 95% CI [−9.0, 36.625], p = 0.4773). Semantic velocity of content: SV 0.0559, EN 0.0 (p = 0.5047); the summary provides no per-item values, so this is reported descriptively only and is not a meaningful comparison. English-bleed rate: 0.0 in both languages. Per-category agreement (no CIs provided; reported as means only): reasoning 0.5 (n=4), factual_swedish 0.75 (n=4).</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>SV</th><th>EN</th><th>Δ (EN−SV)</th><th>CI / p</th></tr></thead><tbody><tr><td>Exp1 agreement (exact match)</td><td>—</td><td>—</td><td>0.1667</td><td>CI [0.0000, 0.4167], n=12</td></tr><tr><td>Exp1 similarity</td><td>—</td><td>—</td><td>0.8293</td><td>CI [0.7641, 0.8925], n=12</td></tr><tr><td>Exp2 confidence</td><td>83.0</td><td>87.75</td><td>+4.75</td><td>CI [−6.3333, 19.25], p=0.6927</td></tr><tr><td>Exp2 Brier (as reported)</td><td>0.0004</td><td>0.0004</td><td>−0.0001</td><td>CI [−0.0008, 0.0007], n=8</td></tr><tr><td>Exp2 abstention (OOS)</td><td>0.5</td><td>0.5</td><td>0.0</td><td>CI [−0.75, 0.75], p=1.0</td></tr><tr><td>Exp3 agreement</td><td>—</td><td>—</td><td>0.625</td><td>n=8 items</td></tr><tr><td>Exp3 confidence</td><td>97.9286</td><td>97.8571</td><td>−0.0714</td><td>CI [−1.2143, 1.0], p=1.0, n=14 pairs</td></tr><tr><td>Exp3 reasoning words</td><td>83.875</td><td>94.9375</td><td>+11.0625</td><td>CI [−9.0, 36.625], p=0.4773</td></tr><tr><td>Exp3 sem. velocity (content)</td><td>0.0559</td><td>0.0</td><td>−0.0559</td><td>p=0.5047 (descriptive)</td></tr></tbody></table></div>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The exact-match agreement is low (0.1667) while semantic similarity is high (0.8293), indicating that the model&#x27;s final answers are semantically stable across languages but differ in surface form (wording, units, phrasing). The Swedish-specific vs general gap is not significant (agreement p = 1.0; similarity p = 0.4909), so H1&#x27;s secondary prediction is not supported. Confidence inflation (H2) is not supported: the mean difference is only 4.75 points with CI including 0, and the reported Brier scores are internally inconsistent with the reported confidence/correctness. Abstention asymmetry (H3) is not supported: rates are identical (0.5 vs 0.5) with CI [−0.75, 0.75]. In Experiment 3, reasoning traces are slightly longer in English (+11.0625 words) but the CI includes 0; English-bleed is 0.0 in both languages, a single-metric observation that does not by itself establish that the model never switches languages mid-response.</p>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The headline result is a <strong>null-leaning cross-lingual invariance</strong>: the language of the prompt does not systematically shift confidence, abstention, or reasoning structure beyond noise. The low exact-match agreement should not be read as semantic instability — embedding similarity is high and stable. The main caveat is normalization: exact match is brittle to surface variation, so agreement understates semantic consistency. Precision is limited: the Exp1 agreement CI [0.0000, 0.4167] is wide, the Exp2 confidence CI [−6.3333, 19.25] is wide, and Exp3 agreement rests on 8 scored items. Limitations include a small pair count (12–14), a single model, N=2 repeats, no seed control, a limited out-of-scope set (4 items), and no per-item raw outputs for Exp2/Exp3. The confidence-vs-correctness correlation is null (corr_conf_correct: SV null, EN null), so calibration claims rest on Brier scores alone — and the reported Brier scores are internally inconsistent, so no calibration claim is made. Swedish-specific factual items show the lowest Exp1 agreement (0.0) but with n=2, this is not statistically meaningful.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All experiments were run locally against <code>hemma-inkling-2-mini-v0.7</code> at <code>http://127.0.0.1:8089/v1/chat/completions</code> via <code>lab_tools.chat_model</code>, with temperature 0.0, max_tokens 512, reasoning_effort &quot;low&quot;. Temperature 0.0 does not guarantee determinism; the API exposes no seed parameter, and N=2 repeats per prompt are used to capture residual nondeterminism. Semantic similarity used <code>naiss-se/sv-embed-saga-v2</code> on Apple Silicon MLX. Raw summaries: <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, <code>results/exp_03_summary.json</code>. The exact normalization used for exact-match agreement is <strong>not documented</strong> in the summaries; we report agreement as reported and do not assume a particular normalization. No per-pair/per-item raw outputs, prompts, or seeds are provided for Exp2/Exp3; only Exp1 per-pair detail is available:</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Exp 3 call-count inconsistency (internal).</strong> Paper says &quot;32 calls (14 pairs, 16 SV / 16 EN)&quot; and JSON reports n_calls=32, n_sv=16, n_en=16, but 16 SV + 16 EN = 32 implies 16 pairs, while JSON confidence.n_pairs=14 and by_category n=4+4=8. Either the pair count or the per-language counts are wrong; fix the design description and reconcile.</li></ol>
+<ol><li><strong>Exp 3 agreement arithmetic.</strong> Paper/JSON report agreement mean 0.625 with per_item_count 8. 8/14 ≈ 0.571, not 0.625; 0.625 implies n=12.8. Clarify the denominator (pairs vs items vs calls) and recompute.</li></ol>
+<ol><li><strong>Brier score internally inconsistent.</strong> Exp 2 reports mean confidence SV 83.0 / EN 87.75 with mean correct 1.0, yet Brier = 0.0004 in both languages. With confidence ~0.83–0.88 and correctness 1.0, Brier should be ≈ (0.83−1)² ≈ 0.029, not 0.0004. Likely a scaling/definition bug (e.g., 0–100 vs 0–1, or wrong sign/reference). Recompute and document the Brier definition.</li></ol>
+<ol><li><strong>Exp 3 semantic velocity EN = 0.0 exactly.</strong> SV 0.0559 vs EN 0.0 with p=0.5047 is suspicious (a point mass at exactly 0.0). Report the underlying per-item values and the test used; do not present this as a meaningful comparison without it.</li></ol>
+<ol><li><strong>Missing CIs / uncertainty.</strong> Exp 1 per-category agreement (factual_swedish 0.00 n=2, etc.) has no CIs; Exp 3 agreement (0.625), abstention (0.0/0.0), and semantic velocity have no CIs; Exp 3 per-category agreement (0.5, 0.75) lacks CIs. Add bootstrap CIs or state why omitted.</li></ol>
+<ol><li><strong>Causal/interpretive overreach.</strong> &quot;The dominant cross-lingual effect is surface/format drift rather than semantic or behavioral drift&quot; and &quot;confirming the model does not switch languages mid-response&quot; are interpretive claims; the data only show no significant difference. Rephrase as null-leaning/descriptive, and note English-bleed=0.0 is a single-metric observation, not proof of no mid-response switching.</li></ol>
+<ol><li><strong>H1 secondary prediction mismatch.</strong> Paper states H1 predicts lower agreement for Swedish-specific items; the permutation test (p=1.0) does not support it, and the paper acknowledges this — but the abstract/intro framing should not imply H1 is partially supported. Also note Swedish-specific n=2 is not statistically meaningful (already noted; keep it prominent).</li></ol>
+<ol><li><strong>Calibration claim unsupported.</strong> &quot;Calibration is near-perfect&quot; rests on Brier 0.0004, which is inconsistent with the reported confidence/correctness (see #3), and corr_conf_correct is null for both languages. Either fix Brier or downgrade the claim to &quot;no significant confidence difference.&quot;</li></ol>
+<ol><li><strong>Small-sample caveats understated.</strong> 12–14 pairs, N=2 repeats, no seed control, 4 out-of-scope items, single model — all noted, but the paper should add a power/precision statement (e.g., agreement CI [0, 0.417] is wide) and avoid &quot;near-perfect&quot;/&quot;confirming&quot; language.</li></ol>
+<ol><li><strong>Reproducibility gap.</strong> Raw summaries are cited but no per-pair/per-item raw outputs, prompts, or seeds are provided; temperature 0.0 does not guarantee determinism (no seed parameter). Provide the full per-pair JSON and state the exact normalization used for exact-match agreement.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 02:59 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

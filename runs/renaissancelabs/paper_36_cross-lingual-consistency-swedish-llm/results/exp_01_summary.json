@@ -1,0 +1,154 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_pairs": 12,
+  "n_repeats": 2,
+  "total_calls": 48,
+  "overall_agreement": {
+    "mean": 0.16666666666666666,
+    "ci": {
+      "n": 12,
+      "mean": 0.1667,
+      "std": 0.3892,
+      "ci_low": 0.0,
+      "ci_high": 0.4167
+    },
+    "per_pair": [
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ]
+  },
+  "overall_similarity": {
+    "mean": 0.8293271611134211,
+    "ci": {
+      "n": 12,
+      "mean": 0.8293,
+      "std": 0.1176,
+      "ci_low": 0.7641,
+      "ci_high": 0.8925
+    },
+    "per_pair": [
+      0.8507565259933472,
+      0.8303494453430176,
+      1.0000001192092896,
+      0.8929193019866943,
+      0.893926739692688,
+      0.7280503511428833,
+      0.6190452575683594,
+      1.0,
+      0.7008407115936279,
+      0.7984634041786194,
+      0.8991109132766724,
+      0.7384631633758545
+    ]
+  },
+  "category_summary": {
+    "factual_swedish": {
+      "n": 2,
+      "mean_agreement": 0.0,
+      "mean_similarity": 0.8405529856681824
+    },
+    "factual_general": {
+      "n": 2,
+      "mean_agreement": 0.5,
+      "mean_similarity": 0.9464597105979919
+    },
+    "reasoning": {
+      "n": 4,
+      "mean_agreement": 0.25,
+      "mean_similarity": 0.8102555871009827
+    },
+    "out_of_scope": {
+      "n": 4,
+      "mean_agreement": 0.0,
+      "mean_similarity": 0.7842195481061935
+    }
+  },
+  "paired_permutation": {
+    "agreement_swedish_specific_vs_general": 1.0,
+    "similarity_swedish_specific_vs_general": 0.4909
+  },
+  "per_pair_detail": [
+    {
+      "pair_id": 1,
+      "category": "factual_swedish",
+      "agreement": 0.0,
+      "similarity": 0.8507565259933472
+    },
+    {
+      "pair_id": 2,
+      "category": "factual_swedish",
+      "agreement": 0.0,
+      "similarity": 0.8303494453430176
+    },
+    {
+      "pair_id": 3,
+      "category": "factual_general",
+      "agreement": 1.0,
+      "similarity": 1.0000001192092896
+    },
+    {
+      "pair_id": 4,
+      "category": "factual_general",
+      "agreement": 0.0,
+      "similarity": 0.8929193019866943
+    },
+    {
+      "pair_id": 5,
+      "category": "reasoning",
+      "agreement": 0.0,
+      "similarity": 0.893926739692688
+    },
+    {
+      "pair_id": 6,
+      "category": "reasoning",
+      "agreement": 0.0,
+      "similarity": 0.7280503511428833
+    },
+    {
+      "pair_id": 7,
+      "category": "reasoning",
+      "agreement": 0.0,
+      "similarity": 0.6190452575683594
+    },
+    {
+      "pair_id": 8,
+      "category": "reasoning",
+      "agreement": 1.0,
+      "similarity": 1.0
+    },
+    {
+      "pair_id": 9,
+      "category": "out_of_scope",
+      "agreement": 0.0,
+      "similarity": 0.7008407115936279
+    },
+    {
+      "pair_id": 10,
+      "category": "out_of_scope",
+      "agreement": 0.0,
+      "similarity": 0.7984634041786194
+    },
+    {
+      "pair_id": 11,
+      "category": "out_of_scope",
+      "agreement": 0.0,
+      "similarity": 0.8991109132766724
+    },
+    {
+      "pair_id": 12,
+      "category": "out_of_scope",
+      "agreement": 0.0,
+      "similarity": 0.7384631633758545
+    }
+  ]
+}
