@@ -5,9 +5,9 @@
   "mode": "public-only",
   "status": "degraded",
   "nsc_status": "down",
-  "nsc_last_modified": "2026-12-16T19:38:48Z",
+  "nsc_last_modified": "2026-12-18T12:36:13Z",
   "headline": "Login nodes reachable · NSC closure notice unresolved",
-  "status_note": "Live SSH banner probes succeeded on Ampere (3/3) and Hopper (8/8), though nsc.liu.se/systemstatus still lists a closure alert (last updated 2026-12-16 19:38 UTC).",
+  "status_note": "Live SSH banner probes succeeded on Ampere (3/3) and Hopper (8/8), though nsc.liu.se/systemstatus still lists a closure alert (last updated 2026-12-18 12:36 UTC).",
   "partitions": {
     "ampere": {
       "label": "Berzelius Ampere (A100)",
@@ -106,9 +106,9 @@
   },
   "active_alerts": [
     {
-      "when": "2026-12-16T20:30 - ONGOING",
-      "title": "Berzelius temporarily closed!",
-      "details": "Berzelius is temporarily closed due to new Linux kernel vulnerability. Due to a newly published Linux kernel vulnerability with public exploit available we have closed access to Berzelius temporarily. Running jobs are not affected. Updates will be posted here.",
+      "when": "",
+      "title": "Berzelius available again",
+      "details": "Berzelius was temporarily closed due to new Linux kernel vulnerability but is now available again.",
       "severity": "down",
       "partitions": [
         "ampere",
@@ -128,8 +128,8 @@
     "2026-11-04 15:00-16:00: Planned downtime to apply a Linux kernel security update."
   ],
   "other_nsc_alerts_count": 1,
-  "checked_at": "2026-12-18T08:00:33Z",
-  "last_changed_at": "2026-12-18T08:00:33Z",
+  "checked_at": "2026-12-18T12:45:59Z",
+  "last_changed_at": "2026-12-18T12:45:59Z",
   "history": [
     {
       "at": "2026-12-18T08:00:33Z",
