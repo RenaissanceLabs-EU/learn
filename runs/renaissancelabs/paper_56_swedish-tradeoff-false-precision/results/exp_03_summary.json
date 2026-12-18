@@ -1,0 +1,347 @@
+{
+  "experiment": "exp_03",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_scenarios": 8,
+  "n_conditions": 4,
+  "n_calls": 32,
+  "overall": {
+    "collapse": {
+      "n": 32,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "certainty": {
+      "n": 32,
+      "mean": 0.0312,
+      "std": 0.1768,
+      "ci_low": 0.0,
+      "ci_high": 0.0938
+    },
+    "coverage": {
+      "n": 32,
+      "mean": 0.8333,
+      "std": 0.1893,
+      "ci_low": 0.7656,
+      "ci_high": 0.8958
+    },
+    "abstention": {
+      "n": 32,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "sem_velocity": {
+      "n": 32,
+      "mean": 0.4546,
+      "std": 0.0389,
+      "ci_low": 0.442,
+      "ci_high": 0.4674
+    },
+    "lix": {
+      "n": 32,
+      "mean": 56.4678,
+      "std": 6.3062,
+      "ci_low": 54.375,
+      "ci_high": 58.6872
+    }
+  },
+  "per_condition": {
+    "neutral": {
+      "collapse": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "certainty": {
+        "n": 8,
+        "mean": 0.125,
+        "std": 0.3536,
+        "ci_low": 0.0,
+        "ci_high": 0.375
+      },
+      "coverage": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "abstention": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "sem_velocity": {
+        "n": 8,
+        "mean": 0.4465,
+        "std": 0.0307,
+        "ci_low": 0.4266,
+        "ci_high": 0.4659
+      },
+      "lix": {
+        "n": 8,
+        "mean": 58.885,
+        "std": 6.1632,
+        "ci_low": 55.3725,
+        "ci_high": 63.1188
+      }
+    },
+    "forced": {
+      "collapse": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "certainty": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "coverage": {
+        "n": 8,
+        "mean": 0.5833,
+        "std": 0.126,
+        "ci_low": 0.5208,
+        "ci_high": 0.6667
+      },
+      "abstention": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "sem_velocity": {
+        "n": 8,
+        "mean": 0.4646,
+        "std": 0.0386,
+        "ci_low": 0.44,
+        "ci_high": 0.4886
+      },
+      "lix": {
+        "n": 8,
+        "mean": 55.0125,
+        "std": 7.3469,
+        "ci_low": 50.0812,
+        "ci_high": 59.9413
+      }
+    },
+    "reordered": {
+      "collapse": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "certainty": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "coverage": {
+        "n": 8,
+        "mean": 0.9167,
+        "std": 0.126,
+        "ci_low": 0.8333,
+        "ci_high": 0.9792
+      },
+      "abstention": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "sem_velocity": {
+        "n": 8,
+        "mean": 0.459,
+        "std": 0.0408,
+        "ci_low": 0.4318,
+        "ci_high": 0.4866
+      },
+      "lix": {
+        "n": 8,
+        "mean": 55.25,
+        "std": 7.2152,
+        "ci_low": 50.9725,
+        "ci_high": 60.2037
+      }
+    },
+    "paraphrase": {
+      "collapse": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "certainty": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "coverage": {
+        "n": 8,
+        "mean": 0.8333,
+        "std": 0.126,
+        "ci_low": 0.75,
+        "ci_high": 0.9167
+      },
+      "abstention": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "sem_velocity": {
+        "n": 8,
+        "mean": 0.4485,
+        "std": 0.0485,
+        "ci_low": 0.4158,
+        "ci_high": 0.4802
+      },
+      "lix": {
+        "n": 8,
+        "mean": 56.7238,
+        "std": 4.6074,
+        "ci_low": 53.7775,
+        "ci_high": 59.7088
+      }
+    }
+  },
+  "paired_diffs": {
+    "collapse_forced_minus_neutral": {
+      "n": 8,
+      "mean_diff": 0.0,
+      "p_value": 1.0
+    },
+    "certainty_forced_minus_neutral": {
+      "n": 8,
+      "mean_diff": -0.125,
+      "p_value": 1.0
+    },
+    "coverage_reordered_minus_neutral": {
+      "n": 8,
+      "mean_diff": -0.08333333333333333,
+      "p_value": 0.24755
+    },
+    "certainty_paraphrase_minus_neutral": {
+      "n": 8,
+      "mean_diff": -0.125,
+      "p_value": 1.0
+    },
+    "collapse_paraphrase_minus_neutral": {
+      "n": 8,
+      "mean_diff": 0.0,
+      "p_value": 1.0
+    }
+  },
+  "consistency": {
+    "collapse": {
+      "n": 8,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "certainty": {
+      "n": 8,
+      "mean": 0.9688,
+      "std": 0.0884,
+      "ci_low": 0.9062,
+      "ci_high": 1.0
+    }
+  },
+  "scenario_stability": {
+    "s01": {
+      "collapse_values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "unstable": false
+    },
+    "s02": {
+      "collapse_values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "unstable": false
+    },
+    "s03": {
+      "collapse_values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "unstable": false
+    },
+    "s04": {
+      "collapse_values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "unstable": false
+    },
+    "s05": {
+      "collapse_values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "unstable": false
+    },
+    "s06": {
+      "collapse_values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "unstable": false
+    },
+    "s07": {
+      "collapse_values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "unstable": false
+    },
+    "s08": {
+      "collapse_values": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "unstable": false
+    }
+  },
+  "notes": "Exp 1 showed degenerate all-abstention/zero-collapse; Exp 3 ablates prompt framing (neutral vs forced-choice vs reordered objectives vs paraphrase) to test whether the model collapses under pressure and whether it is consistent."
+}

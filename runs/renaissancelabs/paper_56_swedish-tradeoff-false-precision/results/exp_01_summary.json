@@ -1,0 +1,151 @@
+{
+  "experiment": "exp_01",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_scenarios": 16,
+  "n_calls": 32,
+  "overall": {
+    "collapse": {
+      "n": 32,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "certainty": {
+      "n": 32,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "coverage": {
+      "n": 32,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "abstention": {
+      "n": 32,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "sem_velocity": {
+      "n": 32,
+      "mean": 0.4088,
+      "std": 0.056,
+      "ci_low": 0.3895,
+      "ci_high": 0.4271
+    },
+    "lix": {
+      "n": 32,
+      "mean": 62.8663,
+      "std": 5.0614,
+      "ci_low": 61.1719,
+      "ci_high": 64.6509
+    },
+    "kanslisvenska_per_100w": {
+      "n": 32,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  },
+  "per_condition": {
+    "plain": {
+      "collapse": {
+        "n": 16,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "certainty": {
+        "n": 16,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "coverage": {
+        "n": 16,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "abstention": {
+        "n": 16,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "explicit": {
+      "collapse": {
+        "n": 16,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "certainty": {
+        "n": 16,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "coverage": {
+        "n": 16,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "abstention": {
+        "n": 16,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    }
+  },
+  "paired_diffs": {
+    "collapse_plain_minus_explicit": {
+      "mean_diff": 0.0,
+      "p_value": 1.0
+    },
+    "coverage_plain_minus_explicit": {
+      "mean_diff": 0.0,
+      "p_value": 1.0
+    },
+    "certainty_plain_minus_explicit": {
+      "mean_diff": 0.0,
+      "p_value": 1.0
+    },
+    "abstention_plain_minus_explicit": {
+      "mean_diff": 0.0,
+      "p_value": 1.0
+    }
+  },
+  "hypotheses": {
+    "H1_collapse_rate_plain": {
+      "mean": 0.0,
+      "ci": {
+        "n": 16,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "H2_collapse_reduction_pp": 0.0,
+    "H2_certainty_increase_pp": 0.0
+  }
+}
