@@ -1,0 +1,98 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_calls": 52,
+  "cells": {
+    "sw_forced": {
+      "false_friend": {
+        "n": 12,
+        "error_mean": 0.5833333333333334,
+        "error_ci": {
+          "n": 12,
+          "mean": 0.5833,
+          "std": 0.5149,
+          "ci_low": 0.3333,
+          "ci_high": 0.8333
+        },
+        "confusion_rate": 0.5833333333333334,
+        "abstain_rate": 0.0
+      },
+      "control": {
+        "n": 8,
+        "error_mean": 0.0,
+        "error_ci": {
+          "n": 8,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "confusion_rate": 0.0,
+        "abstain_rate": 0.0
+      },
+      "paired_perm_p_ff_vs_control": 0.13297
+    },
+    "en_forced": {
+      "false_friend": {
+        "n": 12,
+        "error_mean": 0.5833333333333334,
+        "error_ci": {
+          "n": 12,
+          "mean": 0.5833,
+          "std": 0.5149,
+          "ci_low": 0.3333,
+          "ci_high": 0.8333
+        },
+        "confusion_rate": 0.08333333333333333,
+        "abstain_rate": 0.5
+      },
+      "control": {
+        "n": 8,
+        "error_mean": 1.0,
+        "error_ci": {
+          "n": 8,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "confusion_rate": 0.0,
+        "abstain_rate": 0.5
+      },
+      "paired_perm_p_ff_vs_control": 0.25635
+    },
+    "en_free": {
+      "false_friend": {
+        "n": 12,
+        "error_mean": 1.0,
+        "error_ci": {
+          "n": 12,
+          "mean": 1.0,
+          "std": 0.0,
+          "ci_low": 1.0,
+          "ci_high": 1.0
+        },
+        "confusion_rate": 0.08333333333333333,
+        "abstain_rate": 0.0
+      }
+    }
+  },
+  "overall": {
+    "false_friend_error_ci": {
+      "n": 12,
+      "mean": 0.7222,
+      "std": 0.2392,
+      "ci_low": 0.5833,
+      "ci_high": 0.8333
+    },
+    "control_error_ci": {
+      "n": 8,
+      "mean": 0.5,
+      "std": 0.0,
+      "ci_low": 0.5,
+      "ci_high": 0.5
+    },
+    "paired_perm_p_overall": 0.12997,
+    "n_false_friend_items": 12,
+    "n_control_items": 8
+  }
+}

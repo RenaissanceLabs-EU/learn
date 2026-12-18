@@ -1,0 +1,64 @@
+{
+  "experiment": "exp_03_targeted_ablation",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_calls": 36,
+  "conditions": {
+    "plain_sw": {
+      "n": 12,
+      "error_mean": 0.9166666666666666,
+      "error_ci": {
+        "n": 12,
+        "mean": 0.9167,
+        "std": 0.2887,
+        "ci_low": 0.75,
+        "ci_high": 1.0
+      },
+      "mentions_english_concept_rate": 0.0
+    },
+    "disambiguated_sw": {
+      "n": 12,
+      "error_mean": 1.0,
+      "error_ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mentions_english_concept_rate": 0.0
+    },
+    "english_context": {
+      "n": 12,
+      "error_mean": 0.25,
+      "error_ci": {
+        "n": 12,
+        "mean": 0.25,
+        "std": 0.4523,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      },
+      "mentions_english_concept_rate": 0.08333333333333333
+    }
+  },
+  "paired_perm_p_disambiguated_vs_plain": 1.0,
+  "paired_perm_p_english_context_vs_plain": 0.0232,
+  "embedding_ablation": {
+    "false_friend_sim_mean": 0.8841017633676529,
+    "false_friend_sim_ci": {
+      "n": 12,
+      "mean": 0.8841,
+      "std": 0.1071,
+      "ci_low": 0.823,
+      "ci_high": 0.9366
+    },
+    "unrelated_sim_mean": 0.6150467172265053,
+    "unrelated_sim_ci": {
+      "n": 8,
+      "mean": 0.615,
+      "std": 0.0428,
+      "ci_low": 0.5895,
+      "ci_high": 0.6426
+    },
+    "paired_perm_p_ff_vs_unrelated": 0.009
+  }
+}

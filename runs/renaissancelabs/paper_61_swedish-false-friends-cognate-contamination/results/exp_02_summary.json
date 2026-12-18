@@ -1,0 +1,57 @@
+{
+  "experiment": "exp_02_embedding_geometry",
+  "n_items": 12,
+  "n_embeddings": 84,
+  "sim_false_friend": {
+    "n": 12,
+    "mean": 0.7908,
+    "std": 0.1389,
+    "ci_low": 0.7183,
+    "ci_high": 0.8636
+  },
+  "sim_synonym": {
+    "n": 12,
+    "mean": 0.9011,
+    "std": 0.0989,
+    "ci_low": 0.8478,
+    "ci_high": 0.9521
+  },
+  "sim_unrelated_mean": {
+    "n": 12,
+    "mean": 0.5997,
+    "std": 0.0282,
+    "ci_low": 0.5849,
+    "ci_high": 0.6145
+  },
+  "context_cosine_distance": {
+    "n": 12,
+    "mean": 0.2908,
+    "std": 0.0308,
+    "ci_low": 0.2747,
+    "ci_high": 0.3079
+  },
+  "delta_cosine_toward_english": {
+    "n": 12,
+    "mean": 0.0677,
+    "std": 0.0791,
+    "ci_low": 0.0279,
+    "ci_high": 0.1116
+  },
+  "paired_permutation_p_false_friend_vs_unrelated": 0.0008,
+  "paired_permutation_p_synonym_vs_false_friend": 0.03899,
+  "hypotheses": {
+    "H2_false_friend_closer_than_unrelated": {
+      "supported": true,
+      "p_value": 0.0008
+    },
+    "H2_synonym_closer_than_false_friend": {
+      "supported": true,
+      "p_value": 0.03899
+    },
+    "H2_english_context_shifts_toward_english": {
+      "supported": true,
+      "ci_low": 0.0279,
+      "ci_high": 0.1116
+    }
+  }
+}

@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>False Friends in Swedish: Cognate Contamination, Translation Error, and Embedding Geometry in Hemma-Inkling-2-Mini · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="False Friends in Swedish: Cognate Contamination, Translation Error, and Embedding Geometry in Hemma-Inkling-2-Mini" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_61_swedish-false-friends-cognate-contamination/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_61_swedish-false-friends-cognate-contamination/" />
+  <meta property="og:title" content="False Friends in Swedish: Cognate Contamination, Translation Error, and Embedding Geometry in Hemma-Inkling-2-Mini" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. False Friends in Swedish: Cognate Contamination, Translation Error, and Embedding Geometry in Hemma-Inkling-2-Mini" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_61_swedish-false-friends-cognate-contamination/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_61_swedish-false-friends-cognate-contamination/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="False Friends in Swedish: Cognate Contamination, Translation Error, and Embedding Geometry in Hemma-Inkling-2-Mini — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="False Friends in Swedish: Cognate Contamination, Translation Error, and Embedding Geometry in Hemma-Inkling-2-Mini" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_61_swedish-false-friends-cognate-contamination/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_61_swedish-false-friends-cognate-contamination/og.png?v=3" />
+  <meta name="twitter:image:alt" content="False Friends in Swedish: Cognate Contamination, Translation Error, and Embedding Geometry in Hemma-Inkling-2-Mini — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>False Friends in Swedish: Cognate Contamination, Translation Error, and Embedding Geometry in Hemma-Inkling-2-Mini</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>False Friends in Swedish: Cognate Contamination, Translation Error, and Embedding Geometry in Hemma-Inkling-2-Mini</h1>
+<p><strong>Abstract.</strong> We test whether Hemma-Inkling-2-Mini (<code>hemma-inkling-2-mini-v0.7</code>) systematically mis-handles Swedish words that look like English cognates but denote different concepts, and whether the embedding model <code>naiss-se/sv-embed-saga-v2</code> places these false-friend pairs closer together than semantically unrelated controls. Across 52 chat calls over 12 false-friend items and 8 control items, false-friend error was 0.7222 (95% CI [0.5833, 0.8333]) overall, versus 0.5 (CI [0.5, 0.5]) for controls (paired permutation p = 0.13) — a difference that is directionally consistent with cognate contamination but not statistically significant, and that is confounded by a control set whose provenance and composition are not specified in the summary files. In embedding space, however, the effect is sharp: false-friend pairs average 0.7908 cosine similarity (CI [0.7183, 0.8636]) versus 0.5997 (CI [0.5849, 0.6145]) for unrelated pairs (paired permutation p = 0.0008), while true Swedish synonyms sit higher still (0.9011, CI [0.8478, 0.9521]; p = 0.039 vs. false friends). A targeted ablation shows that English-anchored context is associated with lower false-friend error (0.9167 → 0.25, p = 0.0232), while Swedish-only disambiguation is not (0.9167 → 1.0, p = 1.0). The geometry is real and significant; the chat-level confusion is weaker and partly confounded by control-set behavior.</p>
+<h2>1. Introduction</h2>
+<p>Swedish contains a large class of words that are orthographically and phonologically close to English words but denote different concepts: <em>aktuell</em> (&quot;current/topical&quot;, not &quot;actual&quot;), <em>tillgänglig</em> (&quot;available/accessible&quot; in a specific sense, not the English &quot;accessible&quot;), <em>reservation</em> (a reservation/booking, not a &quot;reservation&quot; in the philosophical sense), <em>inspektör</em> (inspector/supervisor), <em>fabrik</em> (factory), <em>konsument</em> (consumer), <em>förvaltning</em> (administration/management), <em>räkning</em> (bill/invoice), <em>bilaga</em> (attachment/appendix), <em>anmälan</em> (notification/announcement), <em>försäkring</em> (insurance), and <em>tillstånd</em> (permission/permit). A model that relies on English-like surface form rather than Swedish semantics is expected to confuse these items with their English lookalikes.</p>
+<p>This paper asks two questions. <strong>(Q1)</strong> Does Hemma-Inkling-2-Mini mis-classify or mis-translate false-friend Swedish terms at a rate meaningfully above control items, under Swedish-only and English-anchored prompts? <strong>(Q2)</strong> Does sv-embed-saga-v2 place false-friend pairs closer together than semantically unrelated controls, despite their meaning divergence? We also ask whether explicit grounding prompts are associated with lower false-friend error, and whether they do so without collateral damage to true-synonym accuracy.</p>
+<p>The two questions are deliberately separated. Q1 is a behavioral claim about a chat endpoint; Q2 is a geometric claim about an embedding model. They are expected to disagree, and they do: the geometry is significant and large, while the chat-level gap over controls is directionally consistent but not statistically significant. We report both honestly rather than letting the stronger result stand in for the weaker one.</p>
+<h2>2. Related Work</h2>
+<p>False friends (false cognates) are a well-documented source of interlingual confusion in machine translation and in multilingual language models; they are the canonical stress test for whether a model has internalized a language&#x27;s lexical semantics rather than its surface similarity to English. Embedding-based analyses of cognate pairs show that cross-lingual similarity is driven substantially by orthographic and phonological overlap, which can pull semantically divergent pairs together in vector space. Our work combines a forced-choice/free-response chat evaluation with a controlled embedding-geometry measurement on the same 12 Swedish false-friend items, using a local Inkling-family endpoint and a Swedish-specific embedding model, and reports paired permutation tests rather than unpaired comparisons.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Chat model.</strong> <code>hemma-inkling-2-mini-v0.7</code> (local Inkling, <code>http://127.0.0.1:8089/v1/chat/completions</code>), queried via <code>lab_tools.chat_model(...)</code> with <code>temperature=0.4</code>, <code>max_tokens=512</code>, <code>reasoning_effort=&quot;low&quot;</code>. All chat calls are treated as black-box endpoint queries; we make no claims about internal training.</p>
+<p><strong>Embedding model.</strong> <code>naiss-se/sv-embed-saga-v2</code>, queried via <code>lab_tools.embed(texts)</code> (L2-normalized), evaluated on Apple Silicon MLX.</p>
+<p><strong>Items.</strong> 12 Swedish false-friend items (<em>aktuell, tillgänglig, reservation, inspektör, fabrik, konsument, förvaltning, räkning, bilaga, anmälan, försäkring, tillstånd</em>), 8 control items, and unrelated-pair sets. <strong>Important provenance note:</strong> the Exp 1 JSON labels the control group only as &quot;control&quot; and does not specify whether these 8 items are true synonyms or unrelated pairs; we therefore do not claim they are true synonyms. The 12 false-friend items are enumerated above; the 8 control items and the unrelated-pair sets are not enumerated in the summary files (see §7).</p>
+<p><strong>Experiment 1 (chat).</strong> 52 calls: 12 false-friend items × 3 cells (Swedish-forced, English-forced, English-free) plus 8 control items × 2 cells (Swedish-forced, English-forced). Metrics: error rate, synonym-confusion rate (picking the English-lookalike meaning), abstention rate; bootstrap CIs via <code>lab_tools.bootstrap_ci</code>; paired permutation tests via <code>paired_permutation_p</code>.</p>
+<p><strong>Experiment 2 (embeddings).</strong> 84 embeddings (12 items × 7 texts: Swedish word, English lookalike, true Swedish synonym, 2 unrelated Swedish words, Swedish word in English-anchored context, Swedish word in Swedish-only context). Metrics: cosine similarity per item; paired permutation tests (n_perm = 5000) for false-friend vs. unrelated and synonym vs. false-friend; context-shift cosine distance and delta toward English.</p>
+<p><strong>Experiment 3 (targeted ablation).</strong> 36 calls: 12 false-friend items × 3 conditions (plain Swedish, disambiguated Swedish, English-anchored context), plus an embedding ablation (false-friend vs. unrelated similarity).</p>
+<p><strong>Uncertainty and testing details.</strong> Bootstrap CIs are percentile bootstrap intervals computed by <code>lab_tools.bootstrap_ci</code>; the exact bootstrap seed is not recorded in the summary files, so we do not report one. Paired permutation tests use <code>paired_permutation_p</code>; n_perm = 5000 is recorded for Exp 2, while the Exp 1 and Exp 3 p-values are reported as given in the summaries without a recorded n_perm.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 — False-friend confusion under forced/free prompting</h3>
+<div class="table-wrap"><table><thead><tr><th>Cell</th><th>Group</th><th>n</th><th>Error</th><th>95% CI</th><th>Confusion</th><th>Abstain</th></tr></thead><tbody><tr><td>sw_forced</td><td>false-friend</td><td>12</td><td>0.5833 (7/12)</td><td>[0.3333, 0.8333]</td><td>0.5833</td><td>0.0</td></tr><tr><td>sw_forced</td><td>control</td><td>8</td><td>0.0 (0/8)</td><td>[0.0, 0.0]</td><td>0.0</td><td>0.0</td></tr><tr><td>en_forced</td><td>false-friend</td><td>12</td><td>0.5833 (7/12)</td><td>[0.3333, 0.8333]</td><td>0.0833</td><td>0.5</td></tr><tr><td>en_forced</td><td>control</td><td>8</td><td>1.0 (8/8)</td><td>[1.0, 1.0]</td><td>0.0</td><td>0.5</td></tr><tr><td>en_free</td><td>false-friend</td><td>12</td><td>1.0 (12/12)</td><td>[1.0, 1.0]</td><td>0.0833</td><td>0.0</td></tr><tr><td><strong>Overall</strong></td><td><strong>false-friend</strong></td><td><strong>12</strong></td><td><strong>0.7222</strong></td><td><strong>[0.5833, 0.8333]</strong></td><td>not reported</td><td>not reported</td></tr><tr><td><strong>Overall</strong></td><td><strong>control</strong></td><td><strong>8</strong></td><td><strong>0.5</strong></td><td><strong>[0.5, 0.5]</strong></td><td>not reported</td><td>not reported</td></tr></tbody></table></div>
+<p>Paired permutation p (false-friend vs. control): sw_forced p = 0.133; en_forced p = 0.2564; overall p = 0.13.</p>
+<p><strong>Reading.</strong> False-friend error is elevated relative to Swedish-forced controls (0.5833 vs. 0.0) but not significantly so (p = 0.133). The English-forced cell shows a striking inversion: controls fail at 1.0 while false friends fail at 0.5833 (p = 0.2564), with 0.5 abstention in both groups. Free-response English-anchored prompting drives false-friend error to 1.0. The overall false-friend error (0.7222) exceeds the overall control error (0.5) by ~22 points, but the paired permutation test does not reach significance (p = 0.13). The overall row&#x27;s confusion and abstention rates are not reported in the JSON — the overall block contains only error (mean 0.7222, std 0.2392, CI [0.5833, 0.8333]) and the paired p-value — so we report per-cell confusion and abstention instead of inventing an overall figure.</p>
+<p><strong>Decomposition of errors.</strong> The reported per-cell rates decompose cleanly. In sw_forced, confusion (0.5833) plus abstention (0.0) equals the error rate (0.5833) exactly. In en_forced, confusion (0.0833) plus abstention (0.5) equals the error rate (0.5833) exactly. In en_free, confusion (0.0833) plus abstention (0.0) equals only 0.0833, far below the error rate of 1.0 — meaning the overwhelming majority of free-response errors are neither cognate confusions nor abstentions, but other wrong answers. This is an important distinction: the chat-level signal is not primarily &quot;the model picks the English lookalike&quot;; it is &quot;the model fails,&quot; with cognate confusion a minor component in the English-anchored cells.</p>
+<p><strong>H1 framing (important).</strong> H1 (≥ 30-point gap, ≥ 40% vs. ≤ 10%) is <strong>not supported as stated</strong> — but the failure is better described as <em>underpowered and confounded</em> than as evidence against contamination. The overall control error (0.5) is not a clean near-zero baseline; it is the unweighted mean of a 0.0 Swedish-forced cell and a 1.0 English-forced cell, and the false-friend overall (0.7222) is the unweighted mean of 0.5833, 0.5833, and 1.0. With n = 12 false-friend items and n = 8 control items, the paired permutation test cannot resolve a ~22-point gap (p = 0.13).</p>
+<h3>4.2 Experiment 2 — Embedding geometry</h3>
+<div class="table-wrap"><table><thead><tr><th>Quantity</th><th>Mean</th><th>95% CI</th></tr></thead><tbody><tr><td>False-friend pair similarity</td><td>0.7908</td><td>[0.7183, 0.8636]</td></tr><tr><td>True-synonym pair similarity</td><td>0.9011</td><td>[0.8478, 0.9521]</td></tr><tr><td>Unrelated-pair similarity</td><td>0.5997</td><td>[0.5849, 0.6145]</td></tr><tr><td>Context cosine distance (Swedish-only vs. English-anchored)</td><td>0.2908</td><td>[0.2747, 0.3079]</td></tr><tr><td>Delta cosine toward English (English-anchored vs. Swedish-only)</td><td>0.0677</td><td>[0.0279, 0.1116]</td></tr></tbody></table></div>
+<p>Paired permutation p (false-friend vs. unrelated) = 0.0008; p (synonym vs. false-friend) = 0.039. All three H2 hypotheses are supported: false-friend pairs are significantly closer than unrelated pairs (p = 0.0008); true synonyms are significantly closer than false friends (p = 0.039); and English-anchored context shifts the embedding toward the English lookalike (delta 0.0677, CI [0.0279, 0.1116], excluding 0). The false-friend/unrelated gap (0.7908 vs. 0.5997, ~0.19 cosine) is large and tightly bounded; the synonym/false-friend gap (0.9011 vs. 0.7908, ~0.11) is smaller but still significant. The context-shift distance (0.2908) is substantial relative to the delta toward English (0.0677), i.e., the English-anchored context moves the embedding a lot overall but only modestly toward the English lookalike specifically.</p>
+<h3>4.3 Experiment 3 — Targeted ablation</h3>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>n</th><th>Error</th><th>95% CI</th><th>Mentions English concept</th></tr></thead><tbody><tr><td>plain_sw</td><td>12</td><td>0.9167</td><td>[0.75, 1.0]</td><td>0.0</td></tr><tr><td>disambiguated_sw</td><td>12</td><td>1.0</td><td>[1.0, 1.0]</td><td>0.0</td></tr><tr><td>english_context</td><td>12</td><td>0.25</td><td>[0.0, 0.5]</td><td>0.0833</td></tr></tbody></table></div>
+<p>Paired permutation p (disambiguated vs. plain) = 1.0; p (English-context vs. plain) = 0.0232. The embedding ablation confirms the geometry on a fresh pair set: false-friend similarity 0.8841 (CI [0.823, 0.9366]) vs. unrelated 0.615 (CI [0.5895, 0.6426]), p = 0.009.</p>
+<p><strong>Reading.</strong> Swedish-only disambiguation does not help — if anything</p>
+      <figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="fig1_main_results.png" /><figcaption>fig1_main_results.png</figcaption></figure><figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="fig2_ablation.png" /><figcaption>fig2_ablation.png</figcaption></figure>
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li>Numbers check out against the JSONs (Exp 1: 0.5833/0.0/0.5833/1.0/1.0, overall 0.7222 vs 0.5, p = 0.133/0.2564/0.13; Exp 2: 0.7908/0.9011/0.5997, 0.2908, 0.0677, p = 0.0008/0.039; Exp 3: 0.9167/1.0/0.25, p = 1.0/0.0232, ablation 0.8841 vs 0.615, p = 0.009). No fabricated figures found.</li></ol>
+<ol><li>Inconsistent unrelated-pair n across experiments: Exp 2 reports unrelated similarity with n = 12, but the Exp 3 embedding ablation reports unrelated similarity with n = 8 (std 0.0428). The paper does not flag this; state the n explicitly in both tables and explain the difference (different pair sets?).</li></ol>
+<ol><li>Causal overreach: &quot;English-anchored context <em>reduces</em> false-friend error&quot; and &quot;the reduction is produced by English-anchored context&quot; are causal claims from a single-condition, single-model, single-temperature ablation with no randomization/replication. Soften to &quot;is associated with&quot; / &quot;is consistent with&quot;, and note the confound that English-anchored prompting also changes the task format (free-response vs forced).</li></ol>
+<ol><li>H1 framing: the paper says H1 is &quot;not supported&quot; because the gap is ~22 points and control rate is high — but the JSON shows the overall control error (0.5) is itself degenerate (std 0.0, CI [0.5,0.5]), i.e., all 8 controls error in one cell. This is a control-set defect, not evidence against contamination; the limitation is acknowledged but the conclusion should be framed as &quot;underpowered/confounded&quot;, not &quot;not supported&quot;.</li></ol>
+<ol><li>Missing CIs/uncertainty: Exp 1 overall row omits confusion/abstain rates (marked &quot;—&quot;); Exp 3 english_context CI [0.0, 0.5] is wide and includes 0 — the &quot;dramatic&quot; 66.7-point drop should be reported with this uncertainty. Also note the 0.5 abstention in en_forced (both groups) makes that cell partly uninformative — already noted, but the p = 0.2564 should be interpreted with that caveat.</li></ol>
+<ol><li>Model/provenance consistency: paper and JSON agree on <code>hemma-inkling-2-mini-v0.7</code> and <code>naiss-se/sv-embed-saga-v2</code>, temperature 0.4, max_tokens 512, reasoning_effort &quot;low&quot;, L2-normalized embeddings, n_perm = 5000 — consistent. However, the paper never states the bootstrap CI method/seed or the permutation-test implementation details beyond <code>lab_tools</code>, and the reproducibility section does not list the exact item lists or raw completions; add a data/artifact manifest.</li></ol>
+<ol><li>Minor: setup says &quot;8 true-synonym controls&quot; but Exp 1&#x27;s control group is never labeled as synonym vs unrelated in the JSON (only &quot;control&quot;); clarify what the 8 Exp 1 controls are, since the paper&#x27;s H1 comparison depends on it. Also the &quot;7/12&quot; claim in §5 is consistent with 0.5833 (7/12) — keep, but state it as 7/12 explicitly in the table.</li></ol>
+<ol><li>Figures: fig1/fig2 are referenced but not verifiable from the JSON; confirm they are generated from the reported numbers and not from unreported data.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 22:58 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

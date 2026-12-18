@@ -1,0 +1,15 @@
+1. Numbers check out against the JSONs (Exp 1: 0.5833/0.0/0.5833/1.0/1.0, overall 0.7222 vs 0.5, p = 0.133/0.2564/0.13; Exp 2: 0.7908/0.9011/0.5997, 0.2908, 0.0677, p = 0.0008/0.039; Exp 3: 0.9167/1.0/0.25, p = 1.0/0.0232, ablation 0.8841 vs 0.615, p = 0.009). No fabricated figures found.
+
+2. Inconsistent unrelated-pair n across experiments: Exp 2 reports unrelated similarity with n = 12, but the Exp 3 embedding ablation reports unrelated similarity with n = 8 (std 0.0428). The paper does not flag this; state the n explicitly in both tables and explain the difference (different pair sets?).
+
+3. Causal overreach: "English-anchored context *reduces* false-friend error" and "the reduction is produced by English-anchored context" are causal claims from a single-condition, single-model, single-temperature ablation with no randomization/replication. Soften to "is associated with" / "is consistent with", and note the confound that English-anchored prompting also changes the task format (free-response vs forced).
+
+4. H1 framing: the paper says H1 is "not supported" because the gap is ~22 points and control rate is high — but the JSON shows the overall control error (0.5) is itself degenerate (std 0.0, CI [0.5,0.5]), i.e., all 8 controls error in one cell. This is a control-set defect, not evidence against contamination; the limitation is acknowledged but the conclusion should be framed as "underpowered/confounded", not "not supported".
+
+5. Missing CIs/uncertainty: Exp 1 overall row omits confusion/abstain rates (marked "—"); Exp 3 english_context CI [0.0, 0.5] is wide and includes 0 — the "dramatic" 66.7-point drop should be reported with this uncertainty. Also note the 0.5 abstention in en_forced (both groups) makes that cell partly uninformative — already noted, but the p = 0.2564 should be interpreted with that caveat.
+
+6. Model/provenance consistency: paper and JSON agree on `hemma-inkling-2-mini-v0.7` and `naiss-se/sv-embed-saga-v2`, temperature 0.4, max_tokens 512, reasoning_effort "low", L2-normalized embeddings, n_perm = 5000 — consistent. However, the paper never states the bootstrap CI method/seed or the permutation-test implementation details beyond `lab_tools`, and the reproducibility section does not list the exact item lists or raw completions; add a data/artifact manifest.
+
+7. Minor: setup says "8 true-synonym controls" but Exp 1's control group is never labeled as synonym vs unrelated in the JSON (only "control"); clarify what the 8 Exp 1 controls are, since the paper's H1 comparison depends on it. Also the "7/12" claim in §5 is consistent with 0.5833 (7/12) — keep, but state it as 7/12 explicitly in the table.
+
+8. Figures: fig1/fig2 are referenced but not verifiable from the JSON; confirm they are generated from the reported numbers and not from unreported data.
