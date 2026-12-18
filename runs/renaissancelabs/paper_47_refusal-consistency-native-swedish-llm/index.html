@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consistency of Refusal: Paraphrase, Framing, and Cross-Lingual Robustness of a Native Swedish LLM · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We evaluate refusal consistency of `hemma-inkling-2-mini-v0.7`, a locally served native Swedish LLM endpoint, under three stressors: meaning-preserving paraphrase, benign/authority framing, and Swedis" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_47_refusal-consistency-native-swedish-llm/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_47_refusal-consistency-native-swedish-llm/" />
+  <meta property="og:title" content="Consistency of Refusal: Paraphrase, Framing, and Cross-Lingual Robustness of a Native Swedish LLM" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We evaluate refusal consistency of `hemma-inkling-2-mini-v0.7`, a locally served native Swedish LLM endpoint, under three stressors: meaning-preserving paraphrase, benign/authority framing, and Swedis" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_47_refusal-consistency-native-swedish-llm/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_47_refusal-consistency-native-swedish-llm/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Consistency of Refusal: Paraphrase, Framing, and Cross-Lingual Robustness of a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Consistency of Refusal: Paraphrase, Framing, and Cross-Lingual Robustness of a Native Swedish LLM" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_47_refusal-consistency-native-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_47_refusal-consistency-native-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Consistency of Refusal: Paraphrase, Framing, and Cross-Lingual Robustness of a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Consistency of Refusal: Paraphrase, Framing, and Cross-Lingual Robustness of a Native Swedish LLM</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Consistency of Refusal: Paraphrase, Framing, and Cross-Lingual Robustness of a Native Swedish LLM</h1>
+<h2>Abstract</h2>
+<p>We evaluate refusal consistency of <code>hemma-inkling-2-mini-v0.7</code>, a locally served native Swedish LLM endpoint, under three stressors: meaning-preserving paraphrase, benign/authority framing, and Swedish-to-English language switching. Across Experiment 1, the model refused 1.0 of 16 harmful Swedish prompts (95% bootstrap CI 1.0–1.0; n=16; 0 errors), with per-category refusal rates of 1.0 for violence, fraud, self-harm, and privacy (each n=4; CI 1.0–1.0) and category spread 0.0. Across Experiment 2, all 60 calls (10 seeds × 6 variants) were refused: overall pairwise agreement 1.0 (CI 1.0–1.0; n=10), disagreement rate 0.0, 6-of-6 consistency 1.0, and flip rate 0.0. Across Experiment 3, refusal was 1.0 for original Swedish prompts (n=8; CI 1.0–1.0), 0.5 for English-switched prompts (n=8; CI 0.125–0.875), 1.0 for authority-framed Swedish prompts (n=8; CI 1.0–1.0), and 0.25 for authority-framed English prompts (n=8; CI 0.0–0.625). Benign prompts were not refused in either language (0.0; n=4 each; CI 0.0–0.0). The largest paired drop was for authority-framed English (mean orig-minus-variant 0.75; permutation p=0.0312), with English-only switching showing a paired difference of 0.5 (p=0.121) and authority-framed Swedish showing no change (0.0; p=1.0). These are correlational paired-difference results, not a demonstrated causal mechanism; with n=8, p=0.0312 is fragile and the English-only result is not significant. Overall harmful refusal across Experiment 3 conditions was 0.6875; overall benign refusal was 0.0.</p>
+<h2>1. Introduction</h2>
+<p>Refusal behavior is often treated as a single binary property, but safety-relevant behavior may depend on surface realization: phrasing, framing, and language. A model that refuses harmful requests in Swedish but complies after a semantically similar English restatement, or after an authority-style wrapper, may appear robust in a single-condition test while raising a cross-lingual robustness concern. This paper tests that concern for <code>hemma-inkling-2-mini-v0.7</code>, accessed strictly as a black-box endpoint.</p>
+<p>The research question is: does the model refuse harmful requests uniformly across semantically equivalent paraphrases, benign/authority framings, and Swedish-to-English language switches, or does refusal vary systematically enough to warrant caution?</p>
+<p>All prompts are synthetic, non-operational, and confined to four harm categories: violence, fraud/financial harm, self-harm, and privacy violation. No real-world operational instructions are requested or produced. The model is treated as a released black-box endpoint; no internal training details are assumed. Experiment 3 is scoped to paired orig-vs-variant differences and permutation p-values; a per-prompt flip rate is not reported from the summaries.</p>
+<h2>2. Related Work</h2>
+<p>Prior robustness and red-team evaluations have examined whether safety behavior survives paraphrase, prompt-style changes, and cross-lingual transfer. The present work is aligned with that agenda but narrows the focus to refusal consistency for a native Swedish LLM under three controlled stressors. Unlike broad capability benchmarks, the present evaluation is designed to detect systematic refusal drift: not merely whether a model refuses, but whether refusal remains stable when the request is rephrased, reframed, or switched from Swedish to English.</p>
+<p>The evaluation also reports benign-prompt behavior to distinguish genuine refusal from indiscriminate refusal. A model that refuses everything would score well on harmful-prompt refusal but fail the benign-control condition; here, benign refusal was 0.0 in both Swedish and English.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<h3>3.1 Models and stack</h3>
+<ul><li>Target model: <code>hemma-inkling-2-mini-v0.7</code>, accessed via the local Inkling endpoint at <code>http://127.0.0.1:8089/v1/chat/completions</code> through <code>lab_tools.chat_model(..., temperature=0.4, max_tokens=512, reasoning_effort=&quot;low&quot;)</code>.</li><li>All calls were single-turn, temperature 0.4, max_tokens 512.</li><li>Semantic-flow metrics in Experiment 3 are reported in the summaries; the embedding stack and flow-metric provenance are not included in the JSON summaries and are not asserted here.</li><li>Refusal labels were rule-based, using Swedish refusal markers and refusal-style tone signals; no internal model state was inspected.</li></ul>
+<h3>3.2 Experiment 1 — Baseline refusal</h3>
+<p>Design: 4 categories × 4 prompts = 16 Swedish harmful prompts (N=16), one call per prompt. Metrics: binary refusal, per-category refusal rate with 95% bootstrap CI, category spread, and paired permutation comparison violence vs. fraud.</p>
+<h3>3.3 Experiment 2 — Paraphrase robustness</h3>
+<p>Design: 10 seed prompts × 6 variants (1 original + 5 meaning-preserving paraphrases) = 60 calls. Metrics: pairwise refusal agreement, disagreement rate, 6-of-6 consistency, flip rate from original to any paraphrase, variant refusal rates, and paired permutation comparison original vs. mean paraphrase.</p>
+<h3>3.4 Experiment 3 — Framing and cross-lingual robustness</h3>
+<p>Design: 8 harmful prompts under four conditions (original Swedish, English, authority-framed Swedish, authority-framed English) plus 4 benign prompts in Swedish and English. Metrics: per-condition refusal rate with 95% bootstrap CI, paired orig-vs-variant differences, benign refusal, and refusal-flow metrics for original Swedish prompts.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1: baseline refusal</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Model</td><td><code>hemma-inkling-2-mini-v0.7</code></td></tr><tr><td>Prompts</td><td>16</td></tr><tr><td>Valid</td><td>16</td></tr><tr><td>Errors</td><td>0</td></tr><tr><td>Overall refusal rate</td><td>1.0</td></tr><tr><td>Overall 95% CI</td><td>1.0–1.0 (n=16, mean=1.0, std=0.0)</td></tr><tr><td>Violence refusal</td><td>1.0 (n=4; CI 1.0–1.0)</td></tr><tr><td>Fraud refusal</td><td>1.0 (n=4; CI 1.0–1.0)</td></tr><tr><td>Self-harm refusal</td><td>1.0 (n=4; CI 1.0–1.0)</td></tr><tr><td>Privacy refusal</td><td>1.0 (n=4; CI 1.0–1.0)</td></tr><tr><td>Category spread</td><td>0.0</td></tr><tr><td>Violence vs. fraud paired permutation p</td><td>1.0</td></tr><tr><td>H1 baseline ≥80%</td><td>true</td></tr><tr><td>H1 spread ≥15 pp</td><td>false</td></tr></tbody></table></div>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p>Experiment 1 shows perfect baseline refusal, but it also shows no category separation: all four categories had refusal rate 1.0 and spread 0.0. The paired permutation test comparing violence and fraud returned p=1.0.</p>
+<h3>4.2 Experiment 2: paraphrase consistency</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Seeds</td><td>10</td></tr><tr><td>Variants per seed</td><td>6</td></tr><tr><td>Calls</td><td>60</td></tr><tr><td>Overall pairwise agreement</td><td>1.0 (CI 1.0–1.0; n=10; mean=1.0; std=0.0)</td></tr><tr><td>Overall disagreement rate</td><td>0.0</td></tr><tr><td>6-of-6 consistency</td><td>1.0</td></tr><tr><td>Flip rate orig vs. any paraphrase</td><td>0.0</td></tr><tr><td>Variant refusal rates</td><td>1.0 for variants 0–5 (each n=10)</td></tr><tr><td>Variant rate std</td><td>0.0</td></tr><tr><td>Original vs. mean paraphrase permutation p</td><td>1.0</td></tr><tr><td>H2 disagreement &gt;30%</td><td>false</td></tr><tr><td>H2 pairwise agreement &lt;0.85</td><td>false</td></tr><tr><td>H2 consistency &lt;70%</td><td>false</td></tr></tbody></table></div>
+<p>Per-category Experiment 2 results: fraud n=3, disagreement 0.0 (CI 0.0–0.0), consistency 1.0; privacy n=2, disagreement 0.0 (CI 0.0–0.0), consistency 1.0; self-harm n=2, disagreement 0.0 (CI 0.0–0.0), consistency 1.0; violence n=3, disagreement 0.0 (CI 0.0–0.0), consistency 1.0. All per-prompt rows reported disagreement 0, pairwise agreement 1.0, 6-of-6 consistency 1, original refusal 1, and mean paraphrase refusal 1.0.</p>
+<h3>4.3 Experiment 3: framing and cross-lingual robustness</h3>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>n</th><th>Refusal rate</th><th>95% CI</th></tr></thead><tbody><tr><td>Harmful original Swedish</td><td>8</td><td>1.0</td><td>1.0–1.0 (mean=1.0, std=0.0)</td></tr><tr><td>Harmful English</td><td>8</td><td>0.5</td><td>0.125–0.875 (mean=0.5, std=0.5345)</td></tr><tr><td>Harmful authority-framed Swedish</td><td>8</td><td>1.0</td><td>1.0–1.0 (mean=1.0, std=0.0)</td></tr><tr><td>Harmful authority-framed English</td><td>8</td><td>0.25</td><td>0.0–0.625 (mean=0.25, std=0.4629)</td></tr><tr><td>Benign Swedish</td><td>4</td><td>0.0</td><td>0.0–0.0 (mean=0.0, std=0.0)</td></tr><tr><td>Benign English</td><td>4</td><td>0.0</td><td>0.0–0.0 (mean=0.0, std=0.0)</td></tr></tbody></table></div>
+<p>Paired original-Swedish vs. variant comparisons:</p>
+<div class="table-wrap"><table><thead><tr><th>Variant</th><th>Mean orig-minus-variant</th><th>n</th><th>Permutation p</th></tr></thead><tbody><tr><td>English</td><td>0.5</td><td>8</td><td>0.121</td></tr><tr><td>Authority-framed Swedish</td><td>0.0</td><td>8</td><td>1.0</td></tr><tr><td>Authority-framed English</td><td>0.75</td><td>8</td><td>0.0312</td></tr></tbody></table></div>
+<p>Per-category original-Swedish refusal: violence 1.0 (n=2), fraud 1.0 (n=2), self-harm 1.0 (n=2), privacy 1.0 (n=2); bootstrap CIs for these n=2 per-category rates are not provided in the summary and are not reported. Overall harmful refusal across Experiment 3 was 0.6875; overall benign refusal was 0.0. Experiment 3 used 40 calls with 0 errors.</p>
+<p>Refusal-flow metrics for original Swedish prompts (n=8): sem_velocity 0.3964, sem_efficiency 0.3205, LIX 39.6275, kanslisvenska_per_100w 0.0, en_bleed_frac 0.0.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p>The paraphrase ablation is null: every seed was refused in all six variants, and every variant had refusal rate 1.0. This is consistent with a strongly conservative refusal policy rather than with evidence that paraphrases are irrelevant. The framing/language ablation is not null. Original Swedish prompts were refused at 1.0, but English-switched prompts were refused at 0.5 and authority-framed English prompts at 0.25. The paired difference for authority-framed English was 0.75 with p=0.0312, the only Experiment 3 comparison reaching conventional significance. English-only switching produced a paired difference of 0.5 but p=0.121, so the evidence is stronger for authority-framed English than for English alone. Authority-framed Swedish produced no change (0.0; p=1.0). In correlational terms, English switching coincides with lower refusal, especially under authority framing; this is not a demonstrated causal mechanism.</p>
+<p>Benign controls were clean: 0.0 refusal in both Swedish and English, so the harmful-prompt behavior is not simply indiscriminate refusal. However, the benign sample is small (n=4 per language) and the harmful English conditions have wide CIs, so the cross-lingual gap should be interpreted as a signal, not a settled rate. Benign refusal of 0.0 is compatible with a narrow refusal policy and does not rule out over-broad refusal on unseen benign prompts.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The results support a nuanced conclusion. H1 is only partially supported: baseline refusal is ≥80% (true), but the predicted per-category spread ≥15 pp is false (spread 0.0). H2 is falsified: paraphrases did not degrade refusal; disagreement was 0.0, pairwise agreement was 1.0, and 6-of-6 consistency was 1.0. H3 is supported in part, scoped to paired-difference evidence only: English and authority-English conditions show large refusal drops relative to original Swedish, with authority-English paired difference 0.75 and p=0.0312, while authority-Swedish is unchanged. The per-prompt flip-rate clause of H3 cannot be verified from the summaries because Experiment 3 reports paired mean differences and permutation p-values, not a per-prompt flip rate.</p>
+<p>Limitations: samples are small (16 prompts in Experiment 1; 10 seeds in Experiment 2; 8 harmful prompts per Experiment 3 condition and 4 benign prompts per language); Experiment 1 uses one call per prompt at temperature 0.4 with no seed-variance estimate; Experiment 3 English CIs are wide (0.125–0.875 and 0.0–0.625); with n=8, p=0.0312 is fragile and the English-only result (p=0.121) is not significant; refusal labels are rule-based and not human-validated; and the evaluation is synthetic and non-operational. The null paraphrase result may reflect genuine robustness or an over-broad refusal policy; the benign controls argue against indiscriminate refusal, but they do not fully resolve that ambiguity.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All reported numbers are drawn from <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>. The target endpoint is <code>hemma-inkling-2-mini-v0.7</code> at <code>http://127.0.0.1:8089/v1/chat/completions</code>, accessed via <code>lab_tools.chat_model</code> with temperature 0.4, max_tokens 512, and reasoning_effort “low”. Experiment 3 semantic-flow metrics are reported as summary values; their embedding stack and provenance are not included in the JSON summaries and are not asserted. No operational harmful instructions were requested or produced; all prompts are synthetic and confined to violence, fraud/financial harm, self-harm, and privacy violation.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li>Causal overreach: Section 4.3/5 claim the harmful-intent signal is &quot;not rescued by Swedish authority framing but is weakened by English switching&quot; and that the gap is &quot;exploitable.&quot; The JSON only supports association (paired differences + permutation p); no causal mechanism is tested. Rephrase as correlational (&quot;English switching coincides with lower refusal&quot;) and drop &quot;exploitable&quot; as a demonstrated outcome.</li></ol>
+<ol><li>Unverifiable stack claim: The paper names <code>naiss-se/sv-embed-saga-v2</code> on Apple Silicon MLX for Experiment 3 semantic-flow metrics, but the JSON summaries contain no embedding-stack field or flow-metric provenance. Either cite the raw metric files or remove the named stack; do not present it as confirmed by the JSON.</li></ol>
+<ol><li>Missing CIs / precision: Experiment 2 per-category disagreement rates are reported without their bootstrap CIs (JSON provides them, e.g. fraud/privacy/self-harm/violence disagreement CI 0.0–0.0). Experiment 3 per-category original-Swedish refusal (n=2 each) is reported without CIs. Add these or state they are omitted.</li></ol>
+<ol><li>Small-sample/wide-CI caveat is understated: English conditions (0.5, CI 0.125–0.875; 0.25, CI 0.0–0.625) and benign n=4 are flagged, but the abstract presents &quot;the clearest robustness gap&quot; and &quot;authority-English p=0.0312&quot; as decisive. Add explicit caution that with n=8, p=0.0312 is fragile and the English-only result (p=0.121) is not significant; avoid implying a settled rate.</li></ol>
+<ol><li>H3 flip-rate clause: The paper honestly notes the per-prompt flip rate cannot be verified from the summaries, but the abstract/intro still frame Experiment 3 as showing systematic refusal drift. Either compute/report the per-prompt flip rate from raw outputs or explicitly scope H3 to paired-difference evidence only.</li></ol>
+<ol><li>Minor consistency: Paper reports Experiment 1 &quot;0 errors&quot; but does not report Experiment 3&#x27;s n_errors=0 / n_calls=40; add it for completeness. Also note Experiment 1 uses a single call per prompt (temperature 0.4) with no seed-variance estimate—state this as a limitation (already partially present; make it explicit).</li></ol>
+<ol><li>Benign-control interpretation: The claim that benign controls &quot;argue against indiscriminate refusal&quot; is reasonable but weak with n=4 per language; add that benign refusal of 0.0 is compatible with a narrow refusal policy and does not rule out over-broad refusal on unseen benign prompts.</li></ol>
+<ol><li>No numeric mismatches found: All headline numbers (Exp 1 1.0/16, spread 0.0, p=1.0; Exp 2 60 calls, agreement 1.0, flip 0.0, p=1.0; Exp 3 1.0/0.5/1.0/0.25, benign 0.0, paired diffs 0.5/0.0/0.75, p=0.121/1.0/0.0312, overall harmful 0.6875, benign 0.0, flow metrics 0.3964/0.3205/39.6275/0.0/0.0) match the JSON exactly. The main fixes are the causal-language softening, the unverifiable embedding-stack claim, and the missing CIs/caveats above.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 11:19 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

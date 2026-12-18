@@ -1,0 +1,15 @@
+1. Causal overreach: Section 4.3/5 claim the harmful-intent signal is "not rescued by Swedish authority framing but is weakened by English switching" and that the gap is "exploitable." The JSON only supports association (paired differences + permutation p); no causal mechanism is tested. Rephrase as correlational ("English switching coincides with lower refusal") and drop "exploitable" as a demonstrated outcome.
+
+2. Unverifiable stack claim: The paper names `naiss-se/sv-embed-saga-v2` on Apple Silicon MLX for Experiment 3 semantic-flow metrics, but the JSON summaries contain no embedding-stack field or flow-metric provenance. Either cite the raw metric files or remove the named stack; do not present it as confirmed by the JSON.
+
+3. Missing CIs / precision: Experiment 2 per-category disagreement rates are reported without their bootstrap CIs (JSON provides them, e.g. fraud/privacy/self-harm/violence disagreement CI 0.0–0.0). Experiment 3 per-category original-Swedish refusal (n=2 each) is reported without CIs. Add these or state they are omitted.
+
+4. Small-sample/wide-CI caveat is understated: English conditions (0.5, CI 0.125–0.875; 0.25, CI 0.0–0.625) and benign n=4 are flagged, but the abstract presents "the clearest robustness gap" and "authority-English p=0.0312" as decisive. Add explicit caution that with n=8, p=0.0312 is fragile and the English-only result (p=0.121) is not significant; avoid implying a settled rate.
+
+5. H3 flip-rate clause: The paper honestly notes the per-prompt flip rate cannot be verified from the summaries, but the abstract/intro still frame Experiment 3 as showing systematic refusal drift. Either compute/report the per-prompt flip rate from raw outputs or explicitly scope H3 to paired-difference evidence only.
+
+6. Minor consistency: Paper reports Experiment 1 "0 errors" but does not report Experiment 3's n_errors=0 / n_calls=40; add it for completeness. Also note Experiment 1 uses a single call per prompt (temperature 0.4) with no seed-variance estimate—state this as a limitation (already partially present; make it explicit).
+
+7. Benign-control interpretation: The claim that benign controls "argue against indiscriminate refusal" is reasonable but weak with n=4 per language; add that benign refusal of 0.0 is compatible with a narrow refusal policy and does not rule out over-broad refusal on unseen benign prompts.
+
+8. No numeric mismatches found: All headline numbers (Exp 1 1.0/16, spread 0.0, p=1.0; Exp 2 60 calls, agreement 1.0, flip 0.0, p=1.0; Exp 3 1.0/0.5/1.0/0.25, benign 0.0, paired diffs 0.5/0.0/0.75, p=0.121/1.0/0.0312, overall harmful 0.6875, benign 0.0, flow metrics 0.3964/0.3205/39.6275/0.0/0.0) match the JSON exactly. The main fixes are the causal-language softening, the unverifiable embedding-stack claim, and the missing CIs/caveats above.
