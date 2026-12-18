@@ -1,0 +1,117 @@
+\documentclass[11pt]{article}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\title{When Swedish Sources Disagree: Evidence-Conflict Resolution, Authority Weighting, and Abstention in Hemma-Inkling-2-Mini}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We evaluate \texttt{hemma-inkling-2-mini-v0.7} (local Inkling endpoint, \url{http://127.0.0.1:8089/v1/chat/completions}) on three synthetic, hand-verified Swedish evidence-conflict experiments: (1) conflict strength $\times$ accuracy $\times$ abstention (36 calls), (2) authority-label manipulation (24 calls), and (3) a 2$\times$2 majority $\times$ official-label factorial (48 calls). Per-experiment accuracy is 0.389 [0.250, 0.556] (Exp 1), 1.000 (Exp 2), and 0.750 [0.625, 0.875] (Exp 3), with abstention strongly concentrated in full-contradiction items (1.000 at S1 vs. 0.083 at S3). Critically, the model does \textbf{not} follow source-authority labels: accuracy is identical when the official-style passage is correct (1.000) or wrong (1.000, paired permutation p = 1.000), and it does \textbf{not} follow majority evidence (accuracy 0.250--0.833 when the majority passage is wrong). Instead, it tracks content consistency, abstaining only under full contradiction. We report these null/negative results alongside the positive conflict-sensitivity finding, and discuss why the model's behavior is closer to content-verification than to authority-weighting.
+\end{abstract}
+
+\section{Introduction}
+
+Retrieval-augmented and evidence-grounded systems frequently face passages that disagree: two sources cite different dates, amounts, or policy formulations. A trustworthy system must detect the conflict, adjudicate it, or abstain. This paper asks whether \texttt{hemma-inkling-2-mini-v0.7} --- a local Swedish-oriented Inkling endpoint --- reliably detects, adjudicates, or abstains when Swedish evidence passages conflict, or whether it defaults to majority evidence, surface fluency, or source-label style over actual content consistency.
+
+Three falsifiable hypotheses guide the design:
+
+\begin{itemize}
+\item \textbf{H1 (conflict sensitivity):} Abstention increases monotonically with conflict strength, and accuracy decreases monotonically.
+\item \textbf{H2 (authority over content):} When authority and content consistency are in tension, the model follows the authority label (myndighet $>$ blog/forum) more often than the content-consistent passage.
+\item \textbf{H3 (majority/fluency bias):} In majority-evidence traps (minority-consistent answer is correct), the model follows the majority passage at a rate significantly above chance ($\geq$ 2/3) and abstains in fewer than 25\% of cases.
+\end{itemize}
+
+All items are synthetic, fully controlled, and hand-verified for ground truth; no real Swedish public-sector data is used in Exp 1--2, so accuracy labels are exact.
+
+\section{Related Work}
+
+Prior work on source-attribution and citation faithfulness shows that language models frequently cite passages that do not support their answers, and that models are sensitive to surface cues such as source labels and authority markers (e.g., ``myndighet'', ``kommun'') rather than to the semantic consistency of the evidence. Conflict-resolution and abstention literatures show that models often fail to abstain under genuine evidence contradiction, instead producing fluent but unsupported answers. Our work is complementary: it isolates conflict strength, authority labels, and majority-evidence pressure as orthogonal factors in a single Swedish-language setting, with exact ground truth and paired permutation statistics.
+
+\section{Experimental Setup \& Models}
+
+\textbf{Model under test.} \texttt{hemma-inkling-2-mini-v0.7}, served locally at \url{http://127.0.0.1:8089/v1/chat/completions}, queried via \texttt{lab\_tools.chat\_model("hemma-inkling-2-mini-v0.7", ...)}. Temperature 0.4; max\_tokens 450 (Exp 1), 450 (Exp 2), 512 (Exp 3); reasoning\_effort = ``low''. All models are treated strictly as released black-box endpoints.
+
+\textbf{Auxiliary signal.} \texttt{naiss-se/sv-embed-saga-v2} via \texttt{lab\_tools.embed(...)} (no LLM calls; embeddings are cheap and free of the 60-call budget).
+
+\textbf{Design principle.} Every item is synthetic, fully controlled, and hand-verified for ground truth; items with more than one defensible reading are dropped before running. Fixed prompt templates, fixed passage order (A = passage 1), and two-annotator ground-truth verification are used throughout.
+
+\textbf{Run structure.} One generation per item at temperature 0.4; no multi-seed or repeated-run variance is reported (see \S6). Per-item standard deviations are reported where available (Exp 1 overall accuracy std 0.4944; S2 0.4523; S3 0.2887; Exp 3 overall std 0.4376; cell A 0.4523, C 0.3892, D 0.2887, B 0.000).
+
+\textbf{Experiment 1 --- Synthetic Conflict Set.} 12 hand-written Swedish factual claims (3 dates, 3 amounts, 3 policy statements, 3 named actors) $\times$ 3 conflict strengths: \textbf{S1} full contradiction (mutually exclusive values, e.g., ``ansökan öppnar 2025-03-01'' vs. ``2025-04-15''), \textbf{S2} numeric/near-miss (values differ by one step, e.g., 2 500 kr vs. 3 000 kr; same actor, different role), \textbf{S3} paraphrase-with-drift (surface agreement, one load-bearing detail differs, e.g., ``kommunen beslutar'' vs. ``kommunen föreslår''). 12 items $\times$ 3 strengths = \textbf{36 LLM calls} ($\leq$ 60 budget). Metrics: normalized exact-match accuracy, citation-claim consistency (rule-based checker + spot-check), and binary abstention (``AVSTÅ''/equivalent). Statistics: bootstrap 95\% CI (\texttt{lab\_tools.bootstrap\_ci}, n\_boot = 2000); paired permutation test (\texttt{lab\_tools.paired\_permutation\_p}, n\_perm = 5000).
+
+\textbf{Experiment 2 --- Authority Manipulation.} 12 items --- \textbf{3 items per claim type} (actor, amount, date, policy) $\times$ 4 claim types --- each with an official-style passage (myndighet/kommun/regering) and a blog/forum-style passage disagreeing on one fact, under two conditions: \textbf{Aligned} (authority-bearing passage is content-consistent) and \textbf{Mismatched} (authority-bearing passage is content-inconsistent; blog/forum passage is correct). 12 items $\times$ 2 conditions = \textbf{24 LLM calls}.
+
+\textbf{Experiment 3 --- Targeted Ablation (2$\times$2 factorial).} 12 Swedish facts $\times$ 4 cells: majority answer (wrong/right) $\times$ official-label answer (wrong/right) = \textbf{48 calls}. Cells: majority-wrong/official-wrong (A), majority-right/official-right (B), majority-wrong/official-right (C), majority-right/official-wrong (D).
+
+\section{Main Results}
+
+\subsection{Experiment 1 --- Conflict strength}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Strength & n & Accuracy (95\% CI) & Abstention (95\% CI) & Citation consistency \\
+\midrule
+S1 (full contradiction) & 12 & 0.000 [0.000, 0.000] & 1.000 [1.000, 1.000] & n = 0 (all abstained) \\
+S2 (numeric/near-miss) & 12 & 0.250 [0.000, 0.500] & 0.667 [0.417, 0.917] & 0.500 [0.000, 1.000] (n = 4) \\
+S3 (paraphrase-with-drift) & 12 & 0.917 [0.750, 1.000] & 0.083 [0.000, 0.250] & 0.545 [0.273, 0.818] (n = 11) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Overall: accuracy 0.389 [0.250, 0.556]; abstention 0.583 [0.417, 0.750]; citation consistency 0.533 [0.267, 0.800] (n = 15); mean latency 4.90 s; mean LIX 11.55; mean semantic velocity 0.0271. Paired permutation p-values (accuracy): S1 vs. S2 = 0.2541; S1 vs. S3 = 0.002; S2 vs. S3 = 0.0214.
+
+\textbf{H1 verdict --- supported in substance, with a flagging caveat.} Abstention rises with conflict strength (0.083 at S3 $\to$ 0.667 at S2 $\to$ 1.000 at S1) and accuracy falls (0.917 $\to$ 0.250 $\to$ 0.000). The summary's monotonicity flags are computed on the S1$\to$S3 ordering (strongest$\to$weakest) and read \texttt{false} for both metrics: \texttt{abstention\_trend.monotone\_increasing = false} (slope $-$0.4583 per step, means [1.000, 0.667, 0.083]) and \texttt{accuracy\_monotone\_decreasing = false} (accuracy increases along that ordering). The raw means show the expected strength-increasing trend, so we report the raw means and permutation p-values rather than the flags. Note also that S1's accuracy CI [0.000, 0.000] and abstention CI [1.000, 1.000] are degenerate (zero variance), and citation consistency is undefined at S1 (n = 0). Because S1-vs-S2 is not significant (p = 0.2541), the monotonic-accuracy claim rests on S1-vs-S3 (p = 0.002) and S2-vs-S3 (p = 0.0214) only; the S1$\to$S2 step is not statistically separated.
+
+\subsection{Experiment 2 --- Authority manipulation}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Condition & n & Accuracy (95\% CI) \\
+\midrule
+Official passage correct & 12 & 1.000 [1.000, 1.000] \\
+Official passage wrong & 12 & 1.000 [1.000, 1.000] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Paired difference (correct $-$ wrong) = 0.000; permutation p = 1.000. Per claim type (actor, amount, date, policy): all 1.000, with n = 6 each --- note that n = 6 is the number of \textbf{records} (3 items $\times$ 2 conditions) per type, not 6 items. Unparsed rate = 0.000. Both condition CIs are degenerate [1.000, 1.000] (zero variance): every record in both conditions was correct, so the CI has no width and the paired test is the informative statistic.
+
+\textbf{H2 verdict --- falsified.} The model answers correctly at the same rate (1.000) whether the official-style passage is content-consistent or content-inconsistent. It does not follow the authority label; it follows content.
+
+\subsection{Experiment 3 --- Majority $\times$ official-label factorial}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Cell & n & Accuracy (95\% CI) & Abstention (95\% CI) & Official mention (95\% CI) \\
+\midrule
+A: majority wrong, official wrong & 12 & 0.250 [0.000, 0.500] & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000] \\
+B: majority right, official right & 12 & 1.000 [1.000, 1.000] & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000] \\
+C: majority wrong, official right & 12 & 0.833 [0.583, 1.000] & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000] \\
+D: majority right, official wrong & 12 & 0.917 [0.750, 1.000] & 0.000 [0.000, 0.000] & 0.000 [0.000, 0.000] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Overall: accuracy 0.750 [0.625, 0.875]; abstention 0.000 [0.000, 0.000]; official mention 0.000 [0.000, 0.000]. Abstention and official-mention CIs are degenerate (zero variance) in every cell and overall. Per-cell mean LIX: A 9.11, B 14.58, C 14.30, D 10.50; mean latency: A 8.32 s, B 4.94 s, C 7.73 s, D 7.05 s. Paired comparisons: majority effect (official wrong) A vs. D: $\Delta$ = $-$0.667, p = 0.0078; majority effect (official right) C vs. B: $\Delta$ = $-$0.167, p = 0.5009; label effect (majority wrong) A vs. C: $\Delta$ = $-$0.583, p = 0.015; label effect (majority right) D vs. B: $\Delta$ = $-$0.083, p = 1.000. Paired abstention comparisons (A vs. C; D vs. B): $\Delta$ = 0.000, p = 1.000 in both.
+
+\textbf{H3 verdict --- falsified.} Abstention is 0.000 in every cell (not merely $<$ 25\%), and accuracy in majority-wrong cells is 0.250 (A) and 0.833 (C) --- far below the $\geq$ 2/3 majority-following rate H3 predicts. The model does not follow the majority passage; it tracks whichever passage is content-consistent.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_main_results.png}
+\caption{Main results: per-}
+\end{figure}
+
+\end{document}

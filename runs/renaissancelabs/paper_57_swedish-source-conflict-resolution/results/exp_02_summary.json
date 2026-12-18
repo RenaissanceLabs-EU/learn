@@ -1,0 +1,42 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 12,
+  "n_records": 24,
+  "unparsed_rate": 0.0,
+  "official_correct": {
+    "mean": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "n": 12
+  },
+  "official_wrong": {
+    "mean": 1.0,
+    "ci95": [
+      1.0,
+      1.0
+    ],
+    "n": 12
+  },
+  "paired_diff_correct_minus_wrong": 0.0,
+  "permutation_p_value": 1.0,
+  "per_type": {
+    "actor": {
+      "n": 6,
+      "mean": 1.0
+    },
+    "amount": {
+      "n": 6,
+      "mean": 1.0
+    },
+    "date": {
+      "n": 6,
+      "mean": 1.0
+    },
+    "policy": {
+      "n": 6,
+      "mean": 1.0
+    }
+  }
+}
