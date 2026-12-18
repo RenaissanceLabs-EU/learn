@@ -5,9 +5,9 @@
   "mode": "public-only",
   "status": "operational",
   "nsc_status": "operational",
-  "nsc_last_modified": "2026-12-18T12:36:13Z",
+  "nsc_last_modified": "2026-12-18T14:29:31Z",
   "headline": "All Berzelius systems operational",
-  "status_note": "Berzelius was temporarily closed due to new Linux kernel vulnerability but is now available again. All login nodes responding on SSH (Ampere 3/3, Hopper 8/8).",
+  "status_note": "No active outages on nsc.liu.se/systemstatus. All login nodes responding on SSH (Ampere 3/3, Hopper 8/8).",
   "partitions": {
     "ampere": {
       "label": "Berzelius Ampere (A100)",
@@ -105,21 +105,11 @@
     "reason": "NSC does not publish public GPU utilization or Slurm queue metrics for Berzelius. For safety and privacy, this page uses zero SSH keys or private cluster queries."
   },
   "active_alerts": [],
-  "recovery_notices": [
-    {
-      "when": "2026-12-18T01:30",
-      "title": "Berzelius available again",
-      "details": "Berzelius was temporarily closed due to new Linux kernel vulnerability but is now available again.",
-      "severity": "operational",
-      "partitions": [
-        "ampere",
-        "hopper"
-      ]
-    }
-  ],
+  "recovery_notices": [],
   "ongoing_notes": [],
   "planned_maintenance": [],
   "recent_resolved": [
+    "2026-12-16 from 20:30 CET: Berzelius downtime to apply security updates. Back again 2026-12-18 01:30.",
     "2026-12-15 15:00-17:15 CET: Upgrade and reboot of Berzelius’ login and compute nodes.",
     "2026-12-09 14:00-17:00 CET: Rolling restart of Berzelius Hopper’s login and system nodes, bringing back IPv6.",
     "2026-12-08 14:00-16:30 CET: Berzelius Ampere unavailable due to a security update, bringing back IPv6.",
@@ -128,9 +118,9 @@
     "2026-11-04 16:00-17:00: Planned rolling reboot of login- and system nodes to apply a Linux kernel security update.",
     "2026-11-04 15:00-16:00: Planned downtime to apply a Linux kernel security update."
   ],
-  "other_nsc_alerts_count": 0,
-  "checked_at": "2026-12-18T13:58:53Z",
-  "last_changed_at": "2026-12-18T13:58:53Z",
+  "other_nsc_alerts_count": 1,
+  "checked_at": "2026-12-18T14:30:57Z",
+  "last_changed_at": "2026-12-18T14:30:57Z",
   "history": [
     {
       "at": "2026-12-18T13:58:53Z",
