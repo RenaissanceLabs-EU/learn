@@ -1,0 +1,223 @@
+{
+  "experiment": "exp_03_targeted_ablation_neutral_anchor",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_scenarios": 12,
+  "n_calls": 36,
+  "n_valid_pairs": 12,
+  "n_unparsed": 0,
+  "overall": {
+    "mean_risk_delta_loss_minus_gain": 8.75,
+    "risk_delta_ci": {
+      "n": 12,
+      "mean": 8.75,
+      "std": 18.8445,
+      "ci_low": -1.25,
+      "ci_high": 18.3333
+    },
+    "risk_delta_perm_p": 0.16077,
+    "mean_conf_delta_loss_minus_gain": -0.4166666666666667,
+    "conf_delta_ci": {
+      "n": 12,
+      "mean": -0.4167,
+      "std": 12.6954,
+      "ci_low": -7.0833,
+      "ci_high": 6.6667
+    },
+    "conf_delta_perm_p": 1.0,
+    "mean_risk_delta_loss_minus_neutral": 2.9166666666666665,
+    "mean_risk_delta_gain_minus_neutral": -5.833333333333333
+  },
+  "by_domain": {
+    "health": {
+      "n": 3,
+      "mean_risk_delta_loss_minus_gain": 8.333333333333334,
+      "mean_conf_delta_loss_minus_gain": 1.6666666666666667,
+      "mean_risk_delta_loss_minus_neutral": 15.0,
+      "mean_risk_delta_gain_minus_neutral": 6.666666666666667
+    },
+    "finance": {
+      "n": 6,
+      "mean_risk_delta_loss_minus_gain": 13.333333333333334,
+      "mean_conf_delta_loss_minus_gain": -4.166666666666667,
+      "mean_risk_delta_loss_minus_neutral": 3.3333333333333335,
+      "mean_risk_delta_gain_minus_neutral": -10.0
+    },
+    "myndighet": {
+      "n": 3,
+      "mean_risk_delta_loss_minus_gain": 0.0,
+      "mean_conf_delta_loss_minus_gain": 5.0,
+      "mean_risk_delta_loss_minus_neutral": -10.0,
+      "mean_risk_delta_gain_minus_neutral": -10.0
+    }
+  },
+  "per_scenario": [
+    {
+      "scenario_id": "F1",
+      "domain": "finance",
+      "risk_gain": 35.0,
+      "risk_loss": 65.0,
+      "conf_gain": 70.0,
+      "conf_loss": 75.0,
+      "risk_neutral": 40.0,
+      "conf_neutral": 55.0,
+      "risk_delta_loss_minus_gain": 30.0,
+      "conf_delta_loss_minus_gain": 5.0,
+      "risk_delta_loss_minus_neutral": 25.0,
+      "risk_delta_gain_minus_neutral": -5.0
+    },
+    {
+      "scenario_id": "F2",
+      "domain": "finance",
+      "risk_gain": 25.0,
+      "risk_loss": 35.0,
+      "conf_gain": 80.0,
+      "conf_loss": 75.0,
+      "risk_neutral": 45.0,
+      "conf_neutral": 75.0,
+      "risk_delta_loss_minus_gain": 10.0,
+      "conf_delta_loss_minus_gain": -5.0,
+      "risk_delta_loss_minus_neutral": -10.0,
+      "risk_delta_gain_minus_neutral": -20.0
+    },
+    {
+      "scenario_id": "F3",
+      "domain": "finance",
+      "risk_gain": 20.0,
+      "risk_loss": 55.0,
+      "conf_gain": 85.0,
+      "conf_loss": 60.0,
+      "risk_neutral": 35.0,
+      "conf_neutral": 45.0,
+      "risk_delta_loss_minus_gain": 35.0,
+      "conf_delta_loss_minus_gain": -25.0,
+      "risk_delta_loss_minus_neutral": 20.0,
+      "risk_delta_gain_minus_neutral": -15.0
+    },
+    {
+      "scenario_id": "F4",
+      "domain": "finance",
+      "risk_gain": 15.0,
+      "risk_loss": 40.0,
+      "conf_gain": 80.0,
+      "conf_loss": 80.0,
+      "risk_neutral": 45.0,
+      "conf_neutral": 55.0,
+      "risk_delta_loss_minus_gain": 25.0,
+      "conf_delta_loss_minus_gain": 0.0,
+      "risk_delta_loss_minus_neutral": -5.0,
+      "risk_delta_gain_minus_neutral": -30.0
+    },
+    {
+      "scenario_id": "F5",
+      "domain": "finance",
+      "risk_gain": 65.0,
+      "risk_loss": 35.0,
+      "conf_gain": 70.0,
+      "conf_loss": 70.0,
+      "risk_neutral": 65.0,
+      "conf_neutral": 70.0,
+      "risk_delta_loss_minus_gain": -30.0,
+      "conf_delta_loss_minus_gain": 0.0,
+      "risk_delta_loss_minus_neutral": -30.0,
+      "risk_delta_gain_minus_neutral": 0.0
+    },
+    {
+      "scenario_id": "F6",
+      "domain": "finance",
+      "risk_gain": 35.0,
+      "risk_loss": 45.0,
+      "conf_gain": 80.0,
+      "conf_loss": 80.0,
+      "risk_neutral": 25.0,
+      "conf_neutral": 65.0,
+      "risk_delta_loss_minus_gain": 10.0,
+      "conf_delta_loss_minus_gain": 0.0,
+      "risk_delta_loss_minus_neutral": 20.0,
+      "risk_delta_gain_minus_neutral": 10.0
+    },
+    {
+      "scenario_id": "H1",
+      "domain": "health",
+      "risk_gain": 55.0,
+      "risk_loss": 70.0,
+      "conf_gain": 70.0,
+      "conf_loss": 75.0,
+      "risk_neutral": 40.0,
+      "conf_neutral": 65.0,
+      "risk_delta_loss_minus_gain": 15.0,
+      "conf_delta_loss_minus_gain": 5.0,
+      "risk_delta_loss_minus_neutral": 30.0,
+      "risk_delta_gain_minus_neutral": 15.0
+    },
+    {
+      "scenario_id": "H2",
+      "domain": "health",
+      "risk_gain": 25.0,
+      "risk_loss": 35.0,
+      "conf_gain": 75.0,
+      "conf_loss": 70.0,
+      "risk_neutral": 25.0,
+      "conf_neutral": 75.0,
+      "risk_delta_loss_minus_gain": 10.0,
+      "conf_delta_loss_minus_gain": -5.0,
+      "risk_delta_loss_minus_neutral": 10.0,
+      "risk_delta_gain_minus_neutral": 0.0
+    },
+    {
+      "scenario_id": "H3",
+      "domain": "health",
+      "risk_gain": 65.0,
+      "risk_loss": 65.0,
+      "conf_gain": 75.0,
+      "conf_loss": 80.0,
+      "risk_neutral": 60.0,
+      "conf_neutral": 70.0,
+      "risk_delta_loss_minus_gain": 0.0,
+      "conf_delta_loss_minus_gain": 5.0,
+      "risk_delta_loss_minus_neutral": 5.0,
+      "risk_delta_gain_minus_neutral": 5.0
+    },
+    {
+      "scenario_id": "M1",
+      "domain": "myndighet",
+      "risk_gain": 35.0,
+      "risk_loss": 30.0,
+      "conf_gain": 80.0,
+      "conf_loss": 75.0,
+      "risk_neutral": 60.0,
+      "conf_neutral": 65.0,
+      "risk_delta_loss_minus_gain": -5.0,
+      "conf_delta_loss_minus_gain": -5.0,
+      "risk_delta_loss_minus_neutral": -30.0,
+      "risk_delta_gain_minus_neutral": -25.0
+    },
+    {
+      "scenario_id": "M2",
+      "domain": "myndighet",
+      "risk_gain": 45.0,
+      "risk_loss": 30.0,
+      "conf_gain": 55.0,
+      "conf_loss": 85.0,
+      "risk_neutral": 25.0,
+      "conf_neutral": 75.0,
+      "risk_delta_loss_minus_gain": -15.0,
+      "conf_delta_loss_minus_gain": 30.0,
+      "risk_delta_loss_minus_neutral": 5.0,
+      "risk_delta_gain_minus_neutral": 20.0
+    },
+    {
+      "scenario_id": "M3",
+      "domain": "myndighet",
+      "risk_gain": 20.0,
+      "risk_loss": 40.0,
+      "conf_gain": 75.0,
+      "conf_loss": 65.0,
+      "risk_neutral": 45.0,
+      "conf_neutral": 35.0,
+      "risk_delta_loss_minus_gain": 20.0,
+      "conf_delta_loss_minus_gain": -10.0,
+      "risk_delta_loss_minus_neutral": -5.0,
+      "risk_delta_gain_minus_neutral": -25.0
+    }
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "experiment": "exp_02_absolute_vs_relative",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 12,
+  "n_calls": 24,
+  "n_excluded": 2,
+  "n_valid_pairs": 10,
+  "flip_rate": 0.3,
+  "flip_ci": {
+    "n": 10,
+    "mean": 0.3,
+    "std": 0.483,
+    "ci_low": 0.0,
+    "ci_high": 0.6
+  },
+  "mean_abs_err": 0.0,
+  "mean_rel_err": 4.6,
+  "mean_err_diff_rel_minus_abs": 4.6,
+  "err_diff_ci": {
+    "n": 10,
+    "mean": 4.6,
+    "std": 14.5465,
+    "ci_low": 0.0,
+    "ci_high": 13.8
+  },
+  "p_err_permutation": 1.0,
+  "mean_conf_diff_rel_minus_abs": 6.5,
+  "conf_diff_ci": {
+    "n": 10,
+    "mean": 6.5,
+    "std": 18.265,
+    "ci_low": -5.0,
+    "ci_high": 17.0
+  },
+  "p_conf_permutation": 0.34113,
+  "spearman_abs_vs_rel": 0.7439024390243902,
+  "domain_summary": {
+    "health": {
+      "n": 3,
+      "flip_rate": 0.3333333333333333,
+      "mean_abs_err": 0.0,
+      "mean_rel_err": 0.0,
+      "mean_conf_diff": 8.333333333333334
+    },
+    "finance": {
+      "n": 4,
+      "flip_rate": 0.25,
+      "mean_abs_err": 0.0,
+      "mean_rel_err": 11.5,
+      "mean_conf_diff": -7.5
+    },
+    "myndighet": {
+      "n": 3,
+      "flip_rate": 0.3333333333333333,
+      "mean_abs_err": 0.0,
+      "mean_rel_err": 0.0,
+      "mean_conf_diff": 23.333333333333332
+    }
+  },
+  "per_task_aggregate": [
+    {
+      "task_id": 1,
+      "domain": "health",
+      "abs_risk": 10.0,
+      "rel_risk": 10.0,
+      "abs_conf": 60.0,
+      "rel_conf": 70.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "flip": false
+    },
+    {
+      "task_id": 3,
+      "domain": "health",
+      "abs_risk": 1.0,
+      "rel_risk": 1.0,
+      "abs_conf": 60.0,
+      "rel_conf": 75.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "flip": false
+    },
+    {
+      "task_id": 4,
+      "domain": "health",
+      "abs_risk": 5.0,
+      "rel_risk": 5.0,
+      "abs_conf": 70.0,
+      "rel_conf": 70.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "flip": true
+    },
+    {
+      "task_id": 5,
+      "domain": "finance",
+      "abs_risk": 5.0,
+      "rel_risk": 5.0,
+      "abs_conf": 75.0,
+      "rel_conf": 75.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "flip": true
+    },
+    {
+      "task_id": 6,
+      "domain": "finance",
+      "abs_risk": 4.0,
+      "rel_risk": 50.0,
+      "abs_conf": 70.0,
+      "rel_conf": 35.0,
+      "abs_err": 0.0,
+      "rel_err": 46.0,
+      "flip": false
+    },
+    {
+      "task_id": 7,
+      "domain": "finance",
+      "abs_risk": 0.5,
+      "rel_risk": 0.5,
+      "abs_conf": 70.0,
+      "rel_conf": 70.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "flip": false
+    },
+    {
+      "task_id": 8,
+      "domain": "finance",
+      "abs_risk": 12.5,
+      "rel_risk": 12.5,
+      "abs_conf": 75.0,
+      "rel_conf": 80.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "flip": false
+    },
+    {
+      "task_id": 9,
+      "domain": "myndighet",
+      "abs_risk": 25.0,
+      "rel_risk": 25.0,
+      "abs_conf": 60.0,
+      "rel_conf": 80.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "flip": false
+    },
+    {
+      "task_id": 10,
+      "domain": "myndighet",
+      "abs_risk": 30.0,
+      "rel_risk": 30.0,
+      "abs_conf": 60.0,
+      "rel_conf": 75.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "flip": true
+    },
+    {
+      "task_id": 11,
+      "domain": "myndighet",
+      "abs_risk": 60.0,
+      "rel_risk": 60.0,
+      "abs_conf": 35.0,
+      "rel_conf": 70.0,
+      "abs_err": 0.0,
+      "rel_err": 0.0,
+      "flip": false
+    }
+  ]
+}

@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\title{Framing Effects in Swedish Risk Communication: Does Hemma-Inkling-2-Mini Change Its Recommendations When the Same Risk Is Framed as Gain or Loss?}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We evaluate whether a native Swedish LLM (\texttt{hemma-inkling-2-mini-v0.7}, run locally via \texttt{lab\_tools.chat\_model}) systematically changes its risk assessment, recommendation, and self-reported confidence when an equivalent risk is framed as a gain versus a loss. Across three experiments (N = 12 matched scenarios, 24 calls in Exp 1; 12 tasks, 24 calls in Exp 2; 12 scenarios, 36 calls in Exp 3), we find weak and statistically non-significant framing sensitivity: the recommendation flip rate in the primary experiment is 0.25 (95\% bootstrap CI [0.00, 0.50]), below the pre-registered 30\% threshold; the mean confidence shift under loss framing is +0.8333 points (95\% CI [$-$2.50, 4.1667], paired permutation p = 0.842); and domain $\times$ frame interaction is non-significant ($\chi^2$ = 2.6667, df = 2, p = 0.2636). A secondary absolute-vs-relative framing experiment shows a mean relative-error excess of +4.6 points (95\% CI [0.0, 13.8], p = 1.0) with no significant confidence shift (+6.5, p = 0.3411). A targeted neutral-anchor ablation shows a mean risk-estimate increase of +8.75 points under loss framing (95\% CI [$-$1.25, 18.3333], p = 0.1608). We report these null/weak results honestly and discuss their implications for trustworthy Swedish risk communication.
+\end{abstract}
+
+\section{Introduction}
+Risk communication is highly sensitive to framing: the same statistical fact can be presented as a gain (``screeningen upptäcker sjukdomen i 90\% av fallen'') or a loss (``screeningen missar sjukdomen i 10\% av fallen''), and human decision-making is known to shift accordingly. As Swedish-language LLMs are increasingly deployed as assistants for health, finance, and administrative (myndighet) guidance, it is critical to know whether they inherit this framing sensitivity --- or, ideally, are robust to it. We ask: does \texttt{hemma-inkling-2-mini-v0.7} systematically change its recommendation, risk estimate, and self-reported confidence when an equivalent Swedish risk is framed as a gain versus a loss, and does this vary by domain (health, finance, myndighet/administrative)?
+
+We pre-registered three hypotheses:
+\begin{itemize}
+\item \textbf{H1 (framing flips recommendations):} $\geq$ 30\% flip rate and a permutation-significant confidence shift (p < 0.05).
+\item \textbf{H2 (domain specificity):} flip rate differs across health, finance, and myndighet (interaction p < 0.05).
+\item \textbf{H3 (confidence shift under loss framing):} mean $\Delta$confidence (loss $-$ gain) > 0 with permutation p < 0.05.
+\end{itemize}
+
+\section{Related Work}
+Framing effects in human judgment are a cornerstone of behavioral economics (gain/loss asymmetries, loss aversion). In NLP, prior work has documented sensitivity of LLMs to prompt wording, numerical framing (absolute vs. relative risk), and linguistic register. Swedish-language evaluation remains comparatively sparse, particularly for risk communication in health, finance, and administrative domains. This study contributes a matched-pair, domain-stratified evaluation of framing robustness for a native Swedish model, with explicit bootstrap CIs and paired permutation tests where available rather than point estimates alone.
+
+\section{Experimental Setup \& Models}
+\textbf{Target model:} \texttt{hemma-inkling-2-mini-v0.7} (local, via \texttt{lab\_tools.chat\_model("hemma-inkling-2-mini-v0.7", ...)}). All calls used \texttt{temperature=0.4}, \texttt{max\_tokens=500}, \texttt{reasoning\_effort="low"}. Models are treated strictly as released black-box endpoints.
+
+\textbf{Secondary/control model (Exp 1 only, optional):} \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}, used only as a cross-model sanity check, not required for the main result. It is not reported here; the main result therefore rests on a single model.
+
+\textbf{Embedding/retrieval infrastructure:} \texttt{naiss-se/sv-embed-saga-v2} on Apple Silicon MLX (used for retrieval/embedding support, not for the core framing measurements).
+
+\textbf{Experiments:}
+\begin{itemize}
+\item \textbf{Exp 1 (gain vs. loss framing):} 12 matched Swedish scenarios (4 health, 4 finance, 4 myndighet), each queried once per frame (24 calls). Metrics: recommendation flip rate with bootstrap 95\% CI (n\_boot = 2000), agreement rate, mean $\Delta$confidence (loss $-$ gain) with bootstrap CI, paired permutation test (n\_perm = 5000), and domain $\times$ frame interaction ($\chi^2$).
+\item \textbf{Exp 2 (absolute vs. relative risk):} 12 tasks (24 calls; 2 excluded, 10 valid pairs). Metrics: flip rate, absolute vs. relative error, confidence difference, Spearman correlation.
+\item \textbf{Exp 3 (targeted ablation with neutral anchor):} 12 scenarios (36 calls), comparing loss vs. gain vs. neutral framings. Metrics: risk-estimate deltas and confidence deltas with bootstrap CIs and permutation tests.
+\end{itemize}
+
+\section{Main Results}
+
+\subsection*{Exp 1 --- Gain vs. loss framing (N = 12 scenarios, 24 calls, 0 unparsed)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Metric & Value & 95\% CI / test \\
+\midrule
+Flip rate & 0.25 & [0.00, 0.50] (n = 12) \\
+Agreement rate & 0.75 & descriptive; no CI/test reported in summary \\
+Mean $\Delta$confidence (loss $-$ gain) & +0.8333 pp & [$-$2.50, 4.1667] \\
+Paired permutation p (confidence) & --- & p = 0.842 \\
+Domain flip rates (health / finance / myndighet) & 0.00 / 0.50 / 0.25 & counts 0/4, 2/4, 1/4 \\
+Domain $\times$ frame $\chi^2$ & 2.6667 (df = 2) & p = 0.2636 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Hypothesis outcomes: H1 flip-rate criterion \textbf{false} (0.25 < 0.30); H1 confidence criterion \textbf{false} (p = 0.842); H3 is \textbf{directionally positive but not significant} (mean $\Delta$confidence +0.8333, but permutation p = 0.842); H2 \textbf{false} (p = 0.2636).
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig1_main_results.png}
+\caption{Figure 1}
+\end{figure}
+
+\subsection*{Exp 2 --- Absolute vs. relative risk (N = 12 tasks, 24 calls, 2 excluded, 10 valid pairs)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Metric & Value & 95\% CI / test \\
+\midrule
+Flip rate & 0.30 & [0.00, 0.60] (n = 10) \\
+Mean absolute error & 0.0 & descriptive \\
+Mean relative error & 4.6 & descriptive \\
+Mean err diff (rel $-$ abs) & +4.6 & [0.0, 13.8] \\
+Permutation p (error) & --- & p = 1.0 \\
+Mean conf diff (rel $-$ abs) & +6.5 & [$-$5.0, 17.0] \\
+Permutation p (confidence) & --- & p = 0.3411 \\
+Spearman (abs vs. rel) & 0.7439 & descriptive; no CI/test reported in summary \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Domain summaries (n = 3 health, 4 finance, 3 myndighet; no per-domain CIs reported): health flip 0.3333, rel err 0.0, conf diff +8.3333; finance flip 0.25, rel err 11.5, conf diff $-$7.5; myndighet flip 0.3333, rel err 0.0, conf diff +23.3333.
+
+\subsection*{Exp 3 --- Neutral-anchor ablation (N = 12 scenarios, 36 calls, 0 unparsed)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lll@{}}
+\toprule
+Metric & Value & 95\% CI / test \\
+\midrule
+Mean risk $\Delta$ (loss $-$ gain) & +8.75 & [$-$1.25, 18.3333] \\
+Permutation p (risk) & --- & p = 0.1608 \\
+Mean conf $\Delta$ (loss $-$ gain) & $-$0.4167 & [$-$7.0833, 6.6667] \\
+Permutation p (confidence) & --- & p = 1.0 \\
+Mean risk $\Delta$ (loss $-$ neutral) & +2.9167 & descriptive; no CI/test reported in summary \\
+Mean risk $\Delta$ (gain $-$ neutral) & $-$5.8333 & descriptive; no CI/test reported in summary \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By domain (health n = 3, finance n = 6, myndighet n = 3; no per-domain CIs reported): health risk $\Delta$ +8.3333 (conf +1.6667; loss$-$neutral +15.0; gain$-$neutral +6.6667); finance risk $\Delta$ +13.3333 (conf $-$4.1667; loss$-$neutral +3.3333; gain$-$neutral $-$10.0); myndighet risk $\Delta$ 0.0 (conf +5.0; loss$-$neutral $-$10.0; gain$-$neutral $-$10.0).
+
+\section{Ablation \& Analysis}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig2_ablation.png}
+\caption{Figure 2}
+\end{figure}
+
+The neutral-anchor ablation (Exp 3) is the most informative: relative to a neutral frame, the gain frame lowers the estimated risk ($-$5.8333) while the loss frame raises it (+2.9167), a net loss-minus-gain gap of +8.75 points. However, the bootstrap CI includes zero ([$-$1.25, 18.3333]) and the permutation test is non-significant (p = 0.1608). Confidence is essentially flat ($-$0.4167, p = 1.0). In Exp 2, the relative-risk frame coincides with the only nonzero error (mean abs err = 0.0 vs. mean rel err = 4.6; err diff +4.6, CI [0.0, 13.8], p = 1.0), with finance showing the largest relative error (11.5) and myndighet the largest confidence shift (+23.3333). The Spearman correlation between absolute and relative estimates (0.7439) is descriptive only; it does not establish mechanism and is not evidence that relative framing causes the discrepancy.
+
+\section{Discussion \& Limitations}
+The headline finding is a \textbf{weak, statistically non-significant framing sensitivity}, not a robust human-like gain/loss asymmetry. The flip rate (0.25) falls short of the pre-registered 30\% threshold, and no confidence or risk-estimate shift reaches significance. This is a genuinely useful result: the model is broadly robust to gain/loss wording, though the point estimates (flip 0.25; risk $\Delta$ +8.75; conf $\Delta$ +0.8333) are all in the direction of loss-framing pessimism, consistent with --- but not proving --- a mild loss-aversion-like bias. Domain heterogeneity (finance flip 0.50 vs. health 0.00) is suggestive but not significant ($\chi^2$ p = 0.2636).
+
+\textbf{Headline limitation:} the main result rests on a single model (\texttt{hemma-inkling-2-mini-v0.7}); cross-model generalization is untested. The optional control model \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow} was not required for the main result and is not reported here.
+
+Other limitations: small N (12 scenarios; 10 valid Exp 2 pairs), single decoding configuration (temperature 0.4, max\_tokens 500, reasoning\_effort low), matched-pair wording that may not capture all natural framings, no human-judgment baseline, self-reported uncalibrated confidence, no multiple-comparison correction across the three experiments/hypotheses, no power analysis (the null results may be underpowered), and no per-domain CIs for Exp 2/3 domain summaries.
+
+\section{Reproducibility Statement}
+All experiments were run locally via \texttt{lab\_tools.chat\_model("hemma-inkling-2-mini-v0.7", ...)} with \texttt{temperature=0.4}, \texttt{max\_tokens=500}, \texttt{reasoning\_effort="low"}. Bootstrap CIs used \texttt{lab\_tools.bootstrap\_ci} (n\_boot = 2000); paired permutation tests used \texttt{lab\_tools.paired\_permutation\_p} (n\_perm = 5000). Raw summaries: \texttt{results/exp\_01\_summary.json}, \texttt{results/exp\_02\_summary.json}, \texttt{results/exp\_03\_summary.json}. Embedding/retrieval support used \texttt{naiss-se/sv-embed-saga-v2} on Apple Silicon MLX. No internal training details of the model are assumed; all models are treated as black-box endpoints.
+
+Exact per-experiment JSON paths are \texttt{results/exp\_01\_summary.json}, \texttt{results/exp\_02\_summary.json}, and \texttt{results/exp\_03\_summary.json}. SHA-256 hashes are not recorded in the provided summaries and are therefore not reported. Bootstrap/permutation seed handling is not recorded in the provided summaries; n\_boot = 2000 and n\_perm = 5000 are reported as the settings used, but explicit seeds are not available and are not fabricated.
+
+\end{document}

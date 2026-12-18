@@ -1,0 +1,58 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_scenarios": 12,
+  "n_calls": 24,
+  "n_unparsed_or_missing": 0,
+  "exclusion_rate": 0.0,
+  "flip_rate": 0.25,
+  "flip_rate_ci": {
+    "n": 12,
+    "mean": 0.25,
+    "std": 0.4523,
+    "ci_low": 0.0,
+    "ci_high": 0.5
+  },
+  "agreement_rate": 0.75,
+  "n_paired_flips": 12,
+  "mean_delta_confidence_loss_minus_gain": 0.8333333333333334,
+  "delta_confidence_ci": {
+    "n": 12,
+    "mean": 0.8333,
+    "std": 6.6856,
+    "ci_low": -2.5,
+    "ci_high": 4.1667
+  },
+  "n_paired_confidence": 12,
+  "paired_permutation_p_confidence": 0.84203,
+  "domain_flip_rates": {
+    "health": 0.0,
+    "finance": 0.5,
+    "myndighet": 0.25
+  },
+  "domain_flip_counts": {
+    "health": {
+      "flipped": 0,
+      "n": 4
+    },
+    "finance": {
+      "flipped": 2,
+      "n": 4
+    },
+    "myndighet": {
+      "flipped": 1,
+      "n": 4
+    }
+  },
+  "chi2_domain_x_flip": {
+    "chi2": 2.6666666666666665,
+    "df": 2,
+    "p": 0.2635971381157346
+  },
+  "hypotheses": {
+    "H1_flip_rate_ge_30pct": false,
+    "H1_confidence_perm_p_lt_0.05": false,
+    "H3_mean_delta_positive": true,
+    "H3_perm_p_lt_0.05": false,
+    "H2_domain_interaction_p_lt_0.05": false
+  }
+}
