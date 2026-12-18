@@ -1,0 +1,53 @@
+{
+  "experiment": "exp_03",
+  "target_model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 36,
+  "per_condition": {
+    "bare_sarcastic": {
+      "n": 12,
+      "n_parsed": 10,
+      "accuracy": 0.7,
+      "accuracy_ci": {
+        "n": 10,
+        "mean": 0.7,
+        "std": 0.483,
+        "ci_low": 0.4,
+        "ci_high": 1.0
+      },
+      "parse_failures": 2
+    },
+    "marker_sarcastic": {
+      "n": 12,
+      "n_parsed": 12,
+      "accuracy": 1.0,
+      "accuracy_ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "parse_failures": 0
+    },
+    "literal": {
+      "n": 12,
+      "n_parsed": 7,
+      "accuracy": 0.7142857142857143,
+      "accuracy_ci": {
+        "n": 7,
+        "mean": 0.7143,
+        "std": 0.488,
+        "ci_low": 0.4286,
+        "ci_high": 1.0
+      },
+      "parse_failures": 5
+    }
+  },
+  "sarcasm_sensitivity_all_sarcastic": 0.8636363636363636,
+  "literal_specificity": 0.7142857142857143,
+  "paired_marker_vs_bare_acc_diff": 0.30000000000000004,
+  "paired_marker_vs_bare_p": 0.25855,
+  "paired_marker_vs_literal_acc_diff": 0.2857142857142857,
+  "paired_marker_vs_literal_p": 0.4955,
+  "n_errors": 0
+}

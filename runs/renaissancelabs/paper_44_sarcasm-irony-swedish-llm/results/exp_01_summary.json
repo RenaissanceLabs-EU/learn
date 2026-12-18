@@ -1,0 +1,26 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n": 300,
+  "n_ironi": 150,
+  "n_literal": 150,
+  "accuracy_model": 0.5,
+  "accuracy_model_ci": {
+    "n": 300,
+    "mean": 0.5,
+    "std": 0.5008,
+    "ci_low": 0.4433,
+    "ci_high": 0.5567
+  },
+  "accuracy_embed": 0.6133333333333333,
+  "accuracy_embed_ci": {
+    "n": 300,
+    "mean": 0.6133,
+    "std": 0.4878,
+    "ci_low": 0.5567,
+    "ci_high": 0.67
+  },
+  "paired_permutation_p_model_vs_embed": 0.02759,
+  "one_sided_binomial_p_model_vs_chance": 0.5230137572095173,
+  "n_prompts": 15,
+  "parse_failures": 300
+}

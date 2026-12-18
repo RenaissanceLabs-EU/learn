@@ -1,0 +1,29 @@
+{
+  "experiment": "exp_02",
+  "target_model": "hemma-inkling-2-mini-v0.7",
+  "judge_model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_sarcastic": 12,
+  "n_literal": 12,
+  "n_paired": 12,
+  "sarcastic": {
+    "mean": 1.25,
+    "ci_low": 0.75,
+    "ci_high": 1.75,
+    "std": 0.9653,
+    "ack_rate": 0.5833333333333334,
+    "ack_ci_low": 0.3333,
+    "ack_ci_high": 0.8333
+  },
+  "literal": {
+    "mean": 0.0833,
+    "ci_low": 0.0,
+    "ci_high": 0.25,
+    "std": 0.2887,
+    "ack_rate": 0.0,
+    "ack_ci_low": 0.0,
+    "ack_ci_high": 0.0
+  },
+  "paired_diff_sarcastic_minus_literal": 1.1666666666666667,
+  "paired_permutation_p": 0.0094,
+  "n_errors": 0
+}
