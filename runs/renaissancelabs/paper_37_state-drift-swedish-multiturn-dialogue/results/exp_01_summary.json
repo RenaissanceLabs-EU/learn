@@ -1,0 +1,42 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_dialogues": 12,
+  "n_calls": 24,
+  "C1": {
+    "mean_accuracy": 0.9166666666666666,
+    "ci": {
+      "n": 12,
+      "mean": 0.9167,
+      "std": 0.2887,
+      "ci_low": 0.75,
+      "ci_high": 1.0
+    },
+    "mean_identity": 0.75,
+    "n": 12
+  },
+  "C2": {
+    "mean_accuracy": 0.5833333333333334,
+    "ci": {
+      "n": 12,
+      "mean": 0.5833,
+      "std": 0.5149,
+      "ci_low": 0.3333,
+      "ci_high": 0.8333
+    },
+    "mean_identity": 0.5833333333333334,
+    "n": 12
+  },
+  "paired_diff_C1_minus_C2": 0.33333333333333326,
+  "paired_permutation_p_C1_vs_C2": 0.13397,
+  "accuracy_vs_turns_since_update_C1": {
+    "spearman_rho": -0.09514823948147433,
+    "slope": -0.009345794392523364,
+    "slope_ci_95": [
+      -0.2857142857142857,
+      0.0588235294117647
+    ],
+    "n": 12
+  },
+  "semantic_match_rate_C1": 0.0,
+  "semantic_match_rate_C2": 0.0
+}

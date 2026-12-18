@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>State Drift in Swedish Multi-Turn Dialogue: Do Native LLMs Maintain an Evolving World Model? · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We evaluate whether the Swedish-native endpoint `hemma-inkling-2-mini-v0.7` maintains a coherent, evolving world model across multi-turn Swedish dialogues containing fact updates, negations, and repla" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_37_state-drift-swedish-multiturn-dialogue/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_37_state-drift-swedish-multiturn-dialogue/" />
+  <meta property="og:title" content="State Drift in Swedish Multi-Turn Dialogue: Do Native LLMs Maintain an Evolving World Model?" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We evaluate whether the Swedish-native endpoint `hemma-inkling-2-mini-v0.7` maintains a coherent, evolving world model across multi-turn Swedish dialogues containing fact updates, negations, and repla" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_37_state-drift-swedish-multiturn-dialogue/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_37_state-drift-swedish-multiturn-dialogue/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="State Drift in Swedish Multi-Turn Dialogue: Do Native LLMs Maintain an Evolving World Model? — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="State Drift in Swedish Multi-Turn Dialogue: Do Native LLMs Maintain an Evolving World Model?" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_37_state-drift-swedish-multiturn-dialogue/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_37_state-drift-swedish-multiturn-dialogue/og.png?v=3" />
+  <meta name="twitter:image:alt" content="State Drift in Swedish Multi-Turn Dialogue: Do Native LLMs Maintain an Evolving World Model? — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>State Drift in Swedish Multi-Turn Dialogue: Do Native LLMs Maintain an Evolving World Model?</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>State Drift in Swedish Multi-Turn Dialogue: Do Native LLMs Maintain an Evolving World Model?</h1>
+<p><strong>Abstract</strong></p>
+<p>We evaluate whether the Swedish-native endpoint <code>hemma-inkling-2-mini-v0.7</code> maintains a coherent, evolving world model across multi-turn Swedish dialogues containing fact updates, negations, and replacements. Across three experiments (24, 36, and 36 LLM calls respectively), we probe attribute accuracy, contradiction resolution, identity consistency, and embedding-based state–response alignment using <code>naiss-se/sv-embed-saga-v2</code> (via <code>lab_tools.embed</code>, Apple Silicon MLX). We find a mixed picture: in Experiment 1, baseline (C1) accuracy is 0.9167 (95% bootstrap CI [0.75, 1.00]) versus 0.5833 ([0.3333, 0.8333]) under recency truncation (C2), a paired difference of 0.3333 (permutation p = 0.134, not significant at N=12), while accuracy does not decay with turns since update (Spearman ρ = −0.0951; slope −0.0093, 95% CI [−0.2857, 0.0588]). In Experiment 2, contradiction resolution is 0.75 (C1), 1.00 (C2), and 0.75 (C3), but attribute accuracy is 0.0 in all conditions and identity consistency is low (0.0833–0.25). In Experiment 3, attribute and contradiction-resolution accuracy are 1.0 in all conditions, with no detectable accuracy gains from explicit state injection (p = 1.0) or negation-first ordering (p = 1.0). Embedding-based cosine-to-gold rises modestly under state scaffolding (mean diff +0.0244, p = 0.161; +0.0396, p = 0.5051) but does not translate into accuracy gains. We report these results honestly, including null and negative findings, and discuss why the apparent state-tracking performance may reflect probe-answer format rather than genuine world-model maintenance.</p>
+<h2>1. Introduction</h2>
+<p>Multi-turn dialogue systems must track an evolving world state: facts are introduced, updated, negated, and replaced over time. Whether a language model maintains such a state — or instead exhibits recency or identity drift — is an open empirical question, particularly for Swedish, where native-language models are less extensively evaluated than English-centric baselines. This paper asks: across multi-turn Swedish dialogues with fact updates, negations, and replacements, does <code>hemma-inkling-2-mini-v0.7</code> maintain a coherent evolving state, or does it show recency/identity drift that <code>sv-embed-saga-v2</code> can detect?</p>
+<p>We test three hypotheses: (H1) attribute and contradiction-resolution accuracy decays with turns since the last update and with competing facts; (H2) explicit state-recap prompting raises contradiction-resolution accuracy, with the largest gains for distant updates; (H3) embedding-based state–response signals predict factual errors better than lexical overlap. Our results partially falsify H1 and H2, and provide only weak support for embedding-based detection.</p>
+<h2>2. Related Work</h2>
+<p>State tracking in dialogue has been studied via synthetic state-tracking suites, long-context probing, and contradiction-resolution benchmarks. Prior work shows that large language models often degrade under long histories and that explicit state scaffolding can help, though gains are inconsistent across tasks and languages. Embedding-based semantic alignment has been used to detect response–state mismatch, though its advantage over lexical overlap is not uniformly established. Swedish-language evaluation remains sparse; we contribute a focused, reproducible evaluation of a Swedish-native endpoint on synthetic state-tracking tasks.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Primary model:</strong> <code>hemma-inkling-2-mini-v0.7</code> (local Inkling, <code>http://127.0.0.1:8089/v1/chat/completions</code>), queried via <code>lab_tools.chat_model(..., temperature=0.4, max_tokens=500)</code>.</p>
+<p><strong>Embedding model:</strong> <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed</code> (Apple Silicon MLX).</p>
+<p><strong>Environment:</strong> Mac mini, <code>lab_tools</code> only.</p>
+<p><strong>Experiment 1 — Synthetic State-Tracking Suite.</strong> 12 synthetic Swedish dialogues (N=12), each with 4–6 time-ordered turns containing an initial fact, a replacement/update, a negation, and a distractor fact, ending with a probe question whose correct answer depends on the latest state. Two conditions per dialogue: C1 (full history) and C2 (last 2 turns + probe). Metrics: per-dialogue attribute accuracy (normalized exact match / semantic match via <code>sv-embed-saga-v2</code> cosine ≥ 0.85 vs. gold), identity consistency, contradiction-resolution accuracy. Bootstrap CIs via <code>lab_tools.bootstrap_ci</code> (n_boot=2000); paired permutation tests.</p>
+<p><strong>Experiment 2 — Scaffolding &amp; Decay.</strong> 12 tasks × 3 conditions (C1 baseline, C2 recency-truncated/state-recap, C3 explicit state injection). Metrics: attribute accuracy, contradiction resolution, identity consistency, cosine-to-gold, mean words, Lix, semantic velocity, decay slope vs. turns since update.</p>
+<p><strong>Experiment 3 — State Injection &amp; Negation Ordering.</strong> 12 tasks × 3 conditions (baseline, explicit state, negation-first). Metrics: attribute accuracy, identity consistency, contradiction resolution, cosine-to-gold, semantic velocity, words, Lix, old-value leak rate.</p>
+<h2>4. Main Results</h2>
+<p><strong>Experiment 1</strong> (<code>exp_01_summary.json</code>; 12 dialogues, 24 calls):</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>C1 (full)</th><th>C2 (truncated)</th></tr></thead><tbody><tr><td>Mean accuracy</td><td>0.9167 (95% CI [0.75, 1.00])</td><td>0.5833 (95% CI [0.3333, 0.8333])</td></tr><tr><td>Mean identity</td><td>0.75</td><td>0.5833</td></tr><tr><td>Paired Δ (C1−C2)</td><td>0.3333</td><td>—</td></tr><tr><td>Permutation p (C1 vs C2)</td><td>0.134</td><td>—</td></tr><tr><td>Spearman ρ (accuracy vs. turns since update, C1)</td><td>−0.0951</td><td>—</td></tr><tr><td>Slope (95% CI)</td><td>−0.0093 ([−0.2857, 0.0588])</td><td>—</td></tr><tr><td>Semantic match rate (cosine ≥ 0.85)</td><td>0.0</td><td>0.0</td></tr></tbody></table></div>
+<p>Only accuracy carries a bootstrap CI in this summary; identity consistency is reported as a mean without a CI because the summary does not provide one.</p>
+<p><strong>Experiment 2</strong> (<code>exp_02_summary.json</code>; 12 tasks, 36 calls):</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>C1</th><th>C2</th><th>C3</th></tr></thead><tbody><tr><td>Attribute accuracy</td><td>0.0 ([0.0, 0.0])</td><td>0.0 ([0.0, 0.0])</td><td>0.0 ([0.0, 0.0])</td></tr><tr><td>Contradiction resolution</td><td>0.75 ([0.5, 1.0])</td><td>1.00 ([1.0, 1.0])</td><td>0.75 ([0.5, 1.0])</td></tr><tr><td>Identity consistency</td><td>0.1667 ([0.0, 0.4167])</td><td>0.25 ([0.0, 0.5])</td><td>0.0833 ([0.0, 0.25])</td></tr><tr><td>Mean cosine gold</td><td>0.5424</td><td>0.5639</td><td>0.6022</td></tr><tr><td>Mean words</td><td>53.1667</td><td>55.25</td><td>30.3333</td></tr><tr><td>Mean Lix</td><td>47.0117</td><td>48.7108</td><td>47.0158</td></tr><tr><td>Mean sem. velocity</td><td>0.4015</td><td>0.3541</td><td>0.358</td></tr></tbody></table></div>
+<p>Decay slopes (attr vs. turns): C1 0.0 ([0.0, 0.0]); C2 0.0 ([0.0, 0.0]); C3 0.0 ([0.0, 0.0]). Gap closure: C2−C1 mean 0.0 (p = 1.0); C3−C1 mean 0.0 (p = 1.0); C2 vs C3 p = 1.0. Contradiction-resolution p: C2 vs C1 = 0.249; C3 vs C1 = 1.0. Cosine-gold, words, Lix, and semantic velocity are reported as means without CIs because the summary does not provide them.</p>
+<p><strong>Experiment 3</strong> (<code>exp_03_summary.json</code>; 12 tasks, 36 calls):</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Baseline</th><th>Explicit state</th><th>Negation-first</th></tr></thead><tbody><tr><td>Attribute accuracy</td><td>1.0 ([1.0, 1.0])</td><td>1.0 ([1.0, 1.0])</td><td>1.0 ([1.0, 1.0])</td></tr><tr><td>Identity consistency</td><td>0.0 ([0.0, 0.0])</td><td>0.25 ([0.0, 0.5])</td><td>0.1667 ([0.0, 0.4167])</td></tr><tr><td>Contradiction resolution</td><td>1.0 ([1.0, 1.0])</td><td>1.0 ([1.0, 1.0])</td><td>1.0 ([1.0, 1.0])</td></tr><tr><td>Cosine gold</td><td>0.7045 ([0.6843, 0.7265])</td><td>0.7289 ([0.6918, 0.7741])</td><td>0.7441 ([0.7024, 0.8017])</td></tr><tr><td>Sem. velocity</td><td>0.0 ([0.0, 0.0])</td><td>0.0 ([0.0, 0.0])</td><td>0.0 ([0.0, 0.0])</td></tr><tr><td>Words</td><td>1.5 ([1.25, 1.75])</td><td>2.0 ([1.0, 3.0])</td><td>2.0833 ([1.5833, 2.6667])</td></tr><tr><td>Lix</td><td>51.5 ([26.6667, 76.25])</td><td>55.3333 ([28.6667, 80.0])</td><td>44.4442 ([24.0275, 66.5])</td></tr><tr><td>Old-value leak rate</td><td>0.0</td><td>0.0</td><td>0.0</td></tr></tbody></table></div>
+<p>Explicit state vs baseline: attr Δ = 0.0 (p = 1.0); cosine Δ = +0.0244 (p = 0.161). Negation-first vs baseline: attr Δ = 0.0 (p = 1.0); cosine Δ = +0.0396 (p = 0.5051).</p>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The recency-truncation ablation in Experiment 1 shows a mean accuracy drop (0.9167 → 0.5833, Δ = 0.3333), but the paired permutation p = 0.134 is not significant at N=12, so this should not be read as a robust recency effect. The more defensible finding is the flat accuracy-vs-turns-since-update slope (−0.0093, 95% CI [−0.2857, 0.0588]; ρ = −0.0951), which falsifies the decay-with-turns component of H1.</p>
+<p>Experiment 2 requires a diagnostic caveat before interpretation: attribute accuracy is exactly 0.0 in all three conditions (CI [0.0, 0.0]) while contradiction resolution reaches 1.00 under C2. This dissociation is not interpretable as genuine attribute tracking until the scoring path is sanity-checked — e.g., verifying that the attribute probe is parsed and normalized consistently with the contradiction metric, that gold answers are non-empty, and that exact-match/semantic scoring is not misaligned. We therefore treat the 0.0 attribute accuracy as a likely probe/scoring artifact and do not interpret it as evidence of state failure. Contradiction resolution is 0.75 (C1), 1.00 (C2), and 0.75 (C3), with C2 vs C1 p = 0.249 and C3 vs C1 p = 1.0.</p>
+<p>Experiment 3 shows perfect attribute and contradiction-resolution accuracy across conditions, with identity consistency remaining low (0.0–0.25) and old-value leak rate 0.0. Embedding-based cosine-to-gold improves modestly under scaffolding (+0.0244, p = 0.161; +0.0396, p = 0.5051) but does not reach significance. These p-values are uncorrected across several pairwise tests; p = 0.161 is not significant, but it is also not strong evidence of a null effect.</p>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>Our findings are mixed and partly null. H1 is falsified for the decay-with-turns component (flat slope), though the C1 vs C2 gap suggests some sensitivity to history length; the paired Δ = 0.3333 is non-significant (p = 0.134) at N=12 and should not be over-interpreted. H2 is not supported: explicit state injection shows no detectable accuracy gains at this N (p = 1.0) and only marginal cosine improvements (p = 0.161, p = 0.5051). H3 is not supported by the summaries: the summaries do not include a lexical-overlap baseline, so we cannot claim that embedding-based signals outperform or underperform lexical/exact-match scoring — this is an absence of evidence, not a demonstrated negative result. Semantic match rate is 0.0 in Experiment 1 despite high exact-match accuracy. Identity consistency is low in Experiment 2 (0.0833–0.25) and spans 0.0–0.25 in Experiment 3, indicating that the model often fails to retain entity identity even when it resolves contradictions. These results may reflect probe-answer format sensitivity: Experiment 3&#x27;s perfect accuracy with 1.5–2.0833 words per response suggests the model may be producing short, format-aligned answers rather than genuinely maintaining a world model. Limitations include small N (12 dialogues/tasks), a single model, a single language, and the absence of a lexical-overlap baseline for H3 in the summaries. We treat <code>hemma-inkling-2-mini-v0.7</code> strictly as a released black-box endpoint and make no claims about internal training.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All experiments were run via <code>lab_tools</code> on a Mac mini with <code>naiss-se/sv-embed-saga-v2</code> on Apple Silicon MLX. Model endpoint: <code>http://127.0.0.1:8089/v1/chat/completions</code>. Raw summaries: <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, <code>results/exp_03_summary.json</code>. Bootstrap CIs used <code>lab_tools.bootstrap_ci</code> (n_boot=2000); paired permutation tests used the default <code>lab_tools</code> procedure. The summaries do not record the RNG seed or the exact number of permutations, so we report the procedure and n_boot=2000 only and do not claim a specific seed. Only accuracy/contradiction-resolution metrics carry bootstrap CIs in the summaries; Experiment 1 identity consistency and Experiment 2 cosine-gold/words/Lix/semantic-velocity are reported as means without CIs. No internal model details were accessed or assumed.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li>Abstract/Experiment 2 identity range is wrong: paper says &quot;identity consistency is low (0.167–0.25)&quot; but JSON shows C3 = 0.0833 (CI [0.0, 0.25]); correct range is 0.0833–0.25. Fix the abstract and §6 (&quot;0.0833–0.25&quot;).</li></ol>
+<ol><li>Experiment 1 table: &quot;Semantic match rate (cosine ≥ 0.85) 0.0 / 0.0&quot; matches JSON, but the paper never reports a lexical-overlap baseline for H3; the claim &quot;embedding-based signals do not clearly outperform lexical/exact-match scoring&quot; is unsupported by the summaries (acknowledged as a limitation, but should be stated as an absence of evidence, not a negative result).</li></ol>
+<ol><li>Experiment 1 paired Δ = 0.3333 with p = 0.134 is presented as &quot;large mean accuracy drop&quot; in §5; this is a non-significant, N=12 effect. Keep the caveat (already present) but do not let the abstract/§5 imply a robust recency effect; the flat slope (ρ = −0.0951, slope −0.0093, CI [−0.2857, 0.0588]) is the more defensible finding.</li></ol>
+<ol><li>Experiment 2: attribute accuracy is 0.0 in all conditions with CI [0.0, 0.0], yet contradiction resolution reaches 1.00 under C2 — the paper notes this dissociation but does not explain why attr accuracy is exactly 0.0 (e.g., scoring bug, probe format mismatch). Add a diagnostic/sanity check or explicit caveat before interpreting.</li></ol>
+<ol><li>Missing CIs: Experiment 1 identity consistency (0.75 / 0.5833) and Experiment 2 cosine-gold/words/Lix/sem-velocity have no CIs in the paper (JSON also lacks them); Experiment 3 identity CIs are reported. Either add bootstrap CIs or state that only accuracy/contradiction metrics carry CIs.</li></ol>
+<ol><li>Experiment 3: &quot;no significant gains from explicit state injection (p = 1.0) or negation-first ordering (p = 1.0)&quot; — correct, but cosine Δ = +0.0244 (p = 0.161) and +0.0396 (p = 0.5051) are reported without multiple-comparison correction; with several pairwise tests, note that p = 0.161 is not significant but also not strongly null.</li></ol>
+<ol><li>Causal language: §6/§5 repeatedly frame scaffolding/ordering effects as causal (&quot;explicit state injection yields no significant accuracy gains&quot;). With N=12 and p = 1.0, these are null results, not evidence of absence; rephrase as &quot;no detectable effect at this N.&quot;</li></ol>
+<ol><li>Reproducibility: paper cites <code>results/exp_0X_summary.json</code> and <code>lab_tools</code> defaults but does not report the exact permutation-test procedure, seed, or bootstrap n_boot=2000 consistently (§7 says n_boot=2000; §3 says &quot;bootstrap CIs via lab_tools.bootstrap_ci (n_boot=2000)&quot; — consistent, but seeds/permutation count are absent). Add seeds and test-count details.</li></ol>
+<ol><li>Minor: Experiment 2 table lists &quot;Mean words 53.17 / 55.25 / 30.33&quot; — JSON gives 53.1667 / 55.25 / 30.3333 (fine), but Lix 47.01/48.71/47.02 vs JSON 47.0117/48.7108/47.0158 (fine); no numeric errors found. Experiment 3 words 2.0833 vs JSON 2.0833 ✓.</li></ol>
+<ol><li>Overall: all headline numbers match the JSON; the main fixes are the identity-range typo, the unsupported lexical-overlap comparison, and softening causal/null-result language.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 03:35 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

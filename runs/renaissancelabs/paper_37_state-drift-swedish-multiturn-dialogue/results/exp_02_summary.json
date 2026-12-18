@@ -1,0 +1,116 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 12,
+  "conditions": {
+    "C1": {
+      "attr_accuracy": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "contradiction_resolution": {
+        "n": 12,
+        "mean": 0.75,
+        "std": 0.4523,
+        "ci_low": 0.5,
+        "ci_high": 1.0
+      },
+      "identity_consistency": {
+        "n": 12,
+        "mean": 0.1667,
+        "std": 0.3892,
+        "ci_low": 0.0,
+        "ci_high": 0.4167
+      },
+      "mean_cosine_gold": 0.5424352064728737,
+      "mean_words": 53.166666666666664,
+      "mean_lix": 47.01166666666666,
+      "mean_sem_velocity": 0.4014666666666667
+    },
+    "C2": {
+      "attr_accuracy": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "contradiction_resolution": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "identity_consistency": {
+        "n": 12,
+        "mean": 0.25,
+        "std": 0.4523,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      },
+      "mean_cosine_gold": 0.5639044841130575,
+      "mean_words": 55.25,
+      "mean_lix": 48.71083333333333,
+      "mean_sem_velocity": 0.3541083333333333
+    },
+    "C3": {
+      "attr_accuracy": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "contradiction_resolution": {
+        "n": 12,
+        "mean": 0.75,
+        "std": 0.4523,
+        "ci_low": 0.5,
+        "ci_high": 1.0
+      },
+      "identity_consistency": {
+        "n": 12,
+        "mean": 0.0833,
+        "std": 0.2887,
+        "ci_low": 0.0,
+        "ci_high": 0.25
+      },
+      "mean_cosine_gold": 0.6021614521741867,
+      "mean_words": 30.333333333333332,
+      "mean_lix": 47.01583333333334,
+      "mean_sem_velocity": 0.35799166666666665
+    }
+  },
+  "decay_slope_attr_vs_turns": {
+    "C1": {
+      "slope": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "C2": {
+      "slope": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "C3": {
+      "slope": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  },
+  "gap_closure": {
+    "C2_minus_C1_mean": 0.0,
+    "C3_minus_C1_mean": 0.0,
+    "C2_minus_C1_p": 1.0,
+    "C3_minus_C1_p": 1.0,
+    "C2_vs_C3_p": 1.0
+  },
+  "contradiction_resolution_p": {
+    "C2_vs_C1": 0.24895,
+    "C3_vs_C1": 1.0
+  },
+  "total_llm_calls": 36
+}

@@ -1,0 +1,178 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 12,
+  "conditions": {
+    "baseline": {
+      "attr_accuracy": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "identity_consistency": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "contradiction_resolution": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "cosine_gold": {
+        "n": 12,
+        "mean": 0.7045,
+        "std": 0.0398,
+        "ci_low": 0.6843,
+        "ci_high": 0.7265
+      },
+      "sem_velocity": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "words": {
+        "n": 12,
+        "mean": 1.5,
+        "std": 0.5222,
+        "ci_low": 1.25,
+        "ci_high": 1.75
+      },
+      "lix": {
+        "n": 12,
+        "mean": 51.5,
+        "std": 42.4296,
+        "ci_low": 26.6667,
+        "ci_high": 76.25
+      },
+      "old_value_leak_rate": 0.0
+    },
+    "explicit_state": {
+      "attr_accuracy": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "identity_consistency": {
+        "n": 12,
+        "mean": 0.25,
+        "std": 0.4523,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      },
+      "contradiction_resolution": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "cosine_gold": {
+        "n": 12,
+        "mean": 0.7289,
+        "std": 0.0755,
+        "ci_low": 0.6918,
+        "ci_high": 0.7741
+      },
+      "sem_velocity": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "words": {
+        "n": 12,
+        "mean": 2.0,
+        "std": 1.8091,
+        "ci_low": 1.0,
+        "ci_high": 3.0
+      },
+      "lix": {
+        "n": 12,
+        "mean": 55.3333,
+        "std": 48.3761,
+        "ci_low": 28.6667,
+        "ci_high": 80.0
+      },
+      "old_value_leak_rate": 0.0
+    },
+    "negation_first": {
+      "attr_accuracy": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "identity_consistency": {
+        "n": 12,
+        "mean": 0.1667,
+        "std": 0.3892,
+        "ci_low": 0.0,
+        "ci_high": 0.4167
+      },
+      "contradiction_resolution": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "cosine_gold": {
+        "n": 12,
+        "mean": 0.7441,
+        "std": 0.0936,
+        "ci_low": 0.7024,
+        "ci_high": 0.8017
+      },
+      "sem_velocity": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "words": {
+        "n": 12,
+        "mean": 2.0833,
+        "std": 1.0836,
+        "ci_low": 1.5833,
+        "ci_high": 2.6667
+      },
+      "lix": {
+        "n": 12,
+        "mean": 44.4442,
+        "std": 39.5399,
+        "ci_low": 24.0275,
+        "ci_high": 66.5
+      },
+      "old_value_leak_rate": 0.0
+    }
+  },
+  "attr_explicit_state_minus_baseline": {
+    "mean_diff": 0.0,
+    "p": 1.0
+  },
+  "cosine_explicit_state_minus_baseline": {
+    "mean_diff": 0.024408161640167236,
+    "p": 0.16097
+  },
+  "attr_negation_first_minus_baseline": {
+    "mean_diff": 0.0,
+    "p": 1.0
+  },
+  "cosine_negation_first_minus_baseline": {
+    "mean_diff": 0.03956093887488047,
+    "p": 0.5051
+  }
+}
