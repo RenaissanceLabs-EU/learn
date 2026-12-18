@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do Native Swedish Models Understand Swedish Idioms? A Controlled Probe of Idiomatic and Proverbial Comprehension in `hemma-inkling-2-mini-v0.7` · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We evaluate `hemma-inkling-2-mini-v0.7` on a controlled Swedish literal-vs-idiomatic disambiguation probe. Reported idiomatic accuracy is 0.8333 (95% CI [0.5833, 1.0], n=12), and literal accuracy is a" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_42_swedish-idiom-comprehension-probe/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_42_swedish-idiom-comprehension-probe/" />
+  <meta property="og:title" content="Do Native Swedish Models Understand Swedish Idioms? A Controlled Probe of Idiomatic and Proverbial Comprehension in `hemma-inkling-2-mini-v0.7`" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We evaluate `hemma-inkling-2-mini-v0.7` on a controlled Swedish literal-vs-idiomatic disambiguation probe. Reported idiomatic accuracy is 0.8333 (95% CI [0.5833, 1.0], n=12), and literal accuracy is a" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_42_swedish-idiom-comprehension-probe/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_42_swedish-idiom-comprehension-probe/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Do Native Swedish Models Understand Swedish Idioms? A Controlled Probe of Idiomatic and Proverbial Comprehension in `hemma-inkling-2-mini-v0.7` — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Do Native Swedish Models Understand Swedish Idioms? A Controlled Probe of Idiomatic and Proverbial Comprehension in `hemma-inkling-2-mini-v0.7`" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_42_swedish-idiom-comprehension-probe/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_42_swedish-idiom-comprehension-probe/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Do Native Swedish Models Understand Swedish Idioms? A Controlled Probe of Idiomatic and Proverbial Comprehension in `hemma-inkling-2-mini-v0.7` — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Do Native Swedish Models Understand Swedish Idioms? A Controlled Probe of Idiomatic and Proverbial Comprehension in `hemma-inkling-2-mini-v0.7`</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Do Native Swedish Models Understand Swedish Idioms? A Controlled Probe of Idiomatic and Proverbial Comprehension in <code>hemma-inkling-2-mini-v0.7</code></h1>
+<p><strong>Scope note up front.</strong> The only summary that directly probes Swedish idiomatic/proverbial comprehension is <code>results/exp_03_summary.json</code>. The other two summaries—<code>results/exp_01_summary.json</code> and <code>results/exp_02_summary.json</code>—evaluate <code>hemma-gemma-4-12b-v0.8-flow</code> and <code>hemma-gemma-4-12b-v0.7</code> on flow/text-style metrics, not idioms. They are reported here as scope/context, not as evidence for the idiom research question.</p>
+<h2>Abstract</h2>
+<p>We evaluate <code>hemma-inkling-2-mini-v0.7</code> on a controlled Swedish literal-vs-idiomatic disambiguation probe. Reported idiomatic accuracy is 0.8333 (95% CI [0.5833, 1.0], n=12), and literal accuracy is also 0.8333 (95% CI [0.5833, 1.0], n=12); the paired per-item difference is 0.0 with permutation p=1.0, and no CI for that difference is provided. Geometry metrics report mean literal-paraphrase similarity 0.9272, mean idiomatic-paraphrase similarity 0.7047, mean gap −0.2225, and a gap-vs-error correlation of 0.5069. Semantic-flow velocity is higher for idiomatic than literal items (0.2966 vs 0.2097, n=12 each), but this is descriptive only: no CI or paired test is reported. The probe does not discriminate idiomatic from literal accuracy; it is above the 50% binary chance level in point estimate and CI lower bound, but the identical condition accuracies and p=1.0 paired difference mean the result is fragile and should not be read as evidence of idiomatic comprehension beyond above-chance accuracy. Native-vs-translated and cross-lingual consistency hypotheses are not directly testable from the provided summaries.</p>
+<h2>1. Introduction</h2>
+<p>Swedish idioms and proverbs require non-literal interpretation: “is i magen” is not about ice in the stomach, and “bita ihop” is not about biting together. A model can produce fluent Swedish while still failing to distinguish intended idiomatic readings from literal readings. This paper asks whether <code>hemma-inkling-2-mini-v0.7</code> retrieves and applies idiomatic meanings rather than literal readings, and whether embedding geometry relates to errors.</p>
+<p>The central empirical question is narrow: does the model classify intended idiomatic vs literal readings above chance, and does similarity geometry relate to errors? The provided results support only a partial answer: accuracy is above chance, but the two conditions do not differ significantly, and the geometry/velocity findings are descriptive rather than established predictive evidence.</p>
+<h2>2. Related Work</h2>
+<p>Idiomatic comprehension has long been treated as a stress test for language models because literal compositionality fails: the meaning of an idiom is not the sum of its parts. Proverbs add a further layer of conventionalized, culturally anchored interpretation. Embedding models are often used to test whether semantic neighborhoods separate literal from figurative uses; however, high similarity between literal and figurative paraphrases can also reflect lexical overlap rather than true idiomatic understanding.</p>
+<p>In this work, the relevant comparison is not generic fluency but controlled disambiguation: the same idioms are used in idiomatic-context and literal-context items, and the model is asked to choose the intended reading. The provided summaries do not include a separate proverb-situation-matching experiment, so proverbial matching is discussed as a proposed extension rather than an evaluated result.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Primary model evaluated in the idiom summary:</strong> <code>hemma-inkling-2-mini-v0.7</code>.</p>
+<p><strong>Embedding endpoint:</strong> no embedding model identity, hardware, or runtime is explicitly identified in <code>results/exp_03_summary.json</code>; accordingly, no unverified embedding-model name or hardware claim is made here.</p>
+<p><strong>Other models named in the provided summaries:</strong> <code>hemma-gemma-4-12b-v0.8-flow</code> and <code>hemma-gemma-4-12b-v0.7</code>. These appear in <code>exp_01_summary.json</code> and <code>exp_02_summary.json</code>, which concern flow/text-style metrics and are not idiom-comprehension evidence.</p>
+<p><strong>Idiom-experiment configuration:</strong> n_items=12, n_llm_calls=24. Generation settings (temperature 0.4, max_tokens 500, reasoning_effort “low”) are proposal-only and are not independently restated in the summary JSON; they are not presented as a verified reported configuration.</p>
+<p><strong>Metrics reported:</strong> per-condition accuracy with bootstrap CI; paired per-item accuracy difference with permutation p-value; geometry similarities and gap-vs-error correlation; semantic-flow velocity by condition.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Idiomatic vs literal accuracy</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Idiomatic accuracy mean</td><td>0.8333</td></tr><tr><td>Idiomatic accuracy CI</td><td>[0.5833, 1.0]</td></tr><tr><td>Idiomatic accuracy n</td><td>12</td></tr><tr><td>Literal accuracy mean</td><td>0.8333</td></tr><tr><td>Literal accuracy CI</td><td>[0.5833, 1.0]</td></tr><tr><td>Literal accuracy n</td><td>12</td></tr><tr><td>Paired diff accuracy mean_diff</td><td>0.0</td></tr><tr><td>Paired diff accuracy permutation_p</td><td>1.0</td></tr><tr><td>Paired diff accuracy CI</td><td>not provided</td></tr></tbody></table></div>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p>The idiomatic and literal accuracy estimates are identical (0.8333 each), with bootstrap CIs [0.5833, 1.0]. The paired per-item comparison shows no difference (mean_diff=0.0, permutation_p=1.0); no CI for this paired difference is provided in the summary. Thus, the model is above the 50% binary chance level in point estimate and in CI lower bound, but the two conditions do not differ significantly.</p>
+<h3>4.2 Geometry and semantic-flow velocity</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Mean sim idiom→idiomatic</td><td>0.7047</td></tr><tr><td>Mean sim idiom→literal</td><td>0.9272</td></tr><tr><td>Mean gap</td><td>−0.2225</td></tr><tr><td>Gap vs error correlation</td><td>0.5069</td></tr><tr><td>Gap-vs-error CI / p-value</td><td>not provided</td></tr><tr><td>Semantic-flow velocity, idiomatic</td><td>0.2966</td></tr><tr><td>Semantic-flow velocity, literal</td><td>0.2097</td></tr><tr><td>Semantic-flow velocity n</td><td>12 each</td></tr><tr><td>Semantic-flow velocity CI / paired test</td><td>not provided</td></tr></tbody></table></div>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p>The literal paraphrase is much closer to the idiom than the idiomatic paraphrase (0.9272 vs 0.7047), yielding a mean gap of −0.2225 under the reported sign convention. The reported gap-vs-error correlation is 0.5069, but no bootstrap CI or p-value is provided; it is therefore an associational descriptive statistic, not a causal or predictive claim. Semantic-flow velocity is higher for idiomatic items (0.2966) than literal items (0.2097), but with n=12 each and no CI or paired test, this is descriptive only.</p>
+<h3>4.3 Out-of-scope summaries</h3>
+<div class="table-wrap"><table><thead><tr><th>Summary</th><th>Models</th><th>Reported quantities</th></tr></thead><tbody><tr><td><code>exp_01_summary.json</code></td><td><code>hemma-gemma-4-12b-v0.8-flow</code></td><td>plain vs flow; semantic_flow 0.4116 [0.2919, 0.4802] vs 0.4853 [0.4586, 0.5167]; paired mean_diff 0.0737, p=0.2364; text_metrics 260.25 [221.625, 289.875] vs 283.875 [269.625, 296.75]; paired mean_diff 23.625, p=0.2264</td></tr><tr><td><code>exp_02_summary.json</code></td><td><code>hemma-gemma-4-12b-v0.8-flow</code>, <code>hemma-gemma-4-12b-v0.7</code></td><td>text-style metrics only; e.g. LIX 38.408 [32.456, 47.362] vs 37.238 [33.789, 40.474]; words 248.5 [187.0, 297.2] vs 245.3 [188.2, 291.3]; kanslisvenska_count 0.0 for both; semantic_flow null</td></tr></tbody></table></div>
+<p>These results do not bear on idiomatic comprehension and are included only to document what was actually evaluated.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The idiom summary supports only a limited ablation: idiomatic vs literal condition accuracy and geometry. There is no native-vs-translated condition, no English idiom stratum, no Cohen’s κ, and no proverb-situation matching result. Therefore:</p>
+<ul><li><strong>H1 (idiomatic retrieval):</strong> partially supported. Accuracy is 0.8333 with CI [0.5833, 1.0], above chance, but native-vs-translated superiority is not tested.</li><li><strong>H2 (embedding geometry relates to errors):</strong> descriptive/associational only. The reported gap-vs-error correlation is 0.5069, with no CI or p-value, and the exact literal-vs-idiomatic paraphrase similarity correlation is not provided.</li><li><strong>H3 (cross-lingual consistency):</strong> not tested. No English judgments, κ, or inconsistency-vs-geometry correlation are reported.</li></ul>
+<p>The identical accuracy across conditions and p=1.0 paired difference suggest that the model is not systematically better at one intended-reading type than the other. The higher semantic-flow velocity for idiomatic items (0.2966 vs 0.2097) is descriptive and should not be over-interpreted without a significance test.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The strongest defensible conclusion is that <code>hemma-inkling-2-mini-v0.7</code> performs above binary chance on the reported idiomatic/literal disambiguation probe, but with a small sample (n=12) and no significant idiomatic-vs-literal accuracy gap. The geometry result is suggestive but incomplete: literal paraphrases are much closer to the idiom than idiomatic paraphrases, and the reported gap-vs-error correlation is positive (0.5069). This does not establish that the model truly “understands” idioms; it shows that the probe and geometry are informative enough to flag failure modes.</p>
+<p>Major limitations: small n=12 (n_llm_calls=24); identical condition accuracies and p=1.0 paired difference; no CI for the paired accuracy difference; no CI/p-value for the gap-vs-error correlation; no CI or paired test for semantic-flow velocity; no native-vs-translated comparison; no English cross-lingual consistency; no proverb-situation matching; no exact literal-vs-idiomatic paraphrase similarity correlation; no verified embedding endpoint/hardware/runtime; figures are placeholders and must be produced from raw data before publication.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All quantitative claims above are taken verbatim from <code>results/exp_03_summary.json</code>, with <code>exp_01_summary.json</code> and <code>exp_02_summary.json</code> used only to document evaluated models and scope. Raw files referenced by the summaries are <code>results/exp_03_raw.jsonl</code>, <code>results/exp_01_raw.jsonl</code>, and <code>results/exp_02_raw.jsonl</code>. Figures <code>figures/fig1_main_results.png</code> and <code>figures/fig2_ablation.png</code> are referenced as required but are placeholders, not generated outputs; they must be produced from the raw JSONL/summary data before submission. No numbers beyond those in the provided summaries are introduced.</p>
+<h2>8. Future Work</h2>
+<p>A larger n and a pre-registered paired test are needed before claiming idiomatic comprehension. Recommended additions include native-vs-translated and English strata, Cohen’s κ for cross-lingual consistency, proverb-situation matching, bootstrap CIs/p-values for the gap-vs-error correlation and semantic-flow velocity, a CI for the paired accuracy difference, and generation of the two figures from raw JSONL before submission.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Semantic-flow velocity lacks uncertainty.</strong> <code>exp_03_summary.json</code> reports only means (idiomatic 0.2966, literal 0.2097, n=12 each) with no CI or paired test; the draft&#x27;s &quot;higher for idiomatic&quot; framing is descriptive only. Fix: report bootstrap CIs and a paired permutation test, or explicitly label it untested.</li></ol>
+<ol><li><strong>Gap-vs-error correlation (0.5069) is reported without CI/p-value</strong> and is used to support H2 (&quot;geometry predicts failure&quot;). A correlation is not a causal/predictive claim. Fix: add bootstrap CI for the correlation and reword H2 as descriptive/associational, not causal.</li></ol>
+<ol><li><strong>Paired accuracy difference (mean_diff=0.0, p=1.0) has no CI</strong> in the JSON; the draft states it as a point estimate only. Fix: report the CI or note its absence.</li></ol>
+<ol><li><strong>&quot;Above chance&quot; claim is thin.</strong> n=12 with CI [0.5833, 1.0] supports point-estimate superiority over 0.5, but the draft should not imply strong evidence; the identical idiomatic/literal accuracy and p=1.0 paired difference mean the probe does not discriminate the two conditions. Fix: state this explicitly in the abstract/conclusion (it is partially done in §5, but the abstract overstates).</li></ol>
+<ol><li><strong>Generation settings (temperature 0.4, max_tokens 500, reasoning_effort &quot;low&quot;) are not in the JSON</strong> — the draft flags this, but should not present them as &quot;reported configuration&quot;; label them as proposal-only.</li></ol>
+<ol><li><strong>Embedding model identity is unverified.</strong> <code>naiss-se/sv-embed-saga-v2</code> is named in the proposal but absent from <code>exp_03_summary.json</code>; no hardware/runtime is documented. Fix: either confirm the endpoint from raw data or remove the name from the methods section.</li></ol>
+<ol><li><strong>Figures are placeholders</strong> (<code>fig1_main_results.png</code>, <code>fig2_ablation.png</code>) and are not generated; they must be produced from raw JSONL before submission. Fix: generate or remove.</li></ol>
+<ol><li><strong>Exp 1/Exp 2 numbers check out</strong> (plain/flow semantic_flow 0.4116/0.4853, paired 0.0737 p=0.2364; text_metrics 260.25/283.875, paired 23.625 p=0.2264; Exp 2 LIX 38.408/37.238, words 248.5/245.3, kanslisvenska 0.0, semantic_flow null) — no mismatch, but they are correctly scoped as non-idiom evidence; keep this framing.</li></ol>
+<ol><li><strong>Missing limitations:</strong> no native-vs-translated condition, no English stratum, no Cohen&#x27;s κ, no proverb-situation matching, no exact literal-vs-idiomatic paraphrase similarity correlation — all correctly acknowledged, but the abstract should not imply the probe &quot;supports&quot; idiomatic understanding beyond above-chance accuracy.</li></ol>
+<ol><li><strong>Small-sample caveat:</strong> n=12 (n_llm_calls=24) with identical accuracies and p=1.0 means the headline result is fragile; recommend a larger n and a pre-registered paired test before claiming idiomatic comprehension.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 07:59 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

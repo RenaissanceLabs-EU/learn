@@ -1,0 +1,110 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 12,
+  "n_llm_calls": 24,
+  "idiomatic_accuracy": {
+    "mean": 0.8333333333333334,
+    "n": 12,
+    "ci": {
+      "n": 12,
+      "mean": 0.8333,
+      "std": 0.3892,
+      "ci_low": 0.5833,
+      "ci_high": 1.0
+    }
+  },
+  "literal_accuracy": {
+    "mean": 0.8333333333333334,
+    "n": 12,
+    "ci": {
+      "n": 12,
+      "mean": 0.8333,
+      "std": 0.3892,
+      "ci_low": 0.5833,
+      "ci_high": 1.0
+    }
+  },
+  "paired_diff_acc": {
+    "mean_diff": 0.0,
+    "permutation_p": 1.0
+  },
+  "geometry": {
+    "mean_sim_idiom_idiomatic": 0.704656700293223,
+    "mean_sim_idiom_literal": 0.9271589169899622,
+    "mean_gap": -0.2225022166967392,
+    "gap_vs_error_corr": 0.506937681893814
+  },
+  "semantic_flow_velocity": {
+    "idiomatic": {
+      "mean": 0.2966083333333333,
+      "n": 12
+    },
+    "literal": {
+      "mean": 0.2097,
+      "n": 12
+    }
+  },
+  "per_item": [
+    {
+      "id": "i01",
+      "gap": -0.3171207904815674,
+      "idiomatic_hit": 1.0
+    },
+    {
+      "id": "i02",
+      "gap": -0.3661755323410034,
+      "idiomatic_hit": 1.0
+    },
+    {
+      "id": "i03",
+      "gap": -0.30698299407958984,
+      "idiomatic_hit": 1.0
+    },
+    {
+      "id": "i04",
+      "gap": -0.09857964515686035,
+      "idiomatic_hit": 1.0
+    },
+    {
+      "id": "i05",
+      "gap": -0.21559929847717285,
+      "idiomatic_hit": 0.0
+    },
+    {
+      "id": "i06",
+      "gap": -0.2718731760978699,
+      "idiomatic_hit": 1.0
+    },
+    {
+      "id": "i07",
+      "gap": -0.29106372594833374,
+      "idiomatic_hit": 1.0
+    },
+    {
+      "id": "i08",
+      "gap": -0.2120988368988037,
+      "idiomatic_hit": 1.0
+    },
+    {
+      "id": "i09",
+      "gap": -0.140239417552948,
+      "idiomatic_hit": 1.0
+    },
+    {
+      "id": "i10",
+      "gap": -0.36336755752563477,
+      "idiomatic_hit": 1.0
+    },
+    {
+      "id": "i11",
+      "gap": 0.03412288427352905,
+      "idiomatic_hit": 0.0
+    },
+    {
+      "id": "i12",
+      "gap": -0.12104851007461548,
+      "idiomatic_hit": 1.0
+    }
+  ],
+  "raw_file": "results/exp_03_raw.jsonl"
+}

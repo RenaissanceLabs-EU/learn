@@ -1,0 +1,47 @@
+{
+  "model": "hemma-gemma-4-12b-v0.8-flow",
+  "n_prompts": 8,
+  "conditions": {
+    "plain": {
+      "n": 8,
+      "text_metrics": {
+        "mean": 260.25,
+        "ci_low": 221.625,
+        "ci_high": 289.875,
+        "n": 8
+      },
+      "semantic_flow": {
+        "mean": 0.411575,
+        "ci_low": 0.2919,
+        "ci_high": 0.48015,
+        "n": 8
+      }
+    },
+    "flow": {
+      "n": 8,
+      "text_metrics": {
+        "mean": 283.875,
+        "ci_low": 269.625,
+        "ci_high": 296.75,
+        "n": 8
+      },
+      "semantic_flow": {
+        "mean": 0.4853125,
+        "ci_low": 0.458575,
+        "ci_high": 0.5167,
+        "n": 8
+      }
+    }
+  },
+  "paired_diff_semantic_flow": {
+    "mean_diff": 0.0737375,
+    "n": 8,
+    "permutation_p": 0.23638180909545228
+  },
+  "paired_diff_text_metrics": {
+    "mean_diff": 23.625,
+    "n": 8,
+    "permutation_p": 0.22638680659670166
+  },
+  "raw_file": "results/exp_01_raw.jsonl"
+}

@@ -1,0 +1,123 @@
+{
+  "models": [
+    "hemma-gemma-4-12b-v0.8-flow",
+    "hemma-gemma-4-12b-v0.7"
+  ],
+  "n_prompts": 10,
+  "per_model": {
+    "hemma-gemma-4-12b-v0.8-flow": {
+      "n_items": 10,
+      "n_ok": 10,
+      "semantic_flow": null,
+      "text_metrics.burstiness": {
+        "mean": 13.7567,
+        "ci_low": 6.4643,
+        "ci_high": 27.5234,
+        "n": 10
+      },
+      "text_metrics.kanslisvenska_count": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 10
+      },
+      "text_metrics.kanslisvenska_per_100w": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 10
+      },
+      "text_metrics.lix": {
+        "mean": 38.408,
+        "ci_low": 32.456,
+        "ci_high": 47.362,
+        "n": 10
+      },
+      "text_metrics.sentences": {
+        "mean": 13.9,
+        "ci_low": 9.4,
+        "ci_high": 18.4,
+        "n": 10
+      },
+      "text_metrics.sv_diacritics_per_100w": {
+        "mean": 23.346,
+        "ci_low": 17.127000000000002,
+        "ci_high": 28.627,
+        "n": 10
+      },
+      "text_metrics.ttr": {
+        "mean": 0.57344,
+        "ci_low": 0.47908999999999996,
+        "ci_high": 0.65586,
+        "n": 10
+      },
+      "text_metrics.words": {
+        "mean": 248.5,
+        "ci_low": 187.0,
+        "ci_high": 297.2,
+        "n": 10
+      }
+    },
+    "hemma-gemma-4-12b-v0.7": {
+      "n_items": 10,
+      "n_ok": 10,
+      "semantic_flow": null,
+      "text_metrics.burstiness": {
+        "mean": 6.4792000000000005,
+        "ci_low": 6.0471,
+        "ci_high": 6.9721,
+        "n": 10
+      },
+      "text_metrics.kanslisvenska_count": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 10
+      },
+      "text_metrics.kanslisvenska_per_100w": {
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "n": 10
+      },
+      "text_metrics.lix": {
+        "mean": 37.238,
+        "ci_low": 33.789,
+        "ci_high": 40.474000000000004,
+        "n": 10
+      },
+      "text_metrics.sentences": {
+        "mean": 14.9,
+        "ci_low": 10.8,
+        "ci_high": 18.8,
+        "n": 10
+      },
+      "text_metrics.sv_diacritics_per_100w": {
+        "mean": 25.020999999999997,
+        "ci_low": 19.634999999999998,
+        "ci_high": 28.76,
+        "n": 10
+      },
+      "text_metrics.ttr": {
+        "mean": 0.62888,
+        "ci_low": 0.58649,
+        "ci_high": 0.67757,
+        "n": 10
+      },
+      "text_metrics.words": {
+        "mean": 245.3,
+        "ci_low": 188.2,
+        "ci_high": 291.3,
+        "n": 10
+      }
+    }
+  },
+  "paired_diff": {
+    "comparison": "hemma-gemma-4-12b-v0.8-flow - hemma-gemma-4-12b-v0.7",
+    "metric": "semantic_flow",
+    "n_pairs": 0,
+    "mean_diff": null,
+    "ci": null,
+    "permutation_p": null
+  }
+}
