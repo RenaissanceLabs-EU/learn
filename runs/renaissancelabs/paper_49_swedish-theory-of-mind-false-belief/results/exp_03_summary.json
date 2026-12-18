@@ -1,0 +1,91 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_total": 32,
+  "overall_accuracy": 0.0,
+  "overall_ci": {
+    "n": 32,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+  },
+  "by_register": {
+    "vardaglig": {
+      "n": 16,
+      "accuracy": 0.0,
+      "ci": {
+        "n": 16,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "formal": {
+      "n": 16,
+      "accuracy": 0.0,
+      "ci": {
+        "n": 16,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "by_type": {
+    "belief": {
+      "n": 8,
+      "accuracy": 0.0,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "desire": {
+      "n": 8,
+      "accuracy": 0.0,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "intention": {
+      "n": 8,
+      "accuracy": 0.0,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "false_belief": {
+      "n": 8,
+      "accuracy": 0.0,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "paired_vardaglig_vs_formal": {
+    "vardaglig_mean": 0.0,
+    "formal_mean": 0.0,
+    "diff": 0.0,
+    "permutation_p": 1.0,
+    "n_pairs": 16
+  },
+  "n_errors": 32,
+  "mean_latency_s": 2.3363125
+}

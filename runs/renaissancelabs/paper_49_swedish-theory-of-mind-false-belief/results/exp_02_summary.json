@@ -1,0 +1,40 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 12,
+  "overall_accuracy": 1.0,
+  "overall_accuracy_ci": {
+    "n": 12,
+    "mean": 1.0,
+    "std": 0.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0
+  },
+  "accuracy_by_depth": {
+    "1st_order": {
+      "n": 4,
+      "accuracy": 1.0
+    },
+    "2nd_order": {
+      "n": 4,
+      "accuracy": 1.0
+    },
+    "counterfactual": {
+      "n": 4,
+      "accuracy": 1.0
+    }
+  },
+  "paired_permutation_p": {
+    "1st_vs_2nd": 1.0,
+    "1st_vs_counterfactual": 1.0,
+    "2nd_vs_counterfactual": 1.0
+  },
+  "effect_size_drop_1st_to_2nd": 0.0,
+  "effect_size_drop_1st_to_counterfactual": 0.0,
+  "systematic_error_rate_among_errors": 0.0,
+  "systematic_error_count": 0,
+  "n_errors": 0,
+  "mean_confidence": 96.6,
+  "total_latency_s": 70.675,
+  "total_completion_tokens": 2122,
+  "chance_level": 0.5
+}

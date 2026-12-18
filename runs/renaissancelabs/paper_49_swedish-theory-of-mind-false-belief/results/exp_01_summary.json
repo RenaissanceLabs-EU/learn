@@ -1,0 +1,78 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_total": 48,
+  "n_control": 8,
+  "overall_accuracy": 1.0,
+  "overall_ci": {
+    "n": 48,
+    "mean": 1.0,
+    "std": 0.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0
+  },
+  "chance": 0.5,
+  "per_type": {
+    "belief": {
+      "n": 12,
+      "accuracy": 1.0,
+      "ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "desire": {
+      "n": 12,
+      "accuracy": 1.0,
+      "ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "intention": {
+      "n": 12,
+      "accuracy": 1.0,
+      "ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "false_belief": {
+      "n": 12,
+      "accuracy": 1.0,
+      "ci": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "control": {
+      "n": 8,
+      "accuracy": 0.875,
+      "ci": {
+        "n": 8,
+        "mean": 0.875,
+        "std": 0.3536,
+        "ci_low": 0.625,
+        "ci_high": 1.0
+      }
+    }
+  },
+  "control_accuracy": 0.875,
+  "ece": 0.0279166666666667,
+  "ece_n": 48,
+  "false_belief_vs_simple_belief_p": 1.0,
+  "false_belief_errors": 0,
+  "false_belief_errors_reporting_true_location": 0,
+  "mean_latency_s": 5.753142857142857
+}

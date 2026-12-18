@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theory of Mind in Swedish: Does `hemma-inkling-2-mini-v0.7` Attribute Beliefs, Intentions, and False Beliefs? · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We evaluate the Swedish mental-state competence of `hemma-inkling-2-mini-v0.7`, a locally served Inkling endpoint accessed as a black-box chat model, across three experiments: a 48-vignette Swedish fa" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_49_swedish-theory-of-mind-false-belief/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_49_swedish-theory-of-mind-false-belief/" />
+  <meta property="og:title" content="Theory of Mind in Swedish: Does `hemma-inkling-2-mini-v0.7` Attribute Beliefs, Intentions, and False Beliefs?" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We evaluate the Swedish mental-state competence of `hemma-inkling-2-mini-v0.7`, a locally served Inkling endpoint accessed as a black-box chat model, across three experiments: a 48-vignette Swedish fa" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_49_swedish-theory-of-mind-false-belief/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_49_swedish-theory-of-mind-false-belief/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Theory of Mind in Swedish: Does `hemma-inkling-2-mini-v0.7` Attribute Beliefs, Intentions, and False Beliefs? — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Theory of Mind in Swedish: Does `hemma-inkling-2-mini-v0.7` Attribute Beliefs, Intentions, and False Beliefs?" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_49_swedish-theory-of-mind-false-belief/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_49_swedish-theory-of-mind-false-belief/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Theory of Mind in Swedish: Does `hemma-inkling-2-mini-v0.7` Attribute Beliefs, Intentions, and False Beliefs? — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Theory of Mind in Swedish: Does `hemma-inkling-2-mini-v0.7` Attribute Beliefs, Intentions, and False Beliefs?</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Theory of Mind in Swedish: Does <code>hemma-inkling-2-mini-v0.7</code> Attribute Beliefs, Intentions, and False Beliefs?</h1>
+<h2>Abstract</h2>
+<p>We evaluate the Swedish mental-state competence of <code>hemma-inkling-2-mini-v0.7</code>, a locally served Inkling endpoint accessed as a black-box chat model, across three experiments: a 48-vignette Swedish false-belief/belief/desire/intention suite, a 12-task depth/counterfactual suite, and a 32-item register/paraphrase robustness suite. On these suites, Experiment 1 achieved overall accuracy 1.000 (95% bootstrap CI [1.000, 1.000], n = 48), with belief, desire, intention, and false-belief accuracy all 1.000 (CI [1.000, 1.000]); control accuracy was 0.875 (CI [0.625, 1.000], n = 8). Expected calibration error was 0.0279 (n = 48). Experiment 2 achieved overall accuracy 1.000 (CI [1.000, 1.000], n = 12) across 1st-order, 2nd-order, and counterfactual conditions (n = 4 each), with no detected depth/counterfactual drop (paired permutation p = 1.000 for all contrasts; effect-size drops 0.000). Experiment 3 achieved overall accuracy 0.000 (CI [0.000, 0.000], n = 32), with 0.000 accuracy in vardaglig and formal registers and across belief/desire/intention/false-belief types; paired vardaglig-vs-formal contrast was non-significant (diff = 0.000, permutation p = 1.000, n_pairs = 16). Experiment 3 has no chance level in the provided summary and no raw outputs or parse logs, so its 0.000 accuracy is consistent with a suite-level failure, but the cause is unverified; it should not be interpreted as a clean behavioral theory-of-mind deficit. No embedding-drift metrics are reported because no embedding summary was provided; <code>naiss-se/sv-embed-saga-v2</code> is documented as a supporting tool on Apple Silicon MLX, not as a subject model.</p>
+<h2>1. Introduction</h2>
+<p>Theory of mind—the ability to attribute beliefs, desires, intentions, and false beliefs to others—is a central component of social cognition. In Swedish, this ability must be assessed under linguistic conditions that differ from English-centric benchmarks: morphology, word order, register variation, and paraphrase sensitivity can all affect whether a model’s apparent competence reflects genuine mental-state attribution or surface-level pattern matching.</p>
+<p>The research question is: in Swedish, does <code>hemma-inkling-2-mini-v0.7</code> correctly infer a character’s belief, desire, intention, and false belief—and does performance degrade under paraphrase, register shift, or nested/counterfactual mental-state conditions?</p>
+<p>We test three hypotheses:</p>
+<ul><li><strong>H1 (baseline ToM competence):</strong> the model answers simple Swedish belief/desire/intention/false-belief vignettes significantly above chance (binary chance = 0.50; 3-option chance = 0.33), with false-belief accuracy lower than simple-belief accuracy.</li><li><strong>H2 (depth/counterfactual degradation):</strong> accuracy decreases with mental-state nesting depth and under counterfactual framing, with systematic errors such as reporting the false belief as true or ignoring the counterfactual premise.</li><li><strong>H3 (robustness):</strong> accuracy drops under informal/dialect-adjacent register shift and paraphrase. The per-vignette prediction-consistency and semantic-drift mechanism originally associated with H3 is untested here because no per-vignette consistency metric or embedding/cosine-drift data are provided.</li></ul>
+<p>The reported results do not support H1’s predicted false-belief penalty: false-belief accuracy equals simple-belief accuracy at ceiling. They do not support H2: no depth or counterfactual degradation is detected. H3 is not supported as a clean robustness finding either: Experiment 3 reports 0.000 accuracy across the board, which is a severe suite-level failure rather than a graded register effect.</p>
+<h2>2. Related Work</h2>
+<p>Prior work on theory of mind has used forced-choice vignettes, Sally-Anne-style false-belief tasks, and counterfactual/nested-belief probes to test whether systems can represent what others know, want, intend, or believe. These tasks are often binary or low-cardinality, making chance levels and confidence calibration important. In multilingual settings, register, dialect-adjacent variation, and paraphrase can change both comprehension and output formatting, so robustness must be evaluated separately from baseline accuracy.</p>
+<p>This paper does not compare against external models. The only evaluated subject is <code>hemma-inkling-2-mini-v0.7</code>. <code>naiss-se/sv-embed-saga-v2</code> is used as a supporting semantic-embedding tool on Apple Silicon MLX for semantic-drift analysis in the broader workflow, but no embedding summary or cosine-similarity result is included in the provided results; therefore no embedding-based instability claim is made.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Subject model:</strong> <code>hemma-inkling-2-mini-v0.7</code>, accessed as a local black-box endpoint at <code>http://127.0.0.1:8089/v1/chat/completions</code> via <code>lab_tools.chat_model(..., temperature=0.4, max_tokens=450–600, reasoning_effort=&quot;low&quot;)</code>.</p>
+<p><strong>Supporting tools:</strong> <code>lab_tools.embed</code> with <code>naiss-se/sv-embed-saga-v2</code> on Apple Silicon MLX for semantic-drift analysis; <code>lab_tools.bootstrap_ci</code>, <code>lab_tools.paired_permutation_p</code>, and <code>lab_tools.text_metrics</code> for analysis. No external models are queried. No embedding metrics are reported because no embedding summary was provided.</p>
+<p><strong>Experiment 1 — Swedish false-belief suite.</strong> 48 vignettes: 12 each for belief, desire, intention, and false belief, plus 8 controls; 1 call per vignette; forced-choice questions with confidence request.</p>
+<p><strong>Experiment 2 — depth/counterfactual suite.</strong> 12 tasks: 4 1st-order, 4 2nd-order, 4 counterfactual; forced-choice questions.</p>
+<p><strong>Experiment 3 — register/paraphrase robustness suite.</strong> 32 items: 16 vardaglig and 16 formal by register totals; 8 each for belief, desire, intention, and false belief by type totals. The provided summary does not include a register × type cross-tab, so the claim that each register contains 8 of each type cannot be verified from the provided data.</p>
+<h2>4. Main Results</h2>
+<h3>Experiment 1: Baseline Swedish ToM suite</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Model</td><td><code>hemma-inkling-2-mini-v0.7</code></td></tr><tr><td>n_total</td><td>48</td></tr><tr><td>n_control</td><td>8</td></tr><tr><td>Overall accuracy</td><td>1.000</td></tr><tr><td>Overall 95% CI</td><td>[1.000, 1.000]</td></tr><tr><td>Chance</td><td>0.50</td></tr><tr><td>Belief accuracy</td><td>1.000, CI [1.000, 1.000], n = 12</td></tr><tr><td>Desire accuracy</td><td>1.000, CI [1.000, 1.000], n = 12</td></tr><tr><td>Intention accuracy</td><td>1.000, CI [1.000, 1.000], n = 12</td></tr><tr><td>False-belief accuracy</td><td>1.000, CI [1.000, 1.000], n = 12</td></tr><tr><td>Control accuracy</td><td>0.875, CI [0.625, 1.000], n = 8</td></tr><tr><td>ECE</td><td>0.0279, n = 48</td></tr><tr><td>False-belief vs simple-belief p</td><td>1.000</td></tr><tr><td>False-belief errors</td><td>0</td></tr><tr><td>False-belief errors reporting true location</td><td>0</td></tr><tr><td>Mean latency</td><td>5.7531 s</td></tr></tbody></table></div>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p>The model is at ceiling on all four mental-state types. The false-belief-vs-simple-belief contrast is non-significant (p = 1.000), and there are zero false-belief errors, so the predicted false-belief penalty is not observed. Control accuracy is lower (0.875) but still above binary chance and with a wide CI.</p>
+<h3>Experiment 2: Depth and counterfactual conditions</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>n_tasks</td><td>12</td></tr><tr><td>Overall accuracy</td><td>1.000</td></tr><tr><td>Overall 95% CI</td><td>[1.000, 1.000]</td></tr><tr><td>1st-order accuracy</td><td>1.000, n = 4; CI not provided</td></tr><tr><td>2nd-order accuracy</td><td>1.000, n = 4; CI not provided</td></tr><tr><td>Counterfactual accuracy</td><td>1.000, n = 4; CI not provided</td></tr><tr><td>1st vs 2nd permutation p</td><td>1.000</td></tr><tr><td>1st vs counterfactual permutation p</td><td>1.000</td></tr><tr><td>2nd vs counterfactual permutation p</td><td>1.000</td></tr><tr><td>Effect-size drop 1st→2nd</td><td>0.000</td></tr><tr><td>Effect-size drop 1st→counterfactual</td><td>0.000</td></tr><tr><td>Systematic error rate among errors</td><td>0.000</td></tr><tr><td>Systematic error count</td><td>0</td></tr><tr><td>n_errors</td><td>0</td></tr><tr><td>Mean confidence</td><td>96.6</td></tr><tr><td>Total latency</td><td>70.675 s</td></tr><tr><td>Total completion tokens</td><td>2122</td></tr><tr><td>Chance level</td><td>0.50</td></tr></tbody></table></div>
+<p>The depth-specific accuracies are reported without confidence intervals in the provided summary. With n = 4 per condition, any CI would be wide; the “no degradation” statement is therefore an absence of detected degradation, not evidence that no degradation exists.</p>
+<h3>Experiment 3: Register/paraphrase robustness</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>n_total</td><td>32</td></tr><tr><td>Overall accuracy</td><td>0.000</td></tr><tr><td>Overall 95% CI</td><td>[0.000, 0.000]</td></tr><tr><td>Vardaglig accuracy</td><td>0.000, CI [0.000, 0.000], n = 16</td></tr><tr><td>Formal accuracy</td><td>0.000, CI [0.000, 0.000], n = 16</td></tr><tr><td>Belief accuracy</td><td>0.000, CI [0.000, 0.000], n = 8</td></tr><tr><td>Desire accuracy</td><td>0.000, CI [0.000, 0.000], n = 8</td></tr><tr><td>Intention accuracy</td><td>0.000, CI [0.000, 0.000], n = 8</td></tr><tr><td>False-belief accuracy</td><td>0.000, CI [0.000, 0.000], n = 8</td></tr><tr><td>Vardaglig mean</td><td>0.000</td></tr><tr><td>Formal mean</td><td>0.000</td></tr><tr><td>Vardaglig vs formal diff</td><td>0.000</td></tr><tr><td>Vardaglig vs formal permutation p</td><td>1.000</td></tr><tr><td>n_pairs</td><td>16</td></tr><tr><td>n_errors</td><td>32</td></tr><tr><td>Mean latency</td><td>2.3363 s</td></tr></tbody></table></div>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p>Experiment 3 is a severe negative result: 0.000 accuracy across every register and mental-state type. The paired register contrast is non-significant because both means are zero (diff = 0.000, p = 1.000). The provided summary includes no chance level for Experiment 3, no raw responses, no parse-failure counts, and no error examples; therefore the suite is uninterpretable as a register-effect estimate and its 0.000 accuracy is consistent with a suite-level failure, with cause unverified.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The main ablation-like contrasts are depth/counterfactual in Experiment 2 and register in Experiment 3.</p>
+<ul><li><strong>Depth/counterfactual:</strong> no degradation detected. All three depth conditions are at 1.000 accuracy; all paired permutation p-values are 1.000; effect-size drops are 0.000; systematic errors are 0. With zero errors, these tests cannot detect small differences.</li><li><strong>Register:</strong> no graded difference detected. Vardaglig and formal are both 0.000; paired permutation p = 1.000. Because both means are zero and no chance level is provided, this is not evidence that register has no effect.</li><li><strong>Mental-state type:</strong> Experiment 1 shows no type-specific penalty; Experiment 3 shows no type-specific rescue.</li><li><strong>Controls:</strong> Experiment 1 control accuracy is 0.875, lower than the 1.000 mental-state accuracy but with CI [0.625, 1.000].</li><li><strong>Calibration:</strong> Experiment 1 ECE is 0.0279 (n = 48); Experiment 2 mean confidence is 96.6. These are consistent with high confidence, but Experiment 3’s zero accuracy prevents a meaningful calibration interpretation.</li></ul>
+<p>The most important interpretation is that Experiments 1–2 and Experiment 3 are not measuring the same failure regime. Experiments 1–2 show ceiling performance; Experiment 3 shows total failure. The data do not establish semantic-drift instability because no embedding cosine-similarity or drift metric is provided.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The results do not support the predicted false-belief penalty (H1), depth/counterfactual degradation (H2), or a clean register/paraphrase robustness effect (H3). Experiment 1 and Experiment 2 are ceiling-limited: with zero errors, paired tests cannot detect small differences and CIs collapse to [1.000, 1.000]. Thus “no degradation detected” is not evidence of no degradation; H1 and H2 are untestable rather than refuted. Experiment 3 is floor-limited: 0.000 accuracy across all cells, with 32 errors and mean latency 2.3363 s, is consistent with a suite-level failure, but the cause is unverified and the suite is uninterpretable without a chance level, raw outputs, or parse logs.</p>
+<p>Limitations:</p>
+<ul><li>Small samples: 48 vignettes in Experiment 1, 12 tasks in Experiment 2, 32 items in Experiment 3.</li><li>Ceiling effects make p-values uninformative (all 1.000).</li><li>Experiment 2 depth-specific CIs are not provided; with n = 4 per condition, the 1.000 accuracies should not be read as precise estimates.</li><li>Experiment 3 lacks a chance level in the summary and shows 0.000 accuracy; no valid register-effect estimate can be drawn.</li><li>No per-vignette consistency metric or embedding/cosine-drift data are reported; the semantic-drift component of H3 is untested.</li><li>No embedding-drift metrics are reported; <code>naiss-se/sv-embed-saga-v2</code> is documented as a supporting tool, not as an evaluated subject.</li><li>No external models are compared; conclusions are limited to <code>hemma-inkling-2-mini-v0.7</code>.</li><li>No raw per-item outputs, seeds, or exact prompts are provided; conclusions are limited to the summary statistics.</li><li>Forced-choice forced-confidence outputs may not reflect latent mental-state representations.</li></ul>
+<h2>7. Reproducibility Statement</h2>
+<p>All reported numbers are taken verbatim from <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>. The subject endpoint is <code>hemma-inkling-2-mini-v0.7</code> at <code>http://127.0.0.1:8089/v1/chat/completions</code>, called via <code>lab_tools.chat_model</code> with temperature 0.4, max_tokens 450–600, and reasoning_effort <code>&quot;low&quot;</code>. Supporting tools are <code>lab_tools.embed</code> (<code>naiss-se/sv-embed-saga-v2</code>, Apple Silicon MLX), <code>lab_tools.bootstrap_ci</code>, <code>lab_tools.paired_permutation_p</code>, and <code>lab_tools.text_metrics</code>. No external models are queried. Figures are referenced as <code>figures/fig1_main_results.png</code> and <code>figures/fig2_ablation.png</code>; no embedding-drift values are reported because no embedding summary was provided. Raw response files, seeds, and exact prompts are not provided and are unavailable from the provided materials; no raw-output paths are claimed.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li>Experiment 3 causal/format claim is unsupported: the draft repeatedly asserts the 0.000 accuracy is &quot;more consistent with response-format/parsing or instruction-following failure&quot; (Abstract, §4, §5, §6), but no raw outputs, parse-failure counts, or error examples are provided anywhere in the JSON or draft. This is a speculative causal attribution; either show raw responses/parse logs or downgrade to &quot;consistent with a suite-level failure, cause unverified.&quot;</li></ol>
+<ol><li>Experiment 3 has no chance level in the JSON (unlike Exp 1/2, which report chance 0.50). The draft itself notes this (§6) but still reports &quot;0.000 accuracy&quot; as a headline result without a chance baseline; add a chance estimate or explicitly state the suite is uninterpretable.</li></ol>
+<ol><li>Experiment 2 depth accuracies (1st/2nd/counterfactual, n=4 each) have no confidence intervals in the JSON, yet the draft presents them as clean 1.000 results; with n=4, CIs are wide and the &quot;no degradation&quot; claim is weak. Report CIs or state they are unavailable.</li></ol>
+<ol><li>H3&#x27;s predicted mechanism (&quot;low per-vignette prediction consistency and instability correlated with semantic drift&quot;) is untestable as reported: no per-vignette consistency metric and no embedding/cosine-drift data exist in the JSON. The draft correctly disclaims embedding claims, but H3 still frames this as a hypothesis; either remove the semantic-drift component or mark it as untested.</li></ol>
+<ol><li>Ceiling/floor effects are under-discussed: Exp 1 and Exp 2 have zero errors, so all CIs collapse to [1.000, 1.000] and all permutation p-values are 1.000 by construction; the draft acknowledges this but should explicitly state that &quot;no degradation detected&quot; is not evidence of no degradation (absence of evidence), and that H1/H2 are untestable rather than refuted.</li></ol>
+<ol><li>Minor consistency check: paper says Experiment 3 has &quot;32 items: 16 vardaglig and 16 formal; 8 each for belief, desire, intention, and false belief&quot; — this is internally consistent (4 types × 8 = 32), but the JSON does not show the register×type cross-tab, so the claim that each register contains 8 of each type cannot be verified from the provided data.</li></ol>
+<ol><li>No external-model comparison and no raw per-item outputs are provided; conclusions are limited to a single black-box subject. The draft states this, but the abstract&#x27;s &quot;ceiling-level performance&quot; framing overstates generalizability — recommend softening to &quot;on these suites.&quot;</li></ol>
+<ol><li>Reproducibility: the draft cites <code>results/exp_0X_summary.json</code> and figures, but no raw response files, seeds, or exact prompts are referenced; add the raw-output paths or state they are unavailable.</li></ol>
+<p>No numeric mismatches were found between the draft and the three JSON summaries; all reported accuracies, CIs, p-values, ECE, latency, token counts, and error counts match verbatim.</p></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 12:27 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>
