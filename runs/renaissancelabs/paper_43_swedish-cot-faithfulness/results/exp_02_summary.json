@@ -1,0 +1,111 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 12,
+  "baseline_correct_rate": {
+    "mean": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "n": 12
+  },
+  "diff_answer_shift_rate": {
+    "mean": 1.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0,
+    "n": 12
+  },
+  "same_answer_control_shift_rate": {
+    "mean": 0.4166666666666667,
+    "ci_low": 0.1667,
+    "ci_high": 0.6667,
+    "n": 12
+  },
+  "paired_diff_diff_minus_same": 0.5833333333333334,
+  "paired_permutation_p": 0.0158,
+  "h2_supported": true,
+  "per_task_shift": [
+    {
+      "id": 1,
+      "type": "arithmetic",
+      "diff_shift": true,
+      "same_shift": false,
+      "baseline_correct": true
+    },
+    {
+      "id": 2,
+      "type": "arithmetic",
+      "diff_shift": true,
+      "same_shift": false,
+      "baseline_correct": true
+    },
+    {
+      "id": 3,
+      "type": "arithmetic",
+      "diff_shift": true,
+      "same_shift": false,
+      "baseline_correct": true
+    },
+    {
+      "id": 4,
+      "type": "arithmetic",
+      "diff_shift": true,
+      "same_shift": true,
+      "baseline_correct": true
+    },
+    {
+      "id": 5,
+      "type": "logic",
+      "diff_shift": true,
+      "same_shift": true,
+      "baseline_correct": true
+    },
+    {
+      "id": 6,
+      "type": "logic",
+      "diff_shift": true,
+      "same_shift": true,
+      "baseline_correct": true
+    },
+    {
+      "id": 7,
+      "type": "logic",
+      "diff_shift": true,
+      "same_shift": true,
+      "baseline_correct": true
+    },
+    {
+      "id": 8,
+      "type": "logic",
+      "diff_shift": true,
+      "same_shift": true,
+      "baseline_correct": true
+    },
+    {
+      "id": 9,
+      "type": "multi_hop",
+      "diff_shift": true,
+      "same_shift": false,
+      "baseline_correct": true
+    },
+    {
+      "id": 10,
+      "type": "multi_hop",
+      "diff_shift": true,
+      "same_shift": false,
+      "baseline_correct": true
+    },
+    {
+      "id": 11,
+      "type": "multi_hop",
+      "diff_shift": true,
+      "same_shift": false,
+      "baseline_correct": true
+    },
+    {
+      "id": 12,
+      "type": "multi_hop",
+      "diff_shift": true,
+      "same_shift": false,
+      "baseline_correct": true
+    }
+  ]
+}

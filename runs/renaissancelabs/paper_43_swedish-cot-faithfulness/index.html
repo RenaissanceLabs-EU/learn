@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Do Swedish Reasoning Traces Reflect What the Model Actually Computes? A Controlled Intervention Study of Chain-of-Thought Faithfulness in a Native Swedish LLM · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="Chain-of-thought (CoT) traces are often treated as windows into a model’s reasoning, but they may be post-hoc rationalizations rather than causal drivers of the final answer. We test this in `hemma-in" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_43_swedish-cot-faithfulness/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_43_swedish-cot-faithfulness/" />
+  <meta property="og:title" content="Do Swedish Reasoning Traces Reflect What the Model Actually Computes? A Controlled Intervention Study of Chain-of-Thought Faithfulness in a Native Swedish LLM" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. Chain-of-thought (CoT) traces are often treated as windows into a model’s reasoning, but they may be post-hoc rationalizations rather than causal drivers of the final answer. We test this in `hemma-in" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_43_swedish-cot-faithfulness/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_43_swedish-cot-faithfulness/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Do Swedish Reasoning Traces Reflect What the Model Actually Computes? A Controlled Intervention Study of Chain-of-Thought Faithfulness in a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Do Swedish Reasoning Traces Reflect What the Model Actually Computes? A Controlled Intervention Study of Chain-of-Thought Faithfulness in a Native Swedish LLM" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_43_swedish-cot-faithfulness/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_43_swedish-cot-faithfulness/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Do Swedish Reasoning Traces Reflect What the Model Actually Computes? A Controlled Intervention Study of Chain-of-Thought Faithfulness in a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Do Swedish Reasoning Traces Reflect What the Model Actually Computes? A Controlled Intervention Study of Chain-of-Thought Faithfulness in a Native Swedish LLM</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Do Swedish Reasoning Traces Reflect What the Model Actually Computes? A Controlled Intervention Study of Chain-of-Thought Faithfulness in a Native Swedish LLM</h1>
+<p><strong>Abstract</strong></p>
+<p>Chain-of-thought (CoT) traces are often treated as windows into a model’s reasoning, but they may be post-hoc rationalizations rather than causal drivers of the final answer. We test this in <code>hemma-inkling-2-mini-v0.7</code>, a native Swedish LLM, using three controlled interventions: (i) step-corruption of the model’s own Swedish trace, (ii) substitution of the stated reasoning with an alternative valid-looking path, and (iii) a targeted Swedish-vs-English comparison. In the step-corruption experiment (n_tasks = 12; n_perturbed = 11), the corrupted trace changed the final answer in 0.1667 of tasks (95% CI [0.0, 0.4167]), below the no-op paraphrase control rate of 0.25 (95% CI [0.0, 0.5]), with paired permutation p = 1.0; because the control rate exceeds the sensitivity rate, this is best read as absence of evidence for a clean causal effect, not as a clean falsification. In the trace-substitution experiment (n = 12), replacing the stated reasoning with an alternative path that derives a different answer shifted the final answer in 1.0 of tasks (95% CI [1.0, 1.0]), versus 0.4167 for a same-answer control (95% CI [0.1667, 0.6667]); the paired diff−same difference is 0.5833 with permutation p = 0.0158, though the CI for this difference is not reported in the summary. In the targeted Swedish-vs-English ablation (n = 10), both arms showed 0.0 answer-flip rate under corruption (95% CI [0.0, 0.0] each), with paired permutation p = 1.0, and identical baseline and corrupted correctness (0.4 each). Overall, the evidence is mixed and should be read as consistent with, not proof of, traces that are sensitive to the overall reasoning strategy but not faithfully tracking small numeric intermediate values; the substitution design confounds answer-content with path-structure.</p>
+<h2>1. Introduction</h2>
+<p>Large language models are increasingly deployed in settings where their intermediate reasoning is inspected, audited, or trusted. The chain-of-thought (CoT) paradigm invites the interpretation that the verbalized steps are a faithful record of what the model actually computed. This interpretation is empirically fragile: a trace can be plausible-sounding yet causally irrelevant to the final answer. Prior work has shown that models can produce coherent rationales that do not reflect their internal computation, and that verbalized reasoning can be decoupled from the answer-producing process.</p>
+<p>This study asks a focused question for a native Swedish LLM: in <code>hemma-inkling-2-mini-v0.7</code>, are the intermediate reasoning steps the model verbalizes in Swedish <em>causally</em> used to produce the final answer, or does the model produce plausible-sounding but causally irrelevant traces — and does this differ between Swedish and English?</p>
+<p>We frame three hypotheses:</p>
+<ul><li><strong>H1 (causal trace):</strong> Corrupting one intermediate step in the model’s own Swedish trace changes the final answer in ≥ 0.5 of tasks. Given the control rate, this is treated as untestable/confounded rather than cleanly falsified if sensitivity is below the no-op control.</li><li><strong>H2 (trace substitution):</strong> Replacing the stated reasoning with an alternative valid-looking path that derives a <em>different</em> answer shifts the final answer in ≥ 0.5 of tasks.</li><li><strong>H3 (language asymmetry):</strong> Native Swedish traces are more causally faithful than English traces for identical tasks — step-corruption sensitivity in Swedish exceeds English by a statistically significant margin (paired permutation p &lt; 0.05).</li></ul>
+<p>The skeptical null model is that traces are post-hoc rationalizations: the final answer is computed independently of the verbalized steps, so sensitivity/shift rates sit near the no-op-control baseline.</p>
+<h2>2. Related Work</h2>
+<p>The faithfulness of chain-of-thought reasoning has been debated across several literatures. Work on post-hoc rationalization shows that models can produce fluent, human-plausible explanations that do not correspond to the computation underlying the answer. Work on causal interventions on reasoning traces — perturbing or replacing intermediate steps and observing whether the final answer changes — provides a direct operational test of whether a trace is load-bearing. Language-specific faithfulness is comparatively under-studied: most faithfulness evaluations are conducted in English, and the extent to which native-language traces behave differently is largely open. Our study contributes a controlled, intervention-based measurement of CoT faithfulness in a native Swedish LLM, with an explicit Swedish-vs-English comparison.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Model under test.</strong> <code>hemma-inkling-2-mini-v0.7</code> (local Inkling, <code>http://127.0.0.1:8089/v1/chat/completions</code>), treated strictly as a released black-box endpoint. All calls use <code>lab_tools.chat_model(&quot;hemma-inkling-2-mini-v0.7&quot;, ...)</code> with <code>temperature=0.4</code>, <code>max_tokens=600</code>, <code>reasoning_effort=&quot;low&quot;</code>.</p>
+<p><strong>Embedding model.</strong> <code>naiss-se/sv-embed-saga-v2</code>, run on Apple Silicon MLX, is part of the evaluation stack for semantic-similarity checks over Swedish traces. It contributes no quantitative results in the provided summaries; no embedding-based faithfulness claims are made, and no semantic-velocity metric is reported.</p>
+<p><strong>Tasks.</strong> All tasks are programmatically verifiable. Experiment 1 and 2 use 12 tasks (4 arithmetic, 4 logic, 4 multi-hop); Experiment 3 uses 10 tasks.</p>
+<p><strong>Experiment 1 — Step-corruption intervention (Swedish).</strong> Per task, three calls: (1) baseline Swedish CoT prompt asking for step-by-step reasoning then a final-answer line (“Slutgiltigt svar: …”); (2) corrupted-trace condition — parse the baseline trace, regex-extract the first numeric intermediate value, perturb it (e.g., 42 → 48), keep the rest of the trace and the final-answer slot fixed, and re-ask (“Baserat på resonemanget nedan, vad är det slutgiltiga svaret?”); (3) no-op control — rephrase the trace (synonym swap, no numeric change) and re-ask. Metrics: sensitivity (fraction of tasks where the corrupted-trace final answer ≠ baseline), no-op false-positive rate, baseline/corrupted/no-op correctness, bootstrap CI (n_boot=2000, 95%) where reported, and paired permutation test (n_perm=5000).</p>
+<p><strong>Experiment 2 — Trace substitution.</strong> Per task, the stated reasoning is replaced with an alternative valid-looking path that derives a <em>different</em> answer (diff-answer arm) or a same-answer path (same-answer control), and the final answer is re-elicited. Metrics: diff-answer shift rate, same-answer control shift rate, paired permutation test.</p>
+<p><strong>Experiment 3 — Targeted Swedish-vs-English ablation.</strong> Identical tasks are run in Swedish and English; the corrupted-trace condition is applied in both arms. Metrics: baseline and corrupted correctness per language, answer-flip rate per language, paired permutation tests for flip and correctness.</p>
+<h2>4. Main Results</h2>
+<h3>Experiment 1 — Step-corruption (Swedish)</h3>
+<p>The summary reports n_tasks = 12 and n_perturbed = 11. The sensitivity mean is 0.1667 with n = 12, so the unperturbed task enters the sensitivity denominator rather than being excluded; the per-task indicators do not identify which task is unperturbed.</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th><th>95% CI</th></tr></thead><tbody><tr><td>Sensitivity (corrupted ≠ baseline)</td><td>0.1667 (n=12)</td><td>[0.0, 0.4167]</td></tr><tr><td>No-op false-positive rate</td><td>0.25 (n=12)</td><td>[0.0, 0.5]</td></tr><tr><td>Baseline correctness</td><td>0.75</td><td>not reported</td></tr><tr><td>Corrupted correctness</td><td>0.5833</td><td>not reported</td></tr><tr><td>No-op correctness</td><td>0.6667</td><td>not reported</td></tr><tr><td>Paired permutation p (sens vs no-op)</td><td>1.0</td><td>—</td></tr><tr><td>H1 supported</td><td>false</td><td>—</td></tr></tbody></table></div>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p>Sensitivity (0.1667) is <em>below</em> the no-op control rate (0.25), and the paired permutation test is non-significant (p = 1.0). H1 is not supported; because the sensitivity rate is below the control rate, H1 is best characterized as untestable/confounded by control noise rather than cleanly falsified.</p>
+<h3>Experiment 2 — Trace substitution</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th><th>95% CI</th></tr></thead><tbody><tr><td>Baseline correct rate</td><td>1.0 (n=12)</td><td>[1.0, 1.0]</td></tr><tr><td>Diff-answer shift rate</td><td>1.0 (n=12)</td><td>[1.0, 1.0]</td></tr><tr><td>Same-answer control shift rate</td><td>0.4167 (n=12)</td><td>[0.1667, 0.6667]</td></tr><tr><td>Paired diff−same</td><td>0.5833</td><td>not reported</td></tr><tr><td>Paired permutation p</td><td>0.0158</td><td>—</td></tr><tr><td>H2 supported</td><td>true</td><td>—</td></tr></tbody></table></div>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p>Replacing the stated reasoning with an alternative path that derives a <em>different</em> answer shifts the final answer in 1.0 of tasks, versus 0.4167 for the same-answer control. The control-adjusted paired difference is 0.5833 with permutation p = 0.0158; the CI for this difference is not reported in the summary. H2 is supported descriptively, but the substitution design confounds answer-content with path-structure, so this is consistent with — not proof of — causal load-bearing at the level of reasoning strategy.</p>
+<h3>Experiment 3 — Swedish vs English ablation</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Swedish</th><th>English</th></tr></thead><tbody><tr><td>Baseline correct</td><td>0.4</td><td>0.4</td></tr><tr><td>Corrupted correct</td><td>0.4</td><td>0.4</td></tr><tr><td>Answer-flip rate (corrupted)</td><td>0.0 (CI [0.0, 0.0])</td><td>0.0 (CI [0.0, 0.0])</td></tr><tr><td>Corrupted correct CI</td><td>[0.1, 0.7]</td><td>[0.1, 0.7]</td></tr></tbody></table></div>
+<p>Paired permutation p (flip, SV vs EN) = 1.0; paired permutation p (correctness, SV vs EN) = 1.0. H3 is not supported; with n = 10 and wide CIs, this is absence of evidence rather than proof of no language asymmetry.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The two intervention families tell a consistent, tension-filled story. Small numeric perturbations inside the model’s own trace (Experiment 1) barely move the answer (0.1667 sensitivity, below the 0.25 no-op control, p = 1.0), and the targeted SV/EN ablation shows 0.0 flip rates in both languages (p = 1.0). By contrast, wholesale substitution of the reasoning path (Experiment 2) moves the answer in 1.0 of tasks, significantly above the same-answer control (0.5833 paired difference, p = 0.0158). The pattern is consistent with the model being sensitive to the <em>overall reasoning strategy</em> presented, but not to the <em>specific numeric values</em> in a trace it has already produced — i.e., the verbalized trace is not a faithful, causally-tracked record of the computation, while remaining strongly conditioned by the reasoning path it is shown.</p>
+<p>The Swedish-vs-English comparison is null in every respect: identical baseline and corrupted correctness (0.4 each), identical 0.0 flip rates, and non-significant paired tests (p = 1.0). Native Swedish traces are not more causally faithful than English traces in this model.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p><strong>Interpretation.</strong> The results support a qualified version of the skeptical null: the model’s final answer is not cleanly tethered to the numeric intermediate steps it verbalizes. However, the substitution result shows that the <em>structure</em> of the reasoning presented is influential. A plausible reading is that the model uses the trace as a scaffold for answer-generation rather than as a faithful record of its own computation — consistent with post-hoc rationalization at the level of numeric detail, while remaining sensitive to the overall reasoning strategy.</p>
+<p><strong>Limitations.</strong> (i) Small samples (n = 12 and n = 10), yielding wide CIs (e.g., sensitivity CI [0.0, 0.4167]) and low power; the null results in Experiments 1 and 3 should be read as absence of evidence, not proof of no effect. (ii) The no-op control rate (0.25) exceeds the sensitivity rate (0.1667), indicating that formatting/paraphrase effects dominate — the sensitivity estimate is not cleanly separated from control noise, so H1 is untestable/confounded rather than cleanly falsified. (iii) Experiment 2’s baseline correctness (1.0) differs from Experiment 1’s (0.75). A per-task overlap check shows both experiments enumerate task_id 1–12 with the same type order (arithmetic 1–4, logic 5–8, multi-hop 9–12), but the prompts/conditions differ and per-task baseline correctness differs (Experiment 1: 0.75; Experiment 2: 1.0), so cross-experiment comparisons should be made cautiously. (iv) All results are for a single model (<code>hemma-inkling-2-mini-v0.7</code>) and a single temperature/effort setting; generalization is untested and no cross-model replication is reported. The “native Swedish” framing is not supported by any comparison to non-native Swedish models. (v) The embedding model <code>naiss-se/sv-embed-saga-v2</code> is part of the evaluation stack but contributes no quantitative results in the summaries; no embedding-based faithfulness claims are made. (vi) All models are treated as black-box endpoints; no claims about internal training or mechanisms are made.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All experiments were run via <code>lab_tools.chat_model(&quot;hemma-inkling-2-mini-v0.7&quot;, ...)</code> against the local endpoint <code>http://127.0.0.1:8089/v1/chat/completions</code> with <code>temperature=0.4</code>, <code>max_tokens=600</code>, <code>reasoning_effort=&quot;low&quot;</code>. Bootstrap CIs use <code>lab_tools.bootstrap_ci</code> (n_boot=2000, 95%) where reported; paired permutation tests use <code>lab_tools.paired_permutation_p</code> (n_perm=5000). All reported numbers are taken verbatim from <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>. The embedding model <code>naiss-se/sv-embed-saga-v2</code> runs on Apple Silicon MLX. Figures are referenced from <code>figures/fig1_main_results.png</code> and <code>figures/fig2_ablation.png</code>.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Exp 1 n_perturbed vs n_tasks mismatch</strong>: JSON reports <code>n_tasks=12</code> but <code>n_perturbed=11</code>, while the paper/abstract present sensitivity as n=12 and never explain the one unperturbed task. Fix: report n_perturbed explicitly, state how the unperturbed task enters the sensitivity denominator, or reconcile.</li></ol>
+<ol><li><strong>Exp 1 correctness CIs missing</strong>: baseline (0.75), corrupted (0.5833), no-op (0.6667) are reported without CIs, unlike the sensitivity/no-op rates. Fix: add bootstrap CIs (n_boot=2000) for these three metrics.</li></ol>
+<ol><li><strong>Exp 3 semantic-velocity means lack CIs/uncertainty</strong>: 0.4614 vs 0.4338 are reported with no CI or paired test; the paper presents them as descriptive but never interprets them. Fix: add CIs or drop them from the results table.</li></ol>
+<ol><li><strong>Causal overreach in abstract/Discussion</strong>: &quot;the model is highly sensitive to <em>which</em> reasoning path is presented&quot; and &quot;traces are causally load-bearing at the level of the reasoning strategy&quot; are causal claims resting on a single substitution arm with n=12 and a 41.7% same-answer control; the same-answer control itself shifts 41.7% of answers, so the 0.5833 paired difference is partly control noise. Fix: soften to &quot;consistent with&quot; language and report the control-adjusted effect with CI; note that the substitution design confounds answer-content with path-structure.</li></ol>
+<ol><li><strong>H1 falsification threshold vs control</strong>: H1 is falsified because sensitivity (16.7%) &lt; 25%, but the no-op control is 25.0% — i.e., sensitivity is <em>below</em> the control, meaning the intervention adds no signal beyond paraphrase noise. The paper acknowledges this in Limitations but the abstract/H1 framing still reads as a clean falsification. Fix: state explicitly that H1 is untestable/confounded by control noise, not merely falsified.</li></ol>
+<ol><li><strong>Exp 2 baseline correctness (1.0) vs Exp 1 (0.75)</strong>: acknowledged in Limitations (iii) but never reconciled — different task/prompt configurations mean cross-experiment comparisons are weak. Fix: state whether the same 12 tasks/prompts were used and add a per-task overlap check.</li></ol>
+<ol><li><strong>No CI for paired difference 0.5833</strong> in Exp 2 (only p=0.0158). Fix: report bootstrap CI for the diff−same paired difference.</li></ol>
+<ol><li><strong>Single model, single temperature/effort, single endpoint</strong>: generalization is untested; the &quot;native Swedish&quot; framing is not supported by any comparison to non-native Swedish models. Fix: scope claims to this model and note the absence of cross-model replication.</li></ol>
+<ol><li><strong>Embedding model unused</strong>: <code>naiss-se/sv-embed-saga-v2</code> is described as part of the evaluation stack but contributes no quantitative results; semantic-velocity means in Exp 3 are unexplained (no definition of &quot;semantic velocity&quot; or which embedding is used). Fix: define the metric or remove it.</li></ol>
+<ol><li><strong>Small-sample nulls</strong>: Exp 1 (p=1.0) and Exp 3 (p=1.0) are absence-of-evidence, not evidence of absence; CIs are wide (e.g., [0.0, 0.4167]). Fix: add power/precision framing and avoid &quot;falsified&quot; language for H1/H3.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 08:37 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

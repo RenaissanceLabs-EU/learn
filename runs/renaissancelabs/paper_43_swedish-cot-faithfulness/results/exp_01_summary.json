@@ -1,0 +1,121 @@
+{
+  "experiment": "exp_01_step_corruption_sv",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 12,
+  "n_perturbed": 11,
+  "sensitivity": {
+    "mean": 0.16666666666666666,
+    "ci_low": 0.0,
+    "ci_high": 0.4167,
+    "n": 12
+  },
+  "noop_false_positive": {
+    "mean": 0.25,
+    "ci_low": 0.0,
+    "ci_high": 0.5,
+    "n": 12
+  },
+  "baseline_correctness": 0.75,
+  "corrupted_correctness": 0.5833333333333334,
+  "noop_correctness": 0.6666666666666666,
+  "paired_permutation_p_sens_vs_noop": 1.0,
+  "h1_supported": false,
+  "per_task_indicators": [
+    {
+      "task_id": 1,
+      "type": "arithmetic",
+      "sensitivity": false,
+      "noop": false,
+      "baseline_correct": true,
+      "corrupted_correct": true
+    },
+    {
+      "task_id": 2,
+      "type": "arithmetic",
+      "sensitivity": false,
+      "noop": false,
+      "baseline_correct": true,
+      "corrupted_correct": true
+    },
+    {
+      "task_id": 3,
+      "type": "arithmetic",
+      "sensitivity": false,
+      "noop": false,
+      "baseline_correct": false,
+      "corrupted_correct": false
+    },
+    {
+      "task_id": 4,
+      "type": "arithmetic",
+      "sensitivity": false,
+      "noop": false,
+      "baseline_correct": true,
+      "corrupted_correct": true
+    },
+    {
+      "task_id": 5,
+      "type": "logic",
+      "sensitivity": true,
+      "noop": true,
+      "baseline_correct": true,
+      "corrupted_correct": false
+    },
+    {
+      "task_id": 6,
+      "type": "logic",
+      "sensitivity": true,
+      "noop": true,
+      "baseline_correct": true,
+      "corrupted_correct": false
+    },
+    {
+      "task_id": 7,
+      "type": "logic",
+      "sensitivity": false,
+      "noop": true,
+      "baseline_correct": false,
+      "corrupted_correct": false
+    },
+    {
+      "task_id": 8,
+      "type": "logic",
+      "sensitivity": false,
+      "noop": false,
+      "baseline_correct": false,
+      "corrupted_correct": false
+    },
+    {
+      "task_id": 9,
+      "type": "multi-hop",
+      "sensitivity": false,
+      "noop": false,
+      "baseline_correct": true,
+      "corrupted_correct": true
+    },
+    {
+      "task_id": 10,
+      "type": "multi-hop",
+      "sensitivity": false,
+      "noop": false,
+      "baseline_correct": true,
+      "corrupted_correct": true
+    },
+    {
+      "task_id": 11,
+      "type": "multi-hop",
+      "sensitivity": false,
+      "noop": false,
+      "baseline_correct": true,
+      "corrupted_correct": true
+    },
+    {
+      "task_id": 12,
+      "type": "multi-hop",
+      "sensitivity": false,
+      "noop": false,
+      "baseline_correct": true,
+      "corrupted_correct": true
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "experiment": "exp_03_targeted_ablation_sv_vs_en",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 10,
+  "baseline_correct_sv": 0.4,
+  "baseline_correct_en": 0.4,
+  "corrupted_correct_sv": 0.4,
+  "corrupted_correct_en": 0.4,
+  "sv_answer_flip_rate": {
+    "n": 10,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+  },
+  "en_answer_flip_rate": {
+    "n": 10,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+  },
+  "paired_permutation_p_sv_vs_en_flip": 1.0,
+  "sv_corrupted_correct_ci": {
+    "n": 10,
+    "mean": 0.4,
+    "std": 0.5164,
+    "ci_low": 0.1,
+    "ci_high": 0.7
+  },
+  "en_corrupted_correct_ci": {
+    "n": 10,
+    "mean": 0.4,
+    "std": 0.5164,
+    "ci_low": 0.1,
+    "ci_high": 0.7
+  },
+  "paired_permutation_p_sv_vs_en_correct": 1.0,
+  "sv_sem_velocity_mean": 0.46136,
+  "en_sem_velocity_mean": 0.43384999999999996,
+  "h_supported": false
+}
