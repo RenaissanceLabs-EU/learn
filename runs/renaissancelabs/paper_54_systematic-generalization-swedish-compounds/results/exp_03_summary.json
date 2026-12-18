@@ -1,0 +1,137 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 12,
+  "mc_accuracy": 0.0,
+  "mc_ci": {
+    "n": 12,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+  },
+  "mc_chance": 0.25,
+  "mc_p_vs_chance": 0.0008,
+  "embedding_sim_gen_def_vs_ref": {
+    "n": 12,
+    "mean": 0.3875,
+    "std": 0.265,
+    "ci_low": 0.2519,
+    "ci_high": 0.536
+  },
+  "embedding_sim_bag_of_parts_vs_ref": {
+    "n": 12,
+    "mean": 0.6747,
+    "std": 0.0275,
+    "ci_low": 0.6602,
+    "ci_high": 0.6888
+  },
+  "embedding_sim_shuffled_parts_vs_ref": {
+    "n": 12,
+    "mean": 0.6901,
+    "std": 0.0549,
+    "ci_low": 0.661,
+    "ci_high": 0.7203
+  },
+  "embedding_sim_compound_vs_ref": {
+    "n": 12,
+    "mean": 0.7399,
+    "std": 0.0194,
+    "ci_low": 0.7298,
+    "ci_high": 0.7507
+  },
+  "paired_diff_gen_vs_bag": -0.28728866887589294,
+  "paired_diff_gen_vs_shuffled": -0.30262484463552636,
+  "paired_diff_compound_vs_bag": 0.06516321500142415,
+  "p_gen_vs_bag": 0.0046,
+  "p_gen_vs_shuffled": 0.006,
+  "p_compound_vs_bag": 0.0008,
+  "mean_sem_velocity_gen_defs": 0.12244166666666667,
+  "mean_sem_efficiency_gen_defs": 0.27274166666666666,
+  "mean_sem_curvature_gen_defs": 0.09429166666666666,
+  "mc_details": [
+    {
+      "item": 0,
+      "compound": "fiskkaffe",
+      "chosen": null,
+      "correct": 1,
+      "raw": ""
+    },
+    {
+      "item": 1,
+      "compound": "molnsocker",
+      "chosen": null,
+      "correct": 0,
+      "raw": ""
+    },
+    {
+      "item": 2,
+      "compound": "vindbröd",
+      "chosen": null,
+      "correct": 0,
+      "raw": ""
+    },
+    {
+      "item": 3,
+      "compound": "stjärnsalt",
+      "chosen": null,
+      "correct": 1,
+      "raw": ""
+    },
+    {
+      "item": 4,
+      "compound": "fjällsmör",
+      "chosen": null,
+      "correct": 1,
+      "raw": ""
+    },
+    {
+      "item": 5,
+      "compound": "havskaffe",
+      "chosen": null,
+      "correct": 3,
+      "raw": ""
+    },
+    {
+      "item": 6,
+      "compound": "skogssalt",
+      "chosen": null,
+      "correct": 1,
+      "raw": ""
+    },
+    {
+      "item": 7,
+      "compound": "vindsocker",
+      "chosen": null,
+      "correct": 3,
+      "raw": ""
+    },
+    {
+      "item": 8,
+      "compound": "molnbröd",
+      "chosen": null,
+      "correct": 1,
+      "raw": ""
+    },
+    {
+      "item": 9,
+      "compound": "stjärnsmör",
+      "chosen": null,
+      "correct": 0,
+      "raw": ""
+    },
+    {
+      "item": 10,
+      "compound": "fjällkaffe",
+      "chosen": null,
+      "correct": 0,
+      "raw": ""
+    },
+    {
+      "item": 11,
+      "compound": "havssalt",
+      "chosen": null,
+      "correct": 0,
+      "raw": ""
+    }
+  ]
+}

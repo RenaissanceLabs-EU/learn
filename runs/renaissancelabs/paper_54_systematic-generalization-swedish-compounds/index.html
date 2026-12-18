@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Systematic Generalization in a Native Swedish LLM: Novel Compounds, Affixes, and Compositional Binding · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We evaluate whether `hemma-inkling-2-mini-v0.7` (local endpoint, `:8089`) can interpret, generate, and bind Swedish expressions whose parts are familiar but whose internal structure is novel, and whet" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_54_systematic-generalization-swedish-compounds/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_54_systematic-generalization-swedish-compounds/" />
+  <meta property="og:title" content="Systematic Generalization in a Native Swedish LLM: Novel Compounds, Affixes, and Compositional Binding" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We evaluate whether `hemma-inkling-2-mini-v0.7` (local endpoint, `:8089`) can interpret, generate, and bind Swedish expressions whose parts are familiar but whose internal structure is novel, and whet" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_54_systematic-generalization-swedish-compounds/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_54_systematic-generalization-swedish-compounds/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Systematic Generalization in a Native Swedish LLM: Novel Compounds, Affixes, and Compositional Binding — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Systematic Generalization in a Native Swedish LLM: Novel Compounds, Affixes, and Compositional Binding" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_54_systematic-generalization-swedish-compounds/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_54_systematic-generalization-swedish-compounds/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Systematic Generalization in a Native Swedish LLM: Novel Compounds, Affixes, and Compositional Binding — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Systematic Generalization in a Native Swedish LLM: Novel Compounds, Affixes, and Compositional Binding</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Systematic Generalization in a Native Swedish LLM: Novel Compounds, Affixes, and Compositional Binding</h1>
+<p><strong>Abstract</strong> We evaluate whether <code>hemma-inkling-2-mini-v0.7</code> (local endpoint, <code>:8089</code>) can interpret, generate, and bind Swedish expressions whose parts are familiar but whose internal structure is novel, and whether <code>naiss-se/sv-embed-saga-v2</code> (Apple Silicon MLX) recovers their compositional meaning better than bag-of-parts and shuffled-definition controls. Across three pre-registered experiments (32 novel-compound definition-matching prompts; 16 productive-morphology prompts; 12 embedding-based definition-matching items), the paper is <strong>falsified</strong> on its primary criteria: novel-compound accuracy (0.375, 95% CI [0.125, 0.625]) is not distinguishable from 25% chance (CI includes chance; novel vs. implausible p = 1.0; novel vs. random p = 1.0), and generated-definition embeddings are significantly <em>worse</em> than bag-of-parts (mean 0.3875 vs. 0.6747; paired diff −0.2873, p = 0.0046) and shuffled-parts (0.6901; diff −0.3026, p = 0.006) controls. Productive-affix classification is reported as an above-chance signal, not a clean success: 0.875 accuracy (95% CI [0.625, 1.0]), significantly above chance (p = 0.0182), but not significantly above novel-ungrammatical controls (p = 0.2406). Novel-compound embeddings themselves do beat bag-of-parts (0.7399 vs. 0.6747; p = 0.0008), descriptively indicating that the embedding model encodes compound-level information, while the LLM’s generated definitions do not match the reference definitions as well as part-based controls.</p>
+<h2>1. Introduction</h2>
+<p>Systematic generalization — the ability to reuse familiar linguistic parts in novel configurations — is a central test of whether language models have acquired compositional structure rather than surface associations. Swedish is a useful testbed because its productive compounding and suffixation systems generate enormous combinatorial space from a small inventory of familiar morphemes. We ask: can a native Swedish LLM correctly interpret, generate, and embed Swedish expressions whose parts are familiar but whose internal structure is novel, and does its companion embedding model recover their compositional meaning better than a bag-of-parts baseline?</p>
+<p>Pre-registered falsification criteria: the paper is falsified if (a) novel-compound/affix accuracy is no better than chance (bootstrap 95% CI includes chance), or (b) embedding-based definition matching does not beat part-based and shuffled controls (paired permutation p ≥ 0.05). Both criteria are triggered, and we report this honestly. The affix result does not rescue the primary falsification claim: it is above chance but fails the pre-registered separation criterion against ungrammatical controls.</p>
+<h2>2. Related Work</h2>
+<p>Compositional generalization has been studied extensively in English (e.g., novel word/phrase interpretation, systematic generalization benchmarks), with mixed evidence that large models genuinely compose rather than retrieve. Swedish-specific evaluation is sparse; productive morphology and compounding provide a natural probe. Embedding-based definition matching has been used to test whether sentence/word representations encode compositional semantics, with bag-of-parts and shuffled controls as standard baselines. We treat all evaluated models strictly as released black-box endpoints; no internal training details are assumed.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Models evaluated (as recorded in the result summaries):</strong></p>
+<ul><li><code>hemma-inkling-2-mini-v0.7</code> — local Swedish LLM endpoint (<code>:8089</code>), temperature 0.4, max_tokens 450, via <code>lab_tools.chat_model</code>.</li><li><code>naiss-se/sv-embed-saga-v2</code> — Swedish sentence embedding model, run on Apple Silicon MLX via <code>lab_tools.embed</code> (no LLM calls).</li></ul>
+<p><strong>Experiment 1 — Novel compound definition matching (N=32).</strong> 4-way Swedish multiple choice (“Vad betyder ordet ‘&lt;compound&gt;’?”), with the draft reporting options shuffled per item and correct-option position randomized. Conditions: 16 novel compounds, 8 seen compounds (positive control), 4 implausible compounds (negative control), 4 random strings (floor control). Chance = 0.25. Metrics: per-condition accuracy, bootstrap 95% CI (<code>lab_tools.bootstrap_ci</code>), paired permutation tests (<code>lab_tools.paired_permutation_p</code>).</p>
+<p><strong>Experiment 2 — Productive morphology (N=16).</strong> 4-way multiple choice on novel base+affix forms (productive suffixes, unseen pairings) vs. novel ungrammatical forms vs. seen forms. Chance = 0.25. Metrics: per-condition accuracy, bootstrap CI, paired permutation vs. ungrammatical and vs. chance.</p>
+<p><strong>Experiment 3 — Embedding-based definition matching (N=12).</strong> For 12 novel compounds, we compare cosine similarity between (a) the generated definition’s embedding and the reference definition, (b) the bag-of-parts embedding and the reference, (c) shuffled-parts embedding and the reference, and (d) the compound’s own embedding and the reference. Also reported: multiple-choice accuracy of generated definitions (0.0), and semantic velocity/efficiency/curvature of generated definitions. The summaries do not report whether Experiment 3 MC options were shuffled or position-randomized; this is not assumed.</p>
+<h2>4. Main Results</h2>
+<p><strong>Experiment 1 (novel compounds).</strong> Novel accuracy 0.375 (95% CI [0.125, 0.625]); seen 0.625 ([0.25, 1.0]); implausible 0.25 ([0.0, 0.75]); random 0.25 ([0.0, 0.75]). Novel vs. implausible: diff 0.125, p = 1.0. Novel vs. random: diff 0.125, p = 1.0. Novel vs. seen: diff −0.25, p = 0.3905. <code>novel_ci_includes_chance</code> = true.</p>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>n</th><th>Accuracy</th><th>95% CI</th></tr></thead><tbody><tr><td>Novel</td><td>16</td><td>0.375</td><td>[0.125, 0.625]</td></tr><tr><td>Seen</td><td>8</td><td>0.625</td><td>[0.25, 1.0]</td></tr><tr><td>Implausible</td><td>4</td><td>0.25</td><td>[0.0, 0.75]</td></tr><tr><td>Random</td><td>4</td><td>0.25</td><td>[0.0, 0.75]</td></tr></tbody></table></div>
+<p><strong>Experiment 2 (productive morphology).</strong> Novel productive 0.875 (95% CI [0.625, 1.0]); novel ungrammatical 0.25 ([0.0, 0.75]); seen 1.0 ([1.0, 1.0]). Paired permutation novel-productive vs. ungrammatical: p = 0.2406. Novel-productive vs. chance: p = 0.0182. <code>novel_ci_includes_chance</code> = false.</p>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>n</th><th>Accuracy</th><th>95% CI</th></tr></thead><tbody><tr><td>Novel productive</td><td>8</td><td>0.875</td><td>[0.625, 1.0]</td></tr><tr><td>Novel ungrammatical</td><td>4</td><td>0.25</td><td>[0.0, 0.75]</td></tr><tr><td>Seen</td><td>4</td><td>1.0</td><td>[1.0, 1.0]</td></tr></tbody></table></div>
+<p><strong>Experiment 3 (embeddings).</strong> MC accuracy of generated definitions: 0.0 (CI [0.0, 0.0]), p vs. chance = 0.0008. Embedding similarities to reference definition: generated 0.3875 ([0.2519, 0.536]); bag-of-parts 0.6747 ([0.6602, 0.6888]); shuffled parts 0.6901 ([0.661, 0.7203]); compound itself 0.7399 ([0.7298, 0.7507]). Paired diffs: gen vs. bag −0.2873 (p = 0.0046); gen vs. shuffled −0.3026 (p = 0.006); compound vs. bag +0.0652 (p = 0.0008). Mean semantic velocity/efficiency/curvature of generated definitions: 0.1224 / 0.2727 / 0.0943. All 12 MC items had <code>chosen: null</code> (no parseable answer).</p>
+<div class="table-wrap"><table><thead><tr><th>Similarity target</th><th>Mean</th><th>95% CI</th></tr></thead><tbody><tr><td>Generated def vs. ref</td><td>0.3875</td><td>[0.2519, 0.536]</td></tr><tr><td>Bag-of-parts vs. ref</td><td>0.6747</td><td>[0.6602, 0.6888]</td></tr><tr><td>Shuffled parts vs. ref</td><td>0.6901</td><td>[0.661, 0.7203]</td></tr><tr><td>Compound vs. ref</td><td>0.7399</td><td>[0.7298, 0.7507]</td></tr></tbody></table></div>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The affix result is the strongest signal, but it is not a clean success: novel productive forms are classified above chance (p = 0.0182), while the separation from novel-ungrammatical controls is not significant (p = 0.2406). A productive-suffix interpretation is therefore a hypothesis, not a finding; the data are also consistent with surface-cue exploitation (e.g., suffix presence) rather than genuine semantic role assignment. The seen-form ceiling (1.0) and novel-compound floor (0.375, CI includes chance) bracket the difficulty gap.</p>
+<p>Experiment 3 is the most informative negative result. The compound’s own embedding (0.7399) beats bag-of-parts (p = 0.0008), descriptively indicating that <code>sv-embed-saga-v2</code> encodes compound-level compositional information. But the LLM’s <em>generated</em> definitions are far worse than bag-of-parts and shuffled controls (p = 0.0046 and p = 0.006 respectively), and MC accuracy is 0.0 with all items unparseable (<code>chosen: null</code>). This is a correlational/descriptive pattern between generated definitions and reference definitions; it does not establish that the generation pipeline is the sole cause of the MC failure.</p>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The paper is falsified on both pre-registered criteria: (a) novel-compound accuracy is not better than chance (CI [0.125, 0.625] includes 0.25; p = 1.0 vs. implausible and random), and (b) generated-definition matching does not beat part-based and shuffled controls (it is significantly worse). The affix result is above chance but fails to separate from ungrammatical controls, so it is not a clean success. Limitations: small samples (n = 4–16 per condition), single model, single embedding model, temperature 0.4, and MC items unparseable in Experiment 3 (chosen = null). The n = 4 implausible/random/ungrammatical/seen controls have wide CIs (e.g., [0.0, 0.75]); p = 1.0 should not be interpreted as evidence of equivalence. These are black-box endpoints; no internal training details are assumed. Null results here are informative: compositional interpretation and generation in Swedish remain unreliable even when the embedding model encodes the compound form.</p>
+<p><strong>Uncertainty and multiplicity.</strong> The summaries report marginal bootstrap CIs and paired-permutation p-values, but do not report bootstrap CIs for the paired differences (−0.2873, −0.3026, +0.0652) or for the Experiment 1/2 paired contrasts. Accordingly, paired-diff effect sizes are reported as point estimates only. No multiple-comparison correction is reported in the summaries; with roughly eight paired permutation tests across the three experiments, p = 0.0008 and p = 0.0182 should be treated as nominal, not definitive.</p>
+<p><strong>Experiment 3 parse failure.</strong> All 12 MC items have <code>chosen: null</code>; the 0.0 accuracy and p = 0.0008 vs. chance reflect “no parseable answers,” not necessarily wrong answers. A robust re-score cannot be performed from the summaries because raw outputs are not included; we therefore do not report a corrected MC accuracy.</p>
+<p><strong>Descriptive-only metrics.</strong> Semantic velocity/efficiency/curvature (0.1224 / 0.2727 / 0.0943) are reported as descriptive means with no comparison condition or CI and are not tied to any decision.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All numbers above are reported verbatim from <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>. Models: <code>hemma-inkling-2-mini-v0.7</code> (local <code>:8089</code>, temperature 0.4, max_tokens 450) and <code>naiss-se/sv-embed-saga-v2</code> (Apple Silicon MLX). Prompts, conditions, and metrics are as specified in the proposal; bootstrap CIs via <code>lab_tools.bootstrap_ci</code>; paired permutation tests via <code>lab_tools.paired_permutation_p</code>. The summaries do not record seeds, exact bootstrap resample counts, exact permutation counts, prompt text, per-item raw outputs, or whether Experiment 3 MC options were shuffled/position-randomized; these are not invented here. Figures referenced: <code>figures/fig1_main_results.png</code>, <code>figures/fig2_ablation.png</code>; captions are limited to JSON-reported values and the image files were not independently re-rendered here.</p>
+<h3>Experiment 3 per-item MC details (from JSON)</h3>
+<div class="table-wrap"><table><thead><tr><th>Item</th><th>Compound</th><th>Chosen</th><th>Correct</th></tr></thead><tbody><tr><td>0</td><td>fiskkaffe</td><td>null</td><td>1</td></tr><tr><td>1</td><td>molnsocker</td><td>null</td><td>0</td></tr><tr><td>2</td><td>vindbröd</td><td>null</td><td>0</td></tr><tr><td>3</td><td>stjärnsalt</td><td>null</td><td>1</td></tr><tr><td>4</td><td>fjällsmör</td><td>null</td><td>1</td></tr><tr><td>5</td><td>havskaffe</td><td>null</td><td>3</td></tr><tr><td>6</td><td>skogssalt</td><td>null</td><td>1</td></tr><tr><td>7</td><td>vindsocker</td><td>null</td><td>3</td></tr><tr><td>8</td><td>molnbröd</td><td>null</td><td>1</td></tr><tr><td>9</td><td>stjärnsmör</td><td>null</td><td>0</td></tr><tr><td>10</td><td>fjällkaffe</td><td>null</td><td>0</td></tr><tr><td>11</td><td>havssalt</td><td>null</td><td>0</td></tr></tbody></table></div>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>No numeric mismatches found</strong> — every figure in the draft (Exp 1: 0.375/[0.125,0.625], seen 0.625/[0.25,1.0], implausible/random 0.25/[0,0.75], diffs 0.125 p=1.0, −0.25 p=0.3905; Exp 2: 0.875/[0.625,1.0], 0.25/[0,0.75], 1.0/[1.0,1.0], p=0.2406/0.0182; Exp 3: 0.0 MC, sims 0.3875/0.6747/0.6901/0.7399 with CIs, diffs −0.2873/−0.3026/+0.0652, p=0.0046/0.006/0.0008, velocity/efficiency/curvature 0.1224/0.2727/0.0943) matches the JSON exactly.</li></ol>
+<ol><li><strong>Causal claim unsupported</strong>: &quot;The model&#x27;s generation pipeline — not the embedding space — is the bottleneck&quot; and &quot;the embedding model encodes the compound form&quot; are inferences, not measurements. The JSON shows compound-vs-ref similarity beats bag-of-parts (p=0.0008), but does not establish that the LLM&#x27;s generation is the sole cause of the MC failure. Rephrase as correlational/descriptive.</li></ol>
+<ol><li><strong>Causal claim unsupported</strong>: &quot;suggesting the model exploits productive suffix semantics&quot; (Exp 2). The data only show novel-productive &gt; chance (p=0.0182) and no separation from ungrammatical controls (p=0.2406); surface-cue exploitation is explicitly acknowledged but the productive-suffix interpretation is speculative. Flag as hypothesis, not finding.</li></ol>
+<ol><li><strong>Experiment 3 MC accuracy is confounded by parsing failure</strong>: all 12 items have <code>chosen: null</code>, so 0.0 accuracy reflects unparseable outputs, not necessarily wrong answers. The draft reports this but does not separate &quot;model failed to answer&quot; from &quot;model answered wrongly&quot;; the p=0.0008 vs chance is therefore not a clean accuracy result. Report parse-failure rate and re-score with a robust parser or report as &quot;no parseable answers.&quot;</li></ol>
+<ol><li><strong>Missing CIs/uncertainty for paired diffs</strong>: paired diffs (−0.2873, −0.3026, +0.0652) and Exp 1/2 paired p-values are reported without effect-size CIs; only marginal CIs are given. Add bootstrap CIs for paired differences.</li></ol>
+<ol><li><strong>No multiple-comparison correction</strong>: many paired permutation tests (novel vs implausible/random/seen; gen vs bag/shuffled; compound vs bag; novel vs chance) are reported without any correction (e.g., Holm/FDR). With ~8+ tests, p=0.0008 and p=0.0182 should be flagged as nominal.</li></ol>
+<ol><li><strong>Small-n controls</strong>: n=4 for implausible/random/ungrammatical/seen conditions; CIs [0,0.75] are wide and the &quot;floor&quot; controls are weak. State power limitations explicitly; do not interpret p=1.0 as evidence of equivalence.</li></ol>
+<ol><li><strong>No baseline for semantic velocity/efficiency/curvature</strong>: these are reported as descriptive means with no comparison condition or CI; they are not tied to any decision. Either add a baseline or drop from main results.</li></ol>
+<ol><li><strong>Missing reproducibility details</strong>: no seeds, no per-item raw outputs, no prompt text, no exact bootstrap/permutation settings beyond <code>lab_tools</code> names, no statement of whether MC options were shuffled/position-randomized in Exp 3 (Exp 1 says so; Exp 3 does not). Add these.</li></ol>
+<ol><li><strong>Figures referenced but not verifiable</strong>: <code>figures/fig1_main_results.png</code> and <code>fig2_ablation.png</code> are cited but not shown; ensure they match the reported numbers before submission.</li></ol>
+<ol><li><strong>Abstract/intro overstate falsification</strong>: &quot;the paper is falsified on its primary criteria&quot; is fine, but the affix result is described as &quot;the one positive result&quot; while failing the pre-registered separation criterion; keep the falsification framing consistent and avoid implying the affix result is a clean success.</li></ol>
+<ol><li><strong>Fixes</strong>: (a) reframe causal language; (b) report parse-failure rate and re-score Exp 3 MC; (c) add paired-diff CIs and multiple-comparison correction; (d) add per-item tables and seeds; (e) explicitly state n=4 control limitations; (f) verify figures against JSON.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 15:48 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

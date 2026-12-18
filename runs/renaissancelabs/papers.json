@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 15:38 UTC",
+  "updated_at": "2026-12-18 15:48 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -202,7 +202,7 @@
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     },
@@ -234,7 +234,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_31_sv-flow-verify-then-polish-myndighet/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_31_sv-flow-verify-then-polish-myndighet/paper.pdf"
     },
@@ -423,7 +423,7 @@
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     },
@@ -605,16 +605,19 @@
     },
     {
       "paper_id": "paper_54_systematic-generalization-swedish-compounds",
-      "title": "Research Proposal: Systematic Generalization in a Native Swedish LLM",
-      "abstract": "# Research Proposal: Systematic Generalization in a Native Swedish LLM **Title:** Systematic Generalization in a Native Swedish LLM: Novel Compounds, Affixes, and Compositional Binding **Research Question:** Can `hemma-inkling-2-mini-v0.7` correctly interpret, generate, and embed Swedish expressions whose parts are fa",
-      "status": "running",
-      "exps_ok": 2,
-      "figures": [],
-      "has_pdf": false,
+      "title": "Systematic Generalization in a Native Swedish LLM: Novel Compounds, Affixes, and Compositional Binding",
+      "abstract": "We evaluate whether `hemma-inkling-2-mini-v0.7` (local endpoint, `:8089`) can interpret, generate, and bind Swedish expressions whose parts are familiar but whose internal structure is novel, and whether `naiss-se/sv-embed-saga-v2` (Apple Silicon MLX) recovers their compositional meaning better than bag-of-parts and shuffled-definition controls. Across three pre-registered experiments (32 novel-compound definition-matching prompts; 16 productive-morphology prompts; 12 embedding-based definition-matching items), the paper is **falsified** on its primary criteria: novel-compound accuracy (0.375, 95% CI [0.125, 0.625]) is not distinguishable from 25% chance (CI includes chance; novel vs. implausible p = 1.0; novel vs. random p = 1.0), and generated-definition embeddings are significantly *worse* than bag-of-parts (mean 0.3875 vs. 0.6747; paired diff −0.2873, p = 0.0046) and shuffled-parts (0.6901; diff −0.3026, p = 0.006) controls. Productive-affix classification is reported as an above-chance signal, not a clean success: 0.875 accuracy (95% CI [0.625, 1.0]), significantly above chance (p = 0.0182), but not significantly above novel-ungrammatical controls (p = 0.2406). Novel-compound embeddings themselves do beat bag-of-parts (0.7399 vs. 0.6747; p = 0.0008), descriptively indicating that the embedding model encodes compound-level information, while the LLM’s generated definitions do not match the reference definitions as well as part-based controls.",
+      "status": "published",
+      "exps_ok": 3,
+      "figures": [
+        "fig1_main_results.png",
+        "fig2_ablation.png"
+      ],
+      "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
-      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
-      "pdf_url": ""
+      "updated_at": "2026-12-18 15:48 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_54_systematic-generalization-swedish-compounds/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_54_systematic-generalization-swedish-compounds/paper.pdf"
     },
     {
       "paper_id": "paper_ds_01_sv-kommun-finans-rl",
@@ -627,7 +630,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_01_sv-kommun-finans-rl/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_01_sv-kommun-finans-rl/paper.pdf"
     },
@@ -642,7 +645,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_02_sv-kommun-index-opt-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_02_sv-kommun-index-opt-rl-v1/paper.pdf"
     },
@@ -657,7 +660,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_03_sv-skatt-marginal-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_03_sv-skatt-marginal-rl-v1/paper.pdf"
     },
@@ -672,7 +675,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_04_sv-riksdag-votering-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_04_sv-riksdag-votering-rl-v1/paper.pdf"
     },
@@ -687,7 +690,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_05_sv-klarsprak-constraint-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_05_sv-klarsprak-constraint-rl-v1/paper.pdf"
     },
@@ -702,7 +705,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_06_sv-vard-triage-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_06_sv-vard-triage-rl-v1/paper.pdf"
     },
@@ -717,7 +720,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_07_sv-elpris-se1-se4-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_07_sv-elpris-se1-se4-rl-v1/paper.pdf"
     },
@@ -732,7 +735,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_08_sv-kommun-index-opt-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_08_sv-kommun-index-opt-rl-v2/paper.pdf"
     },
@@ -747,7 +750,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_09_sv-skatt-marginal-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_09_sv-skatt-marginal-rl-v2/paper.pdf"
     },
@@ -762,7 +765,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_10_sv-riksdag-votering-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_10_sv-riksdag-votering-rl-v2/paper.pdf"
     },
@@ -777,7 +780,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_11_sv-klarsprak-constraint-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_11_sv-klarsprak-constraint-rl-v2/paper.pdf"
     },
@@ -792,7 +795,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_12_sv-vard-triage-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_12_sv-vard-triage-rl-v2/paper.pdf"
     },
@@ -807,7 +810,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_13_sv-elpris-se1-se4-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_13_sv-elpris-se1-se4-rl-v2/paper.pdf"
     },
@@ -822,7 +825,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_14_sv-kommun-index-opt-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_14_sv-kommun-index-opt-rl-v3/paper.pdf"
     },
@@ -837,7 +840,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_15_sv-skatt-marginal-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_15_sv-skatt-marginal-rl-v3/paper.pdf"
     },
@@ -852,7 +855,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_16_sv-riksdag-votering-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_16_sv-riksdag-votering-rl-v3/paper.pdf"
     },
@@ -867,7 +870,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 15:38 UTC",
+      "updated_at": "2026-12-18 15:48 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_17_sv-klarsprak-constraint-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_17_sv-klarsprak-constraint-rl-v3/paper.pdf"
     }
