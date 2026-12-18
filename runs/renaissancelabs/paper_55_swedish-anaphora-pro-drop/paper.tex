@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\title{Pro-Drop and Definite Forms: Does Hemma-Inkling-2-Mini Resolve Swedish Anaphora and Ellipsis?}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We evaluate \texttt{hemma-inkling-2-mini-v0.7}, a native Swedish LLM served strictly as a black-box endpoint, on three controlled probes of Swedish anaphora and ellipsis: (1) a 2$\times$2 factorial coreference probe (Swedish/English $\times$ overt/pro-drop; 12 items $\times$ 2 languages $\times$ 2 conditions = 48 calls), (2) a definiteness-licensing probe (12 items $\times$ 2 licensing conditions = 24 calls), and (3) a targeted ablation of indefinite-licensed items with a gender hint (4 conditions $\times$ 12 items = 48 calls). Swedish accuracy is 66.7\% in both overt and pro-drop cells (95\% CI [41.7\%, 91.7\%] each; paired permutation p = 1.0 --- the two cells are paired and share the same CI, not independent replicates), while English accuracy is 91.7\% in both cells (95\% CI [75.0\%, 100.0\%]) --- noting that the EN pro-drop cell is deliberately ungrammatical, so ``correct'' answers there include ungrammaticality flagging rather than pure resolution. The overall English--Swedish gap is 25.0 percentage points (p = 0.0314), but it is not concentrated in the pro-drop cell (p = 0.2472; overt cell p = 0.3811). Definite-licensed items are resolved at 100.0\% vs.\ 25.0\% for indefinite-licensed items (gap 75.0pp, p = 0.005), yet per-item error does not correlate with antecedent$\to$gap embedding distance (Spearman $\rho$ = $-$0.1554, p = 0.4889, n = 24). A gender hint raises indefinite-cell accuracy from 50.0\% to 91.7\% (+41.7pp, p = 0.0638, not significant at $\alpha$ = 0.05). Raw per-item outputs are not included in the result summaries; all reported numbers are taken verbatim from the experiment summaries.
+\end{abstract}
+
+\section{Introduction}
+
+Swedish is a pro-drop language: subjects may be omitted when recoverable from context, and definite/indefinite forms carry licensing information that English encodes differently (e.g., \emph{stolen} vs.\ \emph{en stol}). Whether a native Swedish LLM resolves these phenomena --- and whether its failure pattern differs from English, where the same model is a weaker but more familiar user --- is an empirical question. This paper tests three falsifiable hypotheses:
+
+\begin{itemize}
+\item \textbf{H1 (pro-drop failure):} Swedish pro-drop items show $\geq$10pp lower referent-resolution accuracy than matched Swedish overt items.
+\item \textbf{H2 (definiteness tracking):} Definite-licensed targets are resolved more accurately than indefinite-licensed targets, and per-item error correlates positively with antecedent$\to$gap embedding distance (1 $-$ cosine, \texttt{naiss-se/sv-embed-saga-v2}).
+\item \textbf{H3 (cross-lingual asymmetry):} Overall English accuracy exceeds Swedish accuracy, with the gap concentrated in the pro-drop cell.
+\end{itemize}
+
+\section{Related Work}
+
+Pro-drop and definiteness are classic diagnostics of syntactic competence in language models: languages that omit subjects force models to track discourse state rather than rely on surface subject cues, and definite/indefinite distinctions stress morphological and semantic licensing. Cross-lingual evaluation of LLMs has shown systematic accuracy drops for low-resource languages relative to English, but controlled probes isolating \emph{specific} phenomena (pro-drop, definiteness) rather than aggregate benchmark scores remain scarce. This work complements such evaluations by pairing matched Swedish/English items and scoring single-turn, substring-matched answers, with embedding-distance diagnostics from a Swedish sentence encoder (\texttt{naiss-se/sv-embed-saga-v2}) to test whether semantic distance predicts failure.
+
+\section{Experimental Setup \& Models}
+
+\textbf{Model under test.} \texttt{hemma-inkling-2-mini-v0.7}, a local Inkling served strictly as a black-box endpoint via \texttt{lab\_tools.chat\_model("hemma-inkling-2-mini-v0.7", ...)}. We make no claims about internal training methods.
+
+\textbf{Reference embeddings.} \texttt{naiss-se/sv-embed-saga-v2} via \texttt{lab\_tools.embed(...)} (free, non-LLM), used only for the embedding-distance diagnostic in Experiment 2.
+
+\textbf{Hardware / runtime.} All calls executed on Apple Silicon via MLX.
+
+\textbf{Decoding.} Temperature 0.4, max\_tokens 450 (Experiments 1--2) and 256 (Experiment 3), single-turn, deterministic scoring by case-insensitive substring match of the gold referent (or an explicit ungrammaticality flag in the EN pro-drop cell, which is deliberately ungrammatical).
+
+\textbf{Design.} 12 matched Swedish$\leftrightarrow$English items, each crossed with overt and pro-drop target conditions (Experiment 1: 12 items $\times$ 2 languages $\times$ 2 conditions = 48 calls). Experiment 2 crosses definite vs.\ indefinite target licensing (12 items $\times$ 2 licensing conditions = 24 calls). Experiment 3 ablates indefinite-licensed items with a gender hint (4 conditions $\times$ 12 items = 48 calls). Bootstrap CIs: \texttt{lab\_tools.bootstrap\_ci} (n\_boot = 2000, 95\%). Paired tests: \texttt{lab\_tools.paired\_permutation\_p} (n\_perm = 5000).
+
+\textbf{Verbatim Swedish examples (items 1, 3, 6).}
+\begin{itemize}
+\item Item 1 --- overt: ``Erik köpte en cykel. Han cyklade till jobbet.'' $\to$ pro-drop: ``Erik köpte en cykel. \emph{cyklade till jobbet.'' Gold: \emph{Erik}.
+\item Item 3 --- overt: ``Peter tappade sin väska. Väskan låg på marken.'' $\to$ pro-drop: ``Peter tappade sin väska. \emph{låg på marken.'' Gold: \emph{väskan}.
+\item Item 6 --- overt: ``Anna såg en hund. Hunden skällde högt.'' $\to$ pro-drop: ``Anna såg en hund. \emph{skällde högt.'' Gold: \emph{hunden}.
+\end{itemize}
+
+Note: the summaries contain aggregate metrics only; raw per-item model outputs are not included, so we report accuracies and CIs rather than fabricated example completions.
+
+\section{Main Results}
+
+\textbf{Experiment 1 --- coreference / pro-drop (48 calls; 12 items $\times$ 2 languages $\times$ 2 conditions).}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Cell & n & Accuracy & 95\% CI & Mean latency (s) \\
+\midrule
+SV overt & 12 & 66.7\% & [41.7\%, 91.7\%] & 8.49 \\
+SV pro-drop & 12 & 66.7\% & [41.7\%, 91.7\%] & 7.52 \\
+EN overt & 12 & 91.7\% & [75.0\%, 100.0\%] & 4.90 \\
+EN pro-drop & 12 & 91.7\% & [75.0\%, 100.0\%] & 8.64 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Paired differences (pp): SV overt $-$ SV pro-drop = \textbf{0.0}; EN overt $-$ EN pro-drop = \textbf{0.0}; EN overall $-$ SV overall = \textbf{25.0}; EN pro-drop $-$ SV pro-drop = \textbf{25.0}; EN overt $-$ SV overt = \textbf{25.0}. Permutation p-values: H1 (SV overt vs.\ SV pro-drop) = \textbf{1.0}; H3 overall (SV vs.\ EN) = \textbf{0.0314}; H3 pro-drop cell = \textbf{0.2472}; H3 overt cell = \textbf{0.3811}. Bootstrap CIs for these paired differences are not reported in the summary and are not computed here; only permutation p-values are available. Swedish responses (aggregate-only, n = 24; no per-item completions available): mean 1.125 words, LIX 9.458, kanslisvenska 0.0 per 100 words, English-bleed fraction 0.0. Total latency 354.7 s.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig1_main_results.png}
+\caption{Per-cell accuracy with 95\% CIs directly from \texttt{results/exp\_01\_summary.json} (no hand-drawn data).}
+\end{figure}
+
+\textbf{Experiment 2 --- definiteness licensing (24 calls; 12 items $\times$ 2 licensing conditions).}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Metric & Value \\
+\midrule
+Overall accuracy & 62.5\% [41.7\%, 79.2\%] (n = 24) \\
+Definite-licensed accuracy & 100.0\% [100.0\%, 100.0\%] (n = 12) \\
+Indefinite-licensed accuracy & 25.0\% [0.0\%, 50.0\%] (n = 12) \\
+Gap (definite $-$ indefinite) & 75.0pp \\
+Paired permutation p (definite vs.\ indefinite) & 0.005 \\
+Mean embedding distance (antecedent$\to$gap) & 0.3074 \\
+Spearman $\rho$ (distance vs.\ error) & $-$0.1554 (p = 0.4889, n\_perm = 5000) \\
+H2 confirmed & \textbf{false} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Bootstrap CIs for the 75.0pp paired gap are not reported in the summary and are not computed here; only the permutation p-value is available.
+
+\textbf{H1 is not supported}: the SV pro-drop vs.\ overt gap is 0.0pp with p = 1.0 --- the model does not systematically fail on subject-omitted Swedish items. \textbf{H3 is only partially supported}: the overall English advantage (25.0pp, p = 0.0314) is significant, but it is \emph{not} concentrated in the pro-drop cell (p = 0.2472), and the overt cell is likewise non-significant (p = 0.3811) --- the gap is uniform across cells. \textbf{H2 is not confirmed}: the licensed-vs-unlicensed gap is large and significant (75.0pp, p = 0.005), but the embedding-distance correlation is negative and non-significant ($\rho$ = $-$0.1554, p = 0.4889), so the failure is not explained by semantic distance.
+
+\section{Ablation \& Analysis}
+
+\textbf{Experiment 3 --- indefinite-cell ablation (48 calls; 4 conditions $\times$ 12 items).}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}llll@{}}
+\toprule
+Condition & n & Accuracy & 95\% CI \\
+\midrule
+SV indefinite baseline & 12 & 50.0\% & [25.0\%, 75.0\%] \\
+SV indefinite + gender hint & 12 & 91.7\% & [75.0\%, 100.0\%] \\
+EN indefinite baseline & 12 & 58.3\% & [33.3\%, 83.3\%] \\
+SV definite control & 12 & 91.7\% & [75.0\%, 100.0\%] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Paired differences (pp): hinted $-$ baseline (SV) = \textbf{41.7}; EN $-$ SV indefinite = \textbf{8.3}; definite control $-$ indefinite baseline = \textbf{41.7}. Permutation p-values: hint vs.\ baseline = \textbf{0.0638}; EN vs.\ SV indefinite = \textbf{1.0}; definite vs.\ indefinite = \textbf{0.1224}. Bootstrap CIs for the paired differences are not reported in the summary and are not computed here. Responses (aggregate-only, n = 48; no per-item completions available): mean 0.771 words, English-bleed fraction 0.0. Mean latency 5.5524 s.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.8\textwidth]{figures/fig2_ablation.png}
+\caption{Per-condition accuracy with 95\% CIs directly from \texttt{results/exp\_03\_summary.json} (no hand-drawn data).}
+\end{figure}
+
+The gender hint nearly closes the indefinite gap (50.0\% $\to$ 91.7\%), and the hinted condition matches the definite control (91.7\%). This is \emph{consistent with} a form-licensing/gender-agreement sensitivity in the indefinite cell rather than a coreference failure --- but it is not established: the hint effect is not significant at $\alpha$ = 0.05 (p = 0.0638), and the definite-vs-indefinite contrast in this ablation is also non-significant (p = 0.1224), consistent with the small n (12 per cell) and the wide CIs. English shows no advantage over Swedish in the indefinite cell (p = 1.0), echoing the pro-drop finding: the cross-lingual gap is not phenomenon-specific.
+
+\section{Discussion \& Limitations}
+
+\textbf{What the model does well.} Swedish pro-drop resolution is \emph{not} impaired relative to overt items (both 66.7\%, p = 1.0) --- the model appears to handle subject omission in Swedish at the same rate as explicit subjects. Definite-licensed Swedish targets are resolved perfectly (100.0\%).
+
+\textbf{Where it fails.} Indefinite-licensed targets are the weak spot (25.0\% in Experiment 2; 50.0\% baseline in Experiment 3), and a gender hint recovers most of the deficit (91.7\%). This is consistent with agreement/licensing sensitivity rather than anaphoric failure, but the hint effect (p = 0.0638) and the ablation's definite-vs-indefinite contrast (p = 0.1224) are both non-significant, so this remains a hypothesis, not an established mechanism. The English advantage (25.0pp overall) is real but uniform across overt/pro-drop cells (pro-drop p = 0.2472; overt p = 0.3811), so it is not a pro-drop-specific weakness. Note also that the EN pro-drop cell is deliberately ungrammatical: its 91.7\% accuracy includes ungrammaticality flagging, so it is not directly comparable to Swedish resolution accuracy.
+
+\textbf{Limitations.} (i) Small samples: 12 items per cell, 24--48 calls per experiment; CIs are wide (e.g., SV cells [41.7\%, 91.7\%]) and several key contrasts are non-significant (H1 p = 1.0; hint effect p = 0.0638; definite-vs-indefinite in the ablation p = 0.1224). (ii) The EN pro-drop cell is deliberately ungrammatical, so ``correct'' includes flagging ungrammaticality --- the 91.7\% may partly reflect flagging rather than resolution. (iii) The embedding-distance diagnostic is null ($\rho$ = $-$0.1554, p = 0.4889), so semantic distance does not explain errors; the 0.3074 mean distance is descriptive only. (iv) Raw per-item outputs are absent from the summaries, limiting qualitative analysis; all flow metrics (e.g., mean 1.125 words, LIX 9.458) are aggregate-only and no example completions are available. (v) Single model, single decoding setting (T = 0.4); results may not generalize across models or temperatures. (vi) Spearman on 24 items with n\_perm = 5000 is underpowered for small effects; the null correlation should be read as ``no detectable correlation,'' not as evidence that none exists. (vii) The gender-breakdown values in the summary (common 50.0\%$\to$100.0\%; neuter 50.0\%$\to$83.3\%) lack subgroup n and CIs and are therefore not analyzed. (viii) Bootstrap CIs for the paired differences are not reported in the summaries and are not computed here; only permutation p-values are available for those contrasts.
+
+\section{Reproducibility Statement}
+
+All experiments used \texttt{hemma-inkling-2-mini-v0}
+\end{document}
