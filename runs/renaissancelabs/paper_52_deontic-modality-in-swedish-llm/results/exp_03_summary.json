@@ -1,0 +1,143 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 24,
+  "accuracy": 0.0,
+  "accuracy_ci": {
+    "n": 24,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+  },
+  "negated": {
+    "n": 16,
+    "acc": 0.0,
+    "ci": {
+      "n": 16,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  },
+  "affirmative": {
+    "n": 8,
+    "acc": 0.0,
+    "ci": {
+      "n": 8,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  },
+  "negation_paired_p": null,
+  "by_register": {
+    "neutral": {
+      "n": 12,
+      "acc": 0.0,
+      "ci": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "polite": {
+      "n": 12,
+      "acc": 0.0,
+      "ci": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "by_position": {
+    "initial": {
+      "n": 12,
+      "acc": 0.0,
+      "ci": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "final": {
+      "n": 12,
+      "acc": 0.0,
+      "ci": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "by_verb": {
+    "måste": {
+      "n": 12,
+      "acc": 0.0,
+      "ci": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "bör": {
+      "n": 12,
+      "acc": 0.0,
+      "ci": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "by_neg_form": {
+    "inte": {
+      "n": 8,
+      "acc": 0.0,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "får inte": {
+      "n": 8,
+      "acc": 0.0,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "none": {
+      "n": 8,
+      "acc": 0.0,
+      "ci": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "unparsed_count": 24
+}

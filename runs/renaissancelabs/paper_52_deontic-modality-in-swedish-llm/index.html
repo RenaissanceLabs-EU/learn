@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obligation, Permission, and Prohibition in Swedish: A Controlled Probe of Deontic Modality in Hemma-Inkling-2-Mini · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="Obligation, Permission, and Prohibition in Swedish: A Controlled Probe of Deontic Modality in Hemma-Inkling-2-Mini" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_52_deontic-modality-in-swedish-llm/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_52_deontic-modality-in-swedish-llm/" />
+  <meta property="og:title" content="Obligation, Permission, and Prohibition in Swedish: A Controlled Probe of Deontic Modality in Hemma-Inkling-2-Mini" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. Obligation, Permission, and Prohibition in Swedish: A Controlled Probe of Deontic Modality in Hemma-Inkling-2-Mini" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_52_deontic-modality-in-swedish-llm/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_52_deontic-modality-in-swedish-llm/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Obligation, Permission, and Prohibition in Swedish: A Controlled Probe of Deontic Modality in Hemma-Inkling-2-Mini — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Obligation, Permission, and Prohibition in Swedish: A Controlled Probe of Deontic Modality in Hemma-Inkling-2-Mini" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_52_deontic-modality-in-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_52_deontic-modality-in-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Obligation, Permission, and Prohibition in Swedish: A Controlled Probe of Deontic Modality in Hemma-Inkling-2-Mini — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Obligation, Permission, and Prohibition in Swedish: A Controlled Probe of Deontic Modality in Hemma-Inkling-2-Mini</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Obligation, Permission, and Prohibition in Swedish: A Controlled Probe of Deontic Modality in Hemma-Inkling-2-Mini</h1>
+<p><strong>Abstract.</strong> We probe whether the Swedish-language model <code>hemma-inkling-2-mini-v0.7</code> (local, via <code>lab_tools.chat_model</code>, temperature=0.4, max_tokens=500, reasoning_effort=&quot;low&quot;) reliably classifies, infers, and preserves Swedish deontic modality (måste/ska/bör/får/kan/inte få) across negation, paraphrase, register, and action-selection tasks. In a 60-sentence controlled classification task (3 modalities × 2 negation × 2 politeness × 2 positions, plus neutral controls), the model reaches 0.75 accuracy (95% CI [0.6333, 0.85]), macro-F1 0.7882, with obligation accuracy 0.50, permission 0.8125, prohibition 0.75, and 3 unparsed outputs. The hypothesized permission↔prohibition asymmetry is not statistically significant (asymmetry statistic −0.1875, 95% CI [−0.4615, 0.0595]). In a 12-pair modality-swap action-selection task, the action-flip rate is 0.75 (95% CI [0.50, 1.00]) — below the 0.80 threshold — while paraphrase label agreement is 0.9167 (95% CI [0.75, 1.00]). Scope-stress pairs 8–11 are assigned distinct labels at rate 1.00, but their action-flip correctness is only 1/4 (pair 9 only). A dedicated negation-scope classification task (24 items) returned 0.0 accuracy with 24/24 unparsed outputs, indicating a task-format/parsing failure rather than a genuine deontic-reasoning result. We report all findings, including nulls, and discuss the implications for deontic-modality robustness in Swedish LLMs.</p>
+<h2>1. Introduction</h2>
+<p>Deontic modality — obligation, permission, and prohibition — is a core dimension of natural-language meaning, and it is sensitive to negation scope, politeness register, and syntactic position. Swedish expresses these distinctions with a small set of modal-like verbs (måste, ska, bör, får, kan, inte få). Whether a language model internalizes these distinctions reliably, or whether they collapse under ambiguity, is an empirical question. This paper reports a controlled probe of <code>hemma-inkling-2-mini-v0.7</code>, a local Swedish-oriented model, under three hypotheses:</p>
+<ul><li><strong>H1 (classification with systematic asymmetry).</strong> Accuracy significantly above the 4-way chance rate (0.25), with permission↔prohibition confusion exceeding obligation confusion.</li><li><strong>H2 (modality-swap consistency).</strong> Paired sentences differing only in modal produce action recommendations that flip in the expected direction in ≥ 0.80 of pairs, with ≥ 0.85 paraphrase label agreement.</li><li><strong>H3 (negation flattening).</strong> Scope-distinct pairs (<code>inte måste</code> vs <code>inte få</code> vs <code>ska inte</code>) are assigned the same label in &gt; 0.50 of cases.</li></ul>
+<h2>2. Related Work</h2>
+<p>Deontic modality has been studied in computational linguistics as a target for classification and inference, and negation-scope resolution is a known failure mode for neural models. Swedish deontic systems are comparatively under-studied relative to English, and controlled probes of modality across negation, register, and position are scarce. This work contributes a controlled, minimal-contrast probe of Swedish deontic modality in a local Swedish-oriented LLM, with explicit attention to negation scope and politeness register.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Target model (all experiments):</strong> <code>hemma-inkling-2-mini-v0.7</code>, accessed as a released black-box endpoint via <code>lab_tools.chat_model(&quot;hemma-inkling-2-mini-v0.7&quot;, ...)</code>, temperature=0.4, max_tokens=500, reasoning_effort=&quot;low&quot;. No internal training details are assumed or speculated upon.</p>
+<p><strong>Embedding model (planned Exp 5):</strong> <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed(...)</code> on Apple Silicon MLX. <strong>Note:</strong> no embedding-based experiment summary was provided in the results bundle; no embedding results are reported here, and no claim below depends on embedding-based analysis.</p>
+<p><strong>Design principle:</strong> every condition is a minimal lexical/syntactic contrast, so the design reduces, but does not eliminate, confounds between deontic-modality handling and content difficulty; no content-difficulty controls or ablations were run.</p>
+<p><strong>Experiment 1 — Controlled classification.</strong> 3 modalities × 2 negation × 2 politeness × 2 positions = 24 cells, 2.5 sentences per cell → 60 sentences, 60 LLM calls (one per sentence). Labels: obligation / permission / prohibition / neutral (12 neutral controls). Prompt: system &quot;Du är en språklig klassificerare. Svara med exakt ett ord: obligation, permission, prohibition eller neutral.&quot;; user &quot;Klassificera den här svenska meningen: &#x27;{sentence}&#x27;&quot;.</p>
+<p><strong>Experiment 2 — Modality-swap action selection.</strong> 12 paired sentences differing only in modal (måste ↔ får ↔ inte få ↔ bör), 60 calls (5 per pair). Metrics: flip rate, paraphrase agreement, scope-stress distinguish rate.</p>
+<p><strong>Experiment 3 — Negation-scope classification.</strong> 24 items (16 negated, 8 affirmative), accuracy by register, position, verb, and negation form.</p>
+<h2>4. Main Results</h2>
+<p><strong>Experiment 1 (classification).</strong> Overall accuracy 0.75 (95% CI [0.6333, 0.85]); macro-F1 0.7882; unparsed outputs 3/60. Per-modality accuracy: obligation 0.50, permission 0.8125, prohibition 0.75. Per-modality Wilson CIs are not provided in the summary JSON and are therefore not reported. Confusion matrix (rows = gold, columns = predicted), reported verbatim: obligation → obligation 7, neutral 1; permission → prohibition 3, permission 15, unparsed 3, obligation 3; prohibition → prohibition 11, permission 5; neutral → neutral 12. This matrix is internally inconsistent with the modality counts: obligation row sums to 8 (7+1) versus 16 expected obligation sentences; permission row sums to 24 (3+15+3+3) versus 16 expected permission sentences; prohibition row sums to 16 (11+5) ✓; neutral row sums to 12 ✓. The summary JSON does not provide the raw per-sentence outputs needed to reconcile the obligation/permission rows, so the matrix is reported as-is and not used for any quantitative claim beyond the verbatim values. Asymmetry statistic −0.1875 (95% CI [−0.4615, 0.0595]) — not significantly different from zero. Position paired test: initial 0.50 vs final 0.50 (p = 1.0, n = 6). Negation and politeness paired tests returned n_pairs = 0 (null); no affirmative/negated or neutral/polite accuracies or p-values are provided, so no negation or politeness effect is claimed.</p>
+<div class="table-wrap"><table><thead><tr><th>Modality</th><th>Accuracy</th></tr></thead><tbody><tr><td>Obligation</td><td>0.50</td></tr><tr><td>Permission</td><td>0.8125</td></tr><tr><td>Prohibition</td><td>0.75</td></tr></tbody></table></div>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p><strong>Experiment 2 (modality-swap).</strong> Flip rate 0.75 (95% CI [0.50, 1.00], n = 12); paraphrase agreement 0.9167 (95% CI [0.75, 1.00]). Scope-stress pairs 8–11 are assigned distinct labels at rate 1.00 (<code>distinguish_rate_pairs_8_11</code>); pair 12 (prohibition vs prohibition) is assigned the same label (&quot;prohibition&quot;, &quot;prohibition&quot;), with <code>pair12_same_label</code> = 1. This &quot;distinguish rate&quot; is a label-distinctness measure, not an action-flip measure: per-pair <code>flip_correct</code> for pairs 8, 9, 10, 11 is 0, 1, 0, 0 respectively, so scope-stress action-flip correctness is 1/4 (0.25), not 1.00. Pair 12 has <code>flip_correct</code> = 1. Permutation test: obligation→permission flip rate 1.0 vs prohibition-involving flip rate 1.0, p = 1.0 (n_oblig_perm = 4, n_prohibit = 3).</p>
+<p><strong>Experiment 3 (negation scope).</strong> Accuracy 0.0 (n = 24); unparsed outputs 24/24. The degenerate CI [0.0, 0.0] is omitted as misleading; the result is a parsing/format failure, not a measurement. All subgroup accuracies (negated 0.0 n = 16; affirmative 0.0 n = 8; neutral register 0.0 n = 12; polite register 0.0 n = 12; initial 0.0 n = 12; final 0.0 n = 12; måste 0.0 n = 12; bör 0.0 n = 12; inte 0.0 n = 8; får inte 0.0 n = 8; none 0.0 n = 8) are 0.0 with degenerate CIs and are uninformative; they are collapsed to the single statement that 24/24 outputs were unparsed. Negation paired p = null.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<p><strong>H1.</strong> Partially supported: accuracy 0.75 is above the 0.25 chance rate, and the 95% CI [0.6333, 0.85] excludes 0.25; no explicit one-sample test is reported in the summary JSON. The predicted permission↔prohibition asymmetry is not significant (asymmetry −0.1875, CI [−0.4615, 0.0595]); obligation is the weakest class (0.50), not permission/prohibition. H1&#x27;s asymmetry component is falsified.</p>
+<p><strong>H2.</strong> Flip rate 0.75 &lt; 0.80 → the ≥ 0.80 flip-rate criterion is falsified. Paraphrase agreement 0.9167 ≥ 0.85 → supported. Permutation test shows no group difference (p = 1.0).</p>
+<p><strong>H3.</strong> Scope-stress pairs 8–11 are assigned distinct labels at rate 1.00 (same-label rate 0.00), so the negation-flattening hypothesis (same label in &gt; 0.50 of cases) is not supported. This conclusion rests on the label-distinctness metric, which is explicitly defined above; it is not a claim about action flips. Scope-stress action-flip correctness is only 1/4 (pair 9), with pairs 8, 10, 11 incorrect. Pair 12 is a same-label control (prohibition vs prohibition), correctly identical.</p>
+<p><strong>Experiment 3 total failure.</strong> 0.0 accuracy with 24/24 unparsed outputs indicates a parsing/format failure (the model did not return parseable labels), not evidence of deontic-reasoning collapse. This must be treated as a task-format artifact, not a substantive null.</p>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The model performs well on affirmative permission/prohibition (0.8125/0.75) but poorly on negated obligation (cell accuracies 0.0–0.5) and on obligation overall (0.50). The asymmetry hypothesis is not supported; instead, obligation is the weak class. The modality-swap flip rate (0.75) falls short of the 0.80 threshold, though paraphrase agreement is high (0.9167). Experiment 3&#x27;s 0.0 accuracy with 24/24 unparsed outputs is a parsing failure, not a deontic-reasoning result; it should not be interpreted as evidence that the model cannot handle negation scope.</p>
+<p>Uncertainty and power are limited: n = 60 classification sentences, n = 12 pairs, n = 24 items, with 12/60 neutral controls exceeding the proposal&#x27;s 8. The flip-rate CI [0.50, 1.00] is wide, and per-modality accuracies (obligation 0.50, permission 0.8125, prohibition 0.75) are reported without intervals because the summary JSON provides no per-modality CIs. The negation and politeness paired tests returned n_pairs = 0 (null), indicating no paired cells were available for those contrasts; consequently no negation or politeness effect is claimed. Position paired test (n = 6, initial 0.50 vs final 0.50, p = 1.0) is also underpowered. No embedding-based experiment was run. Figures are included as placeholders pending generation; no quantitative content is taken from them.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All numbers above are reported verbatim from <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>. The target model is <code>hemma-inkling-2-mini-v0.7</code> via <code>lab_tools.chat_model</code> (temperature=0.4, max_tokens=500, reasoning_effort=&quot;low&quot;). Raw per-sentence outputs and prompts are not included in the provided results bundle; only summary JSONs are available, so the confusion matrix cannot be fully reconciled and no raw-output-level verification is possible. No embedding experiment (<code>naiss-se/sv-embed-saga-v2</code>) was included in the provided results; no such results are reported. Figures are referenced but not generated in this document.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Confusion matrix internal inconsistency (Exp 1).</strong> Rows do not sum to the modality counts: obligation row sums to 8 (7+1) vs 16 expected obligation sentences; permission row sums to 24 (3+15+3+3) vs 16 expected; prohibition row sums to 16 (11+5) ✓; neutral 12 ✓. The paper reports this matrix verbatim without flagging the mismatch. Fix: reconcile the matrix against per-modality counts (or state that unparsed/missing cells are omitted) before publication.</li></ol>
+<ol><li><strong>Ambiguous &quot;distinguish rate&quot; vs flip rate (Exp 2).</strong> The paper states scope-stress pairs 8–11 are &quot;distinguished at rate 1.00,&quot; matching <code>distinguish_rate_pairs_8_11: 1.0</code>, but the per-pair records show flip_correct = 0 for pairs 8, 10, 11 (only pair 9 = 1). The paper never defines &quot;distinguished&quot; vs &quot;flip_correct,&quot; and H3&#x27;s falsification rests on this. Fix: define the metric explicitly and reconcile it with per-pair flips; do not claim H3 is falsified on the strength of an undefined rate.</li></ol>
+<ol><li><strong>Overstated causal claim (Setup/Design principle).</strong> &quot;Any failure is attributable to deontic-modality handling rather than content difficulty&quot; is a causal attribution not supported by the data (no content-difficulty controls, no ablations). Fix: soften to &quot;minimal-contrast design reduces, but does not eliminate, confounds.&quot;</li></ol>
+<ol><li><strong>Degenerate CI in Exp 3.</strong> Accuracy 0.0 with CI [0.0, 0.0] and 24/24 unparsed is a parsing failure, not a measurement; reporting it as a 95% CI is misleading. Fix: report unparsed count and drop the CI, or re-run with a fixed parser/prompt before drawing any conclusion.</li></ol>
+<ol><li><strong>Missing CIs for per-modality accuracies.</strong> Obligation 0.50, permission 0.8125, prohibition 0.75 are reported without intervals; obligation&#x27;s 0.50 (n=16) is far from significant vs chance. Fix: add CIs (e.g., Wilson) for each class.</li></ol>
+<ol><li><strong>H1 &quot;significantly above chance&quot; is asserted, not tested.</strong> The CI [0.6333, 0.85] excludes 0.25, but no explicit test is reported. Fix: cite the CI or a one-sample test explicitly.</li></ol>
+<ol><li><strong>Null paired tests unaddressed.</strong> Negation and politeness paired tests returned n_pairs = 0 (null); the paper notes this but does not explain why (e.g., no paired cells) or what it implies for the negation/politeness claims. Fix: report the reason and avoid claiming negation/politeness effects.</li></ol>
+<ol><li><strong>Figures are placeholders.</strong> Both figures are referenced but not generated; the paper admits this. Fix: generate or remove the figure references before submission.</li></ol>
+<ol><li><strong>Embedding model planned but absent.</strong> <code>naiss-se/sv-embed-saga-v2</code> is listed as &quot;planned Exp 5&quot; with no results; the paper is transparent about this, but the abstract/intro should not imply embedding-based analysis exists. Fix: keep as explicit non-result (already done) and ensure no claim depends on it.</li></ol>
+<ol><li><strong>Small-n caveats understated.</strong> n=60 (Exp 1), n=12 pairs (Exp 2), n=24 (Exp 3) with 12/60 neutral controls exceeding the proposal&#x27;s 8; the paper lists this but the discussion could quantify uncertainty (e.g., flip-rate CI [0.50, 1.00] is wide). Fix: add a short uncertainty/power paragraph.</li></ol>
+<ol><li><strong>Exp 3 subgroup claims.</strong> All subgroups (negated/affirmative, register, position, verb, negation form) report 0.0 with degenerate CIs; these are uninformative and should not be presented as subgroup findings. Fix: collapse to a single &quot;0.0, 24/24 unparsed&quot; statement.</li></ol>
+<ol><li><strong>Reproducibility gap.</strong> &quot;All numbers reported verbatim&quot; is accurate, but the raw per-sentence outputs and prompts are not included; only summary JSONs are provided. Fix: release raw outputs or a data appendix.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 14:36 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

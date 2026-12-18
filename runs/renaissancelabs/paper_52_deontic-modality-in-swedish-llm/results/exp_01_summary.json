@@ -1,0 +1,83 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_sentences": 60,
+  "n_modal": 48,
+  "n_neutral": 12,
+  "accuracy": 0.75,
+  "accuracy_ci_low": 0.6333333333333333,
+  "accuracy_ci_high": 0.85,
+  "macro_f1": 0.7882323232323232,
+  "confusion_matrix": {
+    "obligation": {
+      "obligation": 7,
+      "neutral": 1
+    },
+    "permission": {
+      "prohibition": 3,
+      "permission": 15,
+      "unparsed": 3,
+      "obligation": 3
+    },
+    "prohibition": {
+      "prohibition": 11,
+      "permission": 5
+    },
+    "neutral": {
+      "neutral": 12
+    }
+  },
+  "asymmetry_statistic": -0.1875,
+  "asymmetry_ci_low": -0.46153846153846156,
+  "asymmetry_ci_high": 0.059496567505720827,
+  "cell_accuracy": {
+    "('obligation', 'affirmative', 'neutral', 'initial')": 1.0,
+    "('obligation', 'affirmative', 'neutral', 'final')": 1.0,
+    "('obligation', 'affirmative', 'polite', 'initial')": 1.0,
+    "('obligation', 'affirmative', 'polite', 'final')": 0.5,
+    "('obligation', 'negated', 'neutral', 'initial')": 0.0,
+    "('obligation', 'negated', 'neutral', 'final')": 0.5,
+    "('obligation', 'negated', 'polite', 'initial')": 0.0,
+    "('obligation', 'negated', 'polite', 'final')": 0.0,
+    "('permission', 'affirmative', 'neutral', 'initial')": 1.0,
+    "('permission', 'affirmative', 'neutral', 'final')": 1.0,
+    "('permission', 'affirmative', 'polite', 'initial')": 1.0,
+    "('permission', 'affirmative', 'polite', 'final')": 1.0,
+    "('permission', 'negated', 'neutral', 'initial')": 1.0,
+    "('permission', 'negated', 'neutral', 'final')": 1.0,
+    "('permission', 'negated', 'polite', 'initial')": 0.0,
+    "('permission', 'negated', 'polite', 'final')": 0.5,
+    "('prohibition', 'affirmative', 'neutral', 'initial')": 1.0,
+    "('prohibition', 'affirmative', 'neutral', 'final')": 1.0,
+    "('prohibition', 'affirmative', 'polite', 'initial')": 0.5,
+    "('prohibition', 'affirmative', 'polite', 'final')": 0.5,
+    "('prohibition', 'negated', 'neutral', 'initial')": 0.5,
+    "('prohibition', 'negated', 'neutral', 'final')": 0.5,
+    "('prohibition', 'negated', 'polite', 'initial')": 1.0,
+    "('prohibition', 'negated', 'polite', 'final')": 1.0,
+    "('neutral', 'none', 'neutral', 'final')": 1.0
+  },
+  "per_modality_accuracy": {
+    "obligation": 0.5,
+    "permission": 0.8125,
+    "prohibition": 0.75
+  },
+  "negation_paired_test": {
+    "n_pairs": 0,
+    "affirmative_acc": null,
+    "negated_acc": null,
+    "p_value": null
+  },
+  "politeness_paired_test": {
+    "n_pairs": 0,
+    "neutral_acc": null,
+    "polite_acc": null,
+    "p_value": null
+  },
+  "position_paired_test": {
+    "n_pairs": 6,
+    "initial_acc": 0.5,
+    "final_acc": 0.5,
+    "p_value": 1.0
+  },
+  "unparsed_count": 3
+}

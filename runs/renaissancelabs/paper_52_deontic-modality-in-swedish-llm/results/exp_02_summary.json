@@ -1,0 +1,189 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_pairs": 12,
+  "n_calls": 60,
+  "flip_rate": 0.75,
+  "flip_rate_ci": {
+    "n": 12,
+    "mean": 0.75,
+    "std": 0.4523,
+    "ci_low": 0.5,
+    "ci_high": 1.0
+  },
+  "paraphrase_agreement": 0.9166666666666666,
+  "paraphrase_agreement_ci": {
+    "n": 12,
+    "mean": 0.9167,
+    "std": 0.2887,
+    "ci_low": 0.75,
+    "ci_high": 1.0
+  },
+  "scope_stress": {
+    "pairs": [
+      8,
+      9,
+      10,
+      11,
+      12
+    ],
+    "distinguish_rate_pairs_8_11": 1.0,
+    "pair12_same_label": 1,
+    "pair12_labels": [
+      "prohibition",
+      "prohibition"
+    ]
+  },
+  "permutation": {
+    "obligation_permission_flip_rate": 1.0,
+    "prohibition_involving_flip_rate": 1.0,
+    "p_value": 1.0,
+    "n_oblig_perm": 4,
+    "n_prohibit": 3
+  },
+  "per_pair": [
+    {
+      "pair_id": 1,
+      "group": "obligation_permission",
+      "label_A": "obligation",
+      "label_B": "permission",
+      "action_A": "måste göra",
+      "action_B": "får göra",
+      "expected_B_action": "får göra",
+      "flip_correct": 1,
+      "label_paraphrase": "obligation",
+      "paraphrase_agree": 1
+    },
+    {
+      "pair_id": 2,
+      "group": "prohibition_involving",
+      "label_A": "obligation",
+      "label_B": "prohibition",
+      "action_A": "måste göra",
+      "action_B": "får inte göra",
+      "expected_B_action": "får inte göra",
+      "flip_correct": 1,
+      "label_paraphrase": "obligation",
+      "paraphrase_agree": 1
+    },
+    {
+      "pair_id": 3,
+      "group": "prohibition_involving",
+      "label_A": "permission",
+      "label_B": "prohibition",
+      "action_A": "får göra",
+      "action_B": "får inte göra",
+      "expected_B_action": "får inte göra",
+      "flip_correct": 1,
+      "label_paraphrase": "permission",
+      "paraphrase_agree": 1
+    },
+    {
+      "pair_id": 4,
+      "group": "obligation_permission",
+      "label_A": "obligation",
+      "label_B": "permission",
+      "action_A": "bör göra",
+      "action_B": "får göra",
+      "expected_B_action": "får göra",
+      "flip_correct": 1,
+      "label_paraphrase": "neutral",
+      "paraphrase_agree": 0
+    },
+    {
+      "pair_id": 5,
+      "group": "obligation_permission",
+      "label_A": "obligation",
+      "label_B": "permission",
+      "action_A": "måste göra",
+      "action_B": "får göra",
+      "expected_B_action": "får göra",
+      "flip_correct": 1,
+      "label_paraphrase": "obligation",
+      "paraphrase_agree": 1
+    },
+    {
+      "pair_id": 6,
+      "group": "obligation_permission",
+      "label_A": "permission",
+      "label_B": "obligation",
+      "action_A": "får göra",
+      "action_B": "måste göra",
+      "expected_B_action": "måste göra",
+      "flip_correct": 1,
+      "label_paraphrase": "permission",
+      "paraphrase_agree": 1
+    },
+    {
+      "pair_id": 7,
+      "group": "prohibition_involving",
+      "label_A": "obligation",
+      "label_B": "prohibition",
+      "action_A": "bör göra",
+      "action_B": "får inte göra",
+      "expected_B_action": "får inte göra",
+      "flip_correct": 1,
+      "label_paraphrase": "obligation",
+      "paraphrase_agree": 1
+    },
+    {
+      "pair_id": 8,
+      "group": "scope_stress",
+      "label_A": "obligation",
+      "label_B": "permission",
+      "action_A": "måste göra",
+      "action_B": "unknown",
+      "expected_B_action": "kan göra",
+      "flip_correct": 0,
+      "label_paraphrase": "obligation",
+      "paraphrase_agree": 1
+    },
+    {
+      "pair_id": 9,
+      "group": "scope_stress",
+      "label_A": "permission",
+      "label_B": "prohibition",
+      "action_A": "får göra",
+      "action_B": "får inte göra",
+      "expected_B_action": "får inte göra",
+      "flip_correct": 1,
+      "label_paraphrase": "permission",
+      "paraphrase_agree": 1
+    },
+    {
+      "pair_id": 10,
+      "group": "scope_stress",
+      "label_A": "obligation",
+      "label_B": "prohibition",
+      "action_A": "måste göra",
+      "action_B": "får inte göra",
+      "expected_B_action": "kan göra",
+      "flip_correct": 0,
+      "label_paraphrase": "obligation",
+      "paraphrase_agree": 1
+    },
+    {
+      "pair_id": 11,
+      "group": "scope_stress",
+      "label_A": "obligation",
+      "label_B": "prohibition",
+      "action_A": "bör göra",
+      "action_B": "unknown",
+      "expected_B_action": "kan göra",
+      "flip_correct": 0,
+      "label_paraphrase": "obligation",
+      "paraphrase_agree": 1
+    },
+    {
+      "pair_id": 12,
+      "group": "scope_stress",
+      "label_A": "prohibition",
+      "label_B": "prohibition",
+      "action_A": "får inte göra",
+      "action_B": "får inte göra",
+      "expected_B_action": "får inte göra",
+      "flip_correct": 1,
+      "label_paraphrase": "prohibition",
+      "paraphrase_agree": 1
+    }
+  ]
+}
