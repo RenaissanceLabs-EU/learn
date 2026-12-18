@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pro-Drop and Definite Forms: Does Hemma-Inkling-2-Mini Resolve Swedish Anaphora and Ellipsis? · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We evaluate `hemma-inkling-2-mini-v0.7`, a native Swedish LLM served strictly as a black-box endpoint, on three controlled probes of Swedish anaphora and ellipsis: (1) a 2×2 factorial coreference prob" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_55_swedish-anaphora-pro-drop/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_55_swedish-anaphora-pro-drop/" />
+  <meta property="og:title" content="Pro-Drop and Definite Forms: Does Hemma-Inkling-2-Mini Resolve Swedish Anaphora and Ellipsis?" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We evaluate `hemma-inkling-2-mini-v0.7`, a native Swedish LLM served strictly as a black-box endpoint, on three controlled probes of Swedish anaphora and ellipsis: (1) a 2×2 factorial coreference prob" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_55_swedish-anaphora-pro-drop/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_55_swedish-anaphora-pro-drop/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Pro-Drop and Definite Forms: Does Hemma-Inkling-2-Mini Resolve Swedish Anaphora and Ellipsis? — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pro-Drop and Definite Forms: Does Hemma-Inkling-2-Mini Resolve Swedish Anaphora and Ellipsis?" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_55_swedish-anaphora-pro-drop/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_55_swedish-anaphora-pro-drop/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Pro-Drop and Definite Forms: Does Hemma-Inkling-2-Mini Resolve Swedish Anaphora and Ellipsis? — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Pro-Drop and Definite Forms: Does Hemma-Inkling-2-Mini Resolve Swedish Anaphora and Ellipsis?</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Pro-Drop and Definite Forms: Does Hemma-Inkling-2-Mini Resolve Swedish Anaphora and Ellipsis?</h1>
+<p><strong>Abstract</strong> We evaluate <code>hemma-inkling-2-mini-v0.7</code>, a native Swedish LLM served strictly as a black-box endpoint, on three controlled probes of Swedish anaphora and ellipsis: (1) a 2×2 factorial coreference probe (Swedish/English × overt/pro-drop; 12 items × 2 languages × 2 conditions = 48 calls), (2) a definiteness-licensing probe (12 items × 2 licensing conditions = 24 calls), and (3) a targeted ablation of indefinite-licensed items with a gender hint (4 conditions × 12 items = 48 calls). Swedish accuracy is 66.7% in both overt and pro-drop cells (95% CI [41.7%, 91.7%] each; paired permutation p = 1.0 — the two cells are paired and share the same CI, not independent replicates), while English accuracy is 91.7% in both cells (95% CI [75.0%, 100.0%]) — noting that the EN pro-drop cell is deliberately ungrammatical, so &quot;correct&quot; answers there include ungrammaticality flagging rather than pure resolution. The overall English–Swedish gap is 25.0 percentage points (p = 0.0314), but it is not concentrated in the pro-drop cell (p = 0.2472; overt cell p = 0.3811). Definite-licensed items are resolved at 100.0% vs. 25.0% for indefinite-licensed items (gap 75.0pp, p = 0.005), yet per-item error does not correlate with antecedent→gap embedding distance (Spearman ρ = −0.1554, p = 0.4889, n = 24). A gender hint raises indefinite-cell accuracy from 50.0% to 91.7% (+41.7pp, p = 0.0638, not significant at α = 0.05). Raw per-item outputs are not included in the result summaries; all reported numbers are taken verbatim from the experiment summaries.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Swedish is a pro-drop language: subjects may be omitted when recoverable from context, and definite/indefinite forms carry licensing information that English encodes differently (e.g., <em>stolen</em> vs. <em>en stol</em>). Whether a native Swedish LLM resolves these phenomena — and whether its failure pattern differs from English, where the same model is a weaker but more familiar user — is an empirical question. This paper tests three falsifiable hypotheses:</p>
+<ul><li><strong>H1 (pro-drop failure):</strong> Swedish pro-drop items show ≥10pp lower referent-resolution accuracy than matched Swedish overt items.</li><li><strong>H2 (definiteness tracking):</strong> Definite-licensed targets are resolved more accurately than indefinite-licensed targets, and per-item error correlates positively with antecedent→gap embedding distance (1 − cosine, <code>naiss-se/sv-embed-saga-v2</code>).</li><li><strong>H3 (cross-lingual asymmetry):</strong> Overall English accuracy exceeds Swedish accuracy, with the gap concentrated in the pro-drop cell.</li></ul>
+<h2>2. Related Work</h2>
+<p>Pro-drop and definiteness are classic diagnostics of syntactic competence in language models: languages that omit subjects force models to track discourse state rather than rely on surface subject cues, and definite/indefinite distinctions stress morphological and semantic licensing. Cross-lingual evaluation of LLMs has shown systematic accuracy drops for low-resource languages relative to English, but controlled probes isolating <em>specific</em> phenomena (pro-drop, definiteness) rather than aggregate benchmark scores remain scarce. This work complements such evaluations by pairing matched Swedish/English items and scoring single-turn, substring-matched answers, with embedding-distance diagnostics from a Swedish sentence encoder (<code>naiss-se/sv-embed-saga-v2</code>) to test whether semantic distance predicts failure.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Model under test.</strong> <code>hemma-inkling-2-mini-v0.7</code>, a local Inkling served strictly as a black-box endpoint via <code>lab_tools.chat_model(&quot;hemma-inkling-2-mini-v0.7&quot;, ...)</code>. We make no claims about internal training methods.</p>
+<p><strong>Reference embeddings.</strong> <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed(...)</code> (free, non-LLM), used only for the embedding-distance diagnostic in Experiment 2.</p>
+<p><strong>Hardware / runtime.</strong> All calls executed on Apple Silicon via MLX.</p>
+<p><strong>Decoding.</strong> Temperature 0.4, max_tokens 450 (Experiments 1–2) and 256 (Experiment 3), single-turn, deterministic scoring by case-insensitive substring match of the gold referent (or an explicit ungrammaticality flag in the EN pro-drop cell, which is deliberately ungrammatical).</p>
+<p><strong>Design.</strong> 12 matched Swedish↔English items, each crossed with overt and pro-drop target conditions (Experiment 1: 12 items × 2 languages × 2 conditions = 48 calls). Experiment 2 crosses definite vs. indefinite target licensing (12 items × 2 licensing conditions = 24 calls). Experiment 3 ablates indefinite-licensed items with a gender hint (4 conditions × 12 items = 48 calls). Bootstrap CIs: <code>lab_tools.bootstrap_ci</code> (n_boot = 2000, 95%). Paired tests: <code>lab_tools.paired_permutation_p</code> (n_perm = 5000).</p>
+<p><strong>Verbatim Swedish examples (items 1, 3, 6).</strong></p>
+<ul><li>Item 1 — overt: &quot;Erik köpte en cykel. Han cyklade till jobbet.&quot; → pro-drop: &quot;Erik köpte en cykel. <em>cyklade till jobbet.&quot; Gold: </em>Erik*.</li><li>Item 3 — overt: &quot;Peter tappade sin väska. Väskan låg på marken.&quot; → pro-drop: &quot;Peter tappade sin väska. <em>låg på marken.&quot; Gold: </em>väskan*.</li><li>Item 6 — overt: &quot;Anna såg en hund. Hunden skällde högt.&quot; → pro-drop: &quot;Anna såg en hund. <em>skällde högt.&quot; Gold: </em>hunden*.</li></ul>
+<p>Note: the summaries contain aggregate metrics only; raw per-item model outputs are not included, so we report accuracies and CIs rather than fabricated example completions.</p>
+<h2>4. Main Results</h2>
+<p><strong>Experiment 1 — coreference / pro-drop (48 calls; 12 items × 2 languages × 2 conditions).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Cell</th><th>n</th><th>Accuracy</th><th>95% CI</th><th>Mean latency (s)</th></tr></thead><tbody><tr><td>SV overt</td><td>12</td><td>66.7%</td><td>[41.7%, 91.7%]</td><td>8.49</td></tr><tr><td>SV pro-drop</td><td>12</td><td>66.7%</td><td>[41.7%, 91.7%]</td><td>7.52</td></tr><tr><td>EN overt</td><td>12</td><td>91.7%</td><td>[75.0%, 100.0%]</td><td>4.90</td></tr><tr><td>EN pro-drop</td><td>12</td><td>91.7%</td><td>[75.0%, 100.0%]</td><td>8.64</td></tr></tbody></table></div>
+<p>Paired differences (pp): SV overt − SV pro-drop = <strong>0.0</strong>; EN overt − EN pro-drop = <strong>0.0</strong>; EN overall − SV overall = <strong>25.0</strong>; EN pro-drop − SV pro-drop = <strong>25.0</strong>; EN overt − SV overt = <strong>25.0</strong>. Permutation p-values: H1 (SV overt vs. SV pro-drop) = <strong>1.0</strong>; H3 overall (SV vs. EN) = <strong>0.0314</strong>; H3 pro-drop cell = <strong>0.2472</strong>; H3 overt cell = <strong>0.3811</strong>. Bootstrap CIs for these paired differences are not reported in the summary and are not computed here; only permutation p-values are available. Swedish responses (aggregate-only, n = 24; no per-item completions available): mean 1.125 words, LIX 9.458, kanslisvenska 0.0 per 100 words, English-bleed fraction 0.0. Total latency 354.7 s.</p>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p><em>Figure 1 plots per-cell accuracy with 95% CIs directly from <code>results/exp_01_summary.json</code> (no hand-drawn data).</em></p>
+<p><strong>Experiment 2 — definiteness licensing (24 calls; 12 items × 2 licensing conditions).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Overall accuracy</td><td>62.5% [41.7%, 79.2%] (n = 24)</td></tr><tr><td>Definite-licensed accuracy</td><td>100.0% [100.0%, 100.0%] (n = 12)</td></tr><tr><td>Indefinite-licensed accuracy</td><td>25.0% [0.0%, 50.0%] (n = 12)</td></tr><tr><td>Gap (definite − indefinite)</td><td>75.0pp</td></tr><tr><td>Paired permutation p (definite vs. indefinite)</td><td>0.005</td></tr><tr><td>Mean embedding distance (antecedent→gap)</td><td>0.3074</td></tr><tr><td>Spearman ρ (distance vs. error)</td><td>−0.1554 (p = 0.4889, n_perm = 5000)</td></tr><tr><td>H2 confirmed</td><td><strong>false</strong></td></tr></tbody></table></div>
+<p>Bootstrap CIs for the 75.0pp paired gap are not reported in the summary and are not computed here; only the permutation p-value is available.</p>
+<p><strong>H1 is not supported</strong>: the SV pro-drop vs. overt gap is 0.0pp with p = 1.0 — the model does not systematically fail on subject-omitted Swedish items. <strong>H3 is only partially supported</strong>: the overall English advantage (25.0pp, p = 0.0314) is significant, but it is <em>not</em> concentrated in the pro-drop cell (p = 0.2472), and the overt cell is likewise non-significant (p = 0.3811) — the gap is uniform across cells. <strong>H2 is not confirmed</strong>: the licensed-vs-unlicensed gap is large and significant (75.0pp, p = 0.005), but the embedding-distance correlation is negative and non-significant (ρ = −0.1554, p = 0.4889), so the failure is not explained by semantic distance.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<p><strong>Experiment 3 — indefinite-cell ablation (48 calls; 4 conditions × 12 items).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>n</th><th>Accuracy</th><th>95% CI</th></tr></thead><tbody><tr><td>SV indefinite baseline</td><td>12</td><td>50.0%</td><td>[25.0%, 75.0%]</td></tr><tr><td>SV indefinite + gender hint</td><td>12</td><td>91.7%</td><td>[75.0%, 100.0%]</td></tr><tr><td>EN indefinite baseline</td><td>12</td><td>58.3%</td><td>[33.3%, 83.3%]</td></tr><tr><td>SV definite control</td><td>12</td><td>91.7%</td><td>[75.0%, 100.0%]</td></tr></tbody></table></div>
+<p>Paired differences (pp): hinted − baseline (SV) = <strong>41.7</strong>; EN − SV indefinite = <strong>8.3</strong>; definite control − indefinite baseline = <strong>41.7</strong>. Permutation p-values: hint vs. baseline = <strong>0.0638</strong>; EN vs. SV indefinite = <strong>1.0</strong>; definite vs. indefinite = <strong>0.1224</strong>. Bootstrap CIs for the paired differences are not reported in the summary and are not computed here. Responses (aggregate-only, n = 48; no per-item completions available): mean 0.771 words, English-bleed fraction 0.0. Mean latency 5.5524 s.</p>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p><em>Figure 2 plots per-condition accuracy with 95% CIs directly from <code>results/exp_03_summary.json</code> (no hand-drawn data).</em></p>
+<p>The gender hint nearly closes the indefinite gap (50.0% → 91.7%), and the hinted condition matches the definite control (91.7%). This is <em>consistent with</em> a form-licensing/gender-agreement sensitivity in the indefinite cell rather than a coreference failure — but it is not established: the hint effect is not significant at α = 0.05 (p = 0.0638), and the definite-vs-indefinite contrast in this ablation is also non-significant (p = 0.1224), consistent with the small n (12 per cell) and the wide CIs. English shows no advantage over Swedish in the indefinite cell (p = 1.0), echoing the pro-drop finding: the cross-lingual gap is not phenomenon-specific.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p><strong>What the model does well.</strong> Swedish pro-drop resolution is <em>not</em> impaired relative to overt items (both 66.7%, p = 1.0) — the model appears to handle subject omission in Swedish at the same rate as explicit subjects. Definite-licensed Swedish targets are resolved perfectly (100.0%).</p>
+<p><strong>Where it fails.</strong> Indefinite-licensed targets are the weak spot (25.0% in Experiment 2; 50.0% baseline in Experiment 3), and a gender hint recovers most of the deficit (91.7%). This is consistent with agreement/licensing sensitivity rather than anaphoric failure, but the hint effect (p = 0.0638) and the ablation&#x27;s definite-vs-indefinite contrast (p = 0.1224) are both non-significant, so this remains a hypothesis, not an established mechanism. The English advantage (25.0pp overall) is real but uniform across overt/pro-drop cells (pro-drop p = 0.2472; overt p = 0.3811), so it is not a pro-drop-specific weakness. Note also that the EN pro-drop cell is deliberately ungrammatical: its 91.7% accuracy includes ungrammaticality flagging, so it is not directly comparable to Swedish resolution accuracy.</p>
+<p><strong>Limitations.</strong> (i) Small samples: 12 items per cell, 24–48 calls per experiment; CIs are wide (e.g., SV cells [41.7%, 91.7%]) and several key contrasts are non-significant (H1 p = 1.0; hint effect p = 0.0638; definite-vs-indefinite in the ablation p = 0.1224). (ii) The EN pro-drop cell is deliberately ungrammatical, so &quot;correct&quot; includes flagging ungrammaticality — the 91.7% may partly reflect flagging rather than resolution. (iii) The embedding-distance diagnostic is null (ρ = −0.1554, p = 0.4889), so semantic distance does not explain errors; the 0.3074 mean distance is descriptive only. (iv) Raw per-item outputs are absent from the summaries, limiting qualitative analysis; all flow metrics (e.g., mean 1.125 words, LIX 9.458) are aggregate-only and no example completions are available. (v) Single model, single decoding setting (T = 0.4); results may not generalize across models or temperatures. (vi) Spearman on 24 items with n_perm = 5000 is underpowered for small effects; the null correlation should be read as &quot;no detectable correlation,&quot; not as evidence that none exists. (vii) The gender-breakdown values in the summary (common 50.0%→100.0%; neuter 50.0%→83.3%) lack subgroup n and CIs and are therefore not analyzed. (viii) Bootstrap CIs for the paired differences are not reported in the summaries and are not computed here; only permutation p-values are available for those contrasts.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All experiments used `hemma-inkling-2-mini-v0</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>max_tokens mismatch (setup &amp; reproducibility).</strong> Paper states &quot;max_tokens 450–600 (Experiment 3: 256)&quot; and repeats it in §7, but the JSON shows max_tokens = 450 for exp_01 and exp_02 and 256 for exp_03 only. Fix: report &quot;450 (Exp 1–2), 256 (Exp 3)&quot; everywhere.</li></ol>
+<ol><li><strong>Unsupported causal/mechanistic claim (§5, §6).</strong> &quot;The gender hint ... suggests the indefinite-cell failure is largely a form-licensing/gender-agreement problem rather than a coreference problem.&quot; The hint effect is p = 0.0638 (non-significant) and the definite-vs-indefinite contrast in the ablation is p = 0.1224; a single hint condition cannot establish mechanism. Soften to &quot;consistent with&quot; and note the hint is not significant at α = 0.05.</li></ol>
+<ol><li><strong>Missing CIs for paired differences.</strong> The 41.7pp hint effect and 75.0pp definiteness gap are reported as point estimates with only permutation p-values; no bootstrap CI for the difference. Add <code>lab_tools.bootstrap_ci</code> on the paired difference or state that CIs are unavailable.</li></ol>
+<ol><li><strong>Gender-breakdown subgroups lack n and CIs.</strong> Common (50.0%→100.0%) and neuter (50.0%→83.3%) imply tiny subgroups (~6 items each); no n or CI is reported. Report subgroup n and CIs, or drop the breakdown.</li></ol>
+<ol><li><strong>H3 wording is internally awkward/misleading.</strong> §4 says the overt cell is &quot;equally significant-looking (p = 0.3811, actually non-significant)&quot; — this is confusing and the overall-gap claim (p = 0.0314) is not supported cell-by-cell. Rewrite: overall gap significant; neither cell alone is significant (pro-drop p = 0.2472; overt p = 0.3811).</li></ol>
+<ol><li><strong>EN pro-drop cell confound not fully propagated.</strong> The 91.7% EN pro-drop accuracy includes ungrammaticality flagging (deliberately ungrammatical cell); the paper notes this in limitations but the abstract/§4 present EN 91.7% as comparable to SV resolution accuracy. Add a caveat in the abstract and in the H3 discussion.</li></ol>
+<ol><li><strong>Embedding-distance diagnostic underpowered / descriptive only.</strong> ρ = −0.1554 (p = 0.4889, n = 24) is reported as &quot;falsifying&quot; H2&#x27;s correlation clause; with n = 24 this is weak evidence. State the power limitation explicitly (already partially in §6(vi)) and avoid calling H2 &quot;falsified&quot; — say the correlation is null/non-significant.</li></ol>
+<ol><li><strong>Missing per-item raw outputs / qualitative analysis.</strong> Acknowledged in §6(iv), but the paper still presents &quot;Swedish responses: mean 1.125 words, LIX 9.458...&quot; without any example completions; either include a small qualitative appendix or explicitly mark flow metrics as aggregate-only.</li></ol>
+<ol><li><strong>Figures unverifiable.</strong> fig1_main_results.png and fig2_ablation.png are referenced but no data behind them is provided; ensure the figures are generated from the JSON and not hand-drawn.</li></ol>
+<ol><li><strong>Minor consistency:</strong> Abstract says &quot;Swedish accuracy is 66.7% in both overt and pro-drop cells&quot; — correct per JSON; keep, but note the two cells share the same CI [41.7%, 91.7%] and are paired (p = 1.0), so they are not independent replicates. Also confirm the &quot;12 matched pairs × 4 cells = 48&quot; arithmetic is stated as 12 items × 2 languages × 2 conditions (it is), and that Experiment 2&#x27;s 24 calls = 12 items × 2 licensing conditions (not 12 pairs).</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 16:30 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

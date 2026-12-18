@@ -1,0 +1,62 @@
+{
+  "experiment": "exp_03_targeted_ablation_indefinite",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "temperature": 0.4,
+  "max_tokens": 256,
+  "n_items": 12,
+  "n_calls": 48,
+  "per_condition": {
+    "sv_indefinite_baseline": {
+      "n": 12,
+      "accuracy": 0.5,
+      "ci_low": 0.25,
+      "ci_high": 0.75
+    },
+    "sv_indefinite_gender_hinted": {
+      "n": 12,
+      "accuracy": 0.9167,
+      "ci_low": 0.75,
+      "ci_high": 1.0
+    },
+    "en_indefinite_baseline": {
+      "n": 12,
+      "accuracy": 0.5833,
+      "ci_low": 0.3333,
+      "ci_high": 0.8333
+    },
+    "sv_definite_control": {
+      "n": 12,
+      "accuracy": 0.9167,
+      "ci_low": 0.75,
+      "ci_high": 1.0
+    }
+  },
+  "paired_diffs_pp": {
+    "hinted_minus_baseline_sv": 0.4167,
+    "en_minus_sv_indefinite": 0.0833,
+    "definite_control_minus_indefinite_baseline": 0.4167
+  },
+  "permutation_p_values": {
+    "H_hint_vs_baseline": 0.06379,
+    "H_en_vs_sv_indefinite": 1.0,
+    "H_definite_vs_indefinite": 0.12238
+  },
+  "gender_breakdown": {
+    "common": {
+      "baseline": 0.5,
+      "hinted": 1.0
+    },
+    "neuter": {
+      "baseline": 0.5,
+      "hinted": 0.8333333333333334
+    }
+  },
+  "flow_metrics_responses": {
+    "n": 48,
+    "words_mean": 0.7708333333333334,
+    "en_bleed_frac": 0.0,
+    "sem_velocity_mean": 0.0,
+    "sem_efficiency_mean": 0.0
+  },
+  "mean_latency_s": 5.5523750000000005
+}
