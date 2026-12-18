@@ -1,0 +1,80 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_prompts": 12,
+  "n_reps": 3,
+  "n_calls": 36,
+  "overall_accuracy": 0.6666666666666666,
+  "per_prompt_accuracy": {
+    "W1": 1.0,
+    "W2": 1.0,
+    "W3": 1.0,
+    "W4": 0.0,
+    "W5": 0.0,
+    "W6": 1.0,
+    "A1": 1.0,
+    "A2": 1.0,
+    "A3": 0.6666666666666666,
+    "A4": 0.0,
+    "A5": 0.3333333333333333,
+    "A6": 1.0
+  },
+  "per_family": {
+    "weekday": {
+      "n": 18,
+      "mean": 0.6667,
+      "std": 0.4851,
+      "ci_low": 0.4444,
+      "ci_high": 0.8889
+    },
+    "arithmetic": {
+      "n": 18,
+      "mean": 0.6667,
+      "std": 0.4851,
+      "ci_low": 0.4444,
+      "ci_high": 0.8889
+    }
+  },
+  "per_distance_bin": {
+    "0-30": {
+      "n": 12,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "31-180": {
+      "n": 12,
+      "mean": 0.4167,
+      "std": 0.5149,
+      "ci_low": 0.1667,
+      "ci_high": 0.6667
+    },
+    "181-365": {
+      "n": 12,
+      "mean": 0.5833,
+      "std": 0.5149,
+      "ci_low": 0.3333,
+      "ci_high": 0.8333
+    }
+  },
+  "spearman_distance_vs_correct": -0.3450327796711771,
+  "spearman_anchor_2025_01_01_vs_correct": -0.32432465244948644,
+  "short_distance_mean": 1.0,
+  "long_distance_mean": 0.3888888888888889,
+  "short_long_paired_permutation_p": 0.12557,
+  "short_long_paired_pairs": {
+    "short": [
+      "W1",
+      "W2",
+      "A1",
+      "A2"
+    ],
+    "long": [
+      "W4",
+      "W5",
+      "A4",
+      "A5"
+    ]
+  },
+  "h1_rejected": false
+}

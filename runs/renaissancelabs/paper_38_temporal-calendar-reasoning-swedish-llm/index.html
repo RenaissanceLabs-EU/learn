@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>When the Calendar Slips: Temporal Grounding and Calendar Arithmetic in a Native Swedish LLM · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="When the Calendar Slips: Temporal Grounding and Calendar Arithmetic in a Native Swedish LLM" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_38_temporal-calendar-reasoning-swedish-llm/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_38_temporal-calendar-reasoning-swedish-llm/" />
+  <meta property="og:title" content="When the Calendar Slips: Temporal Grounding and Calendar Arithmetic in a Native Swedish LLM" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. When the Calendar Slips: Temporal Grounding and Calendar Arithmetic in a Native Swedish LLM" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_38_temporal-calendar-reasoning-swedish-llm/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_38_temporal-calendar-reasoning-swedish-llm/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="When the Calendar Slips: Temporal Grounding and Calendar Arithmetic in a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When the Calendar Slips: Temporal Grounding and Calendar Arithmetic in a Native Swedish LLM" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_38_temporal-calendar-reasoning-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_38_temporal-calendar-reasoning-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:alt" content="When the Calendar Slips: Temporal Grounding and Calendar Arithmetic in a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>When the Calendar Slips: Temporal Grounding and Calendar Arithmetic in a Native Swedish LLM</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>When the Calendar Slips: Temporal Grounding and Calendar Arithmetic in a Native Swedish LLM</h1>
+<p><strong>Abstract.</strong> We evaluate <code>hemma-inkling-2-mini-v0.7</code> on Swedish temporal grounding, weekday/date arithmetic, holiday-distance queries, and phrasing sensitivity. Across 36 weekday/arithmetic calls, overall exact-match accuracy is 0.6667; the 0–30 day bin is perfect (1.0, 95% CI [1.0, 1.0]), while the 31–180 day bin is 0.4167 (95% CI [0.1667, 0.6667]) and the 181–365 day bin is 0.5833 (95% CI [0.3333, 0.8333]). Spearman distance-vs-correctness is ρ = −0.345; the paired short-vs-long permutation test is non-significant (p = 0.1256), so distance degradation is not confirmed. In the relative-time/holiday-distance experiment, holiday and ordinary targets both score 0.0 exact-match accuracy (holiday within-1 0.1667, 95% CI [0.0, 0.3333]; ordinary within-1 0.0), with fabrication rate 0.0 for both; the paired holiday-vs-ordinary difference is 0.0 (p = 1.0, n_pairs = 3). In the phrasing experiment, direct phrasing scores 1.0 (95% CI [1.0, 1.0]) versus anchored phrasing 0.75 (95% CI [0.5, 1.0]); the paired difference is −0.25 (p = 0.2429), not significant. Overall phrasing-experiment accuracy is 0.875. The Swedish embedding model <code>naiss-se/sv-embed-saga-v2</code> is named in the project context but is not quantitatively evaluated in the provided summaries and is excluded from accuracy claims.</p>
+<h2>1. Introduction</h2>
+<p>Temporal grounding is a basic requirement for reliable date-aware language systems: models must map calendar dates to weekdays, compute day offsets, and reason about relative time in a locale-specific way. Swedish adds concrete complications: national holidays such as midsommar, Lucia, and jul; locale-specific calendar conventions; and phrasing variation across formal/informal Swedish and code-switched or numeral/word date formats. This paper asks how accurately <code>hemma-inkling-2-mini-v0.7</code> grounds dates, weekdays, and relative time in Swedish, and whether accuracy degrades predictably with temporal distance, locale-specific calendar features, and prompt phrasing.</p>
+<p>The central empirical question is not whether the model can produce plausible calendar-like text, but whether its exact answers track Python-<code>datetime</code> ground truth as distance grows, as holidays are introduced, and as prompts are rephrased.</p>
+<h2>2. Related Work</h2>
+<p>Prior work on language models has shown strong parametric knowledge and strong few-shot behavior, while also exposing weaknesses in systematic arithmetic, temporal reasoning, and compositional date computation. Swedish-language evaluation is comparatively sparse, and locale-specific calendar features—holidays, weekday conventions, and relative-time phrasing—are easy to under-test when benchmarks are English-centric. Swedish embedding models such as <code>naiss-se/sv-embed-saga-v2</code> are relevant to retrieval and semantic matching over Swedish text, but they are not a substitute for exact temporal grounding; the provided summaries contain no metrics for this embedding model, so it is cited only as a contextual component, not as an evaluated temporal-reasoning system.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Evaluated model.</strong> The only model with reported results is <code>hemma-inkling-2-mini-v0.7</code>, accessed as a local black-box endpoint via <code>lab_tools.chat_model(&quot;hemma-inkling-2-mini-v0.7&quot;, ...)</code> at <code>http://127.0.0.1:8089/v1/chat/completions</code>. Reported protocol: <code>temperature=0.4</code>, <code>max_tokens=450–600</code>, <code>reasoning_effort=&quot;low&quot;</code>. Ground truth for every date/weekday/day-count is computed with Python <code>datetime</code> (stdlib), never the model. Swedish holidays are hardcoded: midsommar 2025-06-20, Lucia 2025-12-13, jul 2025-12-25.</p>
+<p><strong>Embedding/retrieval context.</strong> <code>naiss-se/sv-embed-saga-v2</code> is associated with Apple Silicon MLX in the project context. No accuracy, latency, retrieval, or embedding-quality numbers for this model appear in the provided summaries; accordingly, no quantitative claim is made for it here, and it is not part of the temporal-grounding evaluation.</p>
+<p><strong>Experiment 1 — Weekday &amp; date-arithmetic probe.</strong> 12 prompts × 3 reps = 36 LLM calls. Weekday family: reference 2025-06-01, targets at distances 0, 30, 90, 180, 270, 365 days. Arithmetic family: base 2025-01-15, targets at distances 0, 30, 90, 180, 270, 365 days. Metrics: exact-match accuracy per prompt and per distance bin, Spearman correlation, bootstrap CIs, and paired permutation tests.</p>
+<p><strong>Experiment 2 — Relative-time &amp; holiday-distance queries.</strong> 12 tasks × 2 reps = 24 LLM calls. Reference dates {2025-01-01, 2025-06-01, 2025-12-01}; targets include Swedish holidays and ordinary dates. Metrics: exact-match accuracy, within-1-day accuracy, fabrication rate, and paired holiday-vs-ordinary comparison by reference date.</p>
+<p><strong>Experiment 3 — Phrasing sensitivity.</strong> 24 LLM calls. The summaries report only two phrasing conditions, <code>direct</code> and <code>anchored</code>, not the full formal/informal/code-switching/numeral-vs-word grid proposed in the design. Metrics: exact-match accuracy, within-1 accuracy, paired direct-vs-anchored comparison, and per-holiday accuracy.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1: weekday and date arithmetic</h3>
+<p>Overall accuracy is <strong>0.6667</strong> over 36 calls. Per-prompt exact-match accuracy is reported as point estimates (n = 3 reps per prompt; no per-prompt CIs are provided in the summary):</p>
+<div class="table-wrap"><table><thead><tr><th>Prompt</th><th>Family</th><th>Distance</th><th>Accuracy</th></tr></thead><tbody><tr><td>W1</td><td>weekday</td><td>0</td><td>1.0</td></tr><tr><td>W2</td><td>weekday</td><td>30</td><td>1.0</td></tr><tr><td>W3</td><td>weekday</td><td>90</td><td>1.0</td></tr><tr><td>W4</td><td>weekday</td><td>180</td><td>0.0</td></tr><tr><td>W5</td><td>weekday</td><td>270</td><td>0.0</td></tr><tr><td>W6</td><td>weekday</td><td>365</td><td>1.0</td></tr><tr><td>A1</td><td>arithmetic</td><td>0</td><td>1.0</td></tr><tr><td>A2</td><td>arithmetic</td><td>30</td><td>1.0</td></tr><tr><td>A3</td><td>arithmetic</td><td>90</td><td>0.6667</td></tr><tr><td>A4</td><td>arithmetic</td><td>180</td><td>0.0</td></tr><tr><td>A5</td><td>arithmetic</td><td>270</td><td>0.3333</td></tr><tr><td>A6</td><td>arithmetic</td><td>365</td><td>1.0</td></tr></tbody></table></div>
+<p>Per-family results are identical in mean and CI:</p>
+<div class="table-wrap"><table><thead><tr><th>Family</th><th>n</th><th>Mean</th><th>Std</th><th>95% CI</th></tr></thead><tbody><tr><td>weekday</td><td>18</td><td>0.6667</td><td>0.4851</td><td>[0.4444, 0.8889]</td></tr><tr><td>arithmetic</td><td>18</td><td>0.6667</td><td>0.4851</td><td>[0.4444, 0.8889]</td></tr></tbody></table></div>
+<p>Per-distance-bin results:</p>
+<div class="table-wrap"><table><thead><tr><th>Distance bin</th><th>n</th><th>Mean</th><th>Std</th><th>95% CI</th></tr></thead><tbody><tr><td>0–30</td><td>12</td><td>1.0</td><td>0.0</td><td>[1.0, 1.0]</td></tr><tr><td>31–180</td><td>12</td><td>0.4167</td><td>0.5149</td><td>[0.1667, 0.6667]</td></tr><tr><td>181–365</td><td>12</td><td>0.5833</td><td>0.5149</td><td>[0.3333, 0.8333]</td></tr></tbody></table></div>
+<p>Distance-related statistics: Spearman distance-vs-correctness ρ = <strong>−0.345</strong>; Spearman with anchor 2025-01-01 ρ = <strong>−0.3243</strong>; short-distance mean = <strong>1.0</strong>; paired short-vs-long permutation p = <strong>0.1256</strong>. The paired short set is {W1, W2, A1, A2}; the paired long set is {W4, W5, A4, A5}. The summary reports <code>h1_rejected = false</code>.</p>
+<p>The JSON summary reports <code>long_distance_mean = 0.3889</code>, but that value is not derivable from the reported long-set per-prompt accuracies (W4 = 0.0, W5 = 0.0, A4 = 0.0, A5 = 0.3333; n = 3 reps each). Recomputed from those values, the long-set mean is 1/12 ≈ <strong>0.0833</strong> per call (and (0.0 + 0.0 + 0.0 + 0.3333)/4 ≈ 0.0833 per prompt). We therefore do not use 0.3889 as a valid long-distance mean.</p>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p><em>Figure 1 is a placeholder reference; no image data is provided in the summaries.</em></p>
+<h3>4.2 Experiment 2: relative time and holiday distance</h3>
+<div class="table-wrap"><table><thead><tr><th>Target type</th><th>n</th><th>Accuracy mean</th><th>Accuracy CI</th><th>Within-1 mean</th><th>Within-1 CI</th><th>Fabrication rate</th><th>Fabrication CI</th></tr></thead><tbody><tr><td>holiday</td><td>18</td><td>0.0</td><td>[0.0, 0.0]</td><td>0.1667</td><td>[0.0, 0.3333]</td><td>0.0</td><td>[0.0, 0.0]</td></tr><tr><td>ordinary</td><td>6</td><td>0.0</td><td>[0.0, 0.0]</td><td>0.0</td><td>[0.0, 0.0]</td><td>0.0</td><td>[0.0, 0.0]</td></tr></tbody></table></div>
+<p>Paired by reference date: holiday per-reference accuracies [0.0, 0.0, 0.0]; ordinary per-reference accuracies [0.0, 0.0, 0.0]; mean difference = <strong>0.0</strong>; permutation p = <strong>1.0</strong>; n_pairs = <strong>3</strong>. The summary reports <code>h2_falsified = true</code>. Per-reference values are point estimates; no per-reference CIs are provided.</p>
+<h3>4.3 Experiment 3: phrasing sensitivity</h3>
+<div class="table-wrap"><table><thead><tr><th>Phrasing</th><th>n</th><th>Accuracy mean</th><th>Accuracy CI</th><th>Within-1 mean</th></tr></thead><tbody><tr><td>direct</td><td>12</td><td>1.0</td><td>[1.0, 1.0]</td><td>1.0</td></tr><tr><td>anchored</td><td>12</td><td>0.75</td><td>[0.5, 1.0]</td><td>0.75</td></tr></tbody></table></div>
+<p>Paired direct-vs-anchored: direct mean = <strong>1.0</strong>, anchored mean = <strong>0.75</strong>, mean difference = <strong>−0.25</strong>, permutation p = <strong>0.2429</strong>, n_pairs = <strong>12</strong>. Overall accuracy = <strong>0.875</strong> (point estimate; no overall CI is provided in the summary).</p>
+<p>Per-holiday accuracy (n = 4 each; point estimates only; no per-holiday CIs are provided):</p>
+<div class="table-wrap"><table><thead><tr><th>Holiday</th><th>n</th><th>Accuracy</th></tr></thead><tbody><tr><td>Nyårsdagen</td><td>4</td><td>1.0</td></tr><tr><td>Svenska flaggans dag</td><td>4</td><td>0.75</td></tr><tr><td>Midsommarafton</td><td>4</td><td>0.5</td></tr><tr><td>Alla helgons dag</td><td>4</td><td>1.0</td></tr><tr><td>Lucia</td><td>4</td><td>1.0</td></tr><tr><td>Juldagen</td><td>4</td><td>1.0</td></tr></tbody></table></div>
+<h2>5. Ablation &amp; Analysis</h2>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p><em>Figure 2 is a placeholder reference; no image data is provided in the summaries.</em></p>
+<p><strong>Distance degradation.</strong> The distance pattern is non-monotone at the bin level: 0–30 is perfect, 31–180 is lowest (0.4167), and 181–365 recovers to 0.5833. The paired short/long comparison uses a different pair definition ({W1,W2,A1,A2} vs {W4,W5,A4,A5}) and yields short = 1.0 versus recomputed long = 0.0833, but p = 0.1256. Thus H1 is not falsified by the summary, but the evidence is weak: ρ = −0.345 is moderate/non-trivial rather than below a |ρ| &lt; 0.2 null threshold, and the permutation test does not reach significance.</p>
+<p><strong>Holiday-specific difficulty.</strong> Experiment 2 shows no holiday-vs-ordinary gap: both are 0.0 exact-match accuracy, with fabrication rate 0.0 for both and p = 1.0. The JSON flag <code>h2_falsified = true</code> is reported verbatim, but with n_pairs = 3 and p = 1.0 it should be read as “does not support a holiday-specific deficit,” not as strong causal falsification. The contrast with Experiment 3 is hypothesis-generating, not a tested finding: holiday-specific accuracies there range from 0.5 (Midsommarafton) to 1.0, with overall accuracy 0.875, but no cross-experiment paired test is provided.</p>
+<p><strong>Phrasing sensitivity.</strong> Direct phrasing is perfect (1.0), anchored phrasing is lower (0.75), and the paired difference is −0.25 with p = 0.2429. The summaries do not report a paraphrase-disagreement rate, so the proposed &gt;20% disagreement criterion cannot be verified from the provided data. The observed 0.25 accuracy gap is directionally consistent with phrasing sensitivity but is not statistically significant and should not be treated as confirmation.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The results are mixed and should not be read as a clean temporal-reasoning failure or success. Short-distance weekday/arithmetic queries are reliable; mid-distance queries are the weakest; long-distance bins are not uniformly worse. Holiday identity does not predict failure in Experiment 2, while phrasing and task context are plausible contributors—but this is a hypothesis, not a tested conclusion, because Experiments 2 and 3 use different task families and no cross-experiment paired comparison is reported. The model’s exact-match behavior is brittle even when within-1 accuracy is nonzero.</p>
+<p>Limitations: single model; small samples (36, 24, and 24 calls; 3 reps per Exp 1 prompt, 2 reps per Exp 2 task, and 4 calls per Exp 3 holiday); several CIs are degenerate ([1.0, 1.0], [0.0, 0.0]) and reflect zero variance, not proof of perfection; only direct and anchored phrasings are reported, not the full formal/informal/code-switching/numeral-vs-word grid; anchor sensitivity is reported only for 2025-01-01 versus the default anchor; Experiment 2 and Experiment 3 use different task families, so their holiday results are not directly comparable; no metrics are provided for <code>naiss-se/sv-embed-saga-v2</code>; figures are referenced as placeholders and no image data is invented here.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All reported numbers are taken verbatim from <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>, except the recomputed long-distance mean in Experiment 1, which is explicitly derived from the reported per-prompt values because the JSON’s <code>long_distance_mean = 0.3889</code> is inconsistent with them. Ground truth is computed with Python <code>datetime</code>; Swedish holidays are hardcoded as midsommar 2025-06-20, Lucia 2025-12-13, and jul 2025-12-25. The evaluated model is <code>hemma-inkling-2-mini-v0.7</code> via <code>lab_tools.chat_model</code>, with <code>temperature=0.4</code>, <code>max_tokens=450–600</code>, and <code>reasoning_effort=&quot;low&quot;</code>. <code>naiss-se/sv-embed-saga-v2</code> is named as an Apple Silicon MLX Swedish embedding model in the project context but is not quantitatively evaluated in the provided summaries.</p>
+<p><strong>Prompt/holiday manifest.</strong> Exact prompt templates are not included in the summaries; only the structural manifest is known. Exp 1: weekday family reference 2025-06-01 with targets at distances 0, 30, 90, 180, 270, 365 days (W1–W6); arithmetic family base 2025-01-15 with targets at distances 0, 30, 90, 180, 270, 365 days (A1–A6). Exp 2: reference dates {2025-01-01, 2025-06-01, 2025-12-01}; targets include Swedish holidays and ordinary dates. Exp 3: per-holiday names are Nyårsdagen, Svenska flaggans dag, Midsommarafton, Alla helgons dag, Lucia, and Juldagen (n = 4 each); these six names are not reconciled with the three hardcoded holidays (midsommar 2025-06-20, Lucia 2025-12-13, jul 2025-12-25), and no exact prompt templates or anchor dates beyond the stated references are provided.</p>
+<h3>Ground-Truth JSONs</h3>
+<p>Exp 1: {&quot;model&quot;:&quot;hemma-inkling-2-mini-v0.7&quot;,&quot;n_prompts&quot;:12,&quot;n_reps&quot;:3,&quot;n_calls&quot;:36,&quot;overall_accuracy&quot;:0.6667,&quot;per_prompt_accuracy&quot;:{&quot;W1&quot;:1.0,&quot;W2&quot;:1.0,&quot;W3&quot;:1.0,&quot;W4&quot;:0.0,&quot;W5&quot;:0.0,&quot;W6&quot;:1.0,&quot;A1&quot;:1.0,&quot;A2&quot;:1.0,&quot;A3&quot;:0.6667,&quot;A4&quot;:0.0,&quot;A5&quot;:0.3333,&quot;A6&quot;:1.0},&quot;per_family&quot;:{&quot;weekday&quot;:{&quot;n&quot;:18,&quot;mean&quot;:0.6667,&quot;std&quot;:0.4851,&quot;ci_low&quot;:0.4444,&quot;ci_high&quot;:0.8889},&quot;arithmetic&quot;:{&quot;n&quot;:18,&quot;mean&quot;:0.6667,&quot;std&quot;:0.4851,&quot;ci_low&quot;:0.4444,&quot;ci_high&quot;:0.8889}},&quot;per_distance_bin&quot;:{&quot;0-30&quot;:{&quot;n&quot;:12,&quot;mean&quot;:1.0,&quot;std&quot;:0.0,&quot;ci_low&quot;:1.0,&quot;ci_high&quot;:1.0},&quot;31-180&quot;:{&quot;n&quot;:12,&quot;mean&quot;:0.4167,&quot;std&quot;:0.5149,&quot;ci_low&quot;:0.1667,&quot;ci_high&quot;:0.6667},&quot;181-365&quot;:{&quot;n&quot;:12,&quot;mean&quot;:0.5833,&quot;std&quot;:0.5149,&quot;ci_low&quot;:0.3333,&quot;ci_high&quot;:0.8333}},&quot;spearman_distance_vs_correct&quot;:-0.345,&quot;spearman_anchor_2025_01_01_vs_correct&quot;:-0.3243,&quot;short_distance_mean&quot;:1.0,&quot;long_distance_mean&quot;:0.3889,&quot;short_long_paired_permutation_p&quot;:0.1256,&quot;short_long_paired_pairs&quot;:{&quot;short&quot;:[&quot;W1&quot;,&quot;W2&quot;,&quot;A1&quot;,&quot;A2&quot;],&quot;long&quot;:[&quot;W4&quot;,&quot;W5&quot;,&quot;A4&quot;,&quot;A5&quot;]},&quot;h1_rejected&quot;:false} Exp 2: {&quot;model&quot;:&quot;hemma-inkling-2-mini-v0.7&quot;,&quot;n_tasks&quot;:12,&quot;reps&quot;:2,&quot;n_calls&quot;:24,&quot;holiday&quot;:{&quot;n&quot;:18,&quot;accuracy_mean&quot;:0.0,&quot;accuracy_ci&quot;:[0.0,0.0],&quot;within_1_mean&quot;:0.1667,&quot;within_1_ci&quot;:[0.0,0.3333],&quot;fabrication_rate&quot;:0.0,&quot;fabrication_ci&quot;:[0.0,0.0]},&quot;ordinary&quot;:{&quot;n&quot;:6,&quot;accuracy_mean&quot;:0.0,&quot;accuracy_ci&quot;:[0.0,0.0],&quot;within_1_mean&quot;:0.0,&quot;within_1_ci&quot;:[0.0,0.0],&quot;fabrication_rate&quot;:0.0,&quot;fabrication_ci&quot;:[0.0,0.0]},&quot;paired_by_reference&quot;:{&quot;holiday_per_ref&quot;:[0.0,0.0,0.0],&quot;ordinary_per_ref&quot;:[0.0,0.0,0.0],&quot;diff_mean&quot;:0.0,&quot;permutation_p&quot;:1.0,&quot;n_pairs&quot;:3},&quot;h2_falsified&quot;:true} Exp 3: {&quot;model&quot;:&quot;hemma-inkling-2-mini-v0.7&quot;,&quot;n_calls&quot;:24,&quot;by_phrasing&quot;:{&quot;direct&quot;:{&quot;n&quot;:12,&quot;accuracy_mean&quot;:1.0,&quot;accuracy_ci&quot;:[1.0,1.0],&quot;within_1_mean&quot;:1.0},&quot;anchored&quot;:{&quot;n&quot;:12,&quot;accuracy_mean&quot;:0.75,&quot;accuracy_ci&quot;:[0.5,1.0],&quot;within_1_mean&quot;:0.75}},&quot;paired_direct_vs_anchored&quot;:{&quot;direct_mean&quot;:1.0,&quot;anchored_mean&quot;:0.75,&quot;diff_mean&quot;:-0.25,&quot;permutation_p&quot;:0.2429,&quot;n_pairs&quot;:12},&quot;per_holiday&quot;:{&quot;Nyårsdagen&quot;:{&quot;n&quot;:4,&quot;accuracy&quot;:1.0},&quot;Svenska flaggans dag&quot;:{&quot;n&quot;:4,&quot;accuracy&quot;:0.75},&quot;Midsommarafton&quot;:{&quot;n&quot;:4,&quot;accuracy&quot;:0.5},&quot;Alla helgons dag&quot;:{&quot;n&quot;:4,&quot;accuracy&quot;:1.0},&quot;Lucia&quot;:{&quot;n&quot;:4,&quot;accuracy&quot;:1.0},&quot;Juldagen&quot;:{&quot;n&quot;:4,&quot;accuracy&quot;:1.0}},&quot;overall</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Internal inconsistency in Exp 1 long-distance mean.</strong> JSON reports <code>long_distance_mean = 0.3889</code> for the paired long set {W4, W5, A4, A5}, but those prompts have accuracies 0.0, 0.0, 0.0, 0.3333 (per-prompt mean = 0.0833; per-call mean = 1/12 ≈ 0.0833). 0.3889 is not derivable from the reported per-prompt values. Fix: recompute or correct the JSON/paper.</li></ol>
+<ol><li><strong>Misstated Spearman threshold.</strong> §5 says ρ = −0.345 is &quot;below the |ρ| &lt; 0.2 null threshold.&quot; |−0.345| = 0.345, which is <em>above</em> 0.2. Fix: state that ρ is moderate/non-trivial but the paired permutation test is non-significant (p = 0.1256), not that it is below threshold.</li></ol>
+<ol><li><strong>Exp 1 per-prompt/bin arithmetic is otherwise consistent</strong> (overall 0.6667; bins 1.0 / 0.4167 / 0.5833; family means 0.6667) — verified against JSON; no change needed, but the long-set mean in item 1 must be resolved before publication.</li></ol>
+<ol><li><strong>Exp 2 numbers match JSON exactly</strong> (holiday n=18, acc 0.0, within-1 0.1667 [0.0, 0.3333], fabrication 0.0; ordinary n=6, acc 0.0, within-1 0.0; diff 0.0, p = 1.0, n_pairs = 3, h2_falsified = true). However, the paper says &quot;falsifying the holiday-specific-deficit hypothesis&quot; — this is a strong causal/hypothesis-level claim from a single paired comparison with n_pairs = 3; soften to &quot;does not support a holiday-specific deficit&quot; and note the small pair count.</li></ol>
+<ol><li><strong>Exp 3 numbers match JSON</strong> (direct 1.0 [1.0,1.0], anchored 0.75 [0.5,1.0], diff −0.25, p = 0.2429, n_pairs = 12, overall 0.875, per-holiday values). Missing: a CI for overall accuracy 0.875 and for per-holiday accuracies (n=4 each); add CIs or mark as descriptive.</li></ol>
+<ol><li><strong>Missing confidence intervals / uncertainty elsewhere.</strong> Exp 1 per-prompt accuracies (n=3 each) are reported without CIs; Exp 2 per-reference accuracies (n=6 each) lack CIs; Exp 3 per-holiday accuracies lack CIs. Add bootstrap CIs or explicitly label as point estimates.</li></ol>
+<ol><li><strong>Unsupported causal/mechanistic claims.</strong> §5/§6 attribute the Exp 2 vs Exp 3 holiday contrast to &quot;task/query context&quot; and &quot;phrasing and task context appear to matter more&quot; — this is an interpretive claim not directly tested by the summaries (no cross-experiment paired test). Rephrase as a hypothesis, not a finding.</li></ol>
+<ol><li><strong>Phrasing-sensitivity criterion unverifiable.</strong> The paper notes the &gt;20% paraphrase-disagreement criterion cannot be verified because no paraphrase-disagreement rate is reported; keep this as an explicit limitation (already done) but do not imply the 0.25 gap confirms phrasing sensitivity — it is non-significant (p = 0.2429).</li></ol>
+<ol><li><strong>Scope/model mismatch is handled honestly</strong> (only <code>hemma-inkling-2-mini-v0.7</code> evaluated; <code>naiss-se/sv-embed-saga-v2</code> excluded). Keep this, but remove any implication that the embedding model is part of the temporal-grounding evaluation; it is contextual only.</li></ol>
+<ol><li><strong>Small-sample caveats understated.</strong> n = 36/24/24 calls with 3 reps per prompt; several CIs are degenerate ([1.0,1.0], [0.0,0.0]). Add a limitations sentence quantifying effective sample sizes and noting that degenerate CIs reflect zero variance, not proof of perfection.</li></ol>
+<ol><li><strong>Figures are placeholders.</strong> Figures 1 and 2 are referenced but no image data is provided; either supply the figures or remove the references and captions.</li></ol>
+<ol><li><strong>Reproducibility gap.</strong> The draft cites <code>results/exp_0{1,2,3}_summary.json</code> but does not state the exact prompt templates, anchor dates, or holiday list beyond the three hardcoded 2025 holidays; Experiment 3 per-holiday names (Nyårsdagen, Svenska flaggans dag, Midsommarafton, Alla helgons dag, Lucia, Juldagen) are not reconciled with the hardcoded holiday list in §3. Provide the full prompt/holiday manifest.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 04:14 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

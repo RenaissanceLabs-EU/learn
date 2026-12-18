@@ -1,0 +1,58 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_calls": 24,
+  "by_phrasing": {
+    "direct": {
+      "n": 12,
+      "accuracy_mean": 1.0,
+      "accuracy_ci": [
+        1.0,
+        1.0
+      ],
+      "within_1_mean": 1.0
+    },
+    "anchored": {
+      "n": 12,
+      "accuracy_mean": 0.75,
+      "accuracy_ci": [
+        0.5,
+        1.0
+      ],
+      "within_1_mean": 0.75
+    }
+  },
+  "paired_direct_vs_anchored": {
+    "direct_mean": 1.0,
+    "anchored_mean": 0.75,
+    "diff_mean": -0.25,
+    "permutation_p": 0.24295,
+    "n_pairs": 12
+  },
+  "per_holiday": {
+    "Nyårsdagen": {
+      "n": 4,
+      "accuracy": 1.0
+    },
+    "Svenska flaggans dag": {
+      "n": 4,
+      "accuracy": 0.75
+    },
+    "Midsommarafton": {
+      "n": 4,
+      "accuracy": 0.5
+    },
+    "Alla helgons dag": {
+      "n": 4,
+      "accuracy": 1.0
+    },
+    "Lucia": {
+      "n": 4,
+      "accuracy": 1.0
+    },
+    "Juldagen": {
+      "n": 4,
+      "accuracy": 1.0
+    }
+  },
+  "overall_accuracy": 0.875
+}

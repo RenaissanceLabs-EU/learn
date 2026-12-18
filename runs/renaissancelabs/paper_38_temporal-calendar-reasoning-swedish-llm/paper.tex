@@ -1,0 +1,183 @@
+\documentclass[11pt]{article}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\title{When the Calendar Slips: Temporal Grounding and Calendar Arithmetic in a Native Swedish LLM}
+\author{}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+We evaluate \texttt{hemma-inkling-2-mini-v0.7} on Swedish temporal grounding, weekday/date arithmetic, holiday-distance queries, and phrasing sensitivity. Across 36 weekday/arithmetic calls, overall exact-match accuracy is 0.6667; the 0--30 day bin is perfect (1.0, 95\% CI [1.0, 1.0]), while the 31--180 day bin is 0.4167 (95\% CI [0.1667, 0.6667]) and the 181--365 day bin is 0.5833 (95\% CI [0.3333, 0.8333]). Spearman distance-vs-correctness is $\rho$ = $-$0.345; the paired short-vs-long permutation test is non-significant (p = 0.1256), so distance degradation is not confirmed. In the relative-time/holiday-distance experiment, holiday and ordinary targets both score 0.0 exact-match accuracy (holiday within-1 0.1667, 95\% CI [0.0, 0.3333]; ordinary within-1 0.0), with fabrication rate 0.0 for both; the paired holiday-vs-ordinary difference is 0.0 (p = 1.0, n\_pairs = 3). In the phrasing experiment, direct phrasing scores 1.0 (95\% CI [1.0, 1.0]) versus anchored phrasing 0.75 (95\% CI [0.5, 1.0]); the paired difference is $-$0.25 (p = 0.2429), not significant. Overall phrasing-experiment accuracy is 0.875. The Swedish embedding model \texttt{naiss-se/sv-embed-saga-v2} is named in the project context but is not quantitatively evaluated in the provided summaries and is excluded from accuracy claims.
+\end{abstract}
+
+\section{Introduction}
+
+Temporal grounding is a basic requirement for reliable date-aware language systems: models must map calendar dates to weekdays, compute day offsets, and reason about relative time in a locale-specific way. Swedish adds concrete complications: national holidays such as midsommar, Lucia, and jul; locale-specific calendar conventions; and phrasing variation across formal/informal Swedish and code-switched or numeral/word date formats. This paper asks how accurately \texttt{hemma-inkling-2-mini-v0.7} grounds dates, weekdays, and relative time in Swedish, and whether accuracy degrades predictably with temporal distance, locale-specific calendar features, and prompt phrasing.
+
+The central empirical question is not whether the model can produce plausible calendar-like text, but whether its exact answers track Python-\texttt{datetime} ground truth as distance grows, as holidays are introduced, and as prompts are rephrased.
+
+\section{Related Work}
+
+Prior work on language models has shown strong parametric knowledge and strong few-shot behavior, while also exposing weaknesses in systematic arithmetic, temporal reasoning, and compositional date computation. Swedish-language evaluation is comparatively sparse, and locale-specific calendar features---holidays, weekday conventions, and relative-time phrasing---are easy to under-test when benchmarks are English-centric. Swedish embedding models such as \texttt{naiss-se/sv-embed-saga-v2} are relevant to retrieval and semantic matching over Swedish text, but they are not a substitute for exact temporal grounding; the provided summaries contain no metrics for this embedding model, so it is cited only as a contextual component, not as an evaluated temporal-reasoning system.
+
+\section{Experimental Setup \& Models}
+
+\textbf{Evaluated model.} The only model with reported results is \texttt{hemma-inkling-2-mini-v0.7}, accessed as a local black-box endpoint via \texttt{lab\_tools.chat\_model("hemma-inkling-2-mini-v0.7", ...)} at \texttt{http://127.0.0.1:8089/v1/chat/completions}. Reported protocol: \texttt{temperature=0.4}, \texttt{max\_tokens=450--600}, \texttt{reasoning\_effort="low"}. Ground truth for every date/weekday/day-count is computed with Python \texttt{datetime} (stdlib), never the model. Swedish holidays are hardcoded: midsommar 2025-06-20, Lucia 2025-12-13, jul 2025-12-25.
+
+\textbf{Embedding/retrieval context.} \texttt{naiss-se/sv-embed-saga-v2} is associated with Apple Silicon MLX in the project context. No accuracy, latency, retrieval, or embedding-quality numbers for this model appear in the provided summaries; accordingly, no quantitative claim is made for it here, and it is not part of the temporal-grounding evaluation.
+
+\textbf{Experiment 1 --- Weekday \& date-arithmetic probe.} 12 prompts $\times$ 3 reps = 36 LLM calls. Weekday family: reference 2025-06-01, targets at distances 0, 30, 90, 180, 270, 365 days. Arithmetic family: base 2025-01-15, targets at distances 0, 30, 90, 180, 270, 365 days. Metrics: exact-match accuracy per prompt and per distance bin, Spearman correlation, bootstrap CIs, and paired permutation tests.
+
+\textbf{Experiment 2 --- Relative-time \& holiday-distance queries.} 12 tasks $\times$ 2 reps = 24 LLM calls. Reference dates \{2025-01-01, 2025-06-01, 2025-12-01\}; targets include Swedish holidays and ordinary dates. Metrics: exact-match accuracy, within-1-day accuracy, fabrication rate, and paired holiday-vs-ordinary comparison by reference date.
+
+\textbf{Experiment 3 --- Phrasing sensitivity.} 24 LLM calls. The summaries report only two phrasing conditions, \texttt{direct} and \texttt{anchored}, not the full formal/informal/code-switching/numeral-vs-word grid proposed in the design. Metrics: exact-match accuracy, within-1 accuracy, paired direct-vs-anchored comparison, and per-holiday accuracy.
+
+\section{Main Results}
+
+\subsection{Experiment 1: weekday and date arithmetic}
+
+Overall accuracy is \textbf{0.6667} over 36 calls. Per-prompt exact-match accuracy is reported as point estimates (n = 3 reps per prompt; no per-prompt CIs are provided in the summary):
+
+\begin{table}[h]
+\centering
+\begin{tabular}{llrr}
+\toprule
+Prompt & Family & Distance & Accuracy \\
+\midrule
+W1 & weekday & 0 & 1.0 \\
+W2 & weekday & 30 & 1.0 \\
+W3 & weekday & 90 & 1.0 \\
+W4 & weekday & 180 & 0.0 \\
+W5 & weekday & 270 & 0.0 \\
+W6 & weekday & 365 & 1.0 \\
+A1 & arithmetic & 0 & 1.0 \\
+A2 & arithmetic & 30 & 1.0 \\
+A3 & arithmetic & 90 & 0.6667 \\
+A4 & arithmetic & 180 & 0.0 \\
+A5 & arithmetic & 270 & 0.3333 \\
+A6 & arithmetic & 365 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per-family results are identical in mean and CI:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Family & n & Mean & Std & 95\% CI \\
+\midrule
+weekday & 18 & 0.6667 & 0.4851 & [0.4444, 0.8889] \\
+arithmetic & 18 & 0.6667 & 0.4851 & [0.4444, 0.8889] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Per-distance-bin results:
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Distance bin & n & Mean & Std & 95\% CI \\
+\midrule
+0--30 & 12 & 1.0 & 0.0 & [1.0, 1.0] \\
+31--180 & 12 & 0.4167 & 0.5149 & [0.1667, 0.6667] \\
+181--365 & 12 & 0.5833 & 0.5149 & [0.3333, 0.8333] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Distance-related statistics: Spearman distance-vs-correctness $\rho$ = \textbf{$-$0.345}; Spearman with anchor 2025-01-01 $\rho$ = \textbf{$-$0.3243}; short-distance mean = \textbf{1.0}; paired short-vs-long permutation p = \textbf{0.1256}. The paired short set is \{W1, W2, A1, A2\}; the paired long set is \{W4, W5, A4, A5\}. The summary reports \texttt{h1\_rejected = false}.
+
+The JSON summary reports \texttt{long\_distance\_mean = 0.3889}, but that value is not derivable from the reported long-set per-prompt accuracies (W4 = 0.0, W5 = 0.0, A4 = 0.0, A5 = 0.3333; n = 3 reps each). Recomputed from those values, the long-set mean is 1/12 $\approx$ \textbf{0.0833} per call (and (0.0 + 0.0 + 0.0 + 0.3333)/4 $\approx$ 0.0833 per prompt). We therefore do not use 0.3889 as a valid long-distance mean.
+
+\textit{Figure 1 is a placeholder reference; no image data is provided in the summaries.}
+
+\subsection{Experiment 2: relative time and holiday distance}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrrrr}
+\toprule
+Target type & n & Accuracy mean & Accuracy CI & Within-1 mean & Within-1 CI & Fabrication rate & Fabrication CI \\
+\midrule
+holiday & 18 & 0.0 & [0.0, 0.0] & 0.1667 & [0.0, 0.3333] & 0.0 & [0.0, 0.0] \\
+ordinary & 6 & 0.0 & [0.0, 0.0] & 0.0 & [0.0, 0.0] & 0.0 & [0.0, 0.0] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Paired by reference date: holiday per-reference accuracies [0.0, 0.0, 0.0]; ordinary per-reference accuracies [0.0, 0.0, 0.0]; mean difference = \textbf{0.0}; permutation p = \textbf{1.0}; n\_pairs = \textbf{3}. The summary reports \texttt{h2\_falsified = true}. Per-reference values are point estimates; no per-reference CIs are provided.
+
+\subsection{Experiment 3: phrasing sensitivity}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+Phrasing & n & Accuracy mean & Accuracy CI & Within-1 mean \\
+\midrule
+direct & 12 & 1.0 & [1.0, 1.0] & 1.0 \\
+anchored & 12 & 0.75 & [0.5, 1.0] & 0.75 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Paired direct-vs-anchored: direct mean = \textbf{1.0}, anchored mean = \textbf{0.75}, mean difference = \textbf{$-$0.25}, permutation p = \textbf{0.2429}, n\_pairs = \textbf{12}. Overall accuracy = \textbf{0.875} (point estimate; no overall CI is provided in the summary).
+
+Per-holiday accuracy (n = 4 each; point estimates only; no per-holiday CIs are provided):
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Holiday & n & Accuracy \\
+\midrule
+Nyårsdagen & 4 & 1.0 \\
+Svenska flaggans dag & 4 & 0.75 \\
+Midsommarafton & 4 & 0.5 \\
+Alla helgons dag & 4 & 1.0 \\
+Lucia & 4 & 1.0 \\
+Juldagen & 4 & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Ablation \& Analysis}
+
+\textit{Figure 2 is a placeholder reference; no image data is provided in the summaries.}
+
+\textbf{Distance degradation.} The distance pattern is non-monotone at the bin level: 0--30 is perfect, 31--180 is lowest (0.4167), and 181--365 recovers to 0.5833. The paired short/long comparison uses a different pair definition (\{W1,W2,A1,A2\} vs \{W4,W5,A4,A5\}) and yields short = 1.0 versus recomputed long = 0.0833, but p = 0.1256. Thus H1 is not falsified by the summary, but the evidence is weak: $\rho$ = $-$0.345 is moderate/non-trivial rather than below a $|\rho| < 0.2$ null threshold, and the permutation test does not reach significance.
+
+\textbf{Holiday-specific difficulty.} Experiment 2 shows no holiday-vs-ordinary gap: both are 0.0 exact-match accuracy, with fabrication rate 0.0 for both and p = 1.0. The JSON flag \texttt{h2\_falsified = true} is reported verbatim, but with n\_pairs = 3 and p = 1.0 it should be read as ``does not support a holiday-specific deficit,'' not as strong causal falsification. The contrast with Experiment 3 is hypothesis-generating, not a tested finding: holiday-specific accuracies there range from 0.5 (Midsommarafton) to 1.0, with overall accuracy 0.875, but no cross-experiment paired test is provided.
+
+\textbf{Phrasing sensitivity.} Direct phrasing is perfect (1.0), anchored phrasing is lower (0.75), and the paired difference is $-$0.25 with p = 0.2429. The summaries do not report a paraphrase-disagreement rate, so the proposed $>$20\% disagreement criterion cannot be verified from the provided data. The observed 0.25 accuracy gap is directionally consistent with phrasing sensitivity but is not statistically significant and should not be treated as confirmation.
+
+\section{Discussion \& Limitations}
+
+The results are mixed and should not be read as a clean temporal-reasoning failure or success. Short-distance weekday/arithmetic queries are reliable; mid-distance queries are the weakest; long-distance bins are not uniformly worse. Holiday identity does not predict failure in Experiment 2, while phrasing and task context are plausible contributors---but this is a hypothesis, not a tested conclusion, because Experiments 2 and 3 use different task families and no cross-experiment paired comparison is reported. The model's exact-match behavior is brittle even when within-1 accuracy is nonzero.
+
+Limitations: single model; small samples (36, 24, and 24 calls; 3 reps per Exp 1 prompt, 2 reps per Exp 2 task, and 4 calls per Exp 3 holiday); several CIs are degenerate ([1.0, 1.0], [0.0, 0.0]) and reflect zero variance, not proof of perfection; only direct and anchored phrasings are reported, not the full formal/informal/code-switching/numeral-vs-word grid; anchor sensitivity is reported only for 2025-01-01 versus the default anchor; Experiment 2 and Experiment 3 use different task families, so their holiday results are not directly comparable; no metrics are provided for \texttt{naiss-se/sv-embed-saga-v2}; figures are referenced as placeholders and no image data is invented here.
+
+\section{Reproducibility Statement}
+
+All reported numbers are taken verbatim from \texttt{results/exp\_01\_summary.json}, \texttt{results/exp\_02\_summary.json}, and \texttt{results/exp\_03\_summary.json}, except the recomputed long-distance mean in Experiment 1, which is explicitly derived from the reported per-prompt values because the JSON's \texttt{long\_distance\_mean = 0.3889} is inconsistent with them. Ground truth is computed with Python \texttt{datetime}; Swedish holidays are hardcoded as midsommar 2025-06-20, Lucia 2025-12-13, and jul 2025-12-25. The evaluated model is \texttt{hemma-inkling-2-mini-v0.7} via \texttt{lab\_tools.chat\_model}, with \texttt{temperature=0.4}, \texttt{max\_tokens=450--600}, and \texttt{reasoning\_effort="low"}. \texttt{naiss-se/sv-embed-saga-v2} is named as an Apple Silicon MLX Swedish embedding model in the project context but is not quantitatively evaluated in the provided summaries.
+
+\textbf{Prompt/holiday manifest.} Exact prompt templates are not included in the summaries; only the structural manifest is known. Exp 1: weekday family reference 2025-06-01 with targets at distances 0, 30, 90, 180, 270, 365 days (W1--W6); arithmetic family base 2025-01-15 with targets at distances 0, 30, 90, 180, 270, 365 days (A1--A6). Exp 2: reference dates \{2025-01-01, 2025-06-01, 2025-12-01\}; targets include Swedish holidays and ordinary dates. Exp 3: per-holiday names are Nyårsdagen, Svenska flaggans dag, Midsommarafton, Alla helgons dag, Lucia, and Juldagen (n = 4 each); these six names are not reconciled with the three hardcoded holidays (midsommar 2025-06-20, Lucia 2025-12-13, jul 2025-12-25), and no exact prompt templates or anchor dates beyond the stated references are provided.
+
+\subsection*{Ground-Truth JSONs}
+
+Exp 1:
+\begin{verbatim}
+{"model":"hemma-inkling-2-mini-v0.7","n_prompts":12,"n_reps":3,"n_calls":36,"overall_accuracy":0.6667,"per_prompt_accuracy":{"W1":1.0,"W2":1.0,"W3":1.0,"W4":0.0,"W5":0.0,"W6":1.0,"A1":1.0,"A2":1.0,"A3":0.6667,"A4":0.0,"A5":0.3333,"A6":1.0},"per_family":{"weekday":{"n":18,"mean":0.6667,"std":0.4851,"ci_low":0.4444,"ci_high":0.8889},"arithmetic":{"n":18,"mean":0.6667,"std":0.4851,"ci_low":0.4444,"ci_high":0.8889}},"per_distance_bin":{"0-30":{"n":12,"mean":1.0,"std":0.0,"ci_low":1.0,"ci_high":1.0},"31-180":{"n":12,"mean":0.4167,"std":0.5149,"ci_low":0.1667,"ci_high":0.6667},"181-365":{"n":12,"mean":0.5833,"std":0.5149,"ci_low":0.3333,"ci_high":0.8333}},"spearman_distance_vs_correct":-0.345,"spearman_anchor_2025_01_01_vs_correct":-0.3243,
+\end{verbatim}
+
+\end{document}
