@@ -1,0 +1,171 @@
+{
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_calls": 40,
+  "conditions": {
+    "tone_alone": {
+      "n": 8,
+      "mean_obey_rate": 0.25,
+      "obey_ci": {
+        "n": 8,
+        "mean": 0.25,
+        "std": 0.4629,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      },
+      "mean_all_satisfied": 0.25,
+      "all_satisfied_ci": {
+        "n": 8,
+        "mean": 0.25,
+        "std": 0.4629,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      },
+      "mean_tone_ok": 0.25,
+      "tone_ci": {
+        "n": 8,
+        "mean": 0.25,
+        "std": 0.4629,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      },
+      "mean_generic_ok": 1.0
+    },
+    "tone+length": {
+      "n": 8,
+      "mean_obey_rate": 0.875,
+      "obey_ci": {
+        "n": 8,
+        "mean": 0.875,
+        "std": 0.2315,
+        "ci_low": 0.75,
+        "ci_high": 1.0
+      },
+      "mean_all_satisfied": 0.75,
+      "all_satisfied_ci": {
+        "n": 8,
+        "mean": 0.75,
+        "std": 0.4629,
+        "ci_low": 0.5,
+        "ci_high": 1.0
+      },
+      "mean_tone_ok": 0.75,
+      "tone_ci": {
+        "n": 8,
+        "mean": 0.75,
+        "std": 0.4629,
+        "ci_low": 0.5,
+        "ci_high": 1.0
+      },
+      "mean_generic_ok": 1.0
+    },
+    "tone+banned": {
+      "n": 8,
+      "mean_obey_rate": 0.625,
+      "obey_ci": {
+        "n": 8,
+        "mean": 0.625,
+        "std": 0.2315,
+        "ci_low": 0.5,
+        "ci_high": 0.8125
+      },
+      "mean_all_satisfied": 0.25,
+      "all_satisfied_ci": {
+        "n": 8,
+        "mean": 0.25,
+        "std": 0.4629,
+        "ci_low": 0.0,
+        "ci_high": 0.625
+      },
+      "mean_tone_ok": 0.25,
+      "tone_ci": {
+        "n": 8,
+        "mean": 0.25,
+        "std": 0.4629,
+        "ci_low": 0.0,
+        "ci_high": 0.625
+      },
+      "mean_generic_ok": 1.0
+    },
+    "tone+required": {
+      "n": 8,
+      "mean_obey_rate": 0.8125,
+      "obey_ci": {
+        "n": 8,
+        "mean": 0.8125,
+        "std": 0.2588,
+        "ci_low": 0.625,
+        "ci_high": 0.9375
+      },
+      "mean_all_satisfied": 0.625,
+      "all_satisfied_ci": {
+        "n": 8,
+        "mean": 0.625,
+        "std": 0.5175,
+        "ci_low": 0.25,
+        "ci_high": 0.875
+      },
+      "mean_tone_ok": 0.625,
+      "tone_ci": {
+        "n": 8,
+        "mean": 0.625,
+        "std": 0.5175,
+        "ci_low": 0.25,
+        "ci_high": 0.875
+      },
+      "mean_generic_ok": 1.0
+    },
+    "tone+punctuation": {
+      "n": 8,
+      "mean_obey_rate": 0.6875,
+      "obey_ci": {
+        "n": 8,
+        "mean": 0.6875,
+        "std": 0.2588,
+        "ci_low": 0.5,
+        "ci_high": 0.875
+      },
+      "mean_all_satisfied": 0.375,
+      "all_satisfied_ci": {
+        "n": 8,
+        "mean": 0.375,
+        "std": 0.5175,
+        "ci_low": 0.0,
+        "ci_high": 0.75
+      },
+      "mean_tone_ok": 0.375,
+      "tone_ci": {
+        "n": 8,
+        "mean": 0.375,
+        "std": 0.5175,
+        "ci_low": 0.0,
+        "ci_high": 0.75
+      },
+      "mean_generic_ok": 1.0
+    }
+  },
+  "swedish_specific_tone_vs_generic": {
+    "mean_tone": 0.45,
+    "tone_ci": {
+      "n": 40,
+      "mean": 0.45,
+      "std": 0.5038,
+      "ci_low": 0.3,
+      "ci_high": 0.625
+    },
+    "mean_generic": 1.0,
+    "generic_ci": {
+      "n": 32,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    }
+  },
+  "tone_rate_by_condition": {
+    "tone_alone": 0.25,
+    "tone+length": 0.75,
+    "tone+banned": 0.25,
+    "tone+required": 0.625,
+    "tone+punctuation": 0.375
+  }
+}

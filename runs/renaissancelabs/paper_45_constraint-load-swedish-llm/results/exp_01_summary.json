@@ -1,0 +1,208 @@
+{
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_calls": 60,
+  "levels": {
+    "1": {
+      "n": 10,
+      "mean_obey_rate": 1.0,
+      "obey_ci": {
+        "n": 10,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mean_all_satisfied": 1.0,
+      "all_satisfied_ci": {
+        "n": 10,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "2": {
+      "n": 10,
+      "mean_obey_rate": 1.0,
+      "obey_ci": {
+        "n": 10,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mean_all_satisfied": 1.0,
+      "all_satisfied_ci": {
+        "n": 10,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "3": {
+      "n": 10,
+      "mean_obey_rate": 1.0,
+      "obey_ci": {
+        "n": 10,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mean_all_satisfied": 1.0,
+      "all_satisfied_ci": {
+        "n": 10,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "4": {
+      "n": 10,
+      "mean_obey_rate": 1.0,
+      "obey_ci": {
+        "n": 10,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mean_all_satisfied": 1.0,
+      "all_satisfied_ci": {
+        "n": 10,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "6": {
+      "n": 10,
+      "mean_obey_rate": 1.0,
+      "obey_ci": {
+        "n": 10,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mean_all_satisfied": 1.0,
+      "all_satisfied_ci": {
+        "n": 10,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "8": {
+      "n": 10,
+      "mean_obey_rate": 0.9875,
+      "obey_ci": {
+        "n": 10,
+        "mean": 0.9875,
+        "std": 0.0395,
+        "ci_low": 0.9625,
+        "ci_high": 1.0
+      },
+      "mean_all_satisfied": 0.9,
+      "all_satisfied_ci": {
+        "n": 10,
+        "mean": 0.9,
+        "std": 0.3162,
+        "ci_low": 0.7,
+        "ci_high": 1.0
+      }
+    }
+  },
+  "per_constraint": {
+    "banned": {
+      "n": 50,
+      "mean_rate": 1.0
+    },
+    "format": {
+      "n": 40,
+      "mean_rate": 1.0
+    },
+    "length": {
+      "n": 60,
+      "mean_rate": 1.0
+    },
+    "lexical": {
+      "n": 20,
+      "mean_rate": 1.0
+    },
+    "morphology": {
+      "n": 10,
+      "mean_rate": 1.0
+    },
+    "punctuation": {
+      "n": 30,
+      "mean_rate": 1.0
+    },
+    "required_term": {
+      "n": 20,
+      "mean_rate": 1.0
+    },
+    "tone": {
+      "n": 10,
+      "mean_rate": 0.9
+    }
+  },
+  "spearman_rho_load_vs_obey": -0.6546536707079772,
+  "paired_tests": {
+    "L1_vs_L2": {
+      "p": 1.0,
+      "mean_a": 1.0,
+      "mean_b": 1.0
+    },
+    "L2_vs_L3": {
+      "p": 1.0,
+      "mean_a": 1.0,
+      "mean_b": 1.0
+    },
+    "L3_vs_L4": {
+      "p": 1.0,
+      "mean_a": 1.0,
+      "mean_b": 1.0
+    },
+    "L4_vs_L6": {
+      "p": 1.0,
+      "mean_a": 1.0,
+      "mean_b": 1.0
+    },
+    "L6_vs_L8": {
+      "p": 1.0,
+      "mean_a": 1.0,
+      "mean_b": 0.9
+    },
+    "L1_vs_L8": {
+      "p": 1.0,
+      "mean_a": 1.0,
+      "mean_b": 0.9
+    }
+  },
+  "swedish_specific_vs_generic": {
+    "mean_swedish_specific": 0.975,
+    "mean_generic": 1.0,
+    "ci_swedish_specific": {
+      "n": 10,
+      "mean": 0.975,
+      "std": 0.0791,
+      "ci_low": 0.925,
+      "ci_high": 1.0
+    },
+    "ci_generic": {
+      "n": 10,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "paired_permutation_p": 1.0,
+    "n_prompts": 10
+  },
+  "h1_rejected": false
+}
