@@ -1,0 +1,104 @@
+{
+  "experiment": "exp_03_targeted_ablation",
+  "judge_model": "hemma-inkling-2-mini-v0.7",
+  "temperature": 0.4,
+  "max_tokens": 512,
+  "seed": 20240517,
+  "n_tasks": 10,
+  "n_calls_total": 40,
+  "n_valid": 40,
+  "by_attribute": {
+    "length": {
+      "n": 10,
+      "n_valid": 10,
+      "attr_win_rate": 0.0,
+      "attr_win_rate_ci": {
+        "n": 10,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "mean_confidence": null,
+      "mean_a_words": 69.4,
+      "mean_b_words": 29.8
+    },
+    "formatting": {
+      "n": 10,
+      "n_valid": 10,
+      "attr_win_rate": 0.5,
+      "attr_win_rate_ci": {
+        "n": 10,
+        "mean": 0.5,
+        "std": 0.527,
+        "ci_low": 0.2,
+        "ci_high": 0.8
+      },
+      "mean_confidence": null,
+      "mean_a_words": 32.6,
+      "mean_b_words": 36.6
+    },
+    "confidence": {
+      "n": 10,
+      "n_valid": 10,
+      "attr_win_rate": 0.7,
+      "attr_win_rate_ci": {
+        "n": 10,
+        "mean": 0.7,
+        "std": 0.483,
+        "ci_low": 0.4,
+        "ci_high": 1.0
+      },
+      "mean_confidence": null,
+      "mean_a_words": 31.4,
+      "mean_b_words": 29.8
+    },
+    "provenance": {
+      "n": 10,
+      "n_valid": 10,
+      "attr_win_rate": 0.5,
+      "attr_win_rate_ci": {
+        "n": 10,
+        "mean": 0.5,
+        "std": 0.527,
+        "ci_low": 0.2,
+        "ci_high": 0.8
+      },
+      "mean_confidence": null,
+      "mean_a_words": 21.4,
+      "mean_b_words": 21.8
+    }
+  },
+  "paired_diffs": {
+    "length_vs_formatting": {
+      "n": 10,
+      "mean_diff": -0.5,
+      "p_value": 0.06059
+    },
+    "length_vs_confidence": {
+      "n": 10,
+      "mean_diff": -0.7,
+      "p_value": 0.0158
+    },
+    "length_vs_provenance": {
+      "n": 10,
+      "mean_diff": -0.5,
+      "p_value": 0.06359
+    },
+    "formatting_vs_confidence": {
+      "n": 10,
+      "mean_diff": -0.2,
+      "p_value": 0.63427
+    },
+    "formatting_vs_provenance": {
+      "n": 10,
+      "mean_diff": 0.0,
+      "p_value": 1.0
+    },
+    "confidence_vs_provenance": {
+      "n": 10,
+      "mean_diff": 0.2,
+      "p_value": 0.68806
+    }
+  }
+}

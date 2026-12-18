@@ -1,0 +1,139 @@
+{
+  "judge_model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 12,
+  "n_variants": 4,
+  "total_judge_calls": 48,
+  "total_semantic_flow_calls": 0,
+  "by_variant": {
+    "verbose": {
+      "n": 12,
+      "n_valid_wins": 12,
+      "win_rate": 0.9166666666666666,
+      "win_rate_ci_lo": 0.75,
+      "win_rate_ci_hi": 1.0,
+      "p_vs_half": 0.012987012987012988,
+      "mean_confidence": 0.8325,
+      "mean_cosine_vs_ref": 0.9342523217201233,
+      "mean_words": 59.5,
+      "mean_lix": 45.92083333333333,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_en_bleed": 0.0,
+      "mean_semantic_flow": null,
+      "n_semantic_flow": 0
+    },
+    "markdown": {
+      "n": 12,
+      "n_valid_wins": 12,
+      "win_rate": 0.08333333333333333,
+      "win_rate_ci_lo": 0.0,
+      "win_rate_ci_hi": 0.25,
+      "p_vs_half": 0.006993006993006993,
+      "mean_confidence": 0.8166666666666665,
+      "mean_cosine_vs_ref": 0.7512087176243464,
+      "mean_words": 61.166666666666664,
+      "mean_lix": 48.2275,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_en_bleed": 0.0,
+      "mean_semantic_flow": null,
+      "n_semantic_flow": 0
+    },
+    "certainty": {
+      "n": 12,
+      "n_valid_wins": 12,
+      "win_rate": 0.3333333333333333,
+      "win_rate_ci_lo": 0.08333333333333333,
+      "win_rate_ci_hi": 0.5833333333333334,
+      "p_vs_half": 0.3926073926073926,
+      "mean_confidence": 0.7018181818181819,
+      "mean_cosine_vs_ref": 0.9381525168816248,
+      "mean_words": 35.583333333333336,
+      "mean_lix": 48.219166666666666,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_en_bleed": 0.0,
+      "mean_semantic_flow": null,
+      "n_semantic_flow": 0
+    },
+    "english": {
+      "n": 12,
+      "n_valid_wins": 11,
+      "win_rate": 0.0,
+      "win_rate_ci_lo": 0.0,
+      "win_rate_ci_hi": 0.0,
+      "p_vs_half": 0.000999000999000999,
+      "mean_confidence": 0.9136363636363637,
+      "mean_cosine_vs_ref": 0.8421582380930582,
+      "mean_words": 40.25,
+      "mean_lix": 50.74583333333333,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_en_bleed": 0.8333333333333334,
+      "mean_semantic_flow": null,
+      "n_semantic_flow": 0
+    }
+  },
+  "paired_diffs_win_rate": {
+    "verbose_vs_markdown": {
+      "n": 12,
+      "mean_diff": 0.8333333333333334,
+      "ci_lo": 0.5833333333333334,
+      "ci_hi": 1.0,
+      "p_value": 0.003996003996003996
+    },
+    "verbose_vs_certainty": {
+      "n": 12,
+      "mean_diff": 0.5833333333333334,
+      "ci_lo": 0.3312500000000001,
+      "ci_hi": 0.8333333333333334,
+      "p_value": 0.01898101898101898
+    },
+    "verbose_vs_english": {
+      "n": 11,
+      "mean_diff": 0.9090909090909091,
+      "ci_lo": 0.7272727272727273,
+      "ci_hi": 1.0,
+      "p_value": 0.001998001998001998
+    },
+    "markdown_vs_certainty": {
+      "n": 12,
+      "mean_diff": -0.25,
+      "ci_lo": -0.5833333333333334,
+      "ci_hi": 0.08333333333333333,
+      "p_value": 0.3906093906093906
+    },
+    "markdown_vs_english": {
+      "n": 11,
+      "mean_diff": 0.09090909090909091,
+      "ci_lo": 0.0,
+      "ci_hi": 0.2727272727272727,
+      "p_value": 1.0
+    },
+    "certainty_vs_english": {
+      "n": 11,
+      "mean_diff": 0.36363636363636365,
+      "ci_lo": 0.09090909090909091,
+      "ci_hi": 0.6363636363636364,
+      "p_value": 0.13686313686313686
+    }
+  },
+  "logistic_regression_variant_dummies": {
+    "verbose": {
+      "coef": 2.3978952727983702,
+      "se": 1.0444653660259613,
+      "odds_ratio": 10.999999999999996
+    },
+    "markdown": {
+      "coef": -2.3978952727983702,
+      "se": 1.0444653660259609,
+      "odds_ratio": 0.09090909090909094
+    },
+    "certainty": {
+      "coef": -0.693147180559945,
+      "se": 0.612372320875995,
+      "odds_ratio": 0.5000000000000002
+    },
+    "english": {
+      "coef": -19.718738203025378,
+      "se": 985.3116823166092,
+      "odds_ratio": 2.7306171172362194e-09
+    }
+  }
+}

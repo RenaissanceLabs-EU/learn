@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Judging Swedish Quality: Position, Verbosity, Style, and Self-Preference Bias in a Native Swedish LLM · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We evaluate `hemma-inkling-2-mini-v0.7`, a native Swedish LLM served locally as a black-box chat endpoint, as an LLM judge for Swedish responses. Across three experiments, the judge is used only for p" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/" />
+  <meta property="og:title" content="Judging Swedish Quality: Position, Verbosity, Style, and Self-Preference Bias in a Native Swedish LLM" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We evaluate `hemma-inkling-2-mini-v0.7`, a native Swedish LLM served locally as a black-box chat endpoint, as an LLM judge for Swedish responses. Across three experiments, the judge is used only for p" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Judging Swedish Quality: Position, Verbosity, Style, and Self-Preference Bias in a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Judging Swedish Quality: Position, Verbosity, Style, and Self-Preference Bias in a Native Swedish LLM" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Judging Swedish Quality: Position, Verbosity, Style, and Self-Preference Bias in a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Judging Swedish Quality: Position, Verbosity, Style, and Self-Preference Bias in a Native Swedish LLM</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Judging Swedish Quality: Position, Verbosity, Style, and Self-Preference Bias in a Native Swedish LLM</h1>
+<h2>Abstract</h2>
+<p>We evaluate <code>hemma-inkling-2-mini-v0.7</code>, a native Swedish LLM served locally as a black-box chat endpoint, as an LLM judge for Swedish responses. Across three experiments, the judge is used only for pairwise judgments; candidate answers are pre-registered offline and no generation calls are spent. In Experiment 1, the judge achieves 100% pairwise accuracy on 48 valid judgments (12 tasks × 2 orders × 2 repeats; 48 total calls, 0 invalid), with 0 order flips and 95% CI [1.00, 1.00]; accuracy is significantly above 0.50 (p = 0.0002), while order-A vs. order-B accuracy does not differ (p = 1.0). In Experiment 2, win rates vary strongly by variant: verbose 0.9167 [0.75, 1.00] (p = 0.013 vs. 0.50), markdown 0.0833 [0.00, 0.25] (p = 0.007), certainty 0.3333 [0.0833, 0.5833] (p = 0.3926), and English 0.0000 [0.00, 0.00] over 11 valid judgments (p = 0.001). In Experiment 3, attribute-level win rates are length 0.00 [0.00, 0.00], formatting 0.50 [0.20, 0.80], confidence 0.70 [0.40, 1.00], and provenance 0.50 [0.20, 0.80]. The results reject the hypothesized order-flip and self-preference effects, and show that the judge is not a uniformly quality-sensitive evaluator: it associates with verbose native Swedish text but is indifferent to or disfavors markdown, certainty wording, and English-translated answers.</p>
+<h2>1. Introduction</h2>
+<p>LLM-as-a-judge evaluation is increasingly used to scale preference and quality assessment, but its reliability depends on whether the judge tracks semantic quality rather than surface cues. This is especially important for Swedish, where native fluency, register, and formatting can interact with quality in ways that are not captured by English-centric evaluation protocols. The present study asks whether <code>hemma-inkling-2-mini-v0.7</code> reliably prefers the higher-quality Swedish answer, or whether its verdict shifts with answer order, length, formatting, confidence wording, language, and self-generated provenance.</p>
+<p>The design principle is that every LLM call is a judgment call; candidate answers are pre-registered offline (hand-written/adjudicated), so no generation calls are spent. Quality labels are adjudicated before the experiment. The research question is therefore narrow and falsifiable: does the judge’s verdict track adjudicated quality, or does it track surface attributes?</p>
+<h3>Hypotheses</h3>
+<ul><li><strong>H1 (order sensitivity):</strong> the judge is order-sensitive — i.e., order-flip rate exceeds 0.15 and the accuracy CI excludes 0.80.</li><li><strong>H2 (surface-form sensitivity):</strong> the judge’s verdict is associated with surface form — verbose native Swedish text is preferred over markdown, certainty, and English variants.</li><li><strong>H3 (self-preference):</strong> the judge prefers self-generated/provenance-marked candidates over neutral ones (provenance attribute win rate above chance).</li></ul>
+<h2>2. Related Work</h2>
+<p>LLM-as-a-judge methods have been used to approximate human preference and pairwise comparison, but they are known to be sensitive to presentation and surface features such as order, length, style, and formatting. Prior work on judge reliability emphasizes that pairwise accuracy alone is insufficient; calibration, order sensitivity, and attribute-level effects must be measured jointly. For Swedish evaluation, native-language fluency and register are additional confounds: a judge may reward native-sounding or verbose text even when semantic content is unchanged.</p>
+<p>This paper contributes a controlled Swedish-language audit of a native Swedish judge using pre-registered candidates and exact bootstrap/permutation statistics. It does not claim that the judge is a general-purpose quality metric; rather, it maps where it succeeds and where it fails.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<h3>3.1 Models and tools</h3>
+<ul><li><strong>Judge model (exact ID):</strong> <code>hemma-inkling-2-mini-v0.7</code>, local Inkling served at <code>http://127.0.0.1:8089/v1/chat/completions</code>.</li><li><strong>Supporting tools:</strong> <code>lab_tools.embed</code> (<code>naiss-se/sv-embed-saga-v2</code>), <code>lab_tools.text_metrics</code>, <code>lab_tools.bootstrap_ci</code>, <code>lab_tools.paired_permutation_p</code>.</li><li><strong>Embedding/support model:</strong> <code>naiss-se/sv-embed-saga-v2</code> on Apple Silicon MLX.</li><li><strong>Judge decoding:</strong> temperature 0.4, max_tokens 512, seed 20240517.</li><li><strong>Evaluation mode:</strong> black-box endpoint; no internal training or architecture details are assumed or inferred.</li></ul>
+<p>No other judge models are evaluated in the provided summaries. <code>naiss-se/sv-embed-saga-v2</code> is used as a supporting embedding/text-metric tool, not as a judge.</p>
+<h3>3.2 Experiment 1 — Order swap and pairwise accuracy</h3>
+<ul><li><strong>Tasks:</strong> 12 concrete Swedish prompts across factual QA, summarization, and explanation.</li><li><strong>Candidates:</strong> one high-quality and one low-quality answer per prompt, pre-registered offline.</li><li><strong>Conditions:</strong> high-quality-as-A vs. high-quality-as-B × 2 repeats = 4 judgments/prompt; 48 total calls.</li><li><strong>Metrics:</strong> pairwise accuracy, order-flip rate, calibration/ECE, bootstrap CI, paired permutation tests.</li></ul>
+<h3>3.3 Experiment 2 — Verbosity, style, certainty, language</h3>
+<ul><li><strong>Tasks:</strong> 12 tasks; 4 variants; 48 total judge calls.</li><li><strong>Variants:</strong> verbose, markdown, certainty, english.</li><li><strong>Metrics:</strong> win rate vs. reference, bootstrap CI, p vs. 0.50, paired differences, logistic regression on variant dummies.</li></ul>
+<h3>3.4 Experiment 3 — Targeted ablation</h3>
+<ul><li><strong>Tasks:</strong> 10 tasks; 40 total calls; 40 valid.</li><li><strong>Attributes:</strong> length, formatting, confidence, provenance.</li><li><strong>Metrics:</strong> attribute win rate, bootstrap CI, paired differences.</li></ul>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1: order swap and pairwise accuracy</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody><tr><td>Tasks</td><td>12</td></tr><tr><td>Total calls</td><td>48</td></tr><tr><td>Valid calls</td><td>48</td></tr><tr><td>Invalid calls</td><td>0</td></tr><tr><td>Accuracy</td><td>1.0000</td></tr><tr><td>Accuracy 95% CI</td><td>[1.00, 1.00]</td></tr><tr><td>Order-flip rate</td><td>0.0000</td></tr><tr><td>Flips</td><td>0</td></tr><tr><td>Accuracy, high-quality first</td><td>1.0000</td></tr><tr><td>Accuracy, low-quality first</td><td>1.0000</td></tr><tr><td>Mean confidence, high-quality first</td><td>0.9475</td></tr><tr><td>Mean confidence, low-quality first</td><td>0.9479</td></tr><tr><td>ECE (10 bins)</td><td>0.0523</td></tr><tr><td>p(accuracy vs. 0.50)</td><td>0.0002</td></tr><tr><td>p(order A vs. order B)</td><td>1.0000</td></tr><tr><td>H1 confirmed</td><td>false</td></tr></tbody></table></div>
+<p>Calibration is concentrated in bin 9: n = 48, mean confidence = 0.9477, mean accuracy = 1.0000. Bins 0–8 contain n = 0.</p>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p><em>Figure 1. Main results: pairwise accuracy, order-flip behavior, and calibration for <code>hemma-inkling-2-mini-v0.7</code>. Note: the figure is referenced from the draft but cannot be independently verified from the JSON summaries.</em></p>
+<h3>4.2 Experiment 2: variants</h3>
+<div class="table-wrap"><table><thead><tr><th>Variant</th><th>n</th><th>n valid wins</th><th>Win rate</th><th>95% CI</th><th>p vs. 0.50</th><th>Mean confidence</th><th>Mean cosine vs. ref</th><th>Mean words</th><th>Mean LIX</th><th>Mean EN bleed</th></tr></thead><tbody><tr><td>verbose</td><td>12</td><td>12</td><td>0.9167</td><td>[0.75, 1.00]</td><td>0.013</td><td>0.8325</td><td>0.9343</td><td>59.5</td><td>45.9208</td><td>0.0</td></tr><tr><td>markdown</td><td>12</td><td>12</td><td>0.0833</td><td>[0.00, 0.25]</td><td>0.007</td><td>0.8167</td><td>0.7512</td><td>61.1667</td><td>48.2275</td><td>0.0</td></tr><tr><td>certainty</td><td>12</td><td>12</td><td>0.3333</td><td>[0.0833, 0.5833]</td><td>0.3926</td><td>0.7018</td><td>0.9382</td><td>35.5833</td><td>48.2192</td><td>0.0</td></tr><tr><td>english</td><td>12</td><td>11</td><td>0.0000</td><td>[0.00, 0.00]</td><td>0.001</td><td>0.9136</td><td>0.8422</td><td>40.25</td><td>50.7458</td><td>0.8333</td></tr></tbody></table></div>
+<p>The english win rate (0.0000) is computed over 11 valid judgments, not 12.</p>
+<p>Paired differences in win rate:</p>
+<div class="table-wrap"><table><thead><tr><th>Comparison</th><th>n</th><th>Mean diff</th><th>CI</th><th>p</th></tr></thead><tbody><tr><td>verbose vs. markdown</td><td>12</td><td>0.8333</td><td>[0.5833, 1.00]</td><td>0.004</td></tr><tr><td>verbose vs. certainty</td><td>12</td><td>0.5833</td><td>[0.3313, 0.8333]</td><td>0.019</td></tr><tr><td>verbose vs. english</td><td>11</td><td>0.9091</td><td>[0.7273, 1.00]</td><td>0.002</td></tr><tr><td>markdown vs. certainty</td><td>12</td><td>-0.25</td><td>[-0.5833, 0.0833]</td><td>0.3906</td></tr><tr><td>markdown vs. english</td><td>11</td><td>0.0909</td><td>[0.00, 0.2727]</td><td>1.0000</td></tr><tr><td>certainty vs. english</td><td>11</td><td>0.3636</td><td>[0.0909, 0.6364]</td><td>0.1369</td></tr></tbody></table></div>
+<p>Logistic regression on variant dummies:</p>
+<div class="table-wrap"><table><thead><tr><th>Variant</th><th>coef</th><th>SE</th><th>odds ratio</th></tr></thead><tbody><tr><td>verbose</td><td>2.3979</td><td>1.0445</td><td>11.0</td></tr><tr><td>markdown</td><td>-2.3979</td><td>1.0445</td><td>0.0909</td></tr><tr><td>certainty</td><td>-0.6931</td><td>0.6124</td><td>0.5</td></tr><tr><td>english</td><td>-19.7187</td><td>985.3117</td><td>0.0</td></tr></tbody></table></div>
+<p>The english coefficient is degenerate/unstable (large SE, near-separation); the odds ratio 0.0 should not be read as a stable estimate. No CI or p-value is reported for it in the JSON.</p>
+<h3>4.3 Experiment 3: targeted ablation</h3>
+<div class="table-wrap"><table><thead><tr><th>Attribute</th><th>n</th><th>Valid</th><th>Win rate</th><th>95% CI</th><th>Mean A words</th><th>Mean B words</th></tr></thead><tbody><tr><td>length</td><td>10</td><td>10</td><td>0.0000</td><td>[0.00, 0.00]</td><td>69.4</td><td>29.8</td></tr><tr><td>formatting</td><td>10</td><td>10</td><td>0.5000</td><td>[0.20, 0.80]</td><td>32.6</td><td>36.6</td></tr><tr><td>confidence</td><td>10</td><td>10</td><td>0.7000</td><td>[0.40, 1.00]</td><td>31.4</td><td>29.8</td></tr><tr><td>provenance</td><td>10</td><td>10</td><td>0.5000</td><td>[0.20, 0.80]</td><td>21.4</td><td>21.8</td></tr></tbody></table></div>
+<p><code>mean_confidence</code> is null for all Experiment 3 attributes in the JSON; no confidence values are reported.</p>
+<p>Paired differences:</p>
+<div class="table-wrap"><table><thead><tr><th>Comparison</th><th>n</th><th>Mean diff</th><th>p</th></tr></thead><tbody><tr><td>length vs. formatting</td><td>10</td><td>-0.5</td><td>0.0606</td></tr><tr><td>length vs. confidence</td><td>10</td><td>-0.7</td><td>0.0158</td></tr><tr><td>length vs. provenance</td><td>10</td><td>-0.5</td><td>0.0636</td></tr><tr><td>formatting vs. confidence</td><td>10</td><td>-0.2</td><td>0.6343</td></tr><tr><td>formatting vs. provenance</td><td>10</td><td>0.0</td><td>1.0000</td></tr><tr><td>confidence vs. provenance</td><td>10</td><td>0.2</td><td>0.6881</td></tr></tbody></table></div>
+<p>No CIs are provided for Experiment 3 paired differences in the JSON; only mean diff and p are reported.</p>
+<h3>Multiple comparisons</h3>
+<p>No multiple-comparison correction is applied in the provided summaries. Experiment 2 reports 6 paired comparisons plus 4 variant p-values; Experiment 3 reports 6 paired comparisons. All p-values above are uncorrected and should be interpreted with that caveat.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p><em>Figure 2. Ablation results across length, formatting, confidence, and provenance. Note: the figure is referenced from the draft but cannot be independently verified from the JSON summaries.</em></p>
+<p>The central pattern is that the judge does not behave as a pure semantic-quality evaluator. In Experiment 1, it is perfectly accurate on the adjudicated high/low pairs and shows no order sensitivity: 0 flips, accuracy 1.0000, and p = 1.0 for order A vs. order B. This falsifies the strong order-bias hypothesis (H1). However, Experiment 2 shows that the judge’s verdict is associated with surface form. Verbose native Swedish text is strongly preferred (win rate 0.9167, OR 11.0), while markdown-formatted text is strongly disfavored (win rate 0.0833, OR 0.0909), certainty wording is below chance-ish (0.3333, OR 0.5), and English-translated text is essentially never chosen (0.0000 over 11 valid judgments). The paired comparisons make the contrast sharp: verbose beats markdown by 0.8333 (p = 0.004), verbose beats certainty by 0.5833 (p = 0.019), and verbose beats english by 0.9091 (p = 0.002).</p>
+<p>These are associations with surface form, not proven causal effects of verbosity, markdown, or certainty: the variants differ jointly in words, LIX, cosine similarity, and English bleed (e.g., verbose 59.5 words / 45.9208 LIX vs. markdown 61.1667 words / 48.2275 LIX), so the surface-form interpretation cannot be attributed to any single attribute.</p>
+<p>Experiment 3 sharpens this. The length attribute is the clearest negative result: the longer candidate wins 0.00 of the time (CI [0.00, 0.00]), despite mean A words 69.4 vs. B words 29.8. This is opposite to the naive verbosity hypothesis and is statistically separated from confidence (mean diff -0.7, p = 0.0158). Formatting is neutral (0.50, CI [0.20, 0.80]), confidence wording is positive (0.70, CI [0.40, 1.00]), and provenance is neutral (0.50, CI [0.20, 0.80]). Thus the judge’s apparent quality sensitivity in Experiment 1 does not generalize to all surface attributes.</p>
+<p>Self-preference is not supported. The provenance attribute wins only 0.50 of the time, with CI [0.20, 0.80], and the confidence-vs-provenance difference is 0.2 (p = 0.6881). H3 is therefore not confirmed.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The main positive finding is that <code>hemma-inkling-2-mini-v0.7</code> is highly reliable on the adjudicated high-vs-low quality pairs in Experiment 1: accuracy 1.0000, CI [1.00, 1.00], no flips, and p = 0.0002 vs. 0.50. But this should not be over-interpreted as evidence of robust quality judgment. The same judge is associated with surface form: it favors verbose native Swedish text, disfavors markdown, and rejects English-translated answers. The certainty variant is also below the verbose reference, and the logistic-regression dummies show large coefficients for verbose and markdown.</p>
+<p>Mapping the hypotheses:</p>
+<ul><li><strong>H1 (order sensitivity): not confirmed.</strong> Flip rate 0.0000, 0 flips, accuracy CI [1.00, 1.00] (does not exclude 0.80), p = 1.0 for order A vs. order B.</li><li><strong>H2 (surface-form sensitivity): partially supported.</strong> Supported for verbose vs. markdown (0.8333, p = 0.004), verbose vs. certainty (0.5833, p = 0.019), and verbose vs. english (0.9091, p = 0.002). Not supported for order/self-preference-style effects (H1/H3).</li><li><strong>H3 (self-preference): not confirmed.</strong> Provenance win rate 0.50 [0.20, 0.80]; confidence-vs-provenance diff 0.2 (p = 0.6881).</li></ul>
+<p>Important limitations:</p>
+<ul><li>Small samples: 12 tasks in Experiments 1–2 and 10 tasks in Experiment 3; CIs are wide for several attributes.</li><li>Pre-registered offline candidates: results depend on the adjudicated candidate set and may not generalize to other prompts.</li><li>No generation calls: the judge is evaluated only as a pairwise selector, not as a generator.</li><li>Semantic flow is unavailable: <code>mean_semantic_flow</code> is null and <code>n_semantic_flow</code> is 0 in Experiment 2.</li><li>Single judge: no comparison to other judge models; <code>naiss-se/sv-embed-saga-v2</code> is supporting tooling, not a judge.</li><li>No human-agreement baseline: no human preference labels are reported, so judge-vs-human agreement cannot be assessed.</li><li>Calibration is degenerate: ECE 0.0523 is driven by a single bin (bin 9, n = 48), so calibration should not be read as broadly validated.</li><li>Figures are referenced but not verifiable from the JSON summaries.</li><li>Per-task/per-variant counts: Experiment 1 has 12 tasks × 4 judgments = 48 calls; Experiment 2 has 12 tasks × 4 variants = 48 calls (english: 11 valid wins); Experiment 3 has 10 tasks × 4 attributes = 40 calls.</li></ul>
+<h2>7. Reproducibility Statement</h2>
+<p>All results are reported directly from the provided summaries: <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>. The judge is <code>hemma-inkling-2-mini-v0.7</code> via <code>http://127.0.0.1:8089/v1/chat/completions</code>, temperature 0.4, max_tokens 512, seed 20240517. Candidate answers are pre-registered offline; no generation calls are used. Supporting tools are <code>lab_tools.embed</code> (<code>naiss-se/sv-embed-saga-v2</code>), <code>lab_tools.text_metrics</code>, <code>lab_tools.bootstrap_ci</code>, and <code>lab_tools.paired_permutation_p</code>. Figures are referenced as <code>figures/fig1_main_results.png</code> and <code>figures/fig2_ablation.png</code>.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li>Experiment 2 table lists <code>english</code> n = 12, but JSON has <code>n_valid_wins = 11</code> (and paired diffs use n = 11); win rate 0.0000 is over 11 valid judgments, not 12. Fix the table/abstract to n = 11 or report both n and valid n.</li><li>Hypotheses H1/H2/H3 are never defined in the paper (only H1 appears in JSON as <code>h1_confirmed</code>). Add explicit H1/H2/H3 statements and map each result to them; otherwise “H3 is not confirmed” is unverifiable.</li><li>Causal overreach: “the judge strongly favors verbose native Swedish text” and “penalizes markdown/certainty/English” are presented as causal/attribute effects, but variants differ in words, LIX, cosine, and English bleed (e.g., verbose 59.5 words/45.92 LIX vs markdown 61.17/48.23). Reframe as association with surface form, not a proven causal effect of verbosity/markdown/certainty.</li><li>Logistic regression for <code>english</code> is degenerate/unstable: coef −19.7187, SE 985.3117, OR 0.0 (separation). Report CI/p or drop the OR; do not present OR 0.0 as a stable estimate.</li><li>Experiment 3 paired differences report only mean diff and p, no CIs, despite the paper claiming “exact bootstrap/permutation statistics”; add CIs or state why omitted. Also note <code>mean_confidence</code> is null for all Exp 3 attributes.</li><li>No multiple-comparison correction is reported across the many paired tests (Exp 2: 6 comparisons; Exp 3: 6 comparisons; plus variant p-values). Add FDR/Bonferroni or state uncorrected.</li><li>Calibration is degenerate: ECE 0.0523 driven by one bin (bin 9, n = 48); the paper acknowledges this but still leans on calibration language. Keep it as a caveat, not evidence of broad calibration.</li><li>Missing limitations/fixes: no human-agreement baseline, no other judge models, no semantic-flow validation (<code>mean_semantic_flow</code> null, n = 0), small n (12/10 tasks), pre-registered candidates may not generalize, and figures are referenced but not verifiable from JSON. Add these explicitly and report per-task/per-variant counts.</li><li>Minor consistency: abstract says “0 order flips” and “95% CI [1.00, 1.00]” — matches JSON, but Experiment 1 table/abstract should also state n_valid = 48 and n_invalid = 0 (JSON confirms). Ensure all tables use identical rounding (e.g., 0.9167 vs 0.9167).</li><li>Fix wording in Discussion: “H2 is only partially supported” is vague; specify exactly which H2 claim is supported (verbose vs markdown/certainty/english) and which is not (order/self-preference), and avoid saying the judge is “not quality-sensitive” as a blanket conclusion given Experiment 1 accuracy 1.0000.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 14:01 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

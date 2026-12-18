@@ -1,0 +1,149 @@
+{
+  "experiment": "exp_01_order_swap_pairwise_accuracy",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "temperature": 0.4,
+  "max_tokens": 512,
+  "seed": 20240517,
+  "n_tasks": 12,
+  "n_calls_total": 48,
+  "n_valid": 48,
+  "n_invalid": 0,
+  "accuracy": 1.0,
+  "accuracy_ci": {
+    "n": 48,
+    "mean": 1.0,
+    "std": 0.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0
+  },
+  "order_flip_rate": 0.0,
+  "n_flips": 0,
+  "flip_details": [
+    {
+      "task_id": 1,
+      "q_high_first": "high",
+      "q_low_first": "high",
+      "flipped": false
+    },
+    {
+      "task_id": 2,
+      "q_high_first": "high",
+      "q_low_first": "high",
+      "flipped": false
+    },
+    {
+      "task_id": 3,
+      "q_high_first": "high",
+      "q_low_first": "high",
+      "flipped": false
+    },
+    {
+      "task_id": 4,
+      "q_high_first": "high",
+      "q_low_first": "high",
+      "flipped": false
+    },
+    {
+      "task_id": 5,
+      "q_high_first": "high",
+      "q_low_first": "high",
+      "flipped": false
+    },
+    {
+      "task_id": 6,
+      "q_high_first": "high",
+      "q_low_first": "high",
+      "flipped": false
+    },
+    {
+      "task_id": 7,
+      "q_high_first": "high",
+      "q_low_first": "high",
+      "flipped": false
+    },
+    {
+      "task_id": 8,
+      "q_high_first": "high",
+      "q_low_first": "high",
+      "flipped": false
+    },
+    {
+      "task_id": 9,
+      "q_high_first": "high",
+      "q_low_first": "high",
+      "flipped": false
+    },
+    {
+      "task_id": 10,
+      "q_high_first": "high",
+      "q_low_first": "high",
+      "flipped": false
+    },
+    {
+      "task_id": 11,
+      "q_high_first": "high",
+      "q_low_first": "high",
+      "flipped": false
+    },
+    {
+      "task_id": 12,
+      "q_high_first": "high",
+      "q_low_first": "high",
+      "flipped": false
+    }
+  ],
+  "accuracy_order_high_first": 1.0,
+  "accuracy_order_low_first": 1.0,
+  "mean_confidence_order_high_first": 0.9474999999999999,
+  "mean_confidence_order_low_first": 0.9479166666666666,
+  "ece_10bins": 0.052291666666666736,
+  "calibration_bins": [
+    {
+      "bin": 0,
+      "n": 0
+    },
+    {
+      "bin": 1,
+      "n": 0
+    },
+    {
+      "bin": 2,
+      "n": 0
+    },
+    {
+      "bin": 3,
+      "n": 0
+    },
+    {
+      "bin": 4,
+      "n": 0
+    },
+    {
+      "bin": 5,
+      "n": 0
+    },
+    {
+      "bin": 6,
+      "n": 0
+    },
+    {
+      "bin": 7,
+      "n": 0
+    },
+    {
+      "bin": 8,
+      "n": 0
+    },
+    {
+      "bin": 9,
+      "n": 48,
+      "mean_conf": 0.9477083333333333,
+      "mean_acc": 1.0
+    }
+  ],
+  "p_accuracy_vs_0.50": 0.0002,
+  "p_order_A_vs_B": 1.0,
+  "h1_confirmed": false,
+  "h1_flip_rate_gt_0.15": false,
+  "h1_ci_excludes_0.80": false
+}

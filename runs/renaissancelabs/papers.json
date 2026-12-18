@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18 13:54 UTC",
+  "updated_at": "2026-12-18 14:01 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -202,7 +202,7 @@
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     },
@@ -234,7 +234,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_31_sv-flow-verify-then-polish-myndighet/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_31_sv-flow-verify-then-polish-myndighet/paper.pdf"
     },
@@ -423,7 +423,7 @@
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     },
@@ -557,19 +557,19 @@
     },
     {
       "paper_id": "paper_51_swedish-llm-judge-bias-probes",
-      "title": "Research Proposal: Position, Verbosity, Style, and Self-Preference Bias in a Native Swedish LLM Judge",
-      "abstract": "# Research Proposal: Position, Verbosity, Style, and Self-Preference Bias in a Native Swedish LLM Judge **Judge model (exact ID):** `hemma-inkling-2-mini-v0.7` (local Inkling, `http://127.0.0.1:8089/v1/chat/completions`) **Supporting tools:** `lab_tools.embed` (`naiss-se/sv-embed-saga-v2`), `lab_tools.text_metrics`, `",
-      "status": "running",
+      "title": "Judging Swedish Quality: Position, Verbosity, Style, and Self-Preference Bias in a Native Swedish LLM",
+      "abstract": "We evaluate `hemma-inkling-2-mini-v0.7`, a native Swedish LLM served locally as a black-box chat endpoint, as an LLM judge for Swedish responses. Across three experiments, the judge is used only for pairwise judgments; candidate answers are pre-registered offline and no generation calls are spent. In Experiment 1, the judge achieves 100% pairwise accuracy on 48 valid judgments (12 tasks × 2 orders × 2 repeats; 48 total calls, 0 invalid), with 0 order flips and 95% CI [1.00, 1.00]; accuracy is significantly above 0.50 (p = 0.0002), while order-A vs. order-B accuracy does not differ (p = 1.0). In Experiment 2, win rates vary strongly by variant: verbose 0.9167 [0.75, 1.00] (p = 0.013 vs. 0.50), markdown 0.0833 [0.00, 0.25] (p = 0.007), certainty 0.3333 [0.0833, 0.5833] (p = 0.3926), and English 0.0000 [0.00, 0.00] over 11 valid judgments (p = 0.001). In Experiment 3, attribute-level win rates are length 0.00 [0.00, 0.00], formatting 0.50 [0.20, 0.80], confidence 0.70 [0.40, 1.00], and provenance 0.50 [0.20, 0.80]. The results reject the hypothesized order-flip and self-preference effects, and show that the judge is not a uniformly quality-sensitive evaluator: it associates with verbose native Swedish text but is indifferent to or disfavors markdown, certainty wording, and English-translated answers.",
+      "status": "published",
       "exps_ok": 3,
       "figures": [
         "fig1_main_results.png",
         "fig2_ablation.png"
       ],
-      "has_pdf": false,
-      "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
-      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
-      "pdf_url": ""
+      "has_pdf": true,
+      "elapsed_min": "56.5",
+      "updated_at": "2026-12-18 14:01 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/paper.pdf"
     },
     {
       "paper_id": "paper_ds_01_sv-kommun-finans-rl",
@@ -582,7 +582,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_01_sv-kommun-finans-rl/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_01_sv-kommun-finans-rl/paper.pdf"
     },
@@ -597,7 +597,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_02_sv-kommun-index-opt-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_02_sv-kommun-index-opt-rl-v1/paper.pdf"
     },
@@ -612,7 +612,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_03_sv-skatt-marginal-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_03_sv-skatt-marginal-rl-v1/paper.pdf"
     },
@@ -627,7 +627,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_04_sv-riksdag-votering-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_04_sv-riksdag-votering-rl-v1/paper.pdf"
     },
@@ -642,7 +642,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_05_sv-klarsprak-constraint-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_05_sv-klarsprak-constraint-rl-v1/paper.pdf"
     },
@@ -657,7 +657,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_06_sv-vard-triage-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_06_sv-vard-triage-rl-v1/paper.pdf"
     },
@@ -672,7 +672,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_07_sv-elpris-se1-se4-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_07_sv-elpris-se1-se4-rl-v1/paper.pdf"
     },
@@ -687,7 +687,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_08_sv-kommun-index-opt-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_08_sv-kommun-index-opt-rl-v2/paper.pdf"
     },
@@ -702,7 +702,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_09_sv-skatt-marginal-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_09_sv-skatt-marginal-rl-v2/paper.pdf"
     },
@@ -717,7 +717,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_10_sv-riksdag-votering-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_10_sv-riksdag-votering-rl-v2/paper.pdf"
     },
@@ -732,7 +732,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_11_sv-klarsprak-constraint-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_11_sv-klarsprak-constraint-rl-v2/paper.pdf"
     },
@@ -747,7 +747,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_12_sv-vard-triage-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_12_sv-vard-triage-rl-v2/paper.pdf"
     },
@@ -762,7 +762,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_13_sv-elpris-se1-se4-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_13_sv-elpris-se1-se4-rl-v2/paper.pdf"
     },
@@ -777,7 +777,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_14_sv-kommun-index-opt-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_14_sv-kommun-index-opt-rl-v3/paper.pdf"
     },
@@ -792,7 +792,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_15_sv-skatt-marginal-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_15_sv-skatt-marginal-rl-v3/paper.pdf"
     },
@@ -807,7 +807,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_16_sv-riksdag-votering-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_16_sv-riksdag-votering-rl-v3/paper.pdf"
     },
@@ -822,7 +822,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-18 13:54 UTC",
+      "updated_at": "2026-12-18 14:01 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_17_sv-klarsprak-constraint-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_17_sv-klarsprak-constraint-rl-v3/paper.pdf"
     }
