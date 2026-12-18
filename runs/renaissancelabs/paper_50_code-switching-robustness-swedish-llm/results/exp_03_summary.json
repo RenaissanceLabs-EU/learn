@@ -1,0 +1,74 @@
+{
+  "experiment": "exp_03_targeted_ablation",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 12,
+  "densities": [
+    0.0,
+    0.25,
+    0.5
+  ],
+  "per_density": {
+    "0.0": {
+      "n": 12,
+      "mean_accuracy": 0.75,
+      "ci": {
+        "n": 12,
+        "mean": 0.75,
+        "std": 0.4523,
+        "ci_low": 0.5,
+        "ci_high": 1.0
+      },
+      "mean_confidence": 97.3,
+      "mean_latency_s": 5.897750000000001,
+      "ece": 0.07300000000000009
+    },
+    "0.25": {
+      "n": 12,
+      "mean_accuracy": 0.4166666666666667,
+      "ci": {
+        "n": 12,
+        "mean": 0.4167,
+        "std": 0.5149,
+        "ci_low": 0.1667,
+        "ci_high": 0.6667
+      },
+      "mean_confidence": 76.0,
+      "mean_latency_s": 6.523583333333334,
+      "ece": 0.135
+    },
+    "0.5": {
+      "n": 12,
+      "mean_accuracy": 0.16666666666666666,
+      "ci": {
+        "n": 12,
+        "mean": 0.1667,
+        "std": 0.3892,
+        "ci_low": 0.0,
+        "ci_high": 0.4167
+      },
+      "mean_confidence": 57.5,
+      "mean_latency_s": 7.181416666666666,
+      "ece": 0.2416666666666667
+    }
+  },
+  "paired_diff_0_vs_50_accuracy": 0.5833333333333334,
+  "paired_diff_0_vs_50_confidence": 39.8,
+  "p_0_vs_50_accuracy": 0.0154,
+  "p_0_vs_25_accuracy": 0.13157,
+  "p_0_vs_50_confidence": 0.12098,
+  "embedding_cosine_pure_vs_cs_0_5": {
+    "mean": 0.5968776047229767,
+    "ci": {
+      "n": 12,
+      "mean": 0.5969,
+      "std": 0.2695,
+      "ci_low": 0.4574,
+      "ci_high": 0.7451
+    },
+    "min": 0.2165379673242569,
+    "max": 1.000000238418579
+  },
+  "semantic_flow_velocity_pure_mean": 0.0,
+  "semantic_flow_velocity_cs_mean": 0.0,
+  "n_llm_calls": 36
+}

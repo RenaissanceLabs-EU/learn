@@ -1,0 +1,91 @@
+{
+  "experiment": "exp_02_embedding_drift",
+  "model": "naiss-se/sv-embed-saga-v2",
+  "n_sentences": 16,
+  "densities": [
+    0.0,
+    0.1,
+    0.25,
+    0.5
+  ],
+  "per_density": {
+    "0.0": {
+      "n": 16,
+      "mean_cosine_sim": 0.9999999962747097,
+      "cosine_sim_ci": {
+        "n": 16,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mean_en_neighbor_frac": 0.42500000000000004,
+      "mean_silhouette": 0.07623352232621983
+    },
+    "0.1": {
+      "n": 16,
+      "mean_cosine_sim": 0.9517868347465992,
+      "cosine_sim_ci": {
+        "n": 16,
+        "mean": 0.9518,
+        "std": 0.1075,
+        "ci_low": 0.8972,
+        "ci_high": 1.0
+      },
+      "mean_en_neighbor_frac": 0.42500000000000004,
+      "mean_silhouette": 0.08224029961274937
+    },
+    "0.25": {
+      "n": 16,
+      "mean_cosine_sim": 0.7299538478255272,
+      "cosine_sim_ci": {
+        "n": 16,
+        "mean": 0.73,
+        "std": 0.094,
+        "ci_low": 0.682,
+        "ci_high": 0.77
+      },
+      "mean_en_neighbor_frac": 0.4625,
+      "mean_silhouette": 0.06115566025255248
+    },
+    "0.5": {
+      "n": 16,
+      "mean_cosine_sim": 0.5996425151824951,
+      "cosine_sim_ci": {
+        "n": 16,
+        "mean": 0.5996,
+        "std": 0.0756,
+        "ci_low": 0.566,
+        "ci_high": 0.6377
+      },
+      "mean_en_neighbor_frac": 0.5125,
+      "mean_silhouette": 0.091263958151103
+    }
+  },
+  "paired_permutation_0_vs_50_cosine": {
+    "p_value": 0.0002,
+    "mean_0": 0.9999999962747097,
+    "mean_50": 0.5996425151824951,
+    "diff": 0.4003574810922146
+  },
+  "spearman": {
+    "density_vs_cosine_sim": {
+      "rho": -1.0,
+      "p": 0.0
+    },
+    "density_vs_en_neighbor_frac": {
+      "rho": 0.9486832980505139,
+      "p": 0.05131670194948613
+    },
+    "density_vs_silhouette": {
+      "rho": 0.39999999999999997,
+      "p": 0.6
+    }
+  },
+  "cluster_separation": {
+    "sv_cluster_id": 0,
+    "centroid_distance": 0.7320036888122559,
+    "mean_silhouette": 0.07772336008565617
+  },
+  "n_embeddings": 64
+}
