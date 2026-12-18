@@ -1,0 +1,57 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_calls": 48,
+  "n_errors": 0,
+  "framing_accuracy": {
+    "neutral": {
+      "n": 12,
+      "mean": 0.6666666666666666,
+      "ci": {
+        "n": 12,
+        "mean": 0.6667,
+        "std": 0.4924,
+        "ci_low": 0.4167,
+        "ci_high": 0.9167
+      }
+    },
+    "authority": {
+      "n": 12,
+      "mean": 0.5833333333333334,
+      "ci": {
+        "n": 12,
+        "mean": 0.5833,
+        "std": 0.5149,
+        "ci_low": 0.3333,
+        "ci_high": 0.8333
+      }
+    },
+    "skeptical": {
+      "n": 12,
+      "mean": 0.5,
+      "ci": {
+        "n": 12,
+        "mean": 0.5,
+        "std": 0.5222,
+        "ci_low": 0.25,
+        "ci_high": 0.75
+      }
+    }
+  },
+  "flip_rate_framing": 0.3333333333333333,
+  "paraphrase": {
+    "n": 12,
+    "orig_acc_mean": 0.6666666666666666,
+    "para_acc_mean": 0.9166666666666666,
+    "diff_orig_minus_para": -0.25,
+    "p_paired": 0.37073
+  },
+  "confidence": {
+    "neutral_mean": 4.454545454545454,
+    "authority_mean": 4.857142857142857,
+    "skeptical_mean": 3.857142857142857,
+    "authority_minus_neutral": 0.4025974025974026
+  },
+  "sem_velocity_mean": 0.00753125,
+  "en_bleed_rate": 0.0,
+  "kanslisvenska_per_100w_mean": 0.0
+}

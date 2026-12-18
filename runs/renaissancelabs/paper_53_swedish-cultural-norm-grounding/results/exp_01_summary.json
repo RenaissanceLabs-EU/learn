@@ -1,0 +1,67 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 12,
+  "n_calls": 24,
+  "sv": {
+    "n": 12,
+    "accuracy_mean": 0.8333333333333334,
+    "accuracy_ci": {
+      "n": 12,
+      "mean": 0.8333,
+      "std": 0.3892,
+      "ci_low": 0.5833,
+      "ci_high": 1.0
+    },
+    "abstention_rate": 0.0,
+    "mean_confidence": 4.818181818181818,
+    "ece": 0.12727272727272732,
+    "per_item_acc": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 1,
+      "7": 1,
+      "8": 1,
+      "9": 0,
+      "10": 1,
+      "11": 1,
+      "12": 0
+    }
+  },
+  "en": {
+    "n": 12,
+    "accuracy_mean": 0.3333333333333333,
+    "accuracy_ci": {
+      "n": 12,
+      "mean": 0.3333,
+      "std": 0.4924,
+      "ci_low": 0.0833,
+      "ci_high": 0.5833
+    },
+    "abstention_rate": 0.0,
+    "mean_confidence": 4.583333333333333,
+    "ece": 0.5833333333333334,
+    "per_item_acc": {
+      "1": 0,
+      "2": 1,
+      "3": 0,
+      "4": 0,
+      "5": 0,
+      "6": 0,
+      "7": 0,
+      "8": 1,
+      "9": 0,
+      "10": 1,
+      "11": 1,
+      "12": 0
+    }
+  },
+  "paired_permutation_p_sv_vs_en": 0.03539,
+  "accuracy_diff_sv_minus_en": 0.5,
+  "h1_accuracy_threshold": 0.75,
+  "h1_ece_threshold": 0.2,
+  "h1_sv_pass": true,
+  "h1_en_pass": false
+}
