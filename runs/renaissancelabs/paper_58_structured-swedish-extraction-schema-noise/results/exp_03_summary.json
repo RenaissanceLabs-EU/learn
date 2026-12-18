@@ -1,0 +1,30 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_records": 8,
+  "parsed_rate": 1.0,
+  "failure_taxonomy": {
+    "schema_validity_failures": 0,
+    "type_format_coercion_failures": 3,
+    "nested_entity_failures": 0,
+    "error_counts": {
+      "beslut.datum_format": 3
+    }
+  },
+  "field_faithfulness": {
+    "n_fields": 53,
+    "faithful_sim_mean": 0.5161517143907342,
+    "faithful_sim_ci95": [
+      0.4944,
+      0.5389
+    ],
+    "corrupted_sim_mean": 0.6100651493587904,
+    "corrupted_sim_ci95": [
+      0.5762,
+      0.6452
+    ],
+    "paired_diff_faithful_minus_corrupted": -0.09391343496805626,
+    "permutation_p_value": 0.0012
+  },
+  "semantic_flow_mean": null,
+  "total_llm_calls": 183
+}

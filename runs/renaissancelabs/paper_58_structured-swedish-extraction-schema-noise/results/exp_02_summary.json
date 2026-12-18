@@ -1,0 +1,49 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_records": 8,
+  "conditions": {
+    "clean": {
+      "n": 8,
+      "overall_mean": 0.0,
+      "overall_ci95": [
+        0.0,
+        0.0
+      ],
+      "parsed_rate": 1.0
+    },
+    "noisy": {
+      "n": 8,
+      "overall_mean": 0.0,
+      "overall_ci95": [
+        0.0,
+        0.0
+      ],
+      "parsed_rate": 1.0
+    }
+  },
+  "paired_diff_clean_minus_noisy": 0.0,
+  "permutation_p_value": 1.0,
+  "field_means": {
+    "clean": {
+      "person_namn": 0.0,
+      "beslutsdatum": 0.0,
+      "belopp_sek": 0.0,
+      "enhet": 0.0,
+      "adress": 0.0,
+      "status": 0.0,
+      "kort_motivering": 0.0
+    },
+    "noisy": {
+      "person_namn": 0.0,
+      "beslutsdatum": 0.0,
+      "belopp_sek": 0.0,
+      "enhet": 0.0,
+      "adress": 0.0,
+      "status": 0.0,
+      "kort_motivering": 0.0
+    }
+  },
+  "semantic_flow_mean": null,
+  "semantic_flow_n": 0,
+  "total_llm_calls": 16
+}

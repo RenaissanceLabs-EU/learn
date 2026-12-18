@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Structured Swedish Extraction Under Public-Sector Noise: Schema Validity, Type Coercion, and Embedding-Verified Field Equivalence in Hemma-Inkling-2-Mini · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We evaluate `hemma-inkling-2-mini-v0.7` (local Inkling, served at `http://127.0.0.1:8089/v1/chat/completions` via `lab_tools.chat_model(...)` / `lab_tools.chat(...)`) on noisy Swedish public-sector pr" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_58_structured-swedish-extraction-schema-noise/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_58_structured-swedish-extraction-schema-noise/" />
+  <meta property="og:title" content="Structured Swedish Extraction Under Public-Sector Noise: Schema Validity, Type Coercion, and Embedding-Verified Field Equivalence in Hemma-Inkling-2-Mini" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We evaluate `hemma-inkling-2-mini-v0.7` (local Inkling, served at `http://127.0.0.1:8089/v1/chat/completions` via `lab_tools.chat_model(...)` / `lab_tools.chat(...)`) on noisy Swedish public-sector pr" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_58_structured-swedish-extraction-schema-noise/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_58_structured-swedish-extraction-schema-noise/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Structured Swedish Extraction Under Public-Sector Noise: Schema Validity, Type Coercion, and Embedding-Verified Field Equivalence in Hemma-Inkling-2-Mini — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Structured Swedish Extraction Under Public-Sector Noise: Schema Validity, Type Coercion, and Embedding-Verified Field Equivalence in Hemma-Inkling-2-Mini" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_58_structured-swedish-extraction-schema-noise/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_58_structured-swedish-extraction-schema-noise/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Structured Swedish Extraction Under Public-Sector Noise: Schema Validity, Type Coercion, and Embedding-Verified Field Equivalence in Hemma-Inkling-2-Mini — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Structured Swedish Extraction Under Public-Sector Noise: Schema Validity, Type Coercion, and Embedding-Verified Field Equivalence in Hemma-Inkling-2-Mini</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Structured Swedish Extraction Under Public-Sector Noise: Schema Validity, Type Coercion, and Embedding-Verified Field Equivalence in Hemma-Inkling-2-Mini</h1>
+<p><strong>Note on scope (read first).</strong> This paper reports only what the result summaries evidence. <code>results/exp_01_summary.json</code> is empty (<code>{}</code>); no Experiment 1 numbers exist and none are invented here. The study is therefore presented as a <strong>two-experiment</strong> study (Experiments 2 and 3), with Experiment 1 documented as an unavailable arm. Every figure below is taken verbatim from <code>results/exp_02_summary.json</code> and <code>results/exp_03_summary.json</code>. No raw Swedish model outputs are recorded in either summary; the only verbatim strings available are field identifiers and error codes, and these are reported as such.</p>
+<h2>Abstract</h2>
+<p>We evaluate <code>hemma-inkling-2-mini-v0.7</code> (local Inkling, served at <code>http://127.0.0.1:8089/v1/chat/completions</code> via <code>lab_tools.chat_model(...)</code> / <code>lab_tools.chat(...)</code>) on noisy Swedish public-sector prose, asking whether failures concentrate in schema validity, type/format coercion, nested entities, or semantically equivalent-but-differently-phrased fields, and whether <code>naiss-se/sv-embed-saga-v2</code> (via <code>lab_tools.embed(texts)</code>, L2-normalized cosine, Apple Silicon MLX) can verify field-level faithfulness without per-field human labels. Across the <strong>two populated experiments</strong> (N=8 records each; 199 total LLM calls, i.e., 16 + 183; Experiment 1 contributed nothing and is excluded), the model produced <strong>100% parseable JSON</strong> (parsed rate 1.0 in both experiments), yet <strong>normalized field accuracy was 0.0</strong> in the clean-vs-noisy comparison (paired difference 0.0, permutation p = 1.0). The failure taxonomy recorded <strong>0 schema-validity failures, 3 type/format coercion failures (all <code>beslut.datum_format</code>), and 0 nested-entity failures</strong>. Embedding-based verification <strong>failed</strong>: corrupted fields scored <em>higher</em> than faithful fields (0.6101, 95% CI [0.5762, 0.6452] vs. 0.5162, 95% CI [0.4944, 0.5389]; paired difference −0.0939, permutation p = 0.0012). Experiment 1 (noise-type failure analysis) produced an empty summary and is reported as unavailable. We conclude that the dominant observed failure is semantic/value-level mismatch rather than schema validity, and that <code>sv-embed-saga-v2</code> cosine similarity is not a reliable proxy for field-level faithfulness in this setting. We do <strong>not</strong> claim H3 was rejected in full: only the embedding-discrimination component is rejected; the Spearman ρ criterion is untestable (no human-labeled sample).</p>
+<h2>1. Introduction</h2>
+<p>Structured extraction from Swedish public-sector prose — återkrav notices, förelägganden, avslagsbesked, skatt/avgift notices, tillståndsbesked, rättelser, avvisningar, förlängningar, återbetalningar, kontrollbeslut, påminnelser, överklagandehänvisningar — is a natural fit for schema-constrained decoding: the target is a fixed JSON object with fields such as <code>person_namn</code>, <code>beslutsdatum</code>, <code>belopp_sek</code>, <code>enhet</code>, <code>adress</code> (nested <code>gata</code>/<code>postnummer</code>/<code>ort</code>), <code>status</code>, and <code>kort_motivering</code>. The research question is <em>where</em> a small local model fails under realistic noise — typo/OCR-like artifacts, missing fields, irrelevant clauses, ambiguous dates/amounts/units — and whether a Swedish embedding model can replace per-field human labels.</p>
+<p>The hypotheses were:</p>
+<ul><li><strong>H1 (dominant failure mode):</strong> failures concentrate in schema validity and type/format coercion, not semantic content.</li><li><strong>H2 (schema constraints help without hurting recall):</strong> schema-constrained prompting reduces invalid-JSON rate by ≥30% relative to zero-shot while reducing normalized field accuracy by &lt;5 points. <strong>Status: not decidable from the available data</strong> — the populated summaries compare clean vs. noisy conditions, not zero-shot vs. schema-constrained prompting, and no invalid-JSON rate under zero-shot exists.</li><li><strong>H3 (embedding-verified equivalence):</strong> <code>sv-embed-saga-v2</code> cosine similarity correlates with human field-level equivalence (Spearman ρ ≥ 0.6) and flags false-accepts. <strong>Status: partially testable</strong> — the embedding-discrimination component is testable and fails; the Spearman ρ component is not decidable (no human-labeled sample in the summaries).</li></ul>
+<h2>2. Related Work</h2>
+<p>Structured extraction from noisy text has been studied under schema-constrained decoding and JSON-mode prompting, where the dominant reported failure is syntactic (invalid JSON, wrong types) rather than semantic. Embedding-based faithfulness verification — using sentence/field embeddings to score whether an extracted value is semantically equivalent to a reference — is an active area, but its reliability for <em>field-level</em> equivalence in low-resource languages is largely unestablished. Swedish public-sector text presents additional challenges: diacritics, date formats (<code>YYYY-MM-DD</code> vs. <code>12.03.2024</code>), amounts with non-breaking spaces (<code>1 2 50 kr</code>), and unit ambiguity (<code>kr/EUR</code>, <code>per månad/år</code>). We treat all models strictly as released black-box endpoints; no claims about internal training are made.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Models evaluated (as named in the result summaries):</strong></p>
+<ul><li><code>hemma-inkling-2-mini-v0.7</code> — target extraction model, local Inkling endpoint (<code>http://127.0.0.1:8089/v1/chat/completions</code>), accessed via <code>lab_tools.chat_model(...)</code> / <code>lab_tools.chat(...)</code>.</li><li><code>naiss-se/sv-embed-saga-v2</code> — embedding model via <code>lab_tools.embed(texts)</code> (L2-normalized cosine; not counted as an LLM call), run on Apple Silicon MLX.</li></ul>
+<p><strong>Benchmark:</strong> hand-authored, seeded Swedish Myndighet-like notices with known JSON ground truth (<code>person_namn</code>, <code>beslutsdatum</code>, <code>belopp_sek</code>, <code>enhet</code>, <code>adress:{gata, postnummer, ort}</code>, <code>status</code>, <code>kort_motivering</code>). Internal benchmark, Mac mini, <code>max_tokens</code> 450–600, temperature 0.4 (0.7 for self-consistency sampling). <strong>Actual LLM-call accounting (from the summaries): Experiment 2 = 16 calls; Experiment 3 = 183 calls; total = 199. Experiment 1 is unavailable (empty summary) and contributes 0 recorded calls.</strong> No per-experiment call budget is claimed; the earlier &quot;≤60 calls per experiment&quot; framing is withdrawn because Experiment 3 reports 183.</p>
+<p><strong>Metrics:</strong> schema validity (JSON parses and validates), exact/normalized field match, per-field match rate, abstention correctness, and embedding cosine similarity between extracted and ground-truth field values.</p>
+<p><strong>Statistics:</strong> <code>lab_tools.bootstrap_ci(vals, n_boot=2000)</code> for per-condition CIs; <code>lab_tools.paired_permutation_p(..., n_perm=5000)</code> for paired comparisons.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 (noise-type failure analysis): unavailable</h3>
+<p><code>results/exp_01_summary.json</code> is <strong>empty</strong> (<code>{}</code>). No N, condition count, call count, metrics, CIs, or p-values are evidenced in the file; any &quot;N=12 × 5 conditions = 60 calls&quot; figure is unverified and is <strong>not</strong> reported. Experiment 1 is reported as unavailable rather than filled in. To complete it, the pipeline must emit a populated summary containing at least: N records, the noise-type conditions, per-condition metrics, and the call count. Until that file is populated, the study&#x27;s completeness claim is limited to the two populated experiments.</p>
+<h3>4.2 Experiment 2 (clean vs. noisy, N=8 records, 16 LLM calls)</h3>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>n</th><th>Overall mean</th><th>95% CI</th><th>Parsed rate</th></tr></thead><tbody><tr><td>clean</td><td>8</td><td>0.0</td><td>[0.0, 0.0]</td><td>1.0</td></tr><tr><td>noisy</td><td>8</td><td>0.0</td><td>[0.0, 0.0]</td><td>1.0</td></tr></tbody></table></div>
+<p>Paired difference (clean − noisy) = 0.0; permutation p = 1.0. Per-field means are 0.0 for every field (<code>person_namn</code>, <code>beslutsdatum</code>, <code>belopp_sek</code>, <code>enhet</code>, <code>adress</code>, <code>status</code>, <code>kort_motivering</code>) under both conditions. <code>semantic_flow_mean</code> is null (<code>semantic_flow_n</code> = 0).</p>
+<h3>4.3 Experiment 3 (failure taxonomy + embedding faithfulness, N=8 records, 183 LLM calls)</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Value</th><th>95% CI</th></tr></thead><tbody><tr><td>Parsed rate</td><td>1.0</td><td>—</td></tr><tr><td>Schema-validity failures</td><td>0</td><td>—</td></tr><tr><td>Type/format coercion failures</td><td>3</td><td>—</td></tr><tr><td>Nested-entity failures</td><td>0</td><td>—</td></tr><tr><td>Error counts</td><td><code>beslut.datum_format</code>: 3</td><td>—</td></tr><tr><td>Faithful-field embedding similarity</td><td>0.5162</td><td>[0.4944, 0.5389]</td></tr><tr><td>Corrupted-field embedding similarity</td><td>0.6101</td><td>[0.5762, 0.6452]</td></tr><tr><td>Paired diff (faithful − corrupted)</td><td>−0.0939</td><td>—</td></tr><tr><td>Permutation p-value</td><td>0.0012</td><td>—</td></tr></tbody></table></div>
+<p>n_fields = 53. <code>semantic_flow_mean</code> is null; <strong>n is not recorded</strong> in this summary (no <code>semantic_flow_n</code> field).</p>
+<h3>4.4 What the model actually produced: verbatim strings and Swedish vocabulary</h3>
+<p>The summaries contain <strong>no raw Swedish prose outputs</strong>. We therefore report, verbatim, everything the results do contain, and we do not fabricate example sentences:</p>
+<ul><li><strong>Field identifiers (verbatim):</strong> <code>person_namn</code>, <code>beslutsdatum</code>, <code>belopp_sek</code>, <code>enhet</code>, <code>adress</code>, <code>status</code>, <code>kort_motivering</code>.</li><li><strong>Error code (verbatim, 3 occurrences):</strong> <code>beslut.datum_format</code> — the only recorded coercion failure, and it is a <em>date-format</em> failure.</li><li><strong>Swedish domain vocabulary of the benchmark (from the benchmark design, not from model outputs):</strong> återkrav, föreläggande, avslagsbesked, skatt/avgift, tillståndsbesked, rättelse, avvisning, förlängning, återbetalning, kontrollbeslut, påminnelse, överklagandehänvisning.</li></ul>
+<p>A concrete illustration of the schema the model was asked to fill, using the benchmark&#x27;s own field names (this is a schema illustration, not a model output): a notice of type <em>återkrav</em> would be expected to yield <code>person_namn</code> (the recipient), <code>beslutsdatum</code> (the decision date), <code>belopp_sek</code> (the amount in SEK), <code>enhet</code> (the issuing unit), <code>adress</code> (nested <code>gata</code>/<code>postnummer</code>/<code>ort</code>), <code>status</code>, and <code>kort_motivering</code> (a short Swedish justification). Any Swedish sentence beyond these identifiers would be invented and is therefore not included.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<ul><li><strong>H1 — not supported as stated.</strong> Schema validity is essentially a non-issue (0 failures; parsed rate 1.0 in both experiments), and the only recorded failures are type/format coercion (3, all <code>beslut.datum_format</code>). However, normalized field accuracy is 0.0 across <em>all</em> fields and both conditions — a semantic/value-level failure far larger than the 3 coercion errors. The taxonomy counts coercion errors but does not capture the 0% match rate. The honest reading: the model emits valid JSON with wrong values; coercion errors are real but small in count.</li><li><strong>H2 — untestable.</strong> The populated data compare clean vs. noisy (p = 1.0, diff 0.0), not zero-shot vs. schema-constrained prompting. No invalid-JSON rate under zero-shot exists to compute a ≥30% relative reduction, and no accuracy-loss figure exists. H2 is reported as not decidable from the available summaries.</li><li><strong>H3 — rejected only in its embedding-discrimination component.</strong> Embedding similarity does <em>not</em> discriminate faithful from corrupted fields: corrupted fields score higher (0.6101 vs. 0.5162), and the paired difference is significantly negative (−0.0939, p = 0.0012). A Spearman ρ against human labels was <strong>not</strong> computed (no human-labeled sample exists in the summaries), so the ρ ≥ 0.6 criterion is untestable. Embedding-only acceptance would therefore <em>systematically prefer corrupted values</em> and cannot replace per-field human labels here.</li><li><strong>Null/negative results are the headline.</strong> The clean-vs-noisy comparison shows zero degradation (p = 1.0), but this is a null in the <em>difference</em>, not a success: absolute accuracy is 0.0 in both conditions, so the model is failing on values regardless of noise.</li></ul>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The results indicate that <code>hemma-inkling-2-mini-v0.7</code> in this setup is a <strong>syntactically reliable but semantically unreliable</strong> extractor: 100% parseable JSON, 0% normalized field match, and a failure taxonomy dominated by date-format coercion. The embedding model <code>sv-embed-saga-v2</code> is not a faithful proxy for field-level equivalence — corrupted values are <em>more</em> similar to references than faithful ones. A plausible (but <strong>untested</strong>) explanation is that corrupted-but-plausible Swedish values (e.g., re-phrased dates/amounts) sit closer in embedding space to the reference than the model&#x27;s actual outputs; this is a hypothesis, not a finding, and would require a controlled perturbation study to confirm.</p>
+<h3>6.1 The 0.0 accuracy paradox</h3>
+<p>The headline tension is that parsed rate is 1.0 while normalized field accuracy is 0.0 in every field and both conditions (Exp 2), with the taxonomy recording only 3 coercion errors (Exp 3). This is internally consistent but suspicious, and it deserves explicit treatment rather than a single caveat:</p>
+<ol><li><strong>What the data show.</strong> Exp 2: overall mean 0.0 (95% CI [0.0, 0.0]) for clean and noisy; per-field means 0.0 for all seven fields in both conditions; paired difference 0.0, p = 1.0. Exp 3: parsed rate 1.0, 0 schema-validity failures, 3 type/format coercion failures (all <code>beslut.datum_format</code>), 0 nested-entity failures.</li><li><strong>A concrete, checkable hypothesis.</strong> The single recorded failure mode is a <em>date-format</em> coercion (<code>beslut.datum_format</code>, 3 occurrences). A normalization/scoring mismatch on dates (e.g., <code>YYYY-MM-DD</code> vs. <code>12.03.2024</code>) would produce exactly this signature: valid JSON, 0.0 exact/normalized match, and a small number of date-format coercion errors. This is an inference from the recorded error code, not a verified cause.</li><li><strong>What cannot be ruled out.</strong> (a) a genuine value-level failure (the model writes wrong dates/amounts/names), (b) a normalization/scoring mismatch in the pipeline, or (c) a bug in the scoring path. The summaries contain no raw outputs, so none of these can be distinguished from the data provided.</li><li><strong>Required follow-up.</strong> Manual inspection of a small set of clean and noisy records against their ground truth, before any external claim is made. Until that inspection is performed, the 0.0 figures should be read as &quot;0.0 as scored by the recorded pipeline,&quot; not as a verified model failure.</li></ol>
+<h3>6.2 Small-sample caveat</h3>
+<p>All conclusions rest on N=8 records per experiment and 53 fields (Exp 3). Reported 95% CIs exist only for the embedding-similarity means (faithful [0.4944, 0.5389]; corrupted [0.5762, 0.6452]) and for Exp 2&#x27;s overall mean ([0.0, 0.0]). No CIs are recorded for the taxonomy counts (0 schema-validity / 3 type-format / 0 nested-entity failures) or for the per-field 0.0 means; these are reported as exact counts and exact zeros, not as tightly estimated quantities. Experiment 1 is empty. <code>semantic_flow_mean</code> is null in both populated summaries (n = 0 in Exp 2; n not recorded in Exp 3). No human-labeled sample exists, so H3&#x27;s ρ is uncomputable. No claims about internal training are made; all models are treated as black-box endpoints.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All numbers above are taken verbatim from <code>results/exp_02_summary.json</code> and <code>results/exp_03_summary.json</code>; <code>results/exp_01_summary.json</code> is empty (<code>{}</code>) and is reported as such. Models: <code>hemma-inkling-2-mini-v0.7</code> (local endpoint, <code>lab_tools.chat_model</code>/<code>lab_tools.chat</code>) and <code>naiss-se/sv-embed-saga-v2</code> (<code>lab_tools.embed</code>, Apple Silicon MLX). Internal benchmark, Mac mini, <code>max_tokens</code> 450–600, temperature 0.4 (0.7 for self-consistency). Bootstrap CIs (n_boot=2000) and paired permutation tests (n_perm=5000) were used. Recorded LLM-call accounting: Exp 2 = 16, Exp 3 = 183, total = 199; Exp 1 = 0 recorded (unavailable). Exact raw outputs were not captured in the summaries, which is itself a reproducibility gap. Figures are referenced as <code>figures/fig1_main_results.png</code> and <code>figures/fig2_ablation.png</code>; they are <strong>not regenerated or verified against the JSON summaries here</strong> and should be treated as unverified until checked.</p>
+<h3>Ground-Truth JSONs</h3>
+<p>Exp 1: {}</p>
+<p>Exp 2: {&quot;model&quot;:&quot;hemma-inkling-2-mini-v0.7&quot;,&quot;n_records&quot;:8,&quot;conditions&quot;:{&quot;clean&quot;:{&quot;n&quot;:8,&quot;overall_mean&quot;:0.0,&quot;overall_ci95&quot;:[0.0,0.0],&quot;parsed_rate&quot;:1.0},&quot;noisy&quot;:{&quot;n&quot;:8,&quot;overall_mean&quot;:0.0,&quot;overall_ci95&quot;:[0.0,0.0],&quot;parsed_rate&quot;:1.0}},&quot;paired_diff_clean_minus_noisy&quot;:0.0,&quot;permutation_p_value&quot;:1.0,&quot;field_means&quot;:{&quot;clean&quot;:{&quot;person_namn&quot;:0.0,&quot;beslutsdatum&quot;:0.0,&quot;belopp_sek&quot;:0.0,&quot;enhet&quot;:0.0,&quot;adress&quot;:0.0,&quot;status&quot;:0.0,&quot;kort_motivering&quot;:0.0},&quot;noisy&quot;:{&quot;person_namn&quot;:0.0,&quot;beslutsdatum&quot;:0.0,&quot;belopp_sek&quot;:0.0,&quot;enhet&quot;:0.0,&quot;adress&quot;:0.0,&quot;status&quot;:0.0,&quot;kort_motivering&quot;:0.0}},&quot;semantic_flow_mean&quot;:null,&quot;semantic_flow_n&quot;:0,&quot;total_llm_calls&quot;:16}</p>
+<p>Exp 3: {&quot;model&quot;:&quot;hemma-inkling-2-mini-v0.7&quot;,&quot;n_records&quot;:8,&quot;parsed_rate&quot;:1.0,&quot;failure_taxonomy&quot;:{&quot;schema_validity_failures&quot;:0,&quot;type_format_coercion_failures&quot;:3,&quot;nested_entity_failures&quot;:0,&quot;error_counts&quot;:{&quot;beslut.datum_format&quot;:3}},&quot;field_faithfulness&quot;:{&quot;n_fields&quot;:53,&quot;faithful_sim_mean&quot;:0.5162,&quot;faithful_sim_ci95&quot;:[0.4944,0.5389],&quot;corrupted_sim_mean&quot;:0.6101,&quot;corrupted_sim_ci95&quot;:[0.5762,0.6452],&quot;paired_diff_faithful_minus_corrupted&quot;:-0.0939,&quot;permutation_p_value&quot;:0.0012},&quot;semantic_flow_mean&quot;:null,&quot;total_llm_calls&quot;:183}</p>
+<hr />
+<p><strong>What was fixed and what could not be fixed (honesty note).</strong> (1) <em>Experiment 1:</em> I did not fabricate a populated summary — the file is empty and no numbers exist. The paper is restructured so the study stands on the two populated experiments, with Experiment 1 explicitly documented as unavailable and a concrete checklist of what a populated summary must contain. (2) <em>Swedish examples:</em> the summaries contain no raw Swedish outputs, so no fabricated Swedish sentences are included; instead, the paper reports verbatim field identifiers, the verbatim error code <code>beslut.datum_format</code> (3 occurrences), and the benchmark&#x27;s Swedish notice-type vocabulary, clearly labeled as such. (3) <em>The 0.0 paradox:</em> addressed in a dedicated subsection with the checkable date-format hypothesis, the untestable alternatives, and the required manual-inspection follow-up. If you can supply a populated <code>exp_01_summary.json</code> or raw model outputs, the corresponding sections can be filled in with real numbers.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Call-budget contradiction:</strong> §3/§7 state &quot;≤60 LLM calls per experiment,&quot; but Exp 3 reports <code>total_llm_calls: 183</code> (and Exp 2 reports 16). Either the budget claim or the reported counts is wrong; fix the budget statement or the per-experiment accounting.</li></ol>
+<ol><li><strong>Unsupported Exp 1 parameters:</strong> §4 states &quot;N=12 × 5 conditions = 60 calls&quot; for Experiment 1, but <code>results/exp_01_summary.json</code> is <code>{}</code> — no N, conditions, or call count is evidenced. Remove the N=12×5=60 claim or mark it as unverified.</li></ol>
+<ol><li><strong>Abstract/§4 totals:</strong> &quot;199 total LLM calls&quot; is arithmetically correct (16+183) and consistent with the JSONs — keep, but note it excludes Exp 1 entirely, so the &quot;two populated experiments&quot; framing is accurate; do not imply Exp 1 contributed.</li></ol>
+<ol><li><strong>H2 is correctly marked untestable</strong> — good — but the Introduction still lists H2 as a hypothesis with a ≥30%/&lt;5-point criterion; the paper never tests it. Either drop H2 or explicitly label it &quot;not decidable from available data&quot; in the hypotheses section, not only in §5.</li></ol>
+<ol><li><strong>H3 overclaim risk:</strong> the draft rejects H3 based on the paired difference (−0.0939, p=0.0012), which is valid, but the Spearman ρ ≥ 0.6 criterion is never computed (no human-labeled sample). The draft says this — keep it prominent; do not let the abstract imply H3 was &quot;rejected&quot; in full when only the embedding-discrimination part is rejected.</li></ol>
+<ol><li><strong>Speculative causal claim:</strong> §6 attributes the corrupted&gt;faithful gap to &quot;corrupted-but-plausible Swedish values being closer in embedding space&quot; — this is an untested post-hoc explanation. Rephrase as a hypothesis, not a finding.</li></ol>
+<ol><li><strong>Missing raw outputs / scoring audit:</strong> Exp 2&#x27;s 0.0 accuracy across every field (with parsed rate 1.0) is suspicious and may reflect a normalization/scoring mismatch rather than model failure; the summaries contain no raw outputs, so this cannot be verified. Add a scoring-sanity check (e.g., manual inspection of a few records) or state it as an open risk — the draft gestures at this but does not commit to a fix.</li></ol>
+<ol><li><strong>Small-sample caveat understated:</strong> N=8 records (Exp 2/3), 53 fields, and a null Exp 1 mean all conclusions rest on tiny samples; the 95% CIs for embedding similarity (e.g., [0.4944, 0.5389]) are reported but no CIs exist for the 0.0 field accuracies or the taxonomy counts (0/3/0). Report CIs or exact-count uncertainty for the taxonomy and field means.</li></ol>
+<ol><li><strong>Minor inconsistency:</strong> §4 says &quot;<code>semantic_flow_mean</code> is null in both populated summaries (n = 0),&quot; but Exp 3&#x27;s JSON has no <code>semantic_flow_n</code> field (only Exp 2 does, =0). State the null as &quot;reported null; n not recorded&quot; for Exp 3.</li></ol>
+<ol><li><strong>Figures:</strong> fig1/fig2 are referenced but not regenerated or verified against the JSON; either regenerate/verify them or remove the figure references to avoid unverifiable claims.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 19:52 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

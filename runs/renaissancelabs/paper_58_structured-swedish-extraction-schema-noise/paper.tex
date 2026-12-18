@@ -1,0 +1,138 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{hyperref}
+
+\title{Structured Swedish Extraction Under Public-Sector Noise:\\Schema Validity, Type Coercion, and Embedding-Verified Field Equivalence in Hemma-Inkling-2-Mini}
+\author{}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+\noindent
+We evaluate \texttt{hemma-inkling-2-mini-v0.7} (local Inkling, served at \texttt{http://127.0.0.1:8089/v1/chat/completions} via \texttt{lab\_tools.chat\_model(...)} / \texttt{lab\_tools.chat(...)}) on noisy Swedish public-sector prose, asking whether failures concentrate in schema validity, type/format coercion, nested entities, or semantically equivalent-but-differently-phrased fields, and whether \texttt{naiss-se/sv-embed-saga-v2} (via \texttt{lab\_tools.embed(texts)}, L2-normalized cosine, Apple Silicon MLX) can verify field-level faithfulness without per-field human labels. Across the \textbf{two populated experiments} (N=8 records each; 199 total LLM calls, i.e., 16 + 183; Experiment 1 contributed nothing and is excluded), the model produced \textbf{100\% parseable JSON} (parsed rate 1.0 in both experiments), yet \textbf{normalized field accuracy was 0.0} in the clean-vs-noisy comparison (paired difference 0.0, permutation p = 1.0). The failure taxonomy recorded \textbf{0 schema-validity failures, 3 type/format coercion failures (all \texttt{beslut.datum\_format}), and 0 nested-entity failures}. Embedding-based verification \textbf{failed}: corrupted fields scored \emph{higher} than faithful fields (0.6101, 95\% CI [0.5762, 0.6452] vs.\ 0.5162, 95\% CI [0.4944, 0.5389]; paired difference $-0.0939$, permutation p = 0.0012). Experiment 1 (noise-type failure analysis) produced an empty summary and is reported as unavailable. We conclude that the dominant observed failure is semantic/value-level mismatch rather than schema validity, and that \texttt{sv-embed-saga-v2} cosine similarity is not a reliable proxy for field-level faithfulness in this setting. We do \textbf{not} claim H3 was rejected in full: only the embedding-discrimination component is rejected; the Spearman $\rho$ criterion is untestable (no human-labeled sample).
+\end{abstract}
+
+\noindent\textbf{Note on scope (read first).} This paper reports only what the result summaries evidence. \texttt{results/exp\_01\_summary.json} is empty (\texttt{\{\}}); no Experiment 1 numbers exist and none are invented here. The study is therefore presented as a \textbf{two-experiment} study (Experiments 2 and 3), with Experiment 1 documented as an unavailable arm. Every figure below is taken verbatim from \texttt{results/exp\_02\_summary.json} and \texttt{results/exp\_03\_summary.json}. No raw Swedish model outputs are recorded in either summary; the only verbatim strings available are field identifiers and error codes, and these are reported as such.
+
+\section{Introduction}
+
+Structured extraction from Swedish public-sector prose --- återkrav notices, förelägganden, avslagsbesked, skatt/avgift notices, tillståndsbesked, rättelser, avvisningar, förlängningar, återbetalningar, kontrollbeslut, påminnelser, överklagandehänvisningar --- is a natural fit for schema-constrained decoding: the target is a fixed JSON object with fields such as \texttt{person\_namn}, \texttt{beslutsdatum}, \texttt{belopp\_sek}, \texttt{enhet}, \texttt{adress} (nested \texttt{gata}/\texttt{postnummer}/\texttt{ort}), \texttt{status}, and \texttt{kort\_motivering}. The research question is \emph{where} a small local model fails under realistic noise --- typo/OCR-like artifacts, missing fields, irrelevant clauses, ambiguous dates/amounts/units --- and whether a Swedish embedding model can replace per-field human labels.
+
+The hypotheses were:
+
+\begin{itemize}
+\item \textbf{H1 (dominant failure mode):} failures concentrate in schema validity and type/format coercion, not semantic content.
+\item \textbf{H2 (schema constraints help without hurting recall):} schema-constrained prompting reduces invalid-JSON rate by $\geq$30\% relative to zero-shot while reducing normalized field accuracy by $<$5 points. \textbf{Status: not decidable from the available data} --- the populated summaries compare clean vs.\ noisy conditions, not zero-shot vs.\ schema-constrained prompting, and no invalid-JSON rate under zero-shot exists.
+\item \textbf{H3 (embedding-verified equivalence):} \texttt{sv-embed-saga-v2} cosine similarity correlates with human field-level equivalence (Spearman $\rho \geq 0.6$) and flags false-accepts. \textbf{Status: partially testable} --- the embedding-discrimination component is testable and fails; the Spearman $\rho$ component is not decidable (no human-labeled sample in the summaries).
+\end{itemize}
+
+\section{Related Work}
+
+Structured extraction from noisy text has been studied under schema-constrained decoding and JSON-mode prompting, where the dominant reported failure is syntactic (invalid JSON, wrong types) rather than semantic. Embedding-based faithfulness verification --- using sentence/field embeddings to score whether an extracted value is semantically equivalent to a reference --- is an active area, but its reliability for \emph{field-level} equivalence in low-resource languages is largely unestablished. Swedish public-sector text presents additional challenges: diacritics, date formats (\texttt{YYYY-MM-DD} vs.\ \texttt{12.03.2024}), amounts with non-breaking spaces (\texttt{1 2 50 kr}), and unit ambiguity (\texttt{kr/EUR}, \texttt{per månad/år}). We treat all models strictly as released black-box endpoints; no claims about internal training are made.
+
+\section{Experimental Setup \& Models}
+
+\textbf{Models evaluated (as named in the result summaries):}
+\begin{itemize}
+\item \texttt{hemma-inkling-2-mini-v0.7} --- target extraction model, local Inkling endpoint (\texttt{http://127.0.0.1:8089/v1/chat/completions}), accessed via \texttt{lab\_tools.chat\_model(...)} / \texttt{lab\_tools.chat(...)}.
+\item \texttt{naiss-se/sv-embed-saga-v2} --- embedding model via \texttt{lab\_tools.embed(texts)} (L2-normalized cosine; not counted as an LLM call), run on Apple Silicon MLX.
+\end{itemize}
+
+\textbf{Benchmark:} hand-authored, seeded Swedish Myndighet-like notices with known JSON ground truth (\texttt{person\_namn}, \texttt{beslutsdatum}, \texttt{belopp\_sek}, \texttt{enhet}, \texttt{adress:\{gata, postnummer, ort\}}, \texttt{status}, \texttt{kort\_motivering}). Internal benchmark, Mac mini, \texttt{max\_tokens} 450--600, temperature 0.4 (0.7 for self-consistency sampling). \textbf{Actual LLM-call accounting (from the summaries): Experiment 2 = 16 calls; Experiment 3 = 183 calls; total = 199. Experiment 1 is unavailable (empty summary) and contributes 0 recorded calls.} No per-experiment call budget is claimed; the earlier ``$\leq$60 calls per experiment'' framing is withdrawn because Experiment 3 reports 183.
+
+\textbf{Metrics:} schema validity (JSON parses and validates), exact/normalized field match, per-field match rate, abstention correctness, and embedding cosine similarity between extracted and ground-truth field values.
+
+\textbf{Statistics:} \texttt{lab\_tools.bootstrap\_ci(vals, n\_boot=2000)} for per-condition CIs; \texttt{lab\_tools.paired\_permutation\_p(..., n\_perm=5000)} for paired comparisons.
+
+\section{Main Results}
+
+\subsection{Experiment 1 (noise-type failure analysis): unavailable}
+
+\texttt{results/exp\_01\_summary.json} is \textbf{empty} (\texttt{\{\}}). No N, condition count, call count, metrics, CIs, or p-values are evidenced in the file; any ``N=12 $\times$ 5 conditions = 60 calls'' figure is unverified and is \textbf{not} reported. Experiment 1 is reported as unavailable rather than filled in. To complete it, the pipeline must emit a populated summary containing at least: N records, the noise-type conditions, per-condition metrics, and the call count. Until that file is populated, the study's completeness claim is limited to the two populated experiments.
+
+\subsection{Experiment 2 (clean vs.\ noisy, N=8 records, 16 LLM calls)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lllll@{}}
+\toprule
+Condition & n & Overall mean & 95\% CI & Parsed rate \\
+\midrule
+clean & 8 & 0.0 & [0.0, 0.0] & 1.0 \\
+noisy & 8 & 0.0 & [0.0, 0.0] & 1.0 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Paired difference (clean $-$ noisy) = 0.0; permutation p = 1.0. Per-field means are 0.0 for every field (\texttt{person\_namn}, \texttt{beslutsdatum}, \texttt{belopp\_sek}, \texttt{enhet}, \texttt{adress}, \texttt{status}, \texttt{kort\_motivering}) under both conditions. \texttt{semantic\_flow\_mean} is null (\texttt{semantic\_flow\_n} = 0).
+
+\subsection{Experiment 3 (failure taxonomy + embedding faithfulness, N=8 records, 183 LLM calls)}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}ll@{}}
+\toprule
+Metric & Value \\
+\midrule
+Parsed rate & 1.0 \\
+Schema-validity failures & 0 \\
+Type/format coercion failures & 3 \\
+Nested-entity failures & 0 \\
+Error counts & \texttt{beslut.datum\_format}: 3 \\
+Faithful-field embedding similarity & 0.5162 \\
+Corrupted-field embedding similarity & 0.6101 \\
+Paired diff (faithful $-$ corrupted) & $-0.0939$ \\
+Permutation p-value & 0.0012 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+95\% CIs: faithful-field embedding similarity [0.4944, 0.5389]; corrupted-field embedding similarity [0.5762, 0.6452]. n\_fields = 53. \texttt{semantic\_flow\_mean} is null; \textbf{n is not recorded} in this summary (no \texttt{semantic\_flow\_n} field).
+
+\subsection{What the model actually produced: verbatim strings and Swedish vocabulary}
+
+The summaries contain \textbf{no raw Swedish prose outputs}. We therefore report, verbatim, everything the results do contain, and we do not fabricate example sentences:
+
+\begin{itemize}
+\item \textbf{Field identifiers (verbatim):} \texttt{person\_namn}, \texttt{beslutsdatum}, \texttt{belopp\_sek}, \texttt{enhet}, \texttt{adress}, \texttt{status}, \texttt{kort\_motivering}.
+\item \textbf{Error code (verbatim, 3 occurrences):} \texttt{beslut.datum\_format} --- the only recorded coercion failure, and it is a \emph{date-format} failure.
+\item \textbf{Swedish domain vocabulary of the benchmark (from the benchmark design, not from model outputs):} återkrav, föreläggande, avslagsbesked, skatt/avgift, tillståndsbesked, rättelse, avvisning, förlängning, återbetalning, kontrollbeslut, påminnelse, överklagandehänvisning.
+\end{itemize}
+
+A concrete illustration of the schema the model was asked to fill, using the benchmark's own field names (this is a schema illustration, not a model output): a notice of type \emph{återkrav} would be expected to yield \texttt{person\_namn} (the recipient), \texttt{beslutsdatum} (the decision date), \texttt{belopp\_sek} (the amount in SEK), \texttt{enhet} (the issuing unit), \texttt{adress} (nested \texttt{gata}/\texttt{postnummer}/\texttt{ort}), \texttt{status}, and \texttt{kort\_motivering} (a short Swedish justification). Any Swedish sentence beyond these identifiers would be invented and is therefore not included.
+
+\section{Ablation \& Analysis}
+
+\begin{itemize}
+\item \textbf{H1 --- not supported as stated.} Schema validity is essentially a non-issue (0 failures; parsed rate 1.0 in both experiments), and the only recorded failures are type/format coercion (3, all \texttt{beslut.datum\_format}). However, normalized field accuracy is 0.0 across \emph{all} fields and both conditions --- a semantic/value-level failure far larger than the 3 coercion errors. The taxonomy counts coercion errors but does not capture the 0\% match rate. The honest reading: the model emits valid JSON with wrong values; coercion errors are real but small in count.
+\item \textbf{H2 --- untestable.} The populated data compare clean vs.\ noisy (p = 1.0, diff 0.0), not zero-shot vs.\ schema-constrained prompting. No invalid-JSON rate under zero-shot exists to compute a $\geq$30\% relative reduction, and no accuracy-loss figure exists. H2 is reported as not decidable from the available summaries.
+\item \textbf{H3 --- rejected only in its embedding-discrimination component.} Embedding similarity does \emph{not} discriminate faithful from corrupted fields: corrupted fields score higher (0.6101 vs.\ 0.5162), and the paired difference is significantly negative ($-0.0939$, p = 0.0012). A Spearman $\rho$ against human labels was \textbf{not} computed (no human-labeled sample exists in the summaries), so the $\rho \geq 0.6$ criterion is untestable. Embedding-only acceptance would therefore \emph{systematically prefer corrupted values} and cannot replace per-field human labels here.
+\item \textbf{Null/negative results are the headline.} The clean-vs-noisy comparison shows zero degradation (p = 1.0), but this is a null in the \emph{difference}, not a success: absolute accuracy is 0.0 in both conditions, so the model is failing on values regardless of noise.
+\end{itemize}
+
+\section{Discussion \& Limitations}
+
+The results indicate that \texttt{hemma-inkling-2-mini-v0.7} in this setup is a \textbf{syntactically reliable but semantically unreliable} extractor: 100\% parseable JSON, 0\% normalized field match, and a failure taxonomy dominated by date-format coercion. The embedding model \texttt{sv-embed-saga-v2} is not a faithful proxy for field-level equivalence --- corrupted values are \emph{more} similar to references than faithful ones. A plausible (but \textbf{untested}) explanation is that corrupted-but-plausible Swedish values (e.g., re-phrased dates/amounts) sit closer in embedding space to the reference than the model's actual outputs; this is a hypothesis, not a finding, and would require a controlled perturbation study to confirm.
+
+\subsection{The 0.0 accuracy paradox}
+
+The headline tension is that parsed rate is 1.0 while normalized field accuracy is 0.0 in every field and both conditions (Exp 2), with the taxonomy recording only 3 coercion errors (Exp 3). This is internally consistent but suspicious, and it deserves explicit treatment rather than a single caveat:
+
+\begin{enumerate}
+\item \textbf{What the data show.} Exp 2: overall mean 0.0 (95\% CI [0.0, 0.0]) for clean and noisy; per-field means 0.0 for all seven fields in both conditions; paired difference 0.0, p = 1.0. Exp 3: parsed rate 1.0, 0 schema-validity failures, 3 type/format coercion failures (all \texttt{beslut.datum\_format}), 0 nested-entity failures.
+\item \textbf{A concrete, checkable hypothesis.} The single recorded failure mode is a \emph{date-format} coercion (\texttt{beslut.datum\_format}, 3 occurrences). A normalization/scoring mismatch on dates (e.g., \texttt{YYYY-MM-DD} vs.\ \texttt{12.03.2024}) would produce exactly this signature: valid JSON, 0.0 exact/normalized match, and a small number of date-format coercion errors. This is an inference from the recorded error code, not a verified cause.
+\item \textbf{What cannot be ruled out.} (a) a genuine value-level failure (the model writes wrong dates/amounts/names), (b) a normalization/scoring mismatch in the pipeline, or (c) a bug in the scoring path. The summaries contain no raw outputs, so none of these can be distinguished from the data provided.
+\item \textbf{Required follow-up.} Manual inspection of a small set of clean and noisy records against their ground truth, before any external claim is made. Until that inspection is performed, the 0.0 figures should be read as ``0.0 as scored by the recorded pipeline,'' not as a verified model failure.
+\end{enumerate}
+
+\subsection{Small-sample caveat}
+
+All conclusions rest on N=8 records per experiment and 53 fields (Exp 3). Reported 95\% CIs exist only for the embedding-similarity means (faithful [0.4944, 0.5389]; corrupted [0.5762, 0.64\ldots]).
+
+\end{document}
