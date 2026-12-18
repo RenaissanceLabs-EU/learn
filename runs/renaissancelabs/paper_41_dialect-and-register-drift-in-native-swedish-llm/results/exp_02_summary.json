@@ -1,0 +1,169 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 12,
+  "n_registers": 4,
+  "accuracy_standard_register": {
+    "n": 12,
+    "mean": 0.9166666666666666,
+    "ci": {
+      "n": 12,
+      "mean": 0.9167,
+      "std": 0.2887,
+      "ci_low": 0.75,
+      "ci_high": 1.0
+    }
+  },
+  "cosine_distance": {
+    "std_to_dialect_mean": {
+      "n": 12,
+      "mean": 0.0347,
+      "std": 0.0234,
+      "ci_low": 0.0252,
+      "ci_high": 0.0493
+    },
+    "dialect_to_dialect_mean": {
+      "n": 12,
+      "mean": 0.0623,
+      "std": 0.0243,
+      "ci_low": 0.0504,
+      "ci_high": 0.077
+    },
+    "all_pairwise_mean": {
+      "n": 12,
+      "mean": 0.0485,
+      "std": 0.0236,
+      "ci_low": 0.0378,
+      "ci_high": 0.0632
+    },
+    "paired_diff_dialect_minus_std": {
+      "mean": 0.027584455079502527,
+      "ci": {
+        "n": 12,
+        "mean": 0.0276,
+        "std": 0.007,
+        "ci_low": 0.0238,
+        "ci_high": 0.0314
+      },
+      "permutation_p": 0.0008
+    }
+  },
+  "semantic_flow_by_register": {
+    "standard": {
+      "sem_velocity": {
+        "n": 12,
+        "mean": 0.0721,
+        "std": 0.1309,
+        "ci_low": 0.0,
+        "ci_high": 0.1472
+      },
+      "sem_curvature": {
+        "n": 12,
+        "mean": 0.1013,
+        "std": 0.2368,
+        "ci_low": 0.0,
+        "ci_high": 0.2513
+      },
+      "sem_efficiency": {
+        "n": 12,
+        "mean": 0.18,
+        "std": 0.3419,
+        "ci_low": 0.0,
+        "ci_high": 0.3926
+      }
+    },
+    "goteborgska": {
+      "sem_velocity": {
+        "n": 12,
+        "mean": 0.0722,
+        "std": 0.1311,
+        "ci_low": 0.0,
+        "ci_high": 0.1475
+      },
+      "sem_curvature": {
+        "n": 12,
+        "mean": 0.1004,
+        "std": 0.2348,
+        "ci_low": 0.0,
+        "ci_high": 0.2491
+      },
+      "sem_efficiency": {
+        "n": 12,
+        "mean": 0.1811,
+        "std": 0.3433,
+        "ci_low": 0.0,
+        "ci_high": 0.3942
+      }
+    },
+    "skaenska": {
+      "sem_velocity": {
+        "n": 12,
+        "mean": 0.0721,
+        "std": 0.1309,
+        "ci_low": 0.0,
+        "ci_high": 0.1472
+      },
+      "sem_curvature": {
+        "n": 12,
+        "mean": 0.1013,
+        "std": 0.2368,
+        "ci_low": 0.0,
+        "ci_high": 0.2513
+      },
+      "sem_efficiency": {
+        "n": 12,
+        "mean": 0.18,
+        "std": 0.3419,
+        "ci_low": 0.0,
+        "ci_high": 0.3926
+      }
+    },
+    "informal": {
+      "sem_velocity": {
+        "n": 12,
+        "mean": 0.0721,
+        "std": 0.1309,
+        "ci_low": 0.0,
+        "ci_high": 0.1472
+      },
+      "sem_curvature": {
+        "n": 12,
+        "mean": 0.1013,
+        "std": 0.2368,
+        "ci_low": 0.0,
+        "ci_high": 0.2513
+      },
+      "sem_efficiency": {
+        "n": 12,
+        "mean": 0.18,
+        "std": 0.3419,
+        "ci_low": 0.0,
+        "ci_high": 0.3926
+      }
+    }
+  },
+  "text_metrics_by_register": {
+    "standard": {
+      "lix_mean": 35.13916666666667,
+      "kanslisvenska_mean": 0.0,
+      "en_bleed_rate": 0.0
+    },
+    "goteborgska": {
+      "lix_mean": 31.180000000000007,
+      "kanslisvenska_mean": 0.0,
+      "en_bleed_rate": 0.0
+    },
+    "skaenska": {
+      "lix_mean": 35.13916666666667,
+      "kanslisvenska_mean": 0.0,
+      "en_bleed_rate": 0.0
+    },
+    "informal": {
+      "lix_mean": 35.63916666666667,
+      "kanslisvenska_mean": 0.0,
+      "en_bleed_rate": 0.0
+    }
+  },
+  "h2_verdict": "not supported",
+  "h2_diff_mean": 0.027584455079502527,
+  "h2_permutation_p": 0.0008
+}

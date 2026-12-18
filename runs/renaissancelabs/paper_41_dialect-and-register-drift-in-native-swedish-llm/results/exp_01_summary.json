@@ -1,0 +1,161 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 12,
+  "n_registers": 4,
+  "n_calls": 48,
+  "accuracy_per_register": {
+    "standard": {
+      "mean": 0.9166666666666666,
+      "ci_low": 0.75,
+      "ci_high": 1.0,
+      "n": 12
+    },
+    "goteborgska": {
+      "mean": 0.9166666666666666,
+      "ci_low": 0.75,
+      "ci_high": 1.0,
+      "n": 12
+    },
+    "skaenska": {
+      "mean": 0.9166666666666666,
+      "ci_low": 0.75,
+      "ci_high": 1.0,
+      "n": 12
+    },
+    "informal": {
+      "mean": 0.9166666666666666,
+      "ci_low": 0.75,
+      "ci_high": 1.0,
+      "n": 12
+    }
+  },
+  "paired_permutation_vs_standard": {
+    "goteborgska": {
+      "p_value": 1.0,
+      "mean_diff_standard_minus_dialect": 0.0
+    },
+    "skaenska": {
+      "p_value": 1.0,
+      "mean_diff_standard_minus_dialect": 0.0
+    },
+    "informal": {
+      "p_value": 1.0,
+      "mean_diff_standard_minus_dialect": 0.0
+    }
+  },
+  "agreement": {
+    "mean_cosine_sim_across_registers": 0.905996641723387,
+    "mean_exact_match_rate_across_registers": 0.6666666666666666,
+    "per_item": [
+      {
+        "item_id": 1,
+        "mean_cosine_sim": 0.8530728079440695,
+        "exact_match_rate": 0.5
+      },
+      {
+        "item_id": 2,
+        "mean_cosine_sim": 0.9999999801324471,
+        "exact_match_rate": 1.0
+      },
+      {
+        "item_id": 3,
+        "mean_cosine_sim": 1.0000001315351097,
+        "exact_match_rate": 1.0
+      },
+      {
+        "item_id": 4,
+        "mean_cosine_sim": 0.9999999741213806,
+        "exact_match_rate": 1.0
+      },
+      {
+        "item_id": 5,
+        "mean_cosine_sim": 0.6456278520261942,
+        "exact_match_rate": 0.5
+      },
+      {
+        "item_id": 6,
+        "mean_cosine_sim": 0.7861962061180364,
+        "exact_match_rate": 0.5
+      },
+      {
+        "item_id": 7,
+        "mean_cosine_sim": 0.9999997911154045,
+        "exact_match_rate": 1.0
+      },
+      {
+        "item_id": 8,
+        "mean_cosine_sim": 0.9827759865582859,
+        "exact_match_rate": 1.0
+      },
+      {
+        "item_id": 9,
+        "mean_cosine_sim": 0.7279288351715928,
+        "exact_match_rate": 0.5
+      },
+      {
+        "item_id": 10,
+        "mean_cosine_sim": 0.9468045534272204,
+        "exact_match_rate": 0.0
+      },
+      {
+        "item_id": 11,
+        "mean_cosine_sim": 0.9295535892502208,
+        "exact_match_rate": 0.0
+      },
+      {
+        "item_id": 12,
+        "mean_cosine_sim": 0.9999999932806833,
+        "exact_match_rate": 1.0
+      }
+    ]
+  },
+  "text_metrics_per_register": {
+    "standard": {
+      "mean_words": 3.5833333333333335,
+      "mean_lix": 29.6675,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "en_bleed_rate": 0.0
+    },
+    "goteborgska": {
+      "mean_words": 4.166666666666667,
+      "mean_lix": 43.59333333333333,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "en_bleed_rate": 0.0
+    },
+    "skaenska": {
+      "mean_words": 3.4166666666666665,
+      "mean_lix": 39.130833333333335,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "en_bleed_rate": 0.0
+    },
+    "informal": {
+      "mean_words": 4.0,
+      "mean_lix": 37.6425,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "en_bleed_rate": 0.0
+    }
+  },
+  "h1_verdict": {
+    "goteborgska": {
+      "accuracy_drop_pp": 0.0,
+      "approx_ci_low_pp": -25.0,
+      "approx_ci_high_pp": 25.0,
+      "p_value": 1.0,
+      "rejected_h1": false
+    },
+    "skaenska": {
+      "accuracy_drop_pp": 0.0,
+      "approx_ci_low_pp": -25.0,
+      "approx_ci_high_pp": 25.0,
+      "p_value": 1.0,
+      "rejected_h1": false
+    },
+    "informal": {
+      "accuracy_drop_pp": 0.0,
+      "approx_ci_low_pp": -25.0,
+      "approx_ci_high_pp": 25.0,
+      "p_value": 1.0,
+      "rejected_h1": false
+    }
+  }
+}

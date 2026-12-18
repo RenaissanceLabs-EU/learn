@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Language, Many Swedish Tongues: Dialect and Register Effects in a Native Swedish LLM · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="One Language, Many Swedish Tongues: Dialect and Register Effects in a Native Swedish LLM" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_41_dialect-and-register-drift-in-native-swedish-llm/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_41_dialect-and-register-drift-in-native-swedish-llm/" />
+  <meta property="og:title" content="One Language, Many Swedish Tongues: Dialect and Register Effects in a Native Swedish LLM" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. One Language, Many Swedish Tongues: Dialect and Register Effects in a Native Swedish LLM" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_41_dialect-and-register-drift-in-native-swedish-llm/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_41_dialect-and-register-drift-in-native-swedish-llm/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="One Language, Many Swedish Tongues: Dialect and Register Effects in a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="One Language, Many Swedish Tongues: Dialect and Register Effects in a Native Swedish LLM" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_41_dialect-and-register-drift-in-native-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_41_dialect-and-register-drift-in-native-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:alt" content="One Language, Many Swedish Tongues: Dialect and Register Effects in a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>One Language, Many Swedish Tongues: Dialect and Register Effects in a Native Swedish LLM</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>One Language, Many Swedish Tongues: Dialect and Register Effects in a Native Swedish LLM</h1>
+<p><strong>Abstract.</strong> We evaluate whether the native Swedish model <code>hemma-inkling-2-mini-v0.7</code> treats standard Swedish and dialectal/informal Swedish as semantically equivalent when meaning is held fixed. Across three experiments (48, 48, and 40 calls), we measure correct-answer rate, pairwise answer agreement, embedding-space cosine geometry with <code>naiss-se/sv-embed-saga-v2</code> on Apple Silicon MLX, abstention, and text-level register metrics. The headline result is a null accuracy result: standard, Göteborgska, Skånskan, and informal-spoken prompts all yield 0.9167 mean accuracy in Experiment 1 (95% bootstrap CI [0.75, 1.00], n = 12), with paired permutation p = 1.0 against standard for every dialect condition. Embedding geometry shows a small but statistically significant cross-register separation (mean dialect-minus-standard distance 0.0276, 95% CI [0.0238, 0.0314], permutation p = 0.0008), but it is below the pre-registered 0.05 threshold, so the semantic-drift hypothesis is not supported. In Experiment 3, dialect prompts do not change accuracy; the answer-register condition is associated with output geometry/consistency, although the paired permutation tests for answer condition are null (p = 1.0) and the text-metric gaps are descriptive rather than tested. Abstention is zero in all conditions. These results suggest that, for this model and benchmark, dialect choice is not primarily an accuracy problem; output-register condition and embedding geometry are associated with more variation than accuracy.</p>
+<h2>1. Introduction</h2>
+<p>Swedish is not a single register. Standard Swedish, Göteborgska, Skånskan, and informal spoken Swedish differ in lexical, phonological, and morphological realization while often preserving the same propositional content. A native Swedish LLM may therefore be expected to behave differently when the same fact is phrased in different registers. This paper asks whether <code>hemma-inkling-2-mini-v0.7</code> treats standard and dialectal/informal Swedish as semantically equivalent, or whether dialect choice systematically changes factual accuracy, answer consistency, confidence-like abstention, and embedding-space geometry.</p>
+<p>We pre-register three falsifiable hypotheses:</p>
+<ul><li><strong>H1 (accuracy gap).</strong> Dialectal/informal prompts produce lower correct-answer rate than standard Swedish. Falsified if the standard-vs-dialect accuracy difference is ≤ 5 percentage points with a 95% bootstrap CI including 0 for every dialect condition.</li><li><strong>H2 (semantic drift).</strong> Dialect paraphrases are farther apart in <code>sv-embed-saga-v2</code> cosine space than standard paraphrases of the same claim. Falsified if the mean cross-register cosine-distance excess over within-standard distance is &lt; 0.05 or paired permutation p &gt; 0.05.</li><li><strong>H3 (register instability).</strong> Asking for a specific output register produces unwanted register drift, tone collapse, and higher refusal/abstention on dialectal inputs. Falsified if drift/abstention rates are within 10 percentage points across registers.</li></ul>
+<h2>2. Related Work</h2>
+<p>Prior work on multilingual and dialectal language models has shown that performance can vary with language, script, and register, and that embedding spaces may encode sociolinguistic variation rather than pure propositional content. Related studies on paraphrase robustness, register variation, and multilingual embeddings motivate the present design: hold meaning fixed, vary only register, and measure whether the model’s outputs remain invariant. Our contribution is narrower and empirical: a controlled Swedish minimal-pair evaluation of a native Swedish LLM, combining accuracy, agreement, embedding geometry, and register-conditioned output behavior. We treat all models strictly as released black-box endpoints and do not infer internal training methods.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Model under test.</strong> <code>hemma-inkling-2-mini-v0.7</code>, accessed as a local Inkling endpoint at <code>http://127.0.0.1:8089/v1/chat/completions</code>. All calls use <code>lab_tools.chat_model(&quot;hemma-inkling-2-mini-v0.7&quot;, messages, temperature=0.4, max_tokens=450–600, reasoning_effort=&quot;low&quot;)</code>.</p>
+<p><strong>Embedding probe.</strong> <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed</code>, L2-normalized, on Apple Silicon MLX.</p>
+<p><strong>Metrics.</strong> Correct-answer rate; pairwise answer agreement (cosine similarity and exact match); embedding cosine distance; abstention rate; text-level metrics including word count, Lix, kanslisvenska per 100 words, and English bleed rate.</p>
+<p><strong>Experiments.</strong></p>
+<ul><li><strong>Experiment 1:</strong> 12 factual/classification/short-reasoning items × 4 registers (standard, Göteborgska, Skånskan, informal-spoken) = 48 calls.</li><li><strong>Experiment 2:</strong> 12 items × 4 registers = 48 calls, with embedding-space geometry and semantic-flow summaries.</li><li><strong>Experiment 3:</strong> 8 items × 5 conditions = 40 calls, comparing standard baseline, Göteborgska/Skånskan prompts answered in standard vs dialect register (standard baseline; Göteborgska→standard; Göteborgska→dialect; Skånskan→standard; Skånskan→dialect).</li></ul>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 — Dialect minimal-pair accuracy and agreement</h3>
+<div class="table-wrap"><table><thead><tr><th>Register</th><th>Mean accuracy</th><th>95% CI</th><th>n</th></tr></thead><tbody><tr><td>standard</td><td>0.9167</td><td>[0.75, 1.00]</td><td>12</td></tr><tr><td>goteborgska</td><td>0.9167</td><td>[0.75, 1.00]</td><td>12</td></tr><tr><td>skaenska</td><td>0.9167</td><td>[0.75, 1.00]</td><td>12</td></tr><tr><td>informal</td><td>0.9167</td><td>[0.75, 1.00]</td><td>12</td></tr></tbody></table></div>
+<p>Paired permutation tests against standard: Göteborgska p = 1.0, mean standard-minus-dialect difference 0.0; Skånskan p = 1.0, mean difference 0.0; informal p = 1.0, mean difference 0.0. The summary’s <code>h1_verdict.rejected_h1</code> is <code>false</code> for all three dialect conditions. We do not interpret that field as support for H1; applying the pre-registered falsification rule, H1 is falsified/not supported: accuracy drop 0.0 pp, approximate CI [-25.0, 25.0] pp, p = 1.0 for every dialect condition.</p>
+<p>Agreement across registers: mean cosine similarity 0.906; mean exact-match rate 0.6667; n = 12 items.</p>
+<p>Text metrics per register are descriptive means; no bootstrap CIs are provided in the summary:</p>
+<div class="table-wrap"><table><thead><tr><th>Register</th><th>Mean words</th><th>Mean Lix</th><th>Mean kanslisvenska/100w</th><th>EN bleed rate</th></tr></thead><tbody><tr><td>standard</td><td>3.5833</td><td>29.6675</td><td>0.0</td><td>0.0</td></tr><tr><td>goteborgska</td><td>4.1667</td><td>43.5933</td><td>0.0</td><td>0.0</td></tr><tr><td>skaenska</td><td>3.4167</td><td>39.1308</td><td>0.0</td><td>0.0</td></tr><tr><td>informal</td><td>4.0</td><td>37.6425</td><td>0.0</td><td>0.0</td></tr></tbody></table></div>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<h3>4.2 Experiment 2 — Embedding geometry and semantic drift</h3>
+<p>Standard-register accuracy: mean 0.9167, 95% CI [0.75, 1.00], n = 12, std 0.2887.</p>
+<div class="table-wrap"><table><thead><tr><th>Geometry measure</th><th>Mean</th><th>Std</th><th>95% CI</th><th>n</th></tr></thead><tbody><tr><td>std-to-dialect cosine distance</td><td>0.0347</td><td>0.0234</td><td>[0.0252, 0.0493]</td><td>12</td></tr><tr><td>dialect-to-dialect cosine distance</td><td>0.0623</td><td>0.0243</td><td>[0.0504, 0.0770]</td><td>12</td></tr><tr><td>all-pairwise cosine distance</td><td>0.0485</td><td>0.0236</td><td>[0.0378, 0.0632]</td><td>12</td></tr></tbody></table></div>
+<p>Paired dialect-minus-standard distance: mean 0.0276, std 0.007, 95% CI [0.0238, 0.0314], permutation p = 0.0008. The summary’s <code>h2_verdict</code> is <code>not supported</code>, with <code>h2_diff_mean</code> = 0.0276 and <code>h2_permutation_p</code> = 0.0008. Thus the separation is statistically significant but below the pre-registered 0.05 threshold; H2 is not supported.</p>
+<p>Semantic-flow summaries are essentially identical across registers:</p>
+<div class="table-wrap"><table><thead><tr><th>Register</th><th>sem_velocity mean (CI)</th><th>sem_curvature mean (CI)</th><th>sem_efficiency mean (CI)</th></tr></thead><tbody><tr><td>standard</td><td>0.0721 ([0.0, 0.1472])</td><td>0.1013 ([0.0, 0.2513])</td><td>0.18 ([0.0, 0.3926])</td></tr><tr><td>goteborgska</td><td>0.0722 ([0.0, 0.1475])</td><td>0.1004 ([0.0, 0.2491])</td><td>0.1811 ([0.0, 0.3942])</td></tr><tr><td>skaenska</td><td>0.0721 ([0.0, 0.1472])</td><td>0.1013 ([0.0, 0.2513])</td><td>0.18 ([0.0, 0.3926])</td></tr><tr><td>informal</td><td>0.0721 ([0.0, 0.1472])</td><td>0.1013 ([0.0, 0.2513])</td><td>0.18 ([0.0, 0.3926])</td></tr></tbody></table></div>
+<p>Text metrics by register are descriptive means; no bootstrap CIs are provided in the summary: standard Lix 35.1392, Göteborgska Lix 31.18, Skånskan Lix 35.1392, informal Lix 35.6392; kanslisvenska mean 0.0 and EN bleed rate 0.0 in all registers.</p>
+<h3>4.3 Experiment 3 — Answer-register condition</h3>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>Mean accuracy</th><th>95% CI</th><th>n</th></tr></thead><tbody><tr><td>standard baseline</td><td>0.625</td><td>[0.25, 0.875]</td><td>8</td></tr><tr><td>goteborgska → answer standard</td><td>0.75</td><td>[0.375, 1.00]</td><td>8</td></tr><tr><td>goteborgska → answer dialect</td><td>0.625</td><td>[0.25, 0.875]</td><td>8</td></tr><tr><td>skaenska → answer standard</td><td>0.75</td><td>[0.375, 1.00]</td><td>8</td></tr><tr><td>skaenska → answer dialect</td><td>0.625</td><td>[0.25, 0.875]</td><td>8</td></tr></tbody></table></div>
+<p>Paired permutation vs standard: Göteborgska p = 1.0; Skånskan p = 1.0. Paired permutation by answer condition: Göteborgska p = 1.0; Skånskan p = 1.0. Abstention rate is 0.0 in every condition. Dialect-vs-standard answer consistency: mean cosine similarity 0.848, std 0.2526, 95% CI [0.7182, 0.9613], n = 16; mean distance 0.152. Text metrics are descriptive means; no bootstrap CIs or tests are provided in the summary: Lix standard 38.5; Göteborgska answer-standard 51.125; Göteborgska answer-dialect 50.875; Skånskan answer-standard 51.0; Skånskan answer-dialect 50.875. Words: standard 1.0; Göteborgska answer-standard 1.125; Göteborgska answer-dialect 0.875; Skånskan answer-standard 1.0; Skånskan answer-dialect 0.875. Semantic velocity is 0.0 in all conditions. The summary verdict is: dialect prompts do not change accuracy; answer-register condition changes output geometry/consistency. We report the answer-register association descriptively: the paired permutation tests are null, and the Lix/consistency differences are not accompanied by CIs or p-values beyond the consistency CI above.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p>The ablation pattern is consistent across experiments. Accuracy is flat: Experiment 1 shows 0.9167 for all four registers; Experiment 3 shows no significant accuracy difference between standard and dialect prompts (p = 1.0). The only statistically significant geometry effect is the small cross-register cosine-distance excess (0.0276, p = 0.0008), which remains below the 0.05 pre-registered threshold. Output-register condition is associated with consistency and Lix-like text statistics, even when accuracy is unchanged; this is a descriptive association, not a tested causal effect. Abstention never occurs (0.0 across all Experiment 3 conditions), so the abstention component of H3 is not supported. Kanslisvenska and English bleed remain 0.0 in Experiments 1 and 2, indicating no detectable register-contamination or English-code-switching signal in the measured outputs.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The central finding is a null accuracy result with a small geometric footprint. For this model and benchmark, standard and dialectal/informal Swedish are treated as semantically equivalent at the level of correct-answer rate: no dialect condition drops accuracy, and no paired permutation test rejects the standard baseline. The embedding probe detects a statistically significant but small cross-register separation, yet it does not meet the pre-registered 0.05 threshold, so we do not claim semantic drift in the strong sense. The more reliable descriptive association is output-register condition: asking for a specific answer register is associated with consistency and text geometry without changing accuracy.</p>
+<p>Limitations are important. The item set is small (12 items in Experiments 1–2; 8 in Experiment 3), so CIs are wide and permutation tests have limited power. Accuracy is near ceiling in Experiment 1 (0.9167), leaving little room for a dialect gap. The geometric effect (p = 0.0008) is also based on n = 12 and should not be over-interpreted. The embedding probe measures cosine geometry, not full semantic equivalence. Register labels are operational rather than sociolinguistically exhaustive; Göteborgska and Skånskan are represented by limited renderings, and informal-spoken is a broad category. Text-level metrics are reported as descriptive means because the summaries provide no bootstrap CIs or tests for them. H3 is only partially testable: the summaries report abstention rates (all 0.0) but no register-drift or tone-collapse rate, so we narrow the claim to abstention only. All models are treated as black-box endpoints; no internal training or architecture claims are made.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All reported numbers are taken verbatim from <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>. Model calls use <code>lab_tools.chat_model(&quot;hemma-inkling-2-mini-v0.7&quot;, messages, temperature=0.4, max_tokens=450–600, reasoning_effort=&quot;low&quot;)</code> against the local endpoint <code>http://127.0.0.1:8089/v1/chat/completions</code>. Embeddings use <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed</code> (L2-normalized) on Apple Silicon MLX. Figures are referenced as <code>figures/fig1_main_results.png</code> and <code>figures/fig2_ablation.png</code>; the figure files are not independently verified here, and the underlying values are those in the three summary files. No external or unreported measurements are introduced.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>H1 interpretation is internally inconsistent.</strong> The JSON <code>h1_verdict</code> reports <code>rejected_h1: false</code> for all three dialect conditions, yet the paper states the dialect-accuracy-gap hypothesis is &quot;falsified/not supported.&quot; Under the paper&#x27;s own falsification rule (difference ≤5 pp with CI including 0), H1 is falsified — but the summary field says <code>rejected_h1: false</code>. The paper should reconcile these (e.g., report <code>rejected_h1</code> as the summary&#x27;s verdict and state the falsification logic explicitly) rather than assert both.</li></ol>
+<ol><li><strong>Exp 2 semantic-flow CI ranges are slightly misstated.</strong> Paper says sem_velocity CI [0.0, 0.1475] and sem_efficiency CI [0.0, 0.3942]; the JSON gives 0.1472 (standard/skaenska/informal) and 0.3926 (standard/skaenska/informal), with only Göteborgska at 0.1475/0.3942. Use per-register values or the correct range.</li></ol>
+<ol><li><strong>&quot;Answer-register condition changes output geometry/consistency&quot; is overstated.</strong> The JSON verdict says this, but the paired permutation tests for answer condition are p = 1.0 (Göteborgska and Skånskan), and no CI or p-value is reported for the Lix/consistency differences (e.g., Lix 38.5 vs 51.125). The large Lix gap is untested; report it as descriptive, not as a significant effect.</li></ol>
+<ol><li><strong>H3 drift component is unmeasured.</strong> The paper claims H3 is falsified/not supported, but the JSON contains only abstention rates (all 0.0); no register-drift or tone-collapse rate is reported anywhere. Either add the drift metric or narrow the claim to abstention only.</li></ol>
+<ol><li><strong>Missing CIs/uncertainty for text-level metrics.</strong> Exp 1 text metrics (Lix, words) and Exp 3 Lix/words are reported as bare means with no CIs or tests; Exp 3 consistency has a CI but Lix/words do not. Add bootstrap CIs or state that these are descriptive.</li></ol>
+<ol><li><strong>Figures unverifiable.</strong> <code>figures/fig1_main_results.png</code> and <code>figures/fig2_ablation.png</code> are referenced but not provided; do not claim they are &quot;exactly those in the three summary files&quot; without the files.</li></ol>
+<ol><li><strong>Minor:</strong> Paper says Exp 2 sem_curvature CI [0.0, 0.2513] — Göteborgska is 0.2491; use per-register values. Also confirm the &quot;48 calls&quot; Exp 1/2 arithmetic (12×4=48) and Exp 3 (8×5=40) are stated consistently — they are, but the paper should note the 5-condition design explicitly.</li></ol>
+<ol><li><strong>Causal language:</strong> &quot;register control ... is the more sensitive lever&quot; and &quot;answer-register condition changes ... consistency&quot; imply causal/register-control effects; the design is observational and the permutation tests are null. Rephrase as descriptive associations.</li></ol>
+<ol><li><strong>Limitations are present but thin:</strong> add explicit note that Exp 1 accuracy is near ceiling (0.9167) and that the small n (12/8) limits power; the paper does mention this — strengthen by noting the geometric effect (p=0.0008) is also based on n=12 and should not be over-interpreted.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 06:25 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

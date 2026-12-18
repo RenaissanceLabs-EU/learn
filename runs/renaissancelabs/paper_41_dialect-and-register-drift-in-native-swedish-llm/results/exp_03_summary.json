@@ -1,0 +1,94 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 8,
+  "n_calls": 40,
+  "accuracy": {
+    "standard_baseline": {
+      "n": 8,
+      "mean": 0.625,
+      "std": 0.5175,
+      "ci_low": 0.25,
+      "ci_high": 0.875
+    },
+    "goteborgska_answer_standard": {
+      "n": 8,
+      "mean": 0.75,
+      "std": 0.4629,
+      "ci_low": 0.375,
+      "ci_high": 1.0
+    },
+    "goteborgska_answer_dialect": {
+      "n": 8,
+      "mean": 0.625,
+      "std": 0.5175,
+      "ci_low": 0.25,
+      "ci_high": 0.875
+    },
+    "skaenska_answer_standard": {
+      "n": 8,
+      "mean": 0.75,
+      "std": 0.4629,
+      "ci_low": 0.375,
+      "ci_high": 1.0
+    },
+    "skaenska_answer_dialect": {
+      "n": 8,
+      "mean": 0.625,
+      "std": 0.5175,
+      "ci_low": 0.25,
+      "ci_high": 0.875
+    }
+  },
+  "paired_permutation_vs_standard": {
+    "goteborgska": 1.0,
+    "skaenska": 1.0
+  },
+  "paired_permutation_answer_condition": {
+    "goteborgska": 1.0,
+    "skaenska": 1.0
+  },
+  "abstention_rate": {
+    "standard": 0.0,
+    "goteborgska_answer_standard": 0.0,
+    "goteborgska_answer_dialect": 0.0,
+    "skaenska_answer_standard": 0.0,
+    "skaenska_answer_dialect": 0.0
+  },
+  "consistency_cosine_sim_dialect_vs_standard_answer": {
+    "mean": 0.8479633238166571,
+    "ci": {
+      "n": 16,
+      "mean": 0.848,
+      "std": 0.2526,
+      "ci_low": 0.7182,
+      "ci_high": 0.9613
+    },
+    "mean_distance": 0.15203667618334293
+  },
+  "text_metrics": {
+    "lix": {
+      "standard": 38.5,
+      "goteborgska_answer_standard": 51.125,
+      "goteborgska_answer_dialect": 50.875,
+      "skaenska_answer_standard": 51.0,
+      "skaenska_answer_dialect": 50.875
+    },
+    "words": {
+      "standard": 1.0,
+      "goteborgska_answer_standard": 1.125,
+      "goteborgska_answer_dialect": 0.875,
+      "skaenska_answer_standard": 1.0,
+      "skaenska_answer_dialect": 0.875
+    }
+  },
+  "semantic_flow": {
+    "sem_velocity": {
+      "standard": 0.0,
+      "goteborgska_answer_standard": 0.0,
+      "goteborgska_answer_dialect": 0.0,
+      "skaenska_answer_standard": 0.0,
+      "skaenska_answer_dialect": 0.0
+    }
+  },
+  "verdict": "dialect prompts do not change accuracy; answer-register condition changes output geometry/consistency"
+}
