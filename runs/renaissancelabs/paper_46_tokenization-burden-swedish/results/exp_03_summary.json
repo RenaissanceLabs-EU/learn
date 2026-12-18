@@ -1,0 +1,224 @@
+{
+  "experiment": "exp_03_targeted_ablation",
+  "models": {
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow": {
+      "n": 24,
+      "sv_orig": {
+        "n": 8,
+        "accuracy": {
+          "n": 8,
+          "mean": 0.75,
+          "std": 0.4629,
+          "ci_low": 0.5,
+          "ci_high": 1.0
+        },
+        "fertility": {
+          "n": 8,
+          "mean": 2.3305,
+          "std": 0.4623,
+          "ci_low": 2.0688,
+          "ci_high": 2.6486
+        },
+        "sem_velocity": {
+          "n": 8,
+          "mean": 0.0564,
+          "std": 0.1224,
+          "ci_low": 0.0,
+          "ci_high": 0.1426
+        }
+      },
+      "sv_trans": {
+        "n": 8,
+        "accuracy": {
+          "n": 8,
+          "mean": 0.625,
+          "std": 0.5175,
+          "ci_low": 0.25,
+          "ci_high": 0.875
+        },
+        "fertility": {
+          "n": 8,
+          "mean": 2.2809,
+          "std": 0.2646,
+          "ci_low": 2.1097,
+          "ci_high": 2.4546
+        },
+        "sem_velocity": {
+          "n": 8,
+          "mean": 0.0938,
+          "std": 0.1783,
+          "ci_low": 0.0,
+          "ci_high": 0.2065
+        }
+      },
+      "en": {
+        "n": 8,
+        "accuracy": {
+          "n": 8,
+          "mean": 0.625,
+          "std": 0.5175,
+          "ci_low": 0.25,
+          "ci_high": 0.875
+        },
+        "fertility": {
+          "n": 8,
+          "mean": 1.4336,
+          "std": 0.2453,
+          "ci_low": 1.3081,
+          "ci_high": 1.6201
+        },
+        "sem_velocity": {
+          "n": 8,
+          "mean": 0.1883,
+          "std": 0.2075,
+          "ci_low": 0.0521,
+          "ci_high": 0.3244
+        }
+      },
+      "paired": {
+        "sv_vs_en_fertility_diff": {
+          "n": 8,
+          "mean": 0.897,
+          "std": 0.6098,
+          "ci_low": 0.5179,
+          "ci_high": 1.3052
+        },
+        "sv_vs_en_fertility_p": 0.0182,
+        "sv_vs_en_accuracy_diff": {
+          "n": 8,
+          "mean": 0.125,
+          "std": 0.3536,
+          "ci_low": 0.0,
+          "ci_high": 0.375
+        },
+        "sv_vs_en_accuracy_p": 1.0,
+        "sv_orig_vs_trans_fertility_p": 0.75045,
+        "sv_orig_vs_trans_accuracy_p": 1.0,
+        "sv_orig_vs_trans_fertility_diff": {
+          "n": 8,
+          "mean": 0.0496,
+          "std": 0.4381,
+          "ci_low": -0.2463,
+          "ci_high": 0.3514
+        },
+        "sv_orig_vs_trans_accuracy_diff": {
+          "n": 8,
+          "mean": 0.125,
+          "std": 0.3536,
+          "ci_low": 0.0,
+          "ci_high": 0.375
+        }
+      }
+    },
+    "gemma-4-12b-base": {
+      "n": 24,
+      "sv_orig": {
+        "n": 8,
+        "accuracy": {
+          "n": 8,
+          "mean": 0.625,
+          "std": 0.5175,
+          "ci_low": 0.25,
+          "ci_high": 0.875
+        },
+        "fertility": {
+          "n": 8,
+          "mean": 2.3765,
+          "std": 0.4393,
+          "ci_low": 2.1187,
+          "ci_high": 2.6779
+        },
+        "sem_velocity": {
+          "n": 8,
+          "mean": 0.0675,
+          "std": 0.1263,
+          "ci_low": 0.0,
+          "ci_high": 0.1563
+        }
+      },
+      "sv_trans": {
+        "n": 8,
+        "accuracy": {
+          "n": 8,
+          "mean": 0.625,
+          "std": 0.5175,
+          "ci_low": 0.25,
+          "ci_high": 0.875
+        },
+        "fertility": {
+          "n": 8,
+          "mean": 2.3278,
+          "std": 0.3221,
+          "ci_low": 2.1205,
+          "ci_high": 2.5441
+        },
+        "sem_velocity": {
+          "n": 8,
+          "mean": 0.0521,
+          "std": 0.109,
+          "ci_low": 0.0,
+          "ci_high": 0.1279
+        }
+      },
+      "en": {
+        "n": 8,
+        "accuracy": {
+          "n": 8,
+          "mean": 0.625,
+          "std": 0.5175,
+          "ci_low": 0.25,
+          "ci_high": 0.875
+        },
+        "fertility": {
+          "n": 8,
+          "mean": 1.4211,
+          "std": 0.2472,
+          "ci_low": 1.2998,
+          "ci_high": 1.6063
+        },
+        "sem_velocity": {
+          "n": 8,
+          "mean": 0.1945,
+          "std": 0.2115,
+          "ci_low": 0.0521,
+          "ci_high": 0.3299
+        }
+      },
+      "paired": {
+        "sv_vs_en_fertility_diff": {
+          "n": 8,
+          "mean": 0.9554,
+          "std": 0.5065,
+          "ci_low": 0.6761,
+          "ci_high": 1.3074
+        },
+        "sv_vs_en_fertility_p": 0.009,
+        "sv_vs_en_accuracy_diff": {
+          "n": 8,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        },
+        "sv_vs_en_accuracy_p": 1.0,
+        "sv_orig_vs_trans_fertility_p": 1.0,
+        "sv_orig_vs_trans_accuracy_p": 1.0,
+        "sv_orig_vs_trans_fertility_diff": {
+          "n": 8,
+          "mean": 0.0487,
+          "std": 0.2969,
+          "ci_low": -0.1066,
+          "ci_high": 0.267
+        },
+        "sv_orig_vs_trans_accuracy_diff": {
+          "n": 8,
+          "mean": 0.0,
+          "std": 0.0,
+          "ci_low": 0.0,
+          "ci_high": 0.0
+        }
+      }
+    }
+  },
+  "n_llm_calls": 48
+}

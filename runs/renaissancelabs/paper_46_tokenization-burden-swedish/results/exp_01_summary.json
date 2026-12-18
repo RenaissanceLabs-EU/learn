@@ -1,0 +1,89 @@
+{
+  "experiment": "exp_01_tokenization_burden",
+  "primary_model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "baseline_model": "gemma-4-12b-base",
+  "phase_a": {
+    "n_pairs": 16,
+    "tokenizer_available": true,
+    "mean_fertility_gap": 0.9338238150738152,
+    "gap_ci": {
+      "n": 16,
+      "mean": 0.9338,
+      "std": 0.4446,
+      "ci_low": 0.718,
+      "ci_high": 1.1315
+    },
+    "paired_perm_p": 0.0002,
+    "mean_sv_fertility": 2.0575167887667885,
+    "mean_en_fertility": 1.1236929736929735,
+    "mean_sv_chars_per_token": 3.6667467528652793,
+    "mean_en_chars_per_token": 5.782189685314685,
+    "regression_r2_gap_on_features": 0.646350903409096,
+    "regression_beta": {
+      "intercept": 0.6245886119932282,
+      "diacritic": -0.0025093097306014846,
+      "compound": 0.5007868702941288,
+      "inflection": -0.005654893992415079
+    },
+    "feature_explained_share": 0.646350903409096
+  },
+  "phase_b": {
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow": {
+      "sv_fertility_mean": 4.023695054945055,
+      "en_fertility_mean": 3.901533189033189,
+      "sv_fertility_ci": {
+        "n": 8,
+        "mean": 4.0237,
+        "std": 0.5684,
+        "ci_low": 3.6737,
+        "ci_high": 4.3876
+      },
+      "en_fertility_ci": {
+        "n": 8,
+        "mean": 3.9015,
+        "std": 0.7058,
+        "ci_low": 3.4768,
+        "ci_high": 4.371
+      },
+      "n_sv": 8,
+      "n_en": 8,
+      "paired_perm_p": 0.32294,
+      "mean_gap": 0.12216186591186579
+    },
+    "gemma-4-12b-base": {
+      "sv_fertility_mean": 4.023695054945055,
+      "en_fertility_mean": 3.901533189033189,
+      "sv_fertility_ci": {
+        "n": 8,
+        "mean": 4.0237,
+        "std": 0.5684,
+        "ci_low": 3.6737,
+        "ci_high": 4.3876
+      },
+      "en_fertility_ci": {
+        "n": 8,
+        "mean": 3.9015,
+        "std": 0.7058,
+        "ci_low": 3.4768,
+        "ci_high": 4.371
+      },
+      "n_sv": 8,
+      "n_en": 8,
+      "paired_perm_p": 0.32294,
+      "mean_gap": 0.12216186591186579
+    }
+  },
+  "h3_fertility_vs_repetition": {
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow": {
+      "corr_fertility_repetition": 0.0,
+      "perm_p": 0.0,
+      "n": 16
+    },
+    "gemma-4-12b-base": {
+      "corr_fertility_repetition": 0.0,
+      "perm_p": 0.0,
+      "n": 16
+    }
+  },
+  "n_llm_calls": 32
+}

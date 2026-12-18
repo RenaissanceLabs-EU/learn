@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tokenization Burden: How Swedish Orthography and Compounding Fragment the Token Stream of a Native Swedish LLM · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="Tokenization Burden: How Swedish Orthography and Compounding Fragment the Token Stream of a Native Swedish LLM" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_46_tokenization-burden-swedish/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_46_tokenization-burden-swedish/" />
+  <meta property="og:title" content="Tokenization Burden: How Swedish Orthography and Compounding Fragment the Token Stream of a Native Swedish LLM" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. Tokenization Burden: How Swedish Orthography and Compounding Fragment the Token Stream of a Native Swedish LLM" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_46_tokenization-burden-swedish/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_46_tokenization-burden-swedish/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Tokenization Burden: How Swedish Orthography and Compounding Fragment the Token Stream of a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Tokenization Burden: How Swedish Orthography and Compounding Fragment the Token Stream of a Native Swedish LLM" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_46_tokenization-burden-swedish/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_46_tokenization-burden-swedish/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Tokenization Burden: How Swedish Orthography and Compounding Fragment the Token Stream of a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Tokenization Burden: How Swedish Orthography and Compounding Fragment the Token Stream of a Native Swedish LLM</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Tokenization Burden: How Swedish Orthography and Compounding Fragment the Token Stream of a Native Swedish LLM</h1>
+<p><strong>Abstract.</strong> Swedish orthography — diacritics (å/ä/ö), agglutinative compounding, and rich inflection — is hypothesized to inflate token fertility (tokens per word) and degrade per-token model behavior relative to English, beyond vocabulary-size effects. We evaluate the native Swedish model <code>naiss-se/hemma-gemma-4-12b-v0.8-flow</code> against the English-centric baseline <code>gemma-4-12b-base</code>, using <code>naiss-se/sv-embed-saga-v2</code> embeddings via <code>lab_tools.embed</code> on Apple Silicon MLX, plus <code>lab_tools.text_metrics</code>, <code>lab_tools.semantic_flow</code>, <code>lab_tools.bootstrap_ci</code>, and <code>lab_tools.paired_permutation_p</code>. In tokenizer-only Phase A (n=16 matched pairs), Swedish exhibits a significantly higher fertility than English (mean gap 0.9338 tokens/word, 95% CI [0.718, 1.1315], paired permutation p = 0.0002; mean SV 2.0575 vs. EN 1.1237), with compounding associated with the dominant feature share (R² = 0.6464; compound β = 0.5008). In LLM-side Phase B, the fertility gap is much smaller and not significant (mean gap 0.1222, p = 0.3229); because the two models report byte-identical Phase B values, no model-level inference is possible. Transliteration (å/ä/ö → a/a/o) shows no fertility reduction (delta 0.0, p = 1.0) and no significant accuracy change (primary model: drop −0.0388, p = 0.3681), though embedding geometry shifts modestly (cosine distance 0.1242, CI [0.0912, 0.1548]; semantic-velocity delta 0.0191, p = 0.034, uncorrected). In the targeted ablation (n=8 per condition), Swedish remains more token-dense than English (primary model: +0.897 tokens/word, p = 0.0182; baseline: +0.9554, p = 0.009) with no accuracy penalty (p = 1.0). These results are reported as mixed and low-power; the LLM-side and transliteration results are not reliable enough for strong claims.</p>
+<h2>1. Introduction</h2>
+<p>Tokenization is the first — and often most consequential — stage of any LLM pipeline. Languages with morphologically rich orthographies are known to suffer higher “fertility” (tokens per word) than English, which inflates context cost and can degrade per-token behavior. Swedish is an extreme case: three diacritics (å, ä, ö), long agglutinative compounds (e.g., “sjukhusavdelningschef”), and inflectional endings on nearly every noun, verb, and adjective. The central question of this paper is whether these features systematically increase token fertility and degrade per-token model behavior relative to English, <em>beyond what vocabulary size alone predicts</em>.</p>
+<p>We test three falsifiable hypotheses:</p>
+<ul><li><strong>H1 (Fertility gap).</strong> Swedish text exhibits systematically higher token fertility than matched English under the native Swedish model’s tokenizer, and diacritic-bearing words + agglutinative compounds are associated with ≥30% of the gap beyond vocabulary-size effects. <em>Falsification:</em> fertility gap not significant (paired permutation p ≥ 0.05), or feature-explained share &lt; 30%.</li><li><strong>H2 (Diacritic effect).</strong> ASCII transliteration reduces Swedish fertility and shifts embedding geometry, and degrades downstream Swedish task accuracy by ≥5 percentage points. <em>Falsification:</em> no significant fertility reduction, no significant accuracy drop, or cosine distance ≈ 0.</li><li><strong>H3 (Fertility → per-token behavior).</strong> Higher local fertility is associated with higher per-token loss (proxy: prompt_tokens/completion_tokens ratio and repetition metrics) and more degenerate generation, controlling for text difficulty (LIX, TTR, diacritics/100w). <em>Falsification:</em> no significant positive correlation after difficulty control (permutation p ≥ 0.05), or degenerate-generation rate flat across fertility strata.</li></ul>
+<h2>2. Related Work</h2>
+<p>Prior work on tokenization bias documents that non-English languages incur higher fertility and degraded per-token efficiency (e.g., analyses of multilingual tokenizers and fertility across languages). Swedish compounds and diacritics are particularly challenging for subword vocabularies trained predominantly on English. This study extends that line of work by (i) pairing tokenizer-only analysis with LLM-side measurement, (ii) isolating the contribution of diacritics vs. compounds vs. inflection via regression on the fertility gap, and (iii) testing whether fertility translates into measurable per-token behavioral degradation — a link that is frequently asserted but rarely quantified.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Models (all treated as released black-box endpoints):</strong></p>
+<ul><li><strong>Primary (native Swedish):</strong> <code>naiss-se/hemma-gemma-4-12b-v0.8-flow</code></li><li><strong>Baseline (English-centric):</strong> <code>gemma-4-12b-base</code></li><li><strong>Embeddings:</strong> <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed</code> (Apple Silicon MLX)</li></ul>
+<p><strong>Analysis tools:</strong> <code>lab_tools.text_metrics</code>, <code>lab_tools.semantic_flow</code>, <code>lab_tools.bootstrap_ci</code>, <code>lab_tools.paired_permutation_p</code>.</p>
+<p><strong>Experiment 1 — Tokenization Burden.</strong> Phase A (tokenizer-only, 0 LLM calls): 16 matched Swedish/English sentence pairs (32 sentences), stratified into diacritic-bearing (8 pairs), compound-heavy (≥3 morphemes; 4 pairs), and inflection-heavy (≥2 endings per clause; 4 pairs). Tokenized with the primary model’s tokenizer (<code>transformers.AutoTokenizer</code>), cross-checked via <code>prompt_tokens</code> from <code>lab_tools.chat_model</code>. Metrics: tokens/word, chars/token, segment-length distribution; paired permutation test on per-pair fertility difference; bootstrap CI (n_boot=2000); regression of the gap on diacritic/compound/inflection features. Phase B (32 LLM calls): 16 concrete prompts (8 Swedish + 8 English, matched pairs, “Summarize this passage in one sentence”), run under (a) native Swedish model on Swedish text (8 calls), (b) native Swedish model on English text (8 calls), and (c) baseline on both Swedish and English text (16 calls), totaling 8 + 8 + 16 = 32 calls.</p>
+<p><strong>Experiment 2 — Diacritic Transliteration.</strong> 12 Swedish tasks (extractive and generation), original vs. transliterated (å/ä/ö → a/a/o). Metrics: task accuracy, fertility, embedding cosine distance, semantic velocity (<code>lab_tools.semantic_flow</code>), paired tests.</p>
+<p><strong>Experiment 3 — Targeted Ablation.</strong> n=8 per condition (sv_orig, sv_trans, en), 48 LLM calls, measuring accuracy, fertility, and semantic velocity per condition with paired comparisons.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 — Fertility gap (Phase A, tokenizer-only)</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Swedish</th><th>English</th></tr></thead><tbody><tr><td>Mean fertility (tokens/word)</td><td>2.0575</td><td>1.1237</td></tr><tr><td>Mean chars/token</td><td>3.6667</td><td>5.7822</td></tr></tbody></table></div>
+<p>Mean fertility gap: <strong>0.9338 tokens/word</strong>, 95% CI [0.718, 1.1315] (n=16 pairs), paired permutation <strong>p = 0.0002</strong>. Regression of the gap on features: R² = <strong>0.6464</strong> (feature-explained share 64.64%, exceeding the 30% H1 threshold); β_intercept = 0.6246, β_diacritic = −0.0025, β_compound = <strong>0.5008</strong>, β_inflection = −0.0057. Compounding is the dominant explanatory feature; diacritics and inflection contribute negligibly to the gap. These regression coefficients are descriptive associations on 16 pairs; the summaries do not report bootstrap CIs for R² or β, and no LIX/TTR difficulty covariates are included, so no causal or difficulty-adjusted claim is made.</p>
+<h3>4.2 Experiment 1 — LLM-side (Phase B)</h3>
+<p>Phase B uses LLM-side <code>prompt_tokens</code>-derived fertility, not the tokenizer-only Phase A metric; the two phases are not directly interchangeable. The summary reports byte-identical Phase B values for both models, so we report a single Phase B estimate and make no model-level inference:</p>
+<div class="table-wrap"><table><thead><tr><th>Phase B metric</th><th>Value</th></tr></thead><tbody><tr><td>SV fertility mean [95% CI]</td><td>4.0237 [3.6737, 4.3876]</td></tr><tr><td>EN fertility mean [95% CI]</td><td>3.9015 [3.4768, 4.371]</td></tr><tr><td>Mean gap</td><td>0.1222</td></tr><tr><td>Paired permutation p</td><td>0.3229</td></tr><tr><td>n per condition</td><td>8 SV, 8 EN</td></tr></tbody></table></div>
+<p>The LLM-side gap is far smaller than the tokenizer-only gap and is not significant. The summary does not report a CI for the Phase B gap; none is invented here. Because the two models are identical in every Phase B field, the 32 calls may not have been differentiated by model, and Phase B cannot support a model-by-model comparison.</p>
+<h3>4.3 Experiment 1 — H3 (fertility vs. repetition)</h3>
+<p>The summary records, for both models, corr(fertility, repetition) = 0.0, paired-permutation p = 0.0, n = 16. A zero correlation cannot yield p = 0.0 under a permutation test, so this statistic is internally inconsistent and degenerate. H3 is therefore marked <strong>untestable</strong> from the supplied summaries; the raw values are reported only as recorded and are not interpreted.</p>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<h2>5. Ablation &amp; Analysis</h2>
+<h3>5.1 Experiment 2 — Diacritic transliteration</h3>
+<div class="table-wrap"><table><thead><tr><th>Model</th><th>Acc orig</th><th>Acc trans</th><th>Drop</th><th>Fert orig</th><th>Fert trans</th><th>p_acc</th><th>p_fert</th></tr></thead><tbody><tr><td>Primary</td><td>0.8235 [0.6993, 0.9378]</td><td>0.8623 [0.7284, 0.9703]</td><td>−0.0388 [−0.1039, 0.005]</td><td>5.1602</td><td>5.1602</td><td>0.3681</td><td>1.0</td></tr><tr><td>Baseline</td><td>0.8254 [0.6969, 0.9414]</td><td>0.8066 [0.6834, 0.9173]</td><td>+0.0188 [0.0, 0.0543]</td><td>5.1602</td><td>5.1602</td><td>0.4955</td><td>1.0</td></tr></tbody></table></div>
+<p>Fertility is unchanged by transliteration (delta 0.0, CI [0.0, 0.0], p = 1.0) for every task and both models. This is treated as a likely no-op transliteration / tokenizer-path defect, not as evidence against H2. Embedding geometry: cosine distance mean <strong>0.1242</strong> [0.0912, 0.1548]; semantic velocity orig 0.417 vs. trans 0.4361 (delta 0.0191, <strong>p = 0.034</strong>). The p = 0.034 is a single uncorrected paired test across multiple Exp 2 metrics; after Holm-style correction across the Exp 2 paired tests it is not robust, so it is not treated as significant.</p>
+<h3>5.2 Experiment 3 — Targeted ablation (n=8 per condition)</h3>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>Acc</th><th>Fertility</th><th>Sem. velocity</th></tr></thead><tbody><tr><td>Primary — sv_orig</td><td>0.75 [0.5, 1.0]</td><td>2.3305 [2.0688, 2.6486]</td><td>0.0564 [0.0, 0.1426]</td></tr><tr><td>Primary — sv_trans</td><td>0.625 [0.25, 0.875]</td><td>2.2809 [2.1097, 2.4546]</td><td>0.0938 [0.0, 0.2065]</td></tr><tr><td>Primary — en</td><td>0.625 [0.25, 0.875]</td><td>1.4336 [1.3081, 1.6201]</td><td>0.1883 [0.0521, 0.3244]</td></tr><tr><td>Baseline — sv_orig</td><td>0.625 [0.25, 0.875]</td><td>2.3765 [2.1187, 2.6779]</td><td>0.0675 [0.0, 0.1563]</td></tr><tr><td>Baseline — sv_trans</td><td>0.625 [0.25, 0.875]</td><td>2.3278 [2.1205, 2.5441]</td><td>0.0521 [0.0, 0.1279]</td></tr><tr><td>Baseline — en</td><td>0.625 [0.25, 0.875]</td><td>1.4211 [1.2998, 1.6063]</td><td>0.1945 [0.0521, 0.3299]</td></tr></tbody></table></div>
+<p>Paired comparisons (primary): sv vs. en fertility diff <strong>+0.897</strong> [0.5179, 1.3052], <strong>p = 0.0182</strong>; accuracy diff +0.125 [0.0, 0.375], p = 1.0; orig vs. trans fertility diff +0.0496 [−0.2463, 0.3514], p = 0.7504; accuracy diff +0.125 [0.0, 0.375], p = 1.0. Paired comparisons (baseline): sv vs. en fertility diff <strong>+0.9554</strong> [0.6761, 1.3074], <strong>p = 0.009</strong>; accuracy diff 0.0 [0.0, 0.0], p = 1.0; orig vs. trans fertility diff +0.0487 [−0.1066, 0.267], p = 1.0; accuracy diff 0.0 [0.0, 0.0], p = 1.0.</p>
+<p>These n=8-per-condition tests are low-power; the p = 0.0182 and p = 0.009 fertility differences should be treated as suggestive, not definitive, and the wide accuracy CIs (e.g., [0.25, 1.0]) preclude strong claims.</p>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<h2>6. Discussion &amp; Limitations</h2>
+<p><strong>H1 — supported only in tokenizer-only Phase A.</strong> Swedish is significantly more token-dense than matched English (gap 0.9338, p = 0.0002), and compounds are associated with the dominant feature share (R² = 0.6464 ≥ 0.30). Diacritics and inflection contribute essentially nothing to the gap (β ≈ −0.0025 and −0.0057), contradicting the hypothesis that diacritics drive the burden. The regression is descriptive, not causal; no bootstrap CIs for R² or β are reported in the summaries, and no LIX/TTR difficulty covariates are included.</p>
+<p><strong>H2 — not supported, and not interpretable as a clean null.</strong> Transliteration produces zero fertility reduction (delta 0.0, p = 1.0) and no significant accuracy change (primary: drop −0.0388, p = 0.3681; baseline: +0.0188, p = 0.4955). The only nominally significant effect is a small semantic-velocity shift (delta 0.0191, p = 0.034), which is uncorrected and does not survive Holm-style correction across the Exp 2 tests. The transliteration pipeline appears to leave the token stream unchanged; this is a pipeline defect to audit, not evidence against H2.</p>
+<p><strong>H3 — untestable.</strong> The fertility–repetition correlation is recorded as 0.0 with p = 0.0, which is internally inconsistent; H3 is marked untestable. The LLM-side fertility gap is non-significant (p = 0.3229), but Phase B is not model-differentiated and cannot support a model comparison.</p>
+<p><strong>Limitations.</strong> (i) Phase B reports identical values for both models, suggesting a measurement or logging defect; we report a single Phase B estimate and do not interpret it as a model comparison. (ii) The H3 statistic is degenerate and untestable. (iii) n is small (16 pairs; 8 per condition; 12 tasks), and confidence intervals are wide; several nominally significant tests are low-power and risk false positives. (iv) The regression’s feature shares are descriptive, not causal, and lack reported CIs and difficulty adjustment. (v) The transliteration pipeline appears to be a no-op; Exp 2 fertility results are unreliable. (vi) Phase A and Phase B measure different quantities (tokenizer-only tokens/word vs. LLM-side <code>prompt_tokens</code>-derived fertility) and are not directly reconcilable beyond reporting both. (vii) All models are treated strictly as released black-box endpoints; no internal training details are assumed.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All numbers in this paper are drawn verbatim from <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>. Analysis used <code>lab_tools.text_metrics</code>, <code>lab_tools.semantic_flow</code>, <code>lab_tools.bootstrap_ci</code> (n_boot=2000), and <code>lab_tools.paired_permutation_p</code>; embeddings via <code>lab_tools.embed</code> (<code>naiss-se/sv-embed-saga-v2</code>, Apple Silicon MLX); tokenizers via <code>transformers.AutoTokenizer</code>; LLM calls via <code>lab_tools.chat_model</code>. Experiment 1 used 32 LLM calls (Phase B: 8 + 8 + 16); Experiment 2 used 12 tasks; Experiment 3 used 48 LLM calls. Figures are referenced as <code>figures/fig1_main_results.png</code> and <code>figures/fig2_ablation.png</code>; their contents are not independently verifiable from the JSON summaries.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Phase B identical values across models (Exp 1).</strong> The paper reports <code>naiss-se/hemma-gemma-4-12b-v0.8-flow</code> and <code>gemma-4-12b-base</code> with byte-identical Phase B fertility means, CIs, p-values, and gaps (4.0237/3.9015, gap 0.1222, p=0.3229). This is a logging/measurement defect, not a model comparison; the paper flags it but still presents the table as a model-by-model result. Fix: drop the per-model rows, report a single Phase B estimate, and state explicitly that no model-level inference is possible.</li></ol>
+<ol><li><strong>H3 statistic is degenerate and internally inconsistent.</strong> corr(fertility, repetition) = 0.0 with paired-permutation p = 0.0 (n=16) is contradictory (a zero correlation cannot yield p=0.0 under a permutation test). The paper reports both verbatim but does not resolve it. Fix: recompute the correlation/p-value, verify the repetition metric and permutation implementation, and report the corrected value or mark H3 as untestable.</li></ol>
+<ol><li><strong>Transliteration pipeline appears broken (Exp 2).</strong> Fertility is identical original vs. transliterated for every task (e.g., t01 3.75/3.75, t06 5.0/5.0), delta exactly 0.0 with std 0.0 and CI [0.0, 0.0], and p=1.0. The paper calls this &quot;a finding&quot; but it is almost certainly a no-op transliteration (or tokenization bug). Fix: audit the transliteration function and tokenizer path, verify å/ä/ö actually change the token stream, and re-run; do not interpret the null as evidence against H2.</li></ol>
+<ol><li><strong>Phase A vs. Phase B fertility discrepancy unexplained.</strong> Phase A mean fertility is 2.0575 (SV) vs. 1.1237 (EN), but Phase B reports 4.0237/3.9015 for the same models. The paper never explains the different measurement basis (tokenizer-only vs. LLM-side prompt_tokens) or why the gap shrinks from 0.9338 to 0.1222. Fix: state the exact metric per phase and reconcile the two.</li></ol>
+<ol><li><strong>Causal language overreach.</strong> The abstract/H1 frame compounding as &quot;explaining&quot; the gap (R²=0.6464, β_compound=0.5008). This is a descriptive regression on 16 pairs with no CIs on β or R², no multiple-comparison control, and no difficulty adjustment. The paper&#x27;s limitations note this, but the abstract/H1 wording still implies causality. Fix: reword as &quot;associated with&quot;; report bootstrap CIs for R² and β; add difficulty covariates (LIX/TTR) to the regression.</li></ol>
+<ol><li><strong>Missing confidence intervals / uncertainty.</strong> Phase B gap (0.1222) has no CI; regression betas/R² have no CIs; Exp 2 accuracy drop CIs are reported but the semantic-velocity delta (0.0191, p=0.034) is a single uncorrected test across multiple metrics (cosine distance, velocity, accuracy, fertility) — no multiple-comparison correction. Fix: add CIs for the Phase B gap and regression coefficients; apply a correction (e.g., Holm) across the Exp 2 tests.</li></ol>
+<ol><li><strong>Small-n fragility and unreported power.</strong> n=16 pairs (Phase A), n=8 per condition (Exp 3), n=12 tasks (Exp 2); wide CIs (e.g., Exp 3 accuracy [0.25, 1.0]). The significant p=0.034 semantic-velocity delta and p=0.0182/0.009 fertility diffs should be flagged as low-power. Fix: report effect sizes with CIs, note the risk of false positives, and avoid strong claims from these tests.</li></ol>
+<ol><li><strong>Unused auxiliary model.</strong> <code>prelude-9b-base</code> is listed in the setup and reproducibility statement but appears in no summary JSON. Fix: remove it or add its results; do not present it as a reference model.</li></ol>
+<ol><li><strong>Minor consistency items.</strong> (a) Abstract says &quot;Experiment 1 used 32 LLM calls&quot; — consistent with JSON, but Phase B conditions (native on SV, native on EN, baseline on both) imply 8+8+16=32; state this explicitly. (b) The paper says Phase B &quot;≤32 LLM calls&quot; — fine, but the identical-values defect means the 32 calls may not have been differentiated. (c) Figures are referenced but not verifiable from the JSON; confirm they exist and match the reported numbers.</li></ol>
+<ol><li><strong>Overall verdict.</strong> Do not accept the current draft as a clean result. The tokenizer-only Phase A finding (gap 0.9338, p=0.0002, R²=0.6464) is internally consistent and matches the JSON, but the LLM-side and transliteration results are unreliable due to the identical-values defect, the degenerate H3 statistic, and the no-op transliteration. Require fixes to items 1–3 and re-runs before publication.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 10:41 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>
