@@ -1,0 +1,105 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 16,
+  "conditions": {
+    "zero_shot": {
+      "accuracy": 0.9375,
+      "accuracy_ci": {
+        "low": 0.8125,
+        "high": 1.0,
+        "mean": 0.9375
+      },
+      "macro_f1": 0.9206349206349206,
+      "macro_f1_ci": {
+        "low": 0.6332509157509157,
+        "high": 1.0,
+        "mean": 0.8525638140726377
+      },
+      "per_emotion_recall": {
+        "joy": 0.5,
+        "fear": 1.0,
+        "anger": 1.0,
+        "sadness": 1.0,
+        "relief": 1.0,
+        "neutral": 1.0
+      },
+      "ece": 0.13312499999999994,
+      "mean_confidence": 0.888125,
+      "paraphrase_consistency": 1.0,
+      "formal_correctness": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "informal_correctness": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "p_formal_vs_informal": 1.0,
+      "n_valid_json": 16,
+      "n_items": 16
+    },
+    "one_shot": {
+      "accuracy": 0.9375,
+      "accuracy_ci": {
+        "low": 0.8125,
+        "high": 1.0,
+        "mean": 0.9375
+      },
+      "macro_f1": 0.9206349206349206,
+      "macro_f1_ci": {
+        "low": 0.6332509157509157,
+        "high": 1.0,
+        "mean": 0.8525638140726377
+      },
+      "per_emotion_recall": {
+        "joy": 0.5,
+        "fear": 1.0,
+        "anger": 1.0,
+        "sadness": 1.0,
+        "relief": 1.0,
+        "neutral": 1.0
+      },
+      "ece": 0.08749999999999991,
+      "mean_confidence": 0.89375,
+      "paraphrase_consistency": 1.0,
+      "formal_correctness": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "informal_correctness": [
+        0,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "p_formal_vs_informal": 1.0,
+      "n_valid_json": 16,
+      "n_items": 16
+    }
+  },
+  "paired_tests": {
+    "formal_vs_informal_correctness_zero_shot": 1.0,
+    "formal_vs_informal_correctness_one_shot": 1.0,
+    "ece_zero_shot_vs_one_shot_per_item_cal_err": 0.74345,
+    "formal_mean_correctness_zero_shot": 1.0,
+    "informal_mean_correctness_zero_shot": 0.8333333333333334,
+    "formal_mean_correctness_one_shot": 1.0,
+    "informal_mean_correctness_one_shot": 0.8333333333333334,
+    "ece_diff_one_shot_minus_zero_shot": -0.04562500000000003
+  },
+  "n_calls": 32
+}

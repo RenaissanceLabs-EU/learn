@@ -1,0 +1,60 @@
+{
+  "experiment": "exp_02_empathic_generation",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "judge_model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_tasks": 12,
+  "n_valid_judge": 12,
+  "judge_score_generated": {
+    "mean": 3.75,
+    "ci_low": 3.25,
+    "ci_high": 4.0,
+    "std": 0.866,
+    "n": 12
+  },
+  "judge_score_template": {
+    "mean": 0.5833,
+    "ci_low": 0.3333,
+    "ci_high": 0.8333,
+    "std": 0.5149,
+    "n": 12
+  },
+  "paired_diff_mean": 3.1666666666666665,
+  "paired_permutation_p": 0.002,
+  "spearman_cosine_vs_judge": 0.48038446141526137,
+  "cosine_to_reference": {
+    "mean": 0.6418574253718058,
+    "ci_low": 0.5806,
+    "ci_high": 0.6952
+  },
+  "template_cosine_to_reference": 0.6041454176108042,
+  "kanslisvenska_per_100w": {
+    "mean": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+  },
+  "en_bleed_rate": 0.0,
+  "lix_mean": 35.49333333333333,
+  "words_mean": 58.75,
+  "per_emotion": {
+    "anger": {
+      "n": 4,
+      "mean_judge": 4.0,
+      "mean_cosine": 0.690713495016098
+    },
+    "fear": {
+      "n": 4,
+      "mean_judge": 4.0,
+      "mean_cosine": 0.6169997304677963
+    },
+    "sadness": {
+      "n": 4,
+      "mean_judge": 3.25,
+      "mean_cosine": 0.6178590506315231
+    }
+  },
+  "h2_verdict": {
+    "generated_beats_template_p_lt_0.05": true,
+    "spearman_gt_0": true,
+    "falsified": false
+  }
+}
