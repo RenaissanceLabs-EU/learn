@@ -43,6 +43,14 @@ SSH_ENDPOINTS: dict[str, list[str]] = {
     ],
 }
 
+RESOLVED_RE = re.compile(
+    r"\b(available\s+again|back\s+online|back\s+to\s+normal|now\s+available|now\s+open|reopened|resolved|restored|normal\s+operation)\b",
+    re.IGNORECASE,
+)
+STILL_AFFECTED_RE = re.compile(
+    r"\b(still\s+(closed|down|unavailable|offline|degraded)|remains?\s+(closed|down|unavailable|offline|degraded))\b",
+    re.IGNORECASE,
+)
 DOWN_RE = re.compile(
     r"\b(closed|down|unavailable|outage|offline|inaccessible|stopped|emergency\s+stop)\b",
     re.IGNORECASE,
@@ -52,7 +60,7 @@ DEGRADED_RE = re.compile(
     re.IGNORECASE,
 )
 OTHER_ONLY_RE = re.compile(r"\b(sigma|freja|tetralith|arrhenius|bianca|snowy|rackham|pelle)\b", re.IGNORECASE)
-TS_HEADING_RE = re.compile(r"^\d{4}-\d{2}-\d{2}(?:[T\s]\d{2}:\d{2})?\s*[-–—]")
+TS_HEADING_RE = re.compile(r"^\d{4}-\d{2}-\d{2}(?:[T\s]\d{2}:\d{2})?(?:\s*[-–—].*)?$")
 
 
 def clean_ws(text: str) -> str:
@@ -239,6 +247,8 @@ def affected_partitions(text: str) -> list[str]:
 
 def classify_severity(title: str, details: str) -> str:
     combined = f"{title} {details}"
+    if RESOLVED_RE.search(combined) and not STILL_AFFECTED_RE.search(combined):
+        return "operational"
     if DOWN_RE.search(combined):
         return "down"
     if DEGRADED_RE.search(combined):
@@ -320,19 +330,23 @@ def parse_nsc_status(
     parser.feed(article)
 
     berzelius_alerts: list[dict[str, Any]] = []
+    recovery_notices: list[dict[str, Any]] = []
     other_nsc_alerts: list[dict[str, Any]] = []
     for a in parser.alerts:
         combined = f"{a['when']} {a['title']} {a['details']}"
         if is_berzelius_text(combined):
-            berzelius_alerts.append(
-                {
-                    "when": a["when"],
-                    "title": a["title"],
-                    "details": a["details"],
-                    "severity": classify_severity(a["title"], a["details"]),
-                    "partitions": affected_partitions(combined),
-                }
-            )
+            sev = classify_severity(a["title"], a["details"])
+            entry = {
+                "when": a["when"],
+                "title": a["title"],
+                "details": a["details"],
+                "severity": sev,
+                "partitions": affected_partitions(combined),
+            }
+            if sev == "operational":
+                recovery_notices.append(entry)
+            else:
+                berzelius_alerts.append(entry)
         else:
             other_nsc_alerts.append({"when": a["when"], "title": a["title"], "details": a["details"]})
 
@@ -409,7 +423,16 @@ def parse_nsc_status(
     elif overall == "degraded":
         headline = berzelius_alerts[0]["title"] if berzelius_alerts else "Ongoing Berzelius notice"
     else:
-        headline = "No active Berzelius outages reported by NSC"
+        headline = "All Berzelius systems operational"
+        if recovery_notices and recovery_notices[0].get("details"):
+            status_note = recovery_notices[0]["details"]
+            if probes_enabled and amp_probe and hop_probe:
+                status_note += f" All login nodes responding on SSH (Ampere {amp_probe['reachable']}/{amp_probe['total']}, Hopper {hop_probe['reachable']}/{hop_probe['total']})."
+        elif probes_enabled and amp_probe and hop_probe:
+            status_note = (
+                f"No active outages on nsc.liu.se/systemstatus. All login nodes responding on SSH "
+                f"(Ampere {amp_probe['reachable']}/{amp_probe['total']}, Hopper {hop_probe['reachable']}/{hop_probe['total']})."
+            )
 
     def _part_entry(key: str, label: str) -> dict[str, Any]:
         entry: dict[str, Any] = {
@@ -446,6 +469,7 @@ def parse_nsc_status(
             ),
         },
         "active_alerts": berzelius_alerts,
+        "recovery_notices": recovery_notices,
         "ongoing_notes": ongoing_berzelius,
         "planned_maintenance": planned_berzelius,
         "recent_resolved": resolved_berzelius[:12],

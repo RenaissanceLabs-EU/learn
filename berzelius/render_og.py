@@ -299,11 +299,15 @@ def render_og_image(data: dict[str, Any], out_path: Path, mark_path: Path | None
         d.text((pad_x, cur_y), line, font=f_title, fill=(248, 250, 252, 255))
         cur_y += 116
 
-    # Subtitle (prefer status_note when probes disagree with NSC, else clean first sentence)
+    # Subtitle (prefer status_note when present, keeping first sentence crisp if too long)
     alerts = data.get("active_alerts") or []
     status_note = str(data.get("status_note") or "").strip()
     if status_note:
-        sub_text = status_note
+        if len(status_note) > 125 and ". " in status_note:
+            first_sent = status_note.split(". ")[0].strip()
+            sub_text = (first_sent.rstrip(".") + ".") if 35 <= len(first_sent) <= 125 else status_note
+        else:
+            sub_text = status_note
     elif alerts and alerts[0].get("details"):
         raw_sub = str(alerts[0]["details"]).strip()
         first_sent = raw_sub.split(". ")[0].strip()

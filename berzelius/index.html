@@ -5,25 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Berzelius Status · NSC / NAISS</title>
   <!-- OG:START -->
-  <meta name="description" content="Live SSH banner probes succeeded on Ampere (3/3) and Hopper (8/8), though nsc.liu.se/systemstatus still lists a closure alert (last updated 2026-12-18 12:36 UTC)." />
+  <meta name="description" content="Berzelius was temporarily closed due to new Linux kernel vulnerability but is now available again. All login nodes responding on SSH (Ampere 3/3, Hopper 8/8)." />
   <link rel="canonical" href="https://learn.renaissancelabs.eu/berzelius/" />
   <meta property="og:site_name" content="Renaissance Labs · Learn" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://learn.renaissancelabs.eu/berzelius/" />
-  <meta property="og:title" content="Berzelius Status: Degraded · NSC / NAISS" />
-  <meta property="og:description" content="Live SSH banner probes succeeded on Ampere (3/3) and Hopper (8/8), though nsc.liu.se/systemstatus still lists a closure alert (last updated 2026-12-18 12:36 UTC)." />
-  <meta property="og:image" content="https://learn.renaissancelabs.eu/berzelius/og.png?v=202612181245" />
-  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/berzelius/og.png?v=202612181245" />
+  <meta property="og:title" content="Berzelius Status: Operational · NSC / NAISS" />
+  <meta property="og:description" content="Berzelius was temporarily closed due to new Linux kernel vulnerability but is now available again. All login nodes responding on SSH (Ampere 3/3, Hopper 8/8)." />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/berzelius/og.png?v=202612181358" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/berzelius/og.png?v=202612181358" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Berzelius Status card showing Degraded — Login nodes reachable · NSC closure notice unresolved" />
+  <meta property="og:image:alt" content="Berzelius Status card showing Operational — All Berzelius systems operational" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Berzelius Status: Degraded · NSC / NAISS" />
-  <meta name="twitter:description" content="Live SSH banner probes succeeded on Ampere (3/3) and Hopper (8/8), though nsc.liu.se/systemstatus still lists a closure alert (last updated 2026-12-18 12:36 UTC)." />
-  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/berzelius/og.png?v=202612181245" />
-  <meta name="twitter:image:alt" content="Berzelius Status card showing Degraded — Login nodes reachable · NSC closure notice unresolved" />
-  <meta name="theme-color" content="#141008" />
+  <meta name="twitter:title" content="Berzelius Status: Operational · NSC / NAISS" />
+  <meta name="twitter:description" content="Berzelius was temporarily closed due to new Linux kernel vulnerability but is now available again. All login nodes responding on SSH (Ampere 3/3, Hopper 8/8)." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/berzelius/og.png?v=202612181358" />
+  <meta name="twitter:image:alt" content="Berzelius Status card showing Operational — All Berzelius systems operational" />
+  <meta name="theme-color" content="#07131a" />
   <!-- OG:END -->
   <link rel="icon" href="/assets/favicon.png" />
   <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin />
@@ -455,34 +455,52 @@
     .badge.unknown     { color: var(--unknown); background: var(--unknown-bg); border-color: var(--unknown-border); }
 
     /* Live SSH Probes Card */
-    .probe-group { margin-bottom: 12px; }
-    .probe-group:last-of-type { margin-bottom: 10px; }
+    .probe-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .probe-panel {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 13px 15px;
+    }
     .probe-group-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
       font-size: 0.78rem;
+      font-weight: 650;
+      color: var(--text);
+      margin-bottom: 9px;
+    }
+    .probe-group-count {
+      font-family: var(--mono);
+      font-size: 0.72rem;
       font-weight: 600;
       color: var(--muted);
-      margin-bottom: 7px;
     }
     .probe-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 7px;
+      gap: 6px;
     }
     .probe-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-family: var(--mono);
-      font-size: 0.74rem;
+      font-size: 0.73rem;
       padding: 4px 9px;
-      border-radius: 8px;
+      border-radius: 7px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--surface);
       color: var(--text);
+      transition: transform 0.12s ease, border-color 0.12s ease;
     }
+    .probe-pill:hover { transform: translateY(-1px); }
     .probe-pill.up   { border-color: var(--ok-border); background: var(--ok-bg); color: var(--ok); }
     .probe-pill.down { border-color: var(--down-border); background: var(--down-bg); color: var(--down); }
     .probe-dot {
@@ -493,12 +511,12 @@
       flex-shrink: 0;
     }
     .probe-caveat {
-      margin: 8px 0 0;
-      font-size: 0.8rem;
+      margin: 0;
+      font-size: 0.79rem;
       color: var(--muted);
     }
 
-    /* Active Alerts */
+    /* Active Alerts & Recovery Notices */
     .alert-box {
       border-radius: 12px;
       padding: 16px 18px;
@@ -511,6 +529,11 @@
       border-color: var(--warn-border);
       border-left-color: var(--warn);
       background: var(--warn-bg);
+    }
+    .alert-box.operational {
+      border-color: var(--ok-border);
+      border-left-color: var(--ok);
+      background: var(--ok-bg);
     }
     .alert-box:last-child { margin-bottom: 0; }
     .alert-top {
@@ -766,6 +789,14 @@
         <p id="probesCaveat" class="probe-caveat"></p>
       </section>
 
+      <section id="recoveryCard" class="card hidden">
+        <div class="section-head">
+          <h2>Recent NSC Update</h2>
+          <span class="badge operational">Resolved</span>
+        </div>
+        <div id="recoveryList"></div>
+      </section>
+
       <section id="alertsCard" class="card hidden">
         <div class="section-head">
           <h2>Active Berzelius Alerts</h2>
@@ -950,6 +981,7 @@
       if (probes && probes.enabled && (probes.ampere || probes.hopper)) {
         probesCard.classList.remove("hidden");
         let totalUp = 0, totalNodes = 0;
+        const grid = el("div", "probe-grid");
         const groups = [
           ["Ampere (A100)", probes.ampere],
           ["Hopper (H100)", probes.hopper]
@@ -958,11 +990,11 @@
           if (!grp || !grp.nodes) continue;
           totalUp += grp.reachable || 0;
           totalNodes += grp.total || 0;
-          const wrap = el("div", "probe-group");
+          const panel = el("div", "probe-panel");
           const head = el("div", "probe-group-head");
           head.appendChild(el("span", "", label));
-          head.appendChild(el("span", "", (grp.reachable || 0) + "/" + (grp.total || 0) + " responding"));
-          wrap.appendChild(head);
+          head.appendChild(el("span", "probe-group-count", (grp.reachable || 0) + "/" + (grp.total || 0) + " online"));
+          panel.appendChild(head);
           const pills = el("div", "probe-pills");
           for (const n of grp.nodes) {
             const pill = el("span", "probe-pill " + (n.reachable ? "up" : "down"));
@@ -971,15 +1003,37 @@
             pill.appendChild(document.createTextNode(n.host.replace(".nsc.liu.se", "")));
             pills.appendChild(pill);
           }
-          wrap.appendChild(pills);
-          probesBody.appendChild(wrap);
+          panel.appendChild(pills);
+          grid.appendChild(panel);
         }
+        probesBody.appendChild(grid);
         const sumClass = totalUp === totalNodes && totalNodes > 0 ? "operational" : (totalUp > 0 ? "degraded" : "down");
         probesSummary.className = "badge " + sumClass;
         probesSummary.textContent = totalUp + "/" + totalNodes + " SSH reachable";
         probesCaveat.textContent = (probes.method ? probes.method + " " : "") + (probes.caveat || "");
       } else {
         probesCard.classList.add("hidden");
+      }
+
+      // Recovery notices (e.g., "Berzelius available again")
+      const recovery = data.recovery_notices || [];
+      const recoveryCard = document.getElementById("recoveryCard");
+      const recoveryList = document.getElementById("recoveryList");
+      recoveryList.replaceChildren();
+      if (recovery.length > 0) {
+        recoveryCard.classList.remove("hidden");
+        for (const r of recovery) {
+          const box = el("div", "alert-box operational");
+          const top = el("div", "alert-top");
+          if (r.when) top.appendChild(el("span", "alert-when", r.when));
+          for (const p of (r.partitions || [])) top.appendChild(el("span", "chip", p));
+          if (top.childNodes.length) box.appendChild(top);
+          box.appendChild(el("div", "alert-title", r.title || "Berzelius Available"));
+          if (r.details) box.appendChild(el("p", "alert-details", r.details));
+          recoveryList.appendChild(box);
+        }
+      } else {
+        recoveryCard.classList.add("hidden");
       }
 
       if (data.busyness && data.busyness.reason) {
