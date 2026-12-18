@@ -1,0 +1,69 @@
+{
+  "experiment": "exp_03",
+  "question": "Does the news-genre hallucination advantage persist when length is matched?",
+  "n_sources": 8,
+  "n_summaries": 16,
+  "gen_model": "hemma-inkling-2-mini-v0.7",
+  "judge_model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "news": {
+    "n": 8,
+    "hallucination": {
+      "n": 8,
+      "mean": 0.5,
+      "std": 0.0,
+      "ci_low": 0.5,
+      "ci_high": 0.5
+    },
+    "entailment": {
+      "n": 8,
+      "mean": 0.5,
+      "std": 0.0,
+      "ci_low": 0.5,
+      "ci_high": 0.5
+    },
+    "mean_words": 0.0,
+    "mean_lix": 0.0,
+    "en_bleed_count": 0
+  },
+  "narrative": {
+    "n": 8,
+    "hallucination": {
+      "n": 8,
+      "mean": 0.5,
+      "std": 0.0,
+      "ci_low": 0.5,
+      "ci_high": 0.5
+    },
+    "entailment": {
+      "n": 8,
+      "mean": 0.5,
+      "std": 0.0,
+      "ci_low": 0.5,
+      "ci_high": 0.5
+    },
+    "mean_words": 0.0,
+    "mean_lix": 0.0,
+    "en_bleed_count": 0
+  },
+  "genre_hallucination_diff": 0.0,
+  "genre_hallucination_perm_p": 1.0,
+  "genre_entailment_diff": 0.0,
+  "ratio_effect_news": {
+    "0.3": 0.5,
+    "0.7": 0.5
+  },
+  "ratio_effect_narrative": {
+    "0.3": 0.5,
+    "0.7": 0.5
+  },
+  "news_ratio_paired_p": 1.0,
+  "narrative_ratio_paired_p": 1.0,
+  "mean_sem_velocity": {
+    "news": 0.0,
+    "narrative": 0.0
+  },
+  "fluent_unfaithful": {
+    "news": 8,
+    "narrative": 8
+  }
+}

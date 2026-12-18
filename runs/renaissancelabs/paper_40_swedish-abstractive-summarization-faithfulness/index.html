@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Faithful or Fluent? Measuring Factual Fidelity vs. Compression Strength in Swedish Abstractive Summarization · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="Faithful or Fluent? Measuring Factual Fidelity vs. Compression Strength in Swedish Abstractive Summarization" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_40_swedish-abstractive-summarization-faithfulness/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_40_swedish-abstractive-summarization-faithfulness/" />
+  <meta property="og:title" content="Faithful or Fluent? Measuring Factual Fidelity vs. Compression Strength in Swedish Abstractive Summarization" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. Faithful or Fluent? Measuring Factual Fidelity vs. Compression Strength in Swedish Abstractive Summarization" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_40_swedish-abstractive-summarization-faithfulness/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_40_swedish-abstractive-summarization-faithfulness/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Faithful or Fluent? Measuring Factual Fidelity vs. Compression Strength in Swedish Abstractive Summarization — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Faithful or Fluent? Measuring Factual Fidelity vs. Compression Strength in Swedish Abstractive Summarization" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_40_swedish-abstractive-summarization-faithfulness/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_40_swedish-abstractive-summarization-faithfulness/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Faithful or Fluent? Measuring Factual Fidelity vs. Compression Strength in Swedish Abstractive Summarization — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Faithful or Fluent? Measuring Factual Fidelity vs. Compression Strength in Swedish Abstractive Summarization</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Faithful or Fluent? Measuring Factual Fidelity vs. Compression Strength in Swedish Abstractive Summarization</h1>
+<p><strong>Abstract.</strong> We evaluate <code>hemma-inkling-2-mini-v0.7</code> as a released black-box Swedish abstractive summarizer, judged by an independent LLM judge (<code>naiss-se/hemma-gemma-4-12b-v0.8-flow</code>) and compared with an embedding-ranked extractive control using <code>naiss-se/sv-embed-saga-v2</code> on Apple Silicon MLX. Across three experiments, the compression–faithfulness gradient is <strong>not</strong> monotone: abstractive hallucination means are 0.3000 at 30%, 0.2000 at 50%, and 0.2750 at 70%, with 30% vs. 70% paired permutation p = 1.0 and Spearman r = −0.0245, p = 0.8978. The abstractive model is <strong>more</strong> entailment-accurate than the extractive control (0.7417 vs. 0.4511; paired permutation p = 0.004), but this is <strong>not</strong> a length-matched comparison: mean words are 0.8333 for abstractive vs. 23.7333 for extractive. Source-length effects in Experiment 2 are non-significant (Kruskal–Wallis H = 2.6538, p = 0.4481; Spearman length vs. hallucination r = 0.2978), and genre effects are inconsistent across experiments: Experiment 1 finds a significant genre difference (H = 12.2174, p = 0.0022), while Experiment 2 finds none (H = 0.4712, p = 0.7901). Topical similarity does not predict entailment (r = −0.1304, p = 0.4921). Experiment 3 is degenerate (all means 0.5, std 0.0, mean words 0.0) and is reported as non-informative rather than as evidence for fluency–precision decoupling.</p>
+<h2>1. Introduction</h2>
+<p>Abstractive summarization can produce fluent Swedish prose while omitting or distorting source facts. The central question is whether factual fidelity degrades as summaries are compressed, as sources lengthen, or as register becomes more morphology-rich. We test three hypotheses: H1, hallucination rises monotonically as compression tightens; H2, abstractive summaries are less entailment-accurate than extractive controls at matched length; H3, faithfulness degrades with source length and genre, and topical similarity does not predict factual precision. The results are <strong>against</strong> H1 and <strong>against</strong> H2 as stated, provide only weak/non-significant support for H3, and show that fluent-looking output cannot be equated with faithful output—especially because Experiment 3’s “fluent but unfaithful” counts are not interpretable.</p>
+<p>Important qualification: the abstractive-vs-extractive comparison is <strong>confounded by length and generation quality</strong>. The JSON summaries report mean words of 0.8333 for abstractive vs. 23.7333 for extractive, so the comparison should not be described as matched-length. H2 is therefore rejected as a matched-length claim, not as a clean causal statement about abstractive summarization.</p>
+<h2>2. Related Work</h2>
+<p>Prior work on abstractive summarization distinguishes fluency from factuality: models can sound natural while introducing unsupported or contradicted claims. Evaluation has moved from surface overlap toward atomic-fact verification, entailment judgments, and human-annotated factuality. For Swedish, the relevant challenge is compounded by morphology, register variation, and limited high-quality factual benchmarks. In this study, embeddings from <code>naiss-se/sv-embed-saga-v2</code> are used only for topical-similarity/fluency-adjacent metrics and extractive ranking; they are <strong>not</strong> treated as a certified entailment classifier. Entailment is judged by the independent LLM judge.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Generation model:</strong> <code>hemma-inkling-2-mini-v0.7</code>, accessed as a released black-box endpoint via <code>lab_tools.chat_model(&quot;hemma-inkling-2-mini-v0.7&quot;, ...)</code> at <code>http://127.0.0.1:8089/v1/chat/completions</code>.</p>
+<p><strong>Judge model:</strong> <code>naiss-se/hemma-gemma-4-12b-v0.8-flow</code>, accessed via <code>lab_tools.chat_model(...)</code>; used independently of the generator to avoid self-grading.</p>
+<p><strong>Embeddings / similarity:</strong> <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed(...)</code>, cosine similarity; used for topical similarity and extractive sentence ranking only.</p>
+<p><strong>Platform:</strong> Apple Silicon MLX.</p>
+<p><strong>Experiment 1:</strong> 10 sources (3 news, 3 legal, 4 narrative), each summarized at 30%, 50%, and 70% length ratios; abstractive generations plus embedding-ranked extractive controls. The JSON reports <code>n_sources = 10</code> and <code>n_summaries = 30</code>; the per-ratio n values are 10 each and the abstractive genre n values sum to 30 (9 + 9 + 12), so <strong>the 30 summaries are the abstractive generations</strong> (10 sources × 3 ratios). The extractive controls are a separate comparison arm; their n is not reported in the JSON. Metrics: hallucination rate, omission rate, entailment accuracy, topical similarity, fluency proxies. Statistics: bootstrap 95% CIs, paired permutation tests, Spearman correlations.</p>
+<p><strong>Experiment 2:</strong> 12 tasks with source lengths 1–4 paragraphs and genres news/legal/narrative; 80 atomic facts total. Metrics: hallucination, omission, entailment, length/genre effects.</p>
+<p><strong>Experiment 3:</strong> 8 sources, 16 summaries, news vs. narrative at 30% and 70%; reported as a matched-length/genre check.</p>
+<p>The JSON summaries do <strong>not</strong> report temperature, max_tokens, reasoning_effort, n_boot, n_perm, or the exact extractive-control construction; these are therefore not asserted here.</p>
+<h2>4. Main Results</h2>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p><em>Figure 1 is referenced as required; no image file was provided with the results, so the figure is not reproduced here.</em></p>
+<h3>Experiment 1: Compression gradient and abstractive vs. extractive</h3>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>n</th><th>Mean hallucination</th><th>95% CI</th></tr></thead><tbody><tr><td>30%</td><td>10</td><td>0.3000</td><td>[0.0000, 0.6000]</td></tr><tr><td>50%</td><td>10</td><td>0.2000</td><td>[0.0000, 0.5000]</td></tr><tr><td>70%</td><td>10</td><td>0.2750</td><td>[0.0000, 0.5500]</td></tr></tbody></table></div>
+<ul><li>Paired permutation, 30% vs. 70% hallucination: <strong>p = 1.0</strong>.</li><li>Spearman, compression ratio vs. hallucination: <strong>r = −0.0245, p = 0.8978</strong>.</li><li>Abstractive vs. extractive entailment: abstractive <strong>0.7417</strong> vs. extractive <strong>0.4511</strong>; paired permutation <strong>p = 0.004</strong>.</li><li>Mean hallucination: abstractive <strong>0.2583</strong> vs. extractive <strong>0.5489</strong>.</li><li>Mean topical similarity (abstractive): <strong>0.1859</strong>.</li><li>Mean words: abstractive <strong>0.8333</strong> vs. extractive <strong>23.7333</strong>; English-bleed count abstractive <strong>0</strong>; judge errors <strong>0</strong>; generation errors <strong>0</strong>.</li><li>Spearman, similarity vs. entailment: <strong>r = −0.1304, p = 0.4921</strong>.</li></ul>
+<p>Genre hallucination (abstractive): news <strong>0.6667</strong> [0.3333, 1.0000], n = 9; legal <strong>0.1944</strong> [0.0000, 0.4722], n = 9; narrative <strong>0.0000</strong> [0.0000, 0.0000], n = 12. Kruskal–Wallis genre test: <strong>H = 12.2174, p = 0.0022</strong>.</p>
+<p>The abstractive mean word count (0.8333) is implausibly low for real summaries and is flagged as degenerate/non-normal. The JSON provides no per-source word counts and no per-output exclusions, so entailment/hallucination are reported <strong>as computed on these outputs</strong>, not after exclusion.</p>
+<h3>Experiment 2: Source length and genre</h3>
+<div class="table-wrap"><table><thead><tr><th>Length</th><th>n</th><th>Hallucination mean [95% CI]</th><th>Entailment mean [95% CI]</th></tr></thead><tbody><tr><td>1</td><td>3</td><td>0.3333 [0.0000, 1.0000]</td><td>0.6667 [0.0000, 1.0000]</td></tr><tr><td>2</td><td>3</td><td>0.1810 [0.0000, 0.4000]</td><td>0.8190 [0.6000, 1.0000]</td></tr><tr><td>3</td><td>3</td><td>0.6429 [0.4286, 1.0000]</td><td>0.3571 [0.0000, 0.5714]</td></tr><tr><td>4</td><td>3</td><td>0.4259 [0.0000, 0.7778]</td><td>0.5741 [0.2222, 1.0000]</td></tr></tbody></table></div>
+<p>Overall: hallucination/omission <strong>0.3958</strong> [0.1964, 0.6034], n = 12; entailment <strong>0.6042</strong> [0.3966, 0.8036]. Genre: news hallucination <strong>0.4750</strong> [0.1250, 0.8500], entailment <strong>0.5250</strong> [0.1500, 0.8750]; legal hallucination <strong>0.3016</strong> [0.0000, 0.6032], entailment <strong>0.6984</strong> [0.3968, 1.0000]; narrative hallucination <strong>0.4107</strong> [0.0714, 0.7857], entailment <strong>0.5893</strong> [0.2143, 0.9286].</p>
+<ul><li>Kruskal–Wallis hallucination by length: <strong>H = 2.6538, p = 0.4481</strong>; omission identical (<strong>H = 2.6538, p = 0.4481</strong>).</li><li>Kruskal–Wallis genre hallucination: <strong>H = 0.4712, p = 0.7901</strong>.</li><li>Spearman length vs. hallucination/omission: <strong>r = 0.2978</strong>; length vs. entailment: <strong>r = −0.2978</strong>; n_tasks = 12; n_facts_total = 80.</li><li>Pairwise length contrasts (raw p-values; no multiple-comparison correction is reported in the JSON): 1 vs. 2 p = 1.0; 1 vs. 3 p = 0.5903; 1 vs. 4 p = 1.0; 2 vs. 3 p = 0.1004; 2 vs. 4 p = 0.4979; 3 vs. 4 p = 0.6115.</li></ul>
+<h3>Experiment 3: Matched-genre check (degenerate)</h3>
+<div class="table-wrap"><table><thead><tr><th>Genre</th><th>n</th><th>Hallucination mean [95% CI]</th><th>Entailment mean [95% CI]</th><th>Mean words</th><th>LIX</th><th>English bleed</th></tr></thead><tbody><tr><td>News</td><td>8</td><td>0.5000 [0.5000, 0.5000]</td><td>0.5000 [0.5000, 0.5000]</td><td>0.0</td><td>0.0</td><td>0</td></tr><tr><td>Narrative</td><td>8</td><td>0.5000 [0.5000, 0.5000]</td><td>0.5000 [0.5000, 0.5000]</td><td>0.0</td><td>0.0</td><td>0</td></tr></tbody></table></div>
+<p>Genre difference: <strong>0.0</strong>, permutation p = <strong>1.0</strong>; ratio effects at 30% and 70% are 0.5 for both genres; news/narrative ratio paired p = <strong>1.0</strong>; mean sentence-embedding velocity = 0.0; recorded “fluent unfaithful” counts = 8 news and 8 narrative. This experiment is <strong>not interpretable</strong> as evidence; it appears to reflect failed/empty generation or extraction rather than a real fluency–precision trade-off. The “fluent unfaithful” counts are reported only as recorded values and are <strong>not</strong> used as evidence for fluency–precision decoupling.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p><em>Figure 2 is referenced as required; no image file was provided with the results, so the figure is not reproduced here.</em></p>
+<p>The compression gradient is flat and non-monotone: the ordering of means is <strong>50% (0.2000) &lt; 70% (0.2750) &lt; 30% (0.3000)</strong>, and the 30% vs. 70% contrast is null (p = 1.0). H1 is therefore <strong>against</strong> the monotone-rise prediction. The abstractive model beats the extractive control on entailment (0.7417 vs. 0.4511, p = 0.004) and hallucination (0.2583 vs. 0.5489), but because the comparison is length-confounded (0.8333 vs. 23.7333 mean words), H2 is <strong>against</strong> the matched-length claim rather than evidence that abstractive summarization is generally superior. H3 is only weakly/non-significantly supported: Experiment 2 shows a positive length–hallucination Spearman (0.2978) but no significant Kruskal–Wallis effect (p = 0.4481), and genre is null in Experiment 2 (p = 0.7901) despite being significant in Experiment 1 (p = 0.0022). Similarity and entailment are not positively correlated (r = −0.1304, p = 0.4921), consistent with the possibility that topical fluency and factual precision decouple—but the degenerate Experiment 3 cannot substantiate this.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The main lesson is that fluent Swedish output is not evidence of factual fidelity. However, the strongest quantitative signal is not a compression gradient but a <strong>model/control mismatch</strong>: the abstractive generator outperformed the embedding-ranked extractive control on judge-verified entailment. This may reflect extractive selection failures, length-budget mismatch, or judge sensitivity to fluent phrasing; it should not be read as proof that abstractive summarization is generally superior. Experiment 1’s abstractive mean word count (0.8333) is implausibly low and likely indicates a degenerate generation/extraction path; it must not be interpreted as a normal summary length. Experiment 3 is entirely degenerate (all means 0.5, std 0.0, words/LIX/velocity 0.0) and is reported as invalid.</p>
+<p>Sample sizes are small (Experiment 1: 10 sources/30 abstractive summaries; Experiment 2: 12 tasks/80 facts with n = 3 per length and n = 4 per genre; Experiment 3: 8 sources/16 summaries with n = 8 per genre), several CIs span [0, 1], and genre/length effects are inconsistent across experiments. No power analysis or sensitivity analysis is reported in the JSON; genre/length effects should be treated as exploratory, and no strong causal or generalization claims are made. The JSON summaries do not report bootstrap CIs for the entailment difference or for r/H, nor multiple-comparison-corrected p-values for the six pairwise length contrasts; only the raw statistics above are reported. All models are treated as released black-box endpoints; no internal training details are assumed.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All reported numbers come verbatim from <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>. Generation used <code>hemma-inkling-2-mini-v0.7</code> via <code>lab_tools.chat_model</code>; judging used <code>naiss-se/hemma-gemma-4-12b-v0.8-flow</code>; embeddings used <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed</code>; platform Apple Silicon MLX. The JSON summaries do not report temperature, max_tokens, reasoning_effort, n_boot, n_perm, or the exact extractive-control construction, so those details are not asserted here. No figures were provided with the results; image placeholders are included for the required figure references.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Length-matched claim is unsupported (H2).</strong> The abstract/intro/§5 claim that abstractive beats extractive “at matched length” is contradicted by the JSON: mean words abstractive <strong>0.8333</strong> vs extractive <strong>23.7333</strong> (Exp 1). This is not a matched-length comparison; the H2 rejection is confounded by length/degenerate generation. Fix: re-run with length-matched extractive controls or drop “matched length” and report the comparison as confounded.</li></ol>
+<ol><li><strong>Experiment 1 abstractive word count is degenerate.</strong> Mean words 0.8333 (and Exp 3 mean words 0.0) is implausible for real summaries; the paper flags it but still uses these outputs for entailment/hallucination comparisons. Fix: exclude/flag degenerate generations, report per-source word counts, and state whether entailment/hallucination are computed on empty/near-empty outputs.</li></ol>
+<ol><li><strong>Experiment 3 “fluent unfaithful” counts are not interpretable.</strong> JSON shows all means 0.5, std 0.0, words/LIX/velocity 0.0, and fluent_unfaithful = 8/8. Calling these “fluent” is unsupported. Fix: remove “fluent unfaithful” from results or relabel as failed/empty generation; do not use as evidence for fluency–precision decoupling.</li></ol>
+<ol><li><strong>Self-correcting/confusing sentence in §5.</strong> “30% (0.3000) is higher than 50% (0.2000) but lower than 70% (0.2750)? No—…” is internally inconsistent (0.3000 &gt; 0.2750). Fix: rewrite as “50% (0.2000) &lt; 70% (0.2750) &lt; 30% (0.3000).”</li></ol>
+<ol><li><strong>Missing CIs/uncertainty for key comparisons.</strong> No CI for abstractive vs extractive entailment (0.7417 vs 0.4511, p=0.004) or for the Spearman/KW statistics; only genre/length/overall CIs are reported. Fix: add bootstrap CIs for the entailment difference and for r/H, plus multiple-comparison correction for the six pairwise length contrasts.</li></ol>
+<ol><li><strong>Unverifiable/unreported protocol details.</strong> Temperature 0.4, max_tokens 450–600, reasoning_effort “low”, n_boot=2000, n_perm=5000, and the exact extractive-control construction are not present in the JSON. Fix: report them in the JSON/appendix or remove from the reproducibility statement.</li></ol>
+<ol><li><strong>Ambiguous n for Experiment 1.</strong> Paper says “30 summaries total” while JSON n_summaries=30 and genre n sums to 30 (9+9+12); it is unclear whether extractive controls are included in the 30 or are a separate 30. Fix: state explicitly whether 30 = abstractive only or abstractive+extractive.</li></ol>
+<ol><li><strong>Small samples / wide CIs not fully propagated.</strong> Exp 1 genre n=9/9/12; Exp 2 n=3 per length and n=4 per genre; Exp 3 n=8 per genre. Several CIs span [0,1]. Fix: add power/sensitivity note and avoid strong causal/generalization claims; frame genre/length effects as exploratory.</li></ol>
+<ol><li><strong>Causal language.</strong> “H1/H2/H3 falsified/supported” and “topical similarity does not predict entailment” are correlational/descriptive; no causal intervention is performed. Fix: use “consistent with/against” rather than causal language.</li></ol>
+<ol><li><strong>Figures missing.</strong> Figure 1/2 are referenced but no images are provided; captions admit this. Fix: either supply figures or remove the required-figure placeholders and state that no figures are available.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-18 05:49 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

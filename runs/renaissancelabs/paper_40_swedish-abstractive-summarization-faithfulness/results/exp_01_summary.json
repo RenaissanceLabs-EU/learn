@@ -1,0 +1,79 @@
+{
+  "n_sources": 10,
+  "n_summaries": 30,
+  "ratios": [
+    0.3,
+    0.5,
+    0.7
+  ],
+  "hallucination_per_ratio_abstractive": {
+    "0.3": {
+      "n": 10,
+      "mean": 0.3,
+      "std": 0.483,
+      "ci_low": 0.0,
+      "ci_high": 0.6
+    },
+    "0.5": {
+      "n": 10,
+      "mean": 0.2,
+      "std": 0.4216,
+      "ci_low": 0.0,
+      "ci_high": 0.5
+    },
+    "0.7": {
+      "n": 10,
+      "mean": 0.275,
+      "std": 0.448,
+      "ci_low": 0.0,
+      "ci_high": 0.55
+    }
+  },
+  "paired_perm_p_30_vs_70_hallucination": 1.0,
+  "paired_perm_p_abstractive_vs_extractive_entailment": 0.004,
+  "mean_entailment_abstractive": 0.7416666666666667,
+  "mean_entailment_extractive": 0.45111111111111113,
+  "mean_hallucination_abstractive": 0.25833333333333336,
+  "mean_hallucination_extractive": 0.548888888888889,
+  "spearman_ratio_vs_hallucination": {
+    "r": -0.024488775998915045,
+    "p": 0.8977927464501347
+  },
+  "spearman_similarity_vs_entailment": {
+    "r": -0.13043780728857152,
+    "p": 0.49206766775919625
+  },
+  "genre_hallucination_abstractive": {
+    "news": {
+      "n": 9,
+      "mean": 0.6667,
+      "std": 0.5,
+      "ci_low": 0.3333,
+      "ci_high": 1.0
+    },
+    "legal": {
+      "n": 9,
+      "mean": 0.1944,
+      "std": 0.3909,
+      "ci_low": 0.0,
+      "ci_high": 0.4722
+    },
+    "narrative": {
+      "n": 12,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  },
+  "kruskal_wallis_genre_hallucination": {
+    "stat": 12.217391304347824,
+    "p": 0.0022234490731825943
+  },
+  "mean_topical_sim_abstractive": 0.18591360648473104,
+  "mean_words_abstractive": 0.8333333333333334,
+  "mean_words_extractive": 23.733333333333334,
+  "en_bleed_count_abstractive": 0,
+  "judge_errors": 0,
+  "gen_errors": 0
+}
