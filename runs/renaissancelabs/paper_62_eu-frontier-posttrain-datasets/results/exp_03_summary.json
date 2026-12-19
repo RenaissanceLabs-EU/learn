@@ -1,132 +1,132 @@
 {
-  "experiment": "exp_03_audit_failure_ablation",
-  "timestamp": 1797704310.014006,
-  "model_judge": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-  "n_target_datasets": 5,
-  "n_controls": 2,
-  "n_llm_calls": 0,
-  "auto_mean": 0.0,
-  "explicit_mean": 0.0,
-  "explicit_ci95": {
-    "n": 5,
-    "mean": 0.0,
-    "std": 0.0,
-    "ci_low": 0.0,
-    "ci_high": 0.0
+  "experiment": "exp_03_targeted_ablation",
+  "hypothesis": "Audit score 0.0/null-verdict rows are tool artifacts (dtype/config mismatch), not genuine data-quality failures; and compliance lift tuned-vs-base is prompt-sensitive.",
+  "n_llm_calls": 16,
+  "phase_a_audit_ablation": {
+    "n_zero_score_datasets": 4,
+    "zero_score_auto": 4,
+    "zero_score_changed_under_dtype_ablation": 0,
+    "artifact_suspected_rate": 0.0,
+    "per_dataset": [
+      {
+        "repo_id": "PleIAs/common_corpus",
+        "lang": "it",
+        "group": "real",
+        "auto_score": 87.4,
+        "pretrain_score": 87.4,
+        "sft_score": 64.65,
+        "auto_verdict": "ready",
+        "pretrain_verdict": "ready"
+      },
+      {
+        "repo_id": "aoiandroid/android-times-articles",
+        "lang": "es",
+        "group": "real",
+        "auto_score": 76.35,
+        "pretrain_score": 76.35,
+        "sft_score": 64.65,
+        "auto_verdict": "needs_cleaning",
+        "pretrain_verdict": "needs_cleaning"
+      },
+      {
+        "repo_id": "j-shen3/MAVOS-DD",
+        "lang": "ro",
+        "group": "real",
+        "auto_score": 65.35,
+        "pretrain_score": 65.35,
+        "sft_score": 64.65,
+        "auto_verdict": "needs_cleaning",
+        "pretrain_verdict": "needs_cleaning"
+      },
+      {
+        "repo_id": "agibot-world/AgiBotWorld2026",
+        "lang": "en",
+        "group": "real",
+        "auto_score": 65.35,
+        "pretrain_score": 65.35,
+        "sft_score": 64.65,
+        "auto_verdict": "needs_cleaning",
+        "pretrain_verdict": "needs_cleaning"
+      },
+      {
+        "repo_id": "allenai/c4",
+        "lang": "pl",
+        "group": "zero",
+        "auto_score": 0.0,
+        "pretrain_score": 0.0,
+        "sft_score": 0.0,
+        "auto_verdict": null,
+        "pretrain_verdict": null
+      },
+      {
+        "repo_id": "wikimedia/wikipedia",
+        "lang": "nl",
+        "group": "zero",
+        "auto_score": 0.0,
+        "pretrain_score": 0.0,
+        "sft_score": 0.0,
+        "auto_verdict": null,
+        "pretrain_verdict": null
+      },
+      {
+        "repo_id": "HPLT/HPLT2.0_cleaned",
+        "lang": "cs",
+        "group": "zero",
+        "auto_score": 0.0,
+        "pretrain_score": 0.0,
+        "sft_score": 0.0,
+        "auto_verdict": null,
+        "pretrain_verdict": null
+      },
+      {
+        "repo_id": "openfoodfacts/product-database",
+        "lang": "hu",
+        "group": "zero",
+        "auto_score": 0.0,
+        "pretrain_score": 0.0,
+        "sft_score": 0.0,
+        "auto_verdict": null,
+        "pretrain_verdict": null
+      }
+    ]
   },
-  "paired_n": 5,
-  "paired_mean_diff": 0.0,
-  "paired_permutation_p": 1.0,
-  "n_datasets_improved_by_explicit_dtype": 0,
-  "n_judge_rows": 0,
-  "judge_verdict_counts": {},
-  "judge_mean_score": null,
-  "judge_ci95": null,
-  "n_license_misflagged": 1,
-  "license_misflag_detail": [
-    {
-      "repo_id": "MBZUAI/Bactrian-X",
-      "license": "cc-by-nc-4.0",
-      "exp1_permissive": true,
-      "corrected_permissive": false
-    }
-  ],
-  "per_dataset": [
-    {
-      "repo_id": "nvidia/Granary-v2",
-      "lang": "pl",
-      "expected_dtype": "sft",
-      "license": "openmdw-1.1",
-      "exp1_permissive": true,
-      "corrected_permissive": true,
-      "license_misflagged": false,
-      "auto_score": 0.0,
-      "explicit_score": 0.0,
-      "auto_grade": "F",
-      "explicit_grade": "F",
-      "auto_verdict": null,
-      "explicit_verdict": null,
-      "auto_n_flags": 0,
-      "explicit_n_flags": 0,
-      "auto_n_issues": 0,
-      "explicit_n_issues": 0
+  "phase_b_compliance": {
+    "tuned_model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+    "base_model": "gemma-4-12b-base",
+    "tuned_compliance_mean": 1.0,
+    "base_compliance_mean": 1.0,
+    "tuned_ci": {
+      "n": 8,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
     },
-    {
-      "repo_id": "MBZUAI/Bactrian-X",
-      "lang": "pl",
-      "expected_dtype": "sft",
-      "license": "cc-by-nc-4.0",
-      "exp1_permissive": true,
-      "corrected_permissive": false,
-      "license_misflagged": true,
-      "auto_score": 0.0,
-      "explicit_score": 0.0,
-      "auto_grade": "F",
-      "explicit_grade": "F",
-      "auto_verdict": null,
-      "explicit_verdict": null,
-      "auto_n_flags": 0,
-      "explicit_n_flags": 0,
-      "auto_n_issues": 0,
-      "explicit_n_issues": 0
+    "base_ci": {
+      "n": 8,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
     },
-    {
-      "repo_id": "efederici/smol-software-harbor",
-      "lang": "es",
-      "expected_dtype": "rl",
-      "license": "apache-2.0",
-      "exp1_permissive": true,
-      "corrected_permissive": true,
-      "license_misflagged": false,
-      "auto_score": 0.0,
-      "explicit_score": 0.0,
-      "auto_grade": "F",
-      "explicit_grade": "F",
-      "auto_verdict": null,
-      "explicit_verdict": null,
-      "auto_n_flags": 0,
-      "explicit_n_flags": 0,
-      "auto_n_issues": 0,
-      "explicit_n_issues": 0
+    "paired_diff_tuned_minus_base": 0.0,
+    "paired_n": 8,
+    "paired_permutation_p": 1.0,
+    "per_prompt_variant": {
+      "strict": {
+        "tuned_compliance": 1.0,
+        "base_compliance": 1.0,
+        "n": 4,
+        "lift": 0.0
+      },
+      "free": {
+        "tuned_compliance": 1.0,
+        "base_compliance": 1.0,
+        "n": 4,
+        "lift": 0.0
+      }
     },
-    {
-      "repo_id": "naiss-se/svenska-rl",
-      "lang": "sv",
-      "expected_dtype": "rl",
-      "license": "apache-2.0",
-      "exp1_permissive": true,
-      "corrected_permissive": true,
-      "license_misflagged": false,
-      "auto_score": 0.0,
-      "explicit_score": 0.0,
-      "auto_grade": "F",
-      "explicit_grade": "F",
-      "auto_verdict": null,
-      "explicit_verdict": null,
-      "auto_n_flags": 0,
-      "explicit_n_flags": 0,
-      "auto_n_issues": 0,
-      "explicit_n_issues": 0
-    },
-    {
-      "repo_id": "naiss-se/reward-sh",
-      "lang": "sv",
-      "expected_dtype": "preference",
-      "license": "mit",
-      "exp1_permissive": true,
-      "corrected_permissive": true,
-      "license_misflagged": false,
-      "auto_score": 0.0,
-      "explicit_score": 0.0,
-      "auto_grade": "F",
-      "explicit_grade": "F",
-      "auto_verdict": null,
-      "explicit_verdict": null,
-      "auto_n_flags": 0,
-      "explicit_n_flags": 0,
-      "auto_n_issues": 0,
-      "explicit_n_issues": 0
-    }
-  ],
-  "judge_rows_summary": []
+    "spearman_audit_score_vs_tuned_compliance": -0.7999999999999998,
+    "spearman_n": 4
+  }
 }
