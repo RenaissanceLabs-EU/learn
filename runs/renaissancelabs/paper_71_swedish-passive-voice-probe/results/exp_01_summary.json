@@ -1,0 +1,121 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 16,
+  "n_parsed": 9,
+  "parse_rate": 0.5625,
+  "accuracy": {
+    "voice": {
+      "mean": 0.5625,
+      "ci95": [
+        0.3125,
+        0.8125
+      ],
+      "n": 16
+    },
+    "agent": {
+      "mean": 0.5,
+      "ci95": [
+        0.25,
+        0.75
+      ],
+      "n": 16
+    },
+    "participle": {
+      "mean": 0.5625,
+      "ci95": [
+        0.3125,
+        0.8125
+      ],
+      "n": 16
+    },
+    "exact": {
+      "mean": 0.5,
+      "ci95": [
+        0.25,
+        0.75
+      ],
+      "n": 16
+    }
+  },
+  "per_frame_exact": {
+    "approval": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 4
+    },
+    "inspection": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 4
+    },
+    "reading": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 4
+    },
+    "writing": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 4
+    }
+  },
+  "paired_diffs": {
+    "voice_minus_agent": {
+      "mean": 0.0625,
+      "ci95": [
+        0.0,
+        0.1875
+      ],
+      "p_value": 1.0,
+      "n": 16
+    },
+    "voice_minus_participle": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_value": 1.0,
+      "n": 16
+    },
+    "agent_minus_participle": {
+      "mean": -0.0625,
+      "ci95": [
+        -0.1875,
+        0.0
+      ],
+      "p_value": 1.0,
+      "n": 16
+    },
+    "exact_minus_voice": {
+      "mean": -0.0625,
+      "ci95": [
+        -0.1875,
+        0.0
+      ],
+      "p_value": 1.0,
+      "n": 16
+    }
+  },
+  "semantic_flow_mean": null,
+  "semantic_flow_ci95": [
+    null,
+    null
+  ],
+  "semantic_flow_n": 0,
+  "text_metrics_mean": 9.941975308641975,
+  "text_metrics_n": 81,
+  "seed": 0
+}

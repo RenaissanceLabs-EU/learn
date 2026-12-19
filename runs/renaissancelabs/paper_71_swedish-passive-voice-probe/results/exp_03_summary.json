@@ -1,0 +1,437 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 12,
+  "n_calls": 24,
+  "overall": {
+    "passive_detected": {
+      "n": 24,
+      "mean": 0.125,
+      "ci95": [
+        0.0,
+        0.25
+      ]
+    },
+    "agreement_correct": {
+      "n": 24,
+      "mean": 0.125,
+      "ci95": [
+        0.0,
+        0.25
+      ]
+    },
+    "agent_correct": {
+      "n": 24,
+      "mean": 0.5,
+      "ci95": [
+        0.2917,
+        0.7083
+      ]
+    },
+    "active_collapse": {
+      "n": 24,
+      "mean": 0.9167,
+      "ci95": [
+        0.7917,
+        1.0
+      ]
+    },
+    "exact": {
+      "n": 24,
+      "mean": 0.0417,
+      "ci95": [
+        0.0,
+        0.125
+      ]
+    }
+  },
+  "by_register": {
+    "formal": {
+      "passive_detected": {
+        "n": 12,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "agreement_correct": {
+        "n": 12,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "agent_correct": {
+        "n": 12,
+        "mean": 0.5,
+        "ci95": [
+          0.25,
+          0.75
+        ]
+      },
+      "active_collapse": {
+        "n": 12,
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "exact": {
+        "n": 12,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "informal": {
+      "passive_detected": {
+        "n": 12,
+        "mean": 0.25,
+        "ci95": [
+          0.0,
+          0.5
+        ]
+      },
+      "agreement_correct": {
+        "n": 12,
+        "mean": 0.25,
+        "ci95": [
+          0.0,
+          0.5
+        ]
+      },
+      "agent_correct": {
+        "n": 12,
+        "mean": 0.5,
+        "ci95": [
+          0.25,
+          0.75
+        ]
+      },
+      "active_collapse": {
+        "n": 12,
+        "mean": 0.8333,
+        "ci95": [
+          0.5833,
+          1.0
+        ]
+      },
+      "exact": {
+        "n": 12,
+        "mean": 0.0833,
+        "ci95": [
+          0.0,
+          0.25
+        ]
+      }
+    }
+  },
+  "by_prompt_condition": {
+    "explicit": {
+      "passive_detected": {
+        "n": 12,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "agreement_correct": {
+        "n": 12,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "agent_correct": {
+        "n": 12,
+        "mean": 0.5,
+        "ci95": [
+          0.25,
+          0.75
+        ]
+      },
+      "active_collapse": {
+        "n": 12,
+        "mean": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ]
+      },
+      "exact": {
+        "n": 12,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "neutral": {
+      "passive_detected": {
+        "n": 12,
+        "mean": 0.25,
+        "ci95": [
+          0.0,
+          0.5
+        ]
+      },
+      "agreement_correct": {
+        "n": 12,
+        "mean": 0.25,
+        "ci95": [
+          0.0,
+          0.5
+        ]
+      },
+      "agent_correct": {
+        "n": 12,
+        "mean": 0.5,
+        "ci95": [
+          0.25,
+          0.75
+        ]
+      },
+      "active_collapse": {
+        "n": 12,
+        "mean": 0.8333,
+        "ci95": [
+          0.5833,
+          1.0
+        ]
+      },
+      "exact": {
+        "n": 12,
+        "mean": 0.0833,
+        "ci95": [
+          0.0,
+          0.25
+        ]
+      }
+    }
+  },
+  "by_agent_type": {
+    "omitted": {
+      "passive_detected": {
+        "n": 12,
+        "mean": 0.0833,
+        "ci95": [
+          0.0,
+          0.25
+        ]
+      },
+      "agreement_correct": {
+        "n": 12,
+        "mean": 0.0833,
+        "ci95": [
+          0.0,
+          0.25
+        ]
+      },
+      "agent_correct": {
+        "n": 12,
+        "mean": 0.0833,
+        "ci95": [
+          0.0,
+          0.25
+        ]
+      },
+      "active_collapse": {
+        "n": 12,
+        "mean": 0.9167,
+        "ci95": [
+          0.75,
+          1.0
+        ]
+      },
+      "exact": {
+        "n": 12,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "av": {
+      "passive_detected": {
+        "n": 12,
+        "mean": 0.1667,
+        "ci95": [
+          0.0,
+          0.4167
+        ]
+      },
+      "agreement_correct": {
+        "n": 12,
+        "mean": 0.1667,
+        "ci95": [
+          0.0,
+          0.4167
+        ]
+      },
+      "agent_correct": {
+        "n": 12,
+        "mean": 0.9167,
+        "ci95": [
+          0.75,
+          1.0
+        ]
+      },
+      "active_collapse": {
+        "n": 12,
+        "mean": 0.9167,
+        "ci95": [
+          0.75,
+          1.0
+        ]
+      },
+      "exact": {
+        "n": 12,
+        "mean": 0.0833,
+        "ci95": [
+          0.0,
+          0.25
+        ]
+      }
+    }
+  },
+  "by_agreement": {
+    "fem": {
+      "passive_detected": {
+        "n": 8,
+        "mean": 0.25,
+        "ci95": [
+          0.0,
+          0.625
+        ]
+      },
+      "agreement_correct": {
+        "n": 8,
+        "mean": 0.25,
+        "ci95": [
+          0.0,
+          0.625
+        ]
+      },
+      "exact": {
+        "n": 8,
+        "mean": 0.125,
+        "ci95": [
+          0.0,
+          0.375
+        ]
+      }
+    },
+    "neut": {
+      "passive_detected": {
+        "n": 8,
+        "mean": 0.125,
+        "ci95": [
+          0.0,
+          0.375
+        ]
+      },
+      "agreement_correct": {
+        "n": 8,
+        "mean": 0.125,
+        "ci95": [
+          0.0,
+          0.375
+        ]
+      },
+      "exact": {
+        "n": 8,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "pl": {
+      "passive_detected": {
+        "n": 8,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "agreement_correct": {
+        "n": 8,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      },
+      "exact": {
+        "n": 8,
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "paired_diffs": {
+    "explicit_minus_neutral_passive": {
+      "n": 12,
+      "mean_diff": -0.25,
+      "ci95": [
+        -0.5,
+        0.0
+      ],
+      "p_value": 0.25775
+    },
+    "explicit_minus_neutral_exact": {
+      "n": 12,
+      "mean_diff": -0.0833,
+      "ci95": [
+        -0.25,
+        0.0
+      ],
+      "p_value": 1.0
+    },
+    "formal_minus_informal_passive": {
+      "n": 0,
+      "mean_diff": null,
+      "ci95": [
+        null,
+        null
+      ],
+      "p_value": null
+    },
+    "formal_minus_informal_exact": {
+      "n": 0,
+      "mean_diff": null,
+      "ci95": [
+        null,
+        null
+      ],
+      "p_value": null
+    },
+    "formal_minus_informal_active_collapse": {
+      "n": 0,
+      "mean_diff": null,
+      "ci95": [
+        null,
+        null
+      ],
+      "p_value": null
+    }
+  },
+  "semantic_flow_sem_velocity_mean": 0.05994583333333333,
+  "semantic_flow_n": 24,
+  "text_metrics_lix_mean": 52.31,
+  "text_metrics_n": 24,
+  "seed": 0
+}

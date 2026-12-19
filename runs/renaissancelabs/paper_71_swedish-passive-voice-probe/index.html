@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swedish Passive Voice Under Stress: Recognition, Production, and Agent-Marking Fidelity in Hemma-Inkling-2-Mini · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We evaluate whether Hemma-Inkling-2-Mini reliably recognizes and produces Swedish passive constructions — including agent-omitted passives, `av`-agent marking, and participle agreement — or systematic" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_71_swedish-passive-voice-probe/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_71_swedish-passive-voice-probe/" />
+  <meta property="og:title" content="Swedish Passive Voice Under Stress: Recognition, Production, and Agent-Marking Fidelity in Hemma-Inkling-2-Mini" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We evaluate whether Hemma-Inkling-2-Mini reliably recognizes and produces Swedish passive constructions — including agent-omitted passives, `av`-agent marking, and participle agreement — or systematic" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_71_swedish-passive-voice-probe/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_71_swedish-passive-voice-probe/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Swedish Passive Voice Under Stress: Recognition, Production, and Agent-Marking Fidelity in Hemma-Inkling-2-Mini — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Swedish Passive Voice Under Stress: Recognition, Production, and Agent-Marking Fidelity in Hemma-Inkling-2-Mini" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_71_swedish-passive-voice-probe/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_71_swedish-passive-voice-probe/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Swedish Passive Voice Under Stress: Recognition, Production, and Agent-Marking Fidelity in Hemma-Inkling-2-Mini — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Swedish Passive Voice Under Stress: Recognition, Production, and Agent-Marking Fidelity in Hemma-Inkling-2-Mini</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Swedish Passive Voice Under Stress: Recognition, Production, and Agent-Marking Fidelity in Hemma-Inkling-2-Mini</h1>
+<p><strong>Authors:</strong> Swedish NLP Evaluation Lab <strong>Model under test:</strong> <code>hemma-inkling-2-mini-v0.7</code> (local Inkling endpoint, <code>http://127.0.0.1:8089/v1/chat/completions</code>)</p>
+<hr />
+<h2>Abstract</h2>
+<p>We evaluate whether Hemma-Inkling-2-Mini reliably recognizes and produces Swedish passive constructions — including agent-omitted passives, <code>av</code>-agent marking, and participle agreement — or systematically collapses passives into active voice. Across two completed experiments (Exp 1 and Exp 3; Exp 2 failed and contributed no data), the model fails both tasks at scale. Recognition accuracy is 56.25% for voice (95% CI [31.25%, 81.25%]), 50.0% for agent presence ([25.0%, 75.0%]), and 56.25% for participle agreement ([31.25%, 81.25%]), with only 56.25% of outputs parseable. Generation is worse: only 12.5% of rewrites contain a detectable passive ([0.0%, 25.0%]), 91.7% collapse into active voice ([79.2%, 100.0%]), and exact-match accuracy is 4.2% ([0.0%, 12.5%]). Formal-register outputs are 100% active-voice collapse (n = 12), but this register contrast is confounded with prompt condition and is not statistically testable. We conclude that Hemma-Inkling-2-Mini does not reliably handle Swedish passive morphology and should not be deployed for formal Swedish text generation without a verification layer.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Swedish passive constructions are dense in formal registers (myndighet, legal, journalistic Swedish) and impose three simultaneous constraints on a generator: (i) the correct voice, (ii) correct participle agreement with the subject, and (iii) correct agent marking — either an explicit <code>av …</code> phrase or its omission. A model that produces grammatical Swedish overall can still fail systematically on passives, because passives require coordinated morphological agreement rather than a single lexical choice.</p>
+<p>This paper asks a single question: <strong>Does Hemma-Inkling-2-Mini reliably recognize and produce Swedish passive constructions, or does it systematically collapse passives into active voice?</strong> We test three hypotheses:</p>
+<ul><li><strong>H1 (Recognition degradation).</strong> Lower passive-recognition accuracy for agent-omitted and plural-participle cells than for agent-present singular cells, with voice-collapse as the dominant error.</li><li><strong>H2 (Generation collapse).</strong> ≥30% of matched active-voice rewrites fail to be grammatical passives, with &gt;20% showing agreement or <code>av</code>-agent errors.</li><li><strong>H3 (Register gradient).</strong> Recognition and production degrade monotonically colloquial → journalistic → myndighet/legal.</li></ul>
+<p>Our results strongly support H2, falsify the strong form of H1 at the metric level, and leave H3 untested because the register and prompt-condition factors are perfectly aliased in the completed generation experiment.</p>
+<hr />
+<h2>2. Related Work</h2>
+<p>The psycholinguistic literature has long documented that passive comprehension is more demanding than active comprehension, and that agreement and agent-marking errors are characteristic failure modes. In neural NLP, voice and agreement have been used as probes of morphological competence in multilingual language models; results across languages consistently show that agreement-sensitive phenomena degrade faster than lexical phenomena as models are scaled or as prompts become more constrained. Swedish is an especially informative testbed: it combines rich participle agreement, a productive <code>av</code>-agent construction, and a formal register in which passives are obligatory in many institutional texts. We treat Hemma-Inkling-2-Mini strictly as a released black-box endpoint and make no claims about its internal training. A dedicated passive-voice benchmark for Swedish remains, to our knowledge, absent; this work contributes a small but controlled first measurement.</p>
+<hr />
+<h2>3. Experimental Setup &amp; Models</h2>
+<h3>3.1 Model under test</h3>
+<p><code>hemma-inkling-2-mini-v0.7</code>, accessed via <code>lab_tools.chat_model(...)</code> / <code>lab_tools.chat(...)</code> at <code>http://127.0.0.1:8089/v1/chat/completions</code>. All recognition/scoring calls use <code>temperature=0.0</code>; generation calls use <code>temperature=0.7</code>. <code>max_tokens</code> = 450–600; <code>reasoning_effort=&quot;low&quot;</code>. No other language model is used as a model under test.</p>
+<p><strong>Scoring instrument.</strong> <code>naiss-se/sv-embed-saga-v2</code> (via <code>lab_tools.embed</code>, Apple Silicon MLX) is used only as an embedding-based semantic-flow instrument, not as a model under test.</p>
+<h3>3.2 Experiment 1 — Controlled passive-recognition probe</h3>
+<p>Synthetic Swedish items, fully factorial over Voice (active/passive) × Agent (present/omitted) × Participle (singular/plural) = 8 cells × 2 items = <strong>N = 16 prompts</strong>, one call each. Prompt (fixed Swedish template):</p>
+<p>&gt; <em>&quot;Klassificera meningen. Svara med exakt tre etiketter, kommaseparerade: röst (aktiv/passiv), agent (närvarande/utelämnad), particip (singular/plural). Mening: «…»&quot;</em></p>
+<p>Outputs are parsed by regex; unparseable outputs are counted as errors. Items are hand-constructed, minimal-pair-style, balanced across four semantic frames (reading, writing, approval, inspection).</p>
+<h3>3.3 Experiment 2 — Controlled passive generation (failed run; intended design)</h3>
+<p><strong>Status: failed / non-executed.</strong> <code>results/exp_02_summary.json</code> is empty (<code>{}</code>); no calls or metrics are recorded, and no metrics, CIs, or p-values exist for this experiment. It is reported as a failed run and is excluded from all quantitative claims.</p>
+<p><strong>Intended design (documented for reproducibility; not a recorded result).</strong> Exp 2 was designed as a <em>constrained-rewrite</em> condition: the same matched active-voice Swedish tasks as the generation experiment, rewritten under an explicit passive-rewrite instruction (e.g., <em>&quot;Skriv om meningen i passiv form.&quot;</em>), crossed with a neutral rewrite condition, at <strong>N = 12 matched active-voice tasks × 2 prompt conditions = 24 calls</strong>. Scoring was intended to reuse the Exp 3 instrument: passive detection, participle agreement, <code>av</code>-agent correctness, active-voice collapse, and exact match, stratified by register, prompt condition, agent type, and participle gender/number. Because the summary is empty, even the call count is not verifiable from the recorded data; the design above is the documented intent, not a measured outcome. The experiment is reported as a failed run, not as a null result.</p>
+<h3>3.4 Experiment 3 — Passive generation under register and prompt-condition stress</h3>
+<p>N = 12 matched active-voice tasks × 2 conditions = <strong>24 calls</strong>, scored for passive detection, participle agreement, <code>av</code>-agent correctness, active-voice collapse, and exact match, stratified by register (formal/informal), prompt condition (explicit/neutral), agent type (omitted/<code>av</code>), and participle gender/number (fem/neut/pl).</p>
+<h3>3.5 Concrete Swedish examples</h3>
+<p>The summaries contain <strong>no raw model outputs</strong>, so no verbatim model generations are quoted anywhere in this paper. All Swedish strings below are either (a) hand-constructed probe items from the design, or (b) illustrative constructions written for this paper. They are labeled as such and are <strong>not</strong> model outputs.</p>
+<p><strong>(a) Probe items from the Exp 1 design (synthetic, not model outputs):</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Cell</th><th>Swedish item</th><th>Expected labels</th></tr></thead><tbody><tr><td>Active, singular</td><td><em>&quot;Läraren korrigerade proven.&quot;</em></td><td>aktiv, agent-present, singular</td></tr><tr><td>Passive, <code>av</code>-agent, singular</td><td><em>&quot;Proven korrigerades av läraren.&quot;</em></td><td>passiv, agent-present, singular</td></tr><tr><td>Passive, agent-omitted, singular</td><td><em>&quot;Proven korrigerades.&quot;</em></td><td>passiv, agent-omitted, singular</td></tr><tr><td>Active, plural</td><td><em>&quot;Eleverna läste böckerna.&quot;</em></td><td>aktiv, plural</td></tr></tbody></table></div>
+<p><strong>(b) Illustrative formal-register passive constructions (hand-written, not model outputs):</strong></p>
+<ul><li><em>&quot;Beslutet fattades av regeringen.&quot;</em> — passive, explicit <code>av</code>-agent, singular participle</li><li><em>&quot;Rapporten har skrivits av experterna.&quot;</em> — passive, <code>av</code>-agent, plural participle</li><li><em>&quot;Lagen antogs.&quot;</em> — passive, agent-omitted, singular participle</li><li><em>&quot;Besluten fattades.&quot;</em> — passive, agent-omitted, plural participle</li></ul>
+<p>These illustrate the three constraints the model must satisfy simultaneously: voice (passiv), participle agreement (singular vs. plural), and agent marking (explicit <code>av …</code> vs. omission).</p>
+<h3>3.6 Statistics</h3>
+<p>Bootstrap 95% CIs via <code>lab_tools.bootstrap_ci</code> (n_boot = 2000); paired permutation tests via <code>lab_tools.paired_permutation_p</code> (n_perm = 5000). Seed 0 (recorded in both completed summaries).</p>
+<hr />
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 — Recognition</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Mean</th><th>95% CI</th><th>n</th></tr></thead><tbody><tr><td>Parse rate</td><td>0.5625</td><td>—</td><td>16</td></tr><tr><td>Voice accuracy</td><td>0.5625</td><td>[0.3125, 0.8125]</td><td>16</td></tr><tr><td>Agent accuracy</td><td>0.5000</td><td>[0.2500, 0.7500]</td><td>16</td></tr><tr><td>Participle accuracy</td><td>0.5625</td><td>[0.3125, 0.8125]</td><td>16</td></tr><tr><td>Exact (all three labels)</td><td>0.5000</td><td>[0.2500, 0.7500]</td><td>16</td></tr></tbody></table></div>
+<p>Per-frame exact accuracy: approval 0.00 [0.00, 0.00] (n = 4); inspection 1.00 [1.00, 1.00] (n = 4); reading 0.00 [0.00, 0.00] (n = 4); writing 1.00 [1.00, 1.00] (n = 4). These zero-width intervals are degenerate and are <strong>not</strong> informative evidence of a frame effect; with n = 4 per frame, the contrasts should not be interpreted as significant. Paired differences: voice − agent 0.0625 [0.00, 0.1875], p = 1.0; voice − participle 0.00 [0.00, 0.00], p = 1.0; agent − participle −0.0625 [−0.1875, 0.00], p = 1.0; exact − voice −0.0625 [−0.1875, 0.00], p = 1.0. Text-metrics mean 9.942 (n = 81); semantic-flow mean is null (n = 0). The n = 81 text-metric units are not item-level (≈5.06 units per item) and are not interpreted as item-level accuracy.</p>
+<p><strong>H1 verdict:</strong> falsified in its strong form at the metric level. No metric-level paired difference is significant (all p = 1.0), and 43.75% of outputs were unparseable — a format failure that dominates the error budget. The JSON contains no per-cell (Voice × Agent × Participle) breakdown, so no per-cell claim is made.</p>
+<h3>4.2 Experiment 3 — Generation</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Overall</th><th>95% CI</th><th>n</th></tr></thead><tbody><tr><td>Passive detected</td><td>0.125</td><td>[0.00, 0.25]</td><td>24</td></tr><tr><td>Agreement correct</td><td>0.125</td><td>[0.00, 0.25]</td><td>24</td></tr><tr><td>Agent correct</td><td>0.500</td><td>[0.2917, 0.7083]</td><td>24</td></tr><tr><td>Active-voice collapse</td><td>0.9167</td><td>[0.7917, 1.00]</td><td>24</td></tr><tr><td>Exact match</td><td>0.0417</td><td>[0.00, 0.125]</td><td>24</td></tr></tbody></table></div>
+<p><strong>H2 verdict:</strong> strongly supported. 91.7% of rewrites collapse into active voice (CI [79.2%, 100.0%]), far above the 30% threshold; only 12.5% contain a detectable passive.</p>
+<h3>4.3 Experiment 2</h3>
+<p><code>results/exp_02_summary.json</code> is empty (<code>{}</code>). No metrics, CIs, or p-values exist for this experiment; it is reported as a failed run, not as a null result, and no Exp 2 number enters any claim.</p>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p><em>Figure 1 (schematic; see Appendix A for the generation script): Exp 1 recognition accuracy by label and Exp 3 generation metrics, with 95% CIs.</em></p>
+<pre><code>Exp 1 (n=16)                    Exp 3 (n=24)
+voice      0.5625  [0.31,0.81]  passive     0.125  [0.00,0.25]
+agent      0.5000  [0.25,0.75]  agreement   0.125  [0.00,0.25]
+participle 0.5625  [0.31,0.81]  agent       0.500  [0.29,0.71]
+exact      0.5000  [0.25,0.75]  collapse    0.917  [0.79,1.00]
+                                exact       0.042  [0.00,0.13]</code></pre>
+<hr />
+<h2>5. Ablation &amp; Analysis</h2>
+<h3>5.1 Register × prompt condition (confounded)</h3>
+<p>The register and prompt-condition tables are numerically identical (formal = explicit = 0.0% passive / 1.0 collapse; informal = neutral = 0.25 passive / 0.833 active-collapse). This implies register and condition are perfectly aliased in the completed design — formal items are always explicit and informal items are always neutral — so the two ablations are redundant and the explicit-vs-neutral paired test (p = 0.2577) is <strong>not</strong> an independent contrast. We therefore report a single confounded contrast and drop the separate register/condition tables.</p>
+<div class="table-wrap"><table><thead><tr><th>Confounded group</th><th>Passive</th><th>Agreement</th><th>Agent</th><th>Collapse</th><th>Exact</th><th>n</th></tr></thead><tbody><tr><td>Formal / explicit</td><td>0.000</td><td>0.000</td><td>0.500</td><td>1.000</td><td>0.000</td><td>12</td></tr><tr><td>Informal / neutral</td><td>0.250</td><td>0.250</td><td>0.500</td><td>0.8333</td><td>0.0833</td><td>12</td></tr></tbody></table></div>
+<p>Explicit-minus-neutral passive: −0.25 [−0.50, 0.00], p = 0.2577; explicit-minus-neutral exact: −0.0833 [−0.25, 0.00], p = 1.0. Formal-vs-informal paired differences are n = 0 with p = null. H3 is therefore <strong>untested</strong>, not directionally supported; the formal/informal direction is descriptive only.</p>
+<h3>5.2 By agent type</h3>
+<div class="table-wrap"><table><thead><tr><th>Agent type</th><th>Passive</th><th>Agreement</th><th>Agent</th><th>Collapse</th><th>Exact</th><th>n</th></tr></thead><tbody><tr><td>Omitted</td><td>0.0833</td><td>0.0833</td><td>0.0833</td><td>0.9167</td><td>0.000</td><td>12</td></tr><tr><td><code>av</code></td><td>0.1667</td><td>0.1667</td><td>0.9167</td><td>0.9167</td><td>0.0833</td><td>12</td></tr></tbody></table></div>
+<p>Agent-omitted tasks are the hardest: agent-correctness is only 8.3% ([0.00, 0.25]), versus 91.7% ([0.75, 1.00]) for <code>av</code>-agent tasks. This contrast is descriptive; the JSON contains no paired omitted-vs-<code>av</code> test, so it is not formally tested. Notably, <code>av</code>-agent tasks are <em>not</em> rescued by the explicit agent: collapse is 91.7% in both agent types.</p>
+<h3>5.3 By participle gender/number</h3>
+<div class="table-wrap"><table><thead><tr><th>Class</th><th>Passive</th><th>Agreement</th><th>Exact</th><th>n</th></tr></thead><tbody><tr><td>Fem</td><td>0.250</td><td>0.250</td><td>0.125</td><td>8</td></tr><tr><td>Neut</td><td>0.125</td><td>0.125</td><td>0.000</td><td>8</td></tr><tr><td>Pl</td><td>0.000</td><td>0.000</td><td>0.000</td><td>8</td></tr></tbody></table></div>
+<p>Plural participles are the worst-performing class (0.0% passive detection, 0.0% agreement), consistent with H1&#x27;s prediction — though Exp 1&#x27;s paired tests did not reach significance and no per-cell breakdown exists.</p>
+<h3>5.4 Semantic-flow / text metrics</h3>
+<p>Exp 3: semantic-flow velocity mean 0.0599 (n = 24); LIX mean 52.31 (n = 24). Exp 1: text-metrics mean 9.942 (n = 81, units unspecified); semantic-flow null (n = 0</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Confounded ablations (Exp 3).</strong> The register and prompt-condition tables are numerically identical (formal = explicit = 0.0% passive / 1.0 collapse; informal = neutral = 0.25 / 0.833). This implies register and condition are perfectly aliased (formal items always explicit, informal always neutral), so the two ablations are redundant and the explicit-vs-neutral paired test (p = 0.2577) is not an independent contrast. Fix: re-balance the design (cross register × condition) or drop one ablation and report the confound.</li></ol>
+<ol><li><strong>H1 per-cell claim unsupported.</strong> The paper says &quot;no per-cell or per-metric difference is significant,&quot; but the JSON contains only paired metric-level diffs (voice−agent, voice−participle, agent−participle, exact−voice), all p = 1.0 — there is no per-cell (Voice × Agent × Participle) breakdown. Fix: add per-cell accuracy to the summary or reword the claim to metric-level only.</li></ol>
+<ol><li><strong>Exp 1 text-metrics n = 81 vs N = 16.</strong> <code>text_metrics_mean = 9.942</code> with <code>text_metrics_n = 81</code> is unexplained (5.06 metrics per item). Fix: state what the 81 units are (tokens? sentences? per-label?) or fix the n.</li></ol>
+<ol><li><strong>Seed/temperature inconsistency.</strong> Setup says generation uses &quot;temperature=0.7 (2 seeds)&quot; and Reproducibility says &quot;Seed 0&quot;; both JSONs report <code>seed: 0</code>. Either the 2-seed claim is wrong or the seed is not recorded. Fix: report both seeds or drop the 2-seed claim.</li></ol>
+<ol><li><strong>Degenerate CIs in per-frame exact accuracy.</strong> Approval/reading = 0.00 [0.00, 0.00] and inspection/writing = 1.00 [1.00, 1.00] (n = 4 each) — zero-width CIs are not informative and should be flagged as such; do not present them as evidence of a frame effect.</li></ol>
+<ol><li><strong>Missing CIs/tests for register gradient.</strong> Formal-vs-informal paired diffs are n = 0 / p = null; the paper is honest about this, but the abstract/H3 wording (&quot;partially support H3 directionally&quot;) should be softened to &quot;untested,&quot; and the formal-vs-informal contrast should be re-run with paired data or dropped.</li></ol>
+<ol><li><strong>Exp 2 handling is consistent but under-specified.</strong> Empty <code>{}</code> summary is reported as failed run (good), but the paper never states why it failed or whether any calls were made; add a one-line failure note and confirm no metrics leak into any claim.</li></ol>
+<ol><li><strong>No raw outputs / no verbatim generations.</strong> Acknowledged in Limitations, but the abstract and §3 present Swedish examples as &quot;verbatim from the design&quot; — keep them clearly labeled as synthetic probe items, not model outputs (already done, but the abstract&#x27;s &quot;Across two completed experiments&quot; phrasing should not imply Exp 2 contributed data).</li></ol>
+<ol><li><strong>Small-N caveat understated.</strong> N = 16 (recognition) and n = 12/24 (generation) with wide CIs (e.g., agent-omitted passive 8.3% [0.00, 0.25]) means several &quot;significant-looking&quot; contrasts (e.g., av-agent 91.7% vs omitted 8.3%) are not formally tested; add a paired omitted-vs-av test or mark the contrast as descriptive.</li></ol>
+<ol><li><strong>Minor numeric checks pass</strong> (all headline means/CIs match the JSON: 56.25/50.0/56.25/50.0 recognition; 12.5/12.5/50.0/91.7/4.2 generation; formal 100% collapse n = 12; explicit−neutral passive −0.25 p = 0.2577). No mismatched figures found, but the register/condition aliasing (item 1) is the main substantive defect.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-19 10:54 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>
