@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 23:46 UTC",
+  "updated_at": "2026-12-19 23:54 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -891,7 +891,7 @@
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
       "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
-      "abstract": "Iteration 12 re-runs the discovery → audit → clean → re-audit → publish-gate pipeline with a **C1/C2 experimental design** (6 European-tagged candidates vs. 6 matched non-European controls, paired by query) rather than a single unstratified batch. Discovery used `lab_tools.semantic_search_hf_datasets` (open-only, permissive-only, min_rows=100) plus `list_org_datasets` over `openeurollm`, `birgermoell`, `naiss-se`, and `RenaissanceLabsEU`; the deduplicated pool is reported as **253 candidates**, but the arithmetic is not independently re-derived (see §3). Only **12** candidates were audited (`audit_hf_dataset_sample`, max_rows=150, dtype=auto), all permissively licensed. The arithmetic mean of the 12 audited scores is **75.30** (Exp 2 reports 45.3383 with CI [18.7048, 70.8115], which is **not** reproducible from the per-candidate scores); Exp 1-derived grade distribution is **A: 8, C: 1, D: 1, F: 2**. In the C1/C2 split, C1 mean is **71.0183** (CI [42.0167, 91.6267], n=6) vs. C2 **79.5767** (CI [47.1767, 97.6283], n=6); the paired difference (C1 − C2) is **−7.87** (n=5 pairs, permutation p=0.2386; derived 95% CI ≈ [−22.95, +7.21]) — not significant. **H1 is not met** (3/6 C1 candidates score ≥80 with 0 critical flags, i.e. 0.50 vs. the ≥0.60 requirement). Experiment 3 (dtype ablation + target-model probe) shows that dtype='rl' does **not** recover the RLVR score (Phase A deltas 0.0, −65.35, 0.0; verdict `schema_artifact_not_confirmed`), and Phase B (target model `naiss-se/hemma-gemma-4-12b-v0.8-flow`, 5 LLM calls, 1 phase-B error) finds no significant European-vs-control gap on any metric (all paired permutation p ≥ 0.4909). **H2 and H3 are not met**: no assembly, no publish, 0 rows published. No dataset passed the publish gate in this iteration. All evaluated models are treated strictly as released black-box endpoints; the audit is rule/embedding-based with **5 LLM calls** (Phase B only).",
+      "abstract": "This iteration re-runs the discovery → audit → clean → re-audit → publish-gate pipeline for real, permissively licensed European post-training datasets (SFT chat, DPO preference, verifiable RLVR). Discovery used `lab_tools.semantic_search_hf_datasets` (open-only, permissive-only, min_rows=100) plus `list_org_datasets` over `openeurollm`, `birgermoell`, `naiss-se`, and `RenaissanceLabsEU`. The deduplicated pool is reported as **253 candidates in a prior iteration** (not present in the provided JSONs); the provided `exp_02_summary.json` reports discovery counts of **sft: 19, dpo: 13, rl: 15 (= 47)** — the two figures are not reconciled and the 253 figure is retained only as a prior-iteration attribution, not as a verified count. Only **12** candidates were audited (`audit_hf_dataset_sample`, max_rows=150, dtype=auto), all permissively licensed. The arithmetic mean of the 12 audited scores is **75.30** (derived; C1 71.0183, C2 79.5767). In the C1/C2 paired design, C1 mean is **71.0183** (CI [42.0167, 91.6267], n=6) vs. C2 **79.5767** (CI [47.1767, 97.6283], n=6); the paired difference (C1 − C2) is **−7.87** (n=5 pairs, permutation p=0.2386; derived 95% CI ≈ [−22.95, +7.21], see §4) — not significant. **H1 is not met**: 3/6 C1 candidates score ≥80 with 0 critical flags (0.50, below both the ≥0.60 and the ≥0.80 thresholds). Suite assembly produced **400 SFT / 210 DPO / 248 RL rows**, but the publish gate blocked all three: SFT score **68.51** (grade D), DPO **66.76** (grade D), RL **0.0** (grade F — a pipeline error, not a measurement). **0 rows published.** H2 and H3 are not met. All evaluated models are treated strictly as released black-box endpoints; the audit is rule/embedding-based, and the only model-judged component is the exp_03 ablation judge (`naiss-se/hemma-gemma-4-12b-v0.8-flow`), which scored **12 judged rows** (n_raw=6 + n_clean=6).",
       "status": "published",
       "exps_ok": 3,
       "figures": [
@@ -899,11 +899,11 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "65.7",
-      "updated_at": "2026-12-19 22:47 UTC",
-      "quality_score": 75.4,
+      "elapsed_min": "66.5",
+      "updated_at": "2026-12-19 23:54 UTC",
+      "quality_score": 73.8,
       "is_living": true,
-      "iterations": 12,
+      "iterations": 13,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/paper.pdf"
     },
