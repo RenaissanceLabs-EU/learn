@@ -1,101 +1,59 @@
 {
-  "experiment": "exp_03_score_vs_grade_ablation",
-  "n_audited": 12,
-  "llm_model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-  "llm_calls": 12,
-  "score_field_confound": {
-    "mean_score_field": 0.0,
-    "n_score_exactly_zero": 12,
-    "n_nonzero_score": 0,
-    "mean_grade_score": 0.5833,
-    "grade_score_ci": {
-      "n": 12,
-      "mean": 0.5833,
-      "std": 1.2401,
-      "ci_low": 0.0,
-      "ci_high": 1.3333
-    },
-    "paired_mean_diff_grade_minus_score": 0.5833,
-    "paired_permutation_p": 0.25695
+  "experiment": "exp_03_targeted_ablation_audit_score_vs_grade",
+  "timestamp": 1797686257.5718699,
+  "elapsed_s": 68.4,
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_candidates": 32,
+  "n_selected": 8,
+  "n_audited_auto": 8,
+  "n_audited_sft": 8,
+  "auto_score_mean": 0.0,
+  "sft_score_mean": 0.0,
+  "auto_score_ci": {
+    "n": 8,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
   },
+  "sft_score_ci": {
+    "n": 8,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+  },
+  "paired_auto_vs_sft": {
+    "n": 8,
+    "mean_auto": 0.0,
+    "mean_sft": 0.0,
+    "mean_diff_auto_minus_sft": 0.0,
+    "permutation_p": 1.0
+  },
+  "grade_based_mean": 25.0,
   "grade_counts": {
-    "D": 1,
-    "F": 9,
-    "C": 1,
-    "A": 1
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "D": 0,
+    "F": 8
   },
-  "per_org": {
-    "birgermoell": {
-      "n": 3,
-      "mean_grade_score": 0.333,
-      "ci": {
-        "n": 3,
-        "mean": 0.3333,
-        "std": 0.5774,
-        "ci_low": 0.0,
-        "ci_high": 1.0
-      },
-      "grade_counts": {
-        "D": 1,
-        "F": 2
-      },
-      "mean_score": 0.0
+  "llm_judge": {
+    "n": 8,
+    "mean": 0.0,
+    "ci": {
+      "n": 8,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
     },
-    "openeurollm": {
-      "n": 3,
-      "mean_grade_score": 0.0,
-      "ci": {
-        "n": 3,
-        "mean": 0.0,
-        "std": 0.0,
-        "ci_low": 0.0,
-        "ci_high": 0.0
-      },
-      "grade_counts": {
-        "F": 3
-      },
-      "mean_score": 0.0
-    },
-    "naiss-se": {
-      "n": 3,
-      "mean_grade_score": 0.667,
-      "ci": {
-        "n": 3,
-        "mean": 0.6667,
-        "std": 1.1547,
-        "ci_low": 0.0,
-        "ci_high": 2.0
-      },
-      "grade_counts": {
-        "C": 1,
-        "F": 2
-      },
-      "mean_score": 0.0
-    },
-    "RenaissanceLabsEU": {
-      "n": 3,
-      "mean_grade_score": 1.333,
-      "ci": {
-        "n": 3,
-        "mean": 1.3333,
-        "std": 2.3094,
-        "ci_low": 0.0,
-        "ci_high": 4.0
-      },
-      "grade_counts": {
-        "A": 1,
-        "F": 2
-      },
-      "mean_score": 0.0
-    }
+    "pearson_vs_grade_num": null,
+    "mean_abs_diff_vs_grade_num": 25.0
   },
-  "llm_verdicts": {
-    "sft_ready": 8,
-    "dpo_ready": 6,
-    "rl_ready": 6,
-    "parse_failures": 0,
-    "rule_vs_llm_agreement": 0.25,
-    "n_compared": 12
+  "score_vs_grade_confound": {
+    "n_zero_score_nonzero_grade": 8,
+    "n_nonzero_score": 0
   },
-  "readiness_rule": "grade A/B (grade_score>=3) => ready; else needs_cleaning"
+  "llm_calls": 8
 }
