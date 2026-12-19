@@ -1,77 +1,108 @@
 {
-  "model": "hemma-inkling-2-mini-v0.7",
-  "exp1": {
-    "n_candidates": 10,
-    "n_audited": 10,
-    "n_failed_audits": 0,
-    "baseline_mean_score": 55.533,
-    "baseline_ci_low": 30.86,
-    "baseline_ci_high": 76.989,
-    "org_summary": {
-      "birgermoell": {
-        "n": 7,
-        "mean": 69.79571428571428,
-        "ci_low": 44.52,
-        "ci_high": 87.3986,
-        "p_vs_baseline": 0.32054
-      },
-      "openeurollm": {
-        "n": 2,
-        "mean": 33.38,
-        "ci_low": 0.0,
-        "ci_high": 66.76,
-        "p_vs_baseline": 1.0
-      },
-      "naiss-se": {
-        "n": 1,
-        "mean": 0.0,
-        "ci_low": 0.0,
-        "ci_high": 0.0,
-        "p_vs_baseline": null
-      }
-    },
-    "kruskal_wallis_H": 3.085714285714282,
-    "kruskal_wallis_p": 0.21376945818647153,
-    "permissive_license_rate": 0.4
+  "experiment": "exp_02",
+  "n_tasks": 16,
+  "n_survivors": 16,
+  "survival_rate": 1.0,
+  "survival_ci": {
+    "n": 16,
+    "mean": 1.0,
+    "std": 0.0,
+    "ci_low": 1.0,
+    "ci_high": 1.0
   },
-  "exp2": {
-    "n_raw_rows": 950,
-    "n_gated_rows": 318,
-    "n_judged": 15,
-    "n_parsed": 12,
-    "unparsed_rate": 0.2,
-    "mean_semantic_flow": null,
-    "semantic_flow_ci_low": null,
-    "semantic_flow_ci_high": null,
-    "cot_chosen_rate": 0.13333333333333333,
-    "cot_rejected_rate": 0.13333333333333333,
-    "mean_chosen_words": 241.66666666666666,
-    "mean_rejected_words": 215.93333333333334,
-    "paired_diff_chosen_minus_rejected_mean": 25.733333333333334,
-    "paired_diff_ci_low": -44.2,
-    "paired_diff_ci_high": 111.6667,
-    "paired_diff_permutation_p": 0.56309,
-    "judge_better_counts": {
-      "chosen": 12
+  "h1": {
+    "canonical_pass_rate": 1.0,
+    "canonical_pass_ci": {
+      "n": 16,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
     },
-    "judge_valid_rate": 1.0,
-    "org_judge_summary": {
-      "birgermoell": {
-        "n": 10,
-        "mean_semantic_flow": null,
-        "cot_chosen_rate": 0.2,
-        "cot_rejected_rate": 0.2,
-        "chosen_preferred_rate": 0.9,
-        "unparsed_rate": 0.1
-      },
-      "openeurollm": {
-        "n": 5,
-        "mean_semantic_flow": null,
-        "cot_chosen_rate": 0.0,
-        "cot_rejected_rate": 0.0,
-        "chosen_preferred_rate": 0.6,
-        "unparsed_rate": 0.4
-      }
+    "free_text_pass_rate": 0.0,
+    "per_category_canonical_pass": {
+      "math": 1.0,
+      "open_statistics": 1.0,
+      "code": 1.0,
+      "legal_regulatory": 1.0,
+      "structured_extraction": 1.0,
+      "cultural_fact": 1.0
+    },
+    "per_category_degenerate_rate": {
+      "math": 0.0,
+      "open_statistics": 0.0,
+      "code": 0.0,
+      "legal_regulatory": 0.0,
+      "structured_extraction": 0.0,
+      "cultural_fact": 0.0
     }
+  },
+  "h2": {
+    "strict_degenerate_mean": 0.0,
+    "loose_degenerate_mean": 0.0,
+    "strict_n": 10,
+    "loose_n": 6,
+    "unpaired_perm_p": 1.0,
+    "pre_post_paired_diff": 0.0,
+    "pre_post_paired_p": 1.0
+  },
+  "model_pass_rates": {
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow": {
+      "mean": 0.625,
+      "ci": {
+        "n": 16,
+        "mean": 0.625,
+        "std": 0.5,
+        "ci_low": 0.375,
+        "ci_high": 0.875
+      },
+      "n": 16
+    },
+    "hemma-inkling-2-mini-v0.7": {
+      "mean": 0.875,
+      "ci": {
+        "n": 16,
+        "mean": 0.875,
+        "std": 0.3416,
+        "ci_low": 0.6875,
+        "ci_high": 1.0
+      },
+      "n": 16
+    }
+  },
+  "audit": {
+    "score": null,
+    "grade": "A",
+    "verdict": "ready",
+    "error": null
+  },
+  "repo_audits": [
+    {
+      "repo": "naiss-se/svenska-rl",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null
+    },
+    {
+      "repo": "birgermoell/Italian_Parkinsons_Voice_and_Speech",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": "error"
+    },
+    {
+      "repo": "openeurollm/Dolci-Instruct-SFT-translated-decontaminated",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null
+    }
+  ],
+  "publish": {
+    "pushed": true,
+    "repo_id": "RenaissanceLabsEU/eu-frontier-rl",
+    "url": "https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-rl",
+    "filename": "data/train.jsonl",
+    "score": 97.05,
+    "grade": "A",
+    "verdict": "ready"
   }
 }
