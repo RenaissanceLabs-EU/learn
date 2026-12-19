@@ -1,0 +1,369 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 8,
+  "n_rows": 32,
+  "parse_ok_rate": 0.0625,
+  "items": [
+    {
+      "topic": "v\u00e4derprognoser",
+      "register": "nyheter"
+    },
+    {
+      "topic": "v\u00e4derprognoser",
+      "register": "epost"
+    },
+    {
+      "topic": "elbilar",
+      "register": "myndighets"
+    },
+    {
+      "topic": "elbilar",
+      "register": "offentlig service"
+    },
+    {
+      "topic": "bibliotek",
+      "register": "nyheter"
+    },
+    {
+      "topic": "bibliotek",
+      "register": "epost"
+    },
+    {
+      "topic": "cykelv\u00e4gar",
+      "register": "myndighets"
+    },
+    {
+      "topic": "cykelv\u00e4gar",
+      "register": "offentlig service"
+    }
+  ],
+  "paraphrase_robustness": {
+    "ttr": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.9514,
+      "diff_mean": -0.9514,
+      "ci95": [
+        -0.9861,
+        -0.9167
+      ],
+      "p_perm": 0.009
+    },
+    "burstiness": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.0,
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_perm": 1.0
+    },
+    "sv_diacritics_per_100w": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.0,
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_perm": 1.0
+    },
+    "kanslisvenska_per_100w": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.0,
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_perm": 1.0
+    },
+    "sem_velocity": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.23579999999999998,
+      "diff_mean": -0.23579999999999998,
+      "ci95": [
+        -0.3941,
+        -0.0655
+      ],
+      "p_perm": 0.12358
+    },
+    "sem_curvature": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.0,
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_perm": 1.0
+    },
+    "sem_efficiency": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.5,
+      "diff_mean": -0.5,
+      "ci95": [
+        -0.875,
+        -0.125
+      ],
+      "p_perm": 0.12358
+    },
+    "words": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 9.0,
+      "diff_mean": -9.0,
+      "ci95": [
+        -10.375,
+        -7.75
+      ],
+      "p_perm": 0.009
+    },
+    "sentences": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 1.0,
+      "diff_mean": -1.0,
+      "ci95": [
+        -1.0,
+        -1.0
+      ],
+      "p_perm": 0.009
+    },
+    "lix": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 22.715,
+      "diff_mean": -22.715,
+      "ci95": [
+        -26.9375,
+        -20.305
+      ],
+      "p_perm": 0.009
+    }
+  },
+  "length_controlled": {
+    "ttr": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.9514,
+      "diff_mean": -0.9514,
+      "ci95": [
+        -0.9861,
+        -0.9167
+      ],
+      "p_perm": 0.009
+    },
+    "burstiness": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.0,
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_perm": 1.0
+    },
+    "sv_diacritics_per_100w": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.0,
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_perm": 1.0
+    },
+    "kanslisvenska_per_100w": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.0,
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_perm": 1.0
+    },
+    "sem_velocity": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.23579999999999998,
+      "diff_mean": -0.23579999999999998,
+      "ci95": [
+        -0.3941,
+        -0.0655
+      ],
+      "p_perm": 0.12358
+    },
+    "sem_curvature": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.0,
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_perm": 1.0
+    },
+    "sem_efficiency": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.5,
+      "diff_mean": -0.5,
+      "ci95": [
+        -0.875,
+        -0.125
+      ],
+      "p_perm": 0.12358
+    },
+    "sentences": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 1.0,
+      "diff_mean": -1.0,
+      "ci95": [
+        -1.0,
+        -1.0
+      ],
+      "p_perm": 0.009
+    },
+    "lix": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 22.715,
+      "diff_mean": -22.715,
+      "ci95": [
+        -26.9375,
+        -20.305
+      ],
+      "p_perm": 0.009
+    }
+  },
+  "english_control": {
+    "words": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 4.25,
+      "diff_mean": -4.25,
+      "ci95": [
+        -4.625,
+        -4.0
+      ],
+      "p_perm": 0.009
+    },
+    "sentences": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 1.0,
+      "diff_mean": -1.0,
+      "ci95": [
+        -1.0,
+        -1.0
+      ],
+      "p_perm": 0.009
+    },
+    "lix": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 51.75,
+      "diff_mean": -51.75,
+      "ci95": [
+        -54.0,
+        -48.375
+      ],
+      "p_perm": 0.009
+    },
+    "ttr": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 1.0,
+      "diff_mean": -1.0,
+      "ci95": [
+        -1.0,
+        -1.0
+      ],
+      "p_perm": 0.009
+    },
+    "burstiness": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.0,
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_perm": 1.0
+    },
+    "sem_velocity": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.0,
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_perm": 1.0
+    },
+    "sem_curvature": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.0,
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_perm": 1.0
+    },
+    "sem_efficiency": {
+      "n": 8,
+      "a_mean": 0.0,
+      "b_mean": 0.0,
+      "diff_mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "p_perm": 1.0
+    }
+  },
+  "embedding_similarity": {
+    "machine_sv_vs_paraphrase_sv": {
+      "n": 8,
+      "mean": 0.08738164160723409,
+      "ci95": [
+        0.0731,
+        0.1037
+      ]
+    },
+    "machine_sv_vs_machine_en": {
+      "n": 8,
+      "mean": 0.19724255748170774,
+      "ci95": [
+        0.1789,
+        0.2156
+      ]
+    },
+    "machine_sv_vs_len_matched": {
+      "n": 8,
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ]
+    }
+  }
+}

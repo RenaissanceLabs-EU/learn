@@ -1,0 +1,107 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "seed": 0,
+  "n_items": 16,
+  "n_valid": 16,
+  "n_failed": 0,
+  "flow": {
+    "model_mean": 0.42046875,
+    "model_ci95": [
+      0.39156703125000003,
+      0.44559203125
+    ],
+    "human_mean": 0.3925125,
+    "human_ci95": [
+      0.35444234375,
+      0.43248843750000004
+    ],
+    "paired_diff_mean": 0.027956250000000002,
+    "paired_diff_ci95": [
+      -0.01835046874999999,
+      0.068263125
+    ],
+    "paired_diff_permutation_p": 0.2623737626237376
+  },
+  "text_metrics": {
+    "burstiness": {
+      "model_mean": 6.69325,
+      "human_mean": 2.061375,
+      "n_model": 16,
+      "n_human": 16
+    },
+    "en_bleed": {
+      "model_mean": 0.0,
+      "human_mean": 0.0,
+      "n_model": 16,
+      "n_human": 16
+    },
+    "kanslisvenska_count": {
+      "model_mean": 0.0,
+      "human_mean": 0.0,
+      "n_model": 16,
+      "n_human": 16
+    },
+    "kanslisvenska_per_100w": {
+      "model_mean": 0.0,
+      "human_mean": 0.0,
+      "n_model": 16,
+      "n_human": 16
+    },
+    "lix": {
+      "model_mean": 48.56125,
+      "human_mean": 43.405625,
+      "n_model": 16,
+      "n_human": 16
+    },
+    "sentences": {
+      "model_mean": 8.25,
+      "human_mean": 2.0625,
+      "n_model": 16,
+      "n_human": 16
+    },
+    "sv_diacritics_per_100w": {
+      "model_mean": 25.711875,
+      "human_mean": 36.280625,
+      "n_model": 16,
+      "n_human": 16
+    },
+    "ttr": {
+      "model_mean": 0.7358562500000001,
+      "human_mean": 0.9435312499999999,
+      "n_model": 16,
+      "n_human": 16
+    },
+    "words": {
+      "model_mean": 123.875,
+      "human_mean": 20.5625,
+      "n_model": 16,
+      "n_human": 16
+    }
+  },
+  "per_register": {
+    "e-post": {
+      "n": 4,
+      "model_flow_mean": 0.463525,
+      "human_flow_mean": 0.43307500000000004,
+      "diff_mean": 0.030450000000000005
+    },
+    "myndighets": {
+      "n": 4,
+      "model_flow_mean": 0.394075,
+      "human_flow_mean": 0.38330000000000003,
+      "diff_mean": 0.010774999999999993
+    },
+    "nyheter": {
+      "n": 4,
+      "model_flow_mean": 0.40869999999999995,
+      "human_flow_mean": 0.44594999999999996,
+      "diff_mean": -0.037250000000000005
+    },
+    "offentlig service": {
+      "n": 4,
+      "model_flow_mean": 0.41557499999999997,
+      "human_flow_mean": 0.30772499999999997,
+      "diff_mean": 0.10785000000000002
+    }
+  }
+}

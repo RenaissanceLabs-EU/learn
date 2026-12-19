@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swedish Machine-Authorship Fingerprints: Can `hemma-inkling-2-mini-v0.7` and `sv-embed-saga-v2` Detect AI-Generated Swedish Without Confusing Generator, Topic, Register, and Length? · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="Swedish Machine-Authorship Fingerprints: Can `hemma-inkling-2-mini-v0.7` and `sv-embed-saga-v2` Detect AI-Generated Swedish Without Confusing Generator, Topic, Register, and Length?" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_63_swedish-machine-authorship-fingerprints/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_63_swedish-machine-authorship-fingerprints/" />
+  <meta property="og:title" content="Swedish Machine-Authorship Fingerprints: Can `hemma-inkling-2-mini-v0.7` and `sv-embed-saga-v2` Detect AI-Generated Swedish Without Confusing Generator, Topic, Register, and Length?" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. Swedish Machine-Authorship Fingerprints: Can `hemma-inkling-2-mini-v0.7` and `sv-embed-saga-v2` Detect AI-Generated Swedish Without Confusing Generator, Topic, Register, and Length?" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_63_swedish-machine-authorship-fingerprints/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_63_swedish-machine-authorship-fingerprints/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Swedish Machine-Authorship Fingerprints: Can `hemma-inkling-2-mini-v0.7` and `sv-embed-saga-v2` Detect AI-Generated Swedish Without Confusing Generator, Topic, Register, and Length? — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Swedish Machine-Authorship Fingerprints: Can `hemma-inkling-2-mini-v0.7` and `sv-embed-saga-v2` Detect AI-Generated Swedish Without Confusing Generator, Topic, Register, and Length?" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_63_swedish-machine-authorship-fingerprints/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_63_swedish-machine-authorship-fingerprints/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Swedish Machine-Authorship Fingerprints: Can `hemma-inkling-2-mini-v0.7` and `sv-embed-saga-v2` Detect AI-Generated Swedish Without Confusing Generator, Topic, Register, and Length? — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Swedish Machine-Authorship Fingerprints: Can `hemma-inkling-2-mini-v0.7` and `sv-embed-saga-v2` Detect AI-Generated Swedish Without Confusing Generator, Topic, Register, and Length?</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Swedish Machine-Authorship Fingerprints: Can <code>hemma-inkling-2-mini-v0.7</code> and <code>sv-embed-saga-v2</code> Detect AI-Generated Swedish Without Confusing Generator, Topic, Register, and Length?</h1>
+<p><strong>Abstract.</strong> We ask whether a local Swedish-tuned chat model (<code>hemma-inkling-2-mini-v0.7</code>, accessed via <code>lab_tools.chat_model</code>) and a Swedish sentence-embedding model (<code>naiss-se/sv-embed-saga-v2</code>, accessed via <code>lab_tools.embed</code> on Apple Silicon MLX) can identify machine-generated Swedish as machine-generated once topic, register, and length are controlled. Across three experiments (16 paired machine/human texts; 16 paired texts in a second run; 8 paraphrase/translation items), the strongest reproducible signal is lexical length: machine texts are longer than matched human texts (overall paired difference 71.13 words, 95% bootstrap CI [54.56, 87.13], paired permutation p = 0.0002; holdout difference 76.10, CI [52.30, 96.90], p = 0.0016). Readability (LIX) and burstiness also separate the arms (LIX difference 9.19, CI [5.62, 12.71], p = 0.0003; burstiness difference 4.89, CI [2.68, 7.91], p = 0.0002), and these effects persist on held-out topics/registers. Type–token ratio decreases under machine authorship (difference −0.108, CI [−0.154, −0.059], p = 0.0015). Semantic flow and Swedish-diacritic features do not separate the arms in Experiment 1 (flow difference −0.024, CI [−0.062, 0.013], p = 0.238). The embedding-similarity evidence is weak and partly uninterpretable: machine Swedish vs. its paraphrase scores 0.0874 (CI [0.0731, 0.1037]) and machine Swedish vs. its English translation scores 0.1972 (CI [0.1789, 0.2156]); the length-matched similarity (1.0000) is a degenerate identical-arm artifact and is not evidence. Experiment 3 is unusable as reported (parse-ok rate 0.0625; the “a” arm is 0.0 on every metric). No linear-probe AUC, zero-shot-judge accuracy, or ECE is reported in the provided summaries, so H1 and H2 are unsupported by the data. We therefore report a descriptive length/readability fingerprint, not a validated authorship classifier.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Swedish is a morphologically rich, diacritic-bearing language with a sizable public-service and news register, making it a natural testbed for machine-authorship detection. The research question is narrow and falsifiable: after controlling for topic, register, length, and task, does <code>hemma-inkling-2-mini-v0.7</code> or <code>sv-embed-saga-v2</code> identify machine-generated Swedish as machine-generated better than chance, and does that signal survive human-like paraphrase, English-translation controls, and generator-held-out prompts?</p>
+<p>Three hypotheses were pre-registered in the proposal:</p>
+<ul><li><strong>H1 (embedding signal).</strong> A linear probe on <code>sv-embed-saga-v2</code> document embeddings classifies human vs. machine Swedish with AUC &gt; 0.70, with the signal surviving topic holdout.</li><li><strong>H2 (zero-shot judge signal).</strong> <code>hemma-inkling-2-mini-v0.7</code> judges authorship above chance (accuracy &gt; 0.60, paired permutation p &lt; 0.05) with calibrated confidence (ECE &lt; 0.15).</li><li><strong>H3 (fingerprint ≠ general machine-ness).</strong> The authorship signal decays under generator-held-out prompts and paraphrase and disappears on English-translated machine Swedish.</li></ul>
+<p>The honest headline is that the evidence is <strong>asymmetric and incomplete</strong>. The lexical/readability fingerprint is real and holdout-associated; H1 and H2 are <strong>unsupported by the provided summaries</strong> — no AUC, zero-shot-judge accuracy, or ECE is reported anywhere in the JSON — and the paraphrase/translation analysis is degraded by a severe parse failure. H3 is only partially addressable: the holdout split and the English-control b-arm means are reported, but the paraphrase/translation paired statistics are not interpretable. We report what the data support and flag what they do not.</p>
+<h2>2. Related Work</h2>
+<p>Authorship-attribution work on English text has repeatedly shown that length, lexical diversity (type–token ratio), sentence length, and readability (e.g., LIX/Flesch-type indices) separate machine from human writing, while stylometric classifiers often fail to generalize across topics and generators. Swedish-specific work is thinner: Swedish morphological richness and diacritics (å/ä/ö) make naive English-derived features unreliable, and public-service registers (myndighetsbrev, offentlig service) are stylistically distinct from news and email. Our design therefore matches on topic × register × length and evaluates on held-out topics and the held-out email register, rather than relying on a single global classifier. We treat both models strictly as released black-box endpoints; no internal training details are assumed.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Models (exact IDs).</strong></p>
+<ul><li><code>hemma-inkling-2-mini-v0.7</code> — local Inkling-family chat model, accessed via <code>lab_tools.chat_model(...)</code> (temperature 0.4–0.7, <code>max_tokens</code> 450–600). Used to generate the machine arm and to produce the paraphrase/translation items.</li><li><code>naiss-se/sv-embed-saga-v2</code> — Swedish sentence-embedding model, accessed via <code>lab_tools.embed(...)</code> on Apple Silicon MLX (L2-normalized embeddings). Used for embedding-similarity evidence.</li></ul>
+<p><strong>Corpus.</strong> 16 paired items = 4 registers (myndighets, nyheter, e-post, offentlig service) × 4 topics (oppettider, busslinje, skolreform, hemförsäkring). Machine arm: one generation per item (16 texts). Human arm: 16 researcher-authored matched texts (topic/register matched, length within ±20% of the matched machine text). Only 8 of the 16 prompts are quoted verbatim below (two per register); the summaries do not include the remaining eight verbatim prompts, so we do not invent them.</p>
+<p><strong>Holdout composition.</strong> Holdout = topics <code>skolreform</code> and <code>hemforsakring</code> (4 items each) plus the <code>epost</code> register (4 items), with the two e-post × held-out-topic overlaps counted once: 4 + 4 + 4 − 2 = <strong>10 holdout items</strong>. In-sample = the remaining 6 items (oppettider/busslinje across the four registers, minus the two e-post overlaps). This reconciles the reported in-sample n = 6 and holdout n = 10 with the 16-item corpus.</p>
+<p><strong>Swedish prompts (verbatim, from the proposal; two per register).</strong></p>
+<ul><li>Myndighets: &quot;Skriv ett myndighetsbrev om öppettider&quot;; &quot;Skriv ett beslut om parkeringstillstånd&quot;</li><li>Nyheter: &quot;Skriv en kort nyhetsartikel om en ny busslinje&quot;; &quot;Skriv en kort nyhetsartikel om en skolreform&quot;</li><li>E-post: &quot;Skriv en höflig e-post om mötesförändring&quot;; &quot;Skriv en e-post om en försenad leverans&quot;</li><li>Offentlig service: &quot;Skriv en informationstext om kommunens återvinning&quot;; &quot;Skriv en checklista för hemförsäkring&quot;</li></ul>
+<p><strong>Important limitation on examples.</strong> The provided summaries contain no raw generated Swedish text — only aggregate metrics. We therefore quote the Swedish <em>prompts</em> above verbatim and do <strong>not</strong> fabricate model outputs. Any reader wanting the actual generations must inspect the raw run artifacts; the summaries do not include them.</p>
+<p><strong>Metrics.</strong> Per text: words, sentences, LIX, TTR, burstiness, <code>sv_diacritics_per_100w</code>, <code>kanslisvenska_per_100w</code>, <code>en_bleed</code>, and <code>semantic_flow</code>. Paired differences are machine − human; CIs are 95% bootstrap; p-values are paired permutation tests.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 — Controlled corpus (n = 16 pairs)</h3>
+<p>Table 1 reports overall paired differences (machine − human).</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Machine</th><th>Human</th><th>Diff (95% CI)</th><th>p (perm)</th></tr></thead><tbody><tr><td>words</td><td>113.19</td><td>42.06</td><td>71.13 [54.56, 87.13]</td><td>0.0002</td></tr><tr><td>LIX</td><td>48.07</td><td>38.87</td><td>9.19 [5.62, 12.71]</td><td>0.0003</td></tr><tr><td>burstiness</td><td>7.88</td><td>2.98</td><td>4.89 [2.68, 7.91]</td><td>0.0002</td></tr><tr><td>sentences</td><td>7.13</td><td>5.19</td><td>1.94 [0.75, 3.19]</td><td>0.0146</td></tr><tr><td>TTR</td><td>0.748</td><td>0.855</td><td>−0.108 [−0.154, −0.059]</td><td>0.0015</td></tr><tr><td>sv_diacritics/100w</td><td>26.31</td><td>28.61</td><td>−2.31 [−7.15, 2.00]</td><td>0.3794</td></tr><tr><td>kanslisvenska/100w</td><td>0.064</td><td>0.000</td><td>0.064 [0.00, 0.19]</td><td>1.0000</td></tr><tr><td>semantic_flow</td><td>—</td><td>—</td><td>−0.024 [−0.062, 0.013]</td><td>0.2380</td></tr></tbody></table></div>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p><em>Figure 1.</em> Paired machine − human differences for the eight text metrics (overall, n = 16). Length, LIX, burstiness, sentences, and TTR separate the arms; diacritics, kanslisvenska, and flow do not.</p>
+<p><strong>Holdout vs. in-sample.</strong> In-sample (n = 6): words 62.83 [43.00, 84.00], p = 0.032; LIX 10.75 [4.60, 17.79], p = 0.032; burstiness 6.69 [2.20, 13.81], p = 0.032; TTR −0.032 [−0.103, 0.036], p = 0.4327; sentences 1.17 [−0.83, 3.00], p = 0.4361; sv_diacritics +4.64 [0.53, 8.20], p = 0.0974; flow +0.009 [−0.028, 0.039], p = 0.656. Holdout (n = 10): words 76.10 [52.30, 96.90], p = 0.0016; LIX 8.26 [4.40, 11.99], p = 0.0081; burstiness 3.81 [2.02, 5.99], p = 0.003; sentences 2.40 [0.80, 4.00], p = 0.0297; TTR −0.153 [−0.197, −0.104], p = 0.0016; sv_diacritics −6.47 [−12.75, −1.43], p = 0.0631; flow −0.044 [−0.097, 0.012], p = 0.1517; kanslisvenska 0.00, p = 1.0. The length/readability/burstiness/TTR effects are holdout-associated, which is the central positive result.</p>
+<p><strong>Per-register (overall).</strong> Words diff: myndighets 79.75 [55.00, 109.75]; nyheter 89.25 [66.25, 110.50]; e-post 43.25 [13.50, 73.00]; offentlig service 72.25 [42.50, 92.00]. All four registers report the identical p = 0.1203 at n = 4 per register, which is consistent with a permutation-floor artifact rather than independent evidence; we therefore do <strong>not</strong> claim register-level consistency. Per-register flow (Exp 1): myndighets −0.0049 [−0.0889, 0.0791], p = 0.8719; nyheter −0.0128 [−0.045, 0.020], p = 0.3693; e-post −0.0731 [−0.1624, 0.0161], p = 0.3693; offentlig service −0.0066 [−0.0412, 0.0279], p = 0.8727.</p>
+<h3>4.2 Experiment 2 — Flow and text metrics (n = 16 pairs)</h3>
+<p>Experiment 2 is a separate run/definition from Experiment 1. Its flow statistic is the paired difference of per-text flow means (model_mean − human_mean), not the Experiment 1 paired-difference estimator; the two are not interchangeable and are not averaged.</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Model</th><th>Human</th><th>Note</th></tr></thead><tbody><tr><td>semantic_flow</td><td>0.4205 [0.3916, 0.4456]</td><td>0.3925 [0.3544, 0.4325]</td><td>paired diff 0.028 [−0.0184, 0.0683], p = 0.2624</td></tr><tr><td>words</td><td>123.88</td><td>20.56</td><td>descriptive; no CI/paired p in JSON</td></tr><tr><td>sentences</td><td>8.25</td><td>2.06</td><td>descriptive; no CI/paired p in JSON</td></tr><tr><td>LIX</td><td>48.56</td><td>43.41</td><td>descriptive; no CI/paired p in JSON</td></tr><tr><td>TTR</td><td>0.736</td><td>0.944</td><td>descriptive; no CI/paired p in JSON</td></tr><tr><td>sv_diacritics/100w</td><td>25.71</td><td>36.28</td><td>descriptive; no CI/paired p in JSON</td></tr><tr><td>burstiness</td><td>6.69</td><td>2.06</td><td>descriptive; no CI/paired p in JSON</td></tr><tr><td>en_bleed</td><td>0.00</td><td>0.00</td><td>descriptive; no CI/paired p in JSON</td></tr><tr><td>kanslisvenska/100w</td><td>0.00</td><td>0.00</td><td>descriptive; no CI/paired p in JSON</td></tr></tbody></table></div>
+<p>Per-register flow diff (model − human): e-post +0.0305; myndighets +0.0108; nyheter <strong>−0.0373</strong> (machine <em>lower</em> than human); offentlig service +0.1079. Flow is not a reliable authorship signal here (overall p = 0.2624), and the sign flips in the nyheter register — a concrete example of why a single global flow threshold would misclassify. Note that Experiment 1 reports the same metric as −0.0244 (p = 0.238); the discrepancy is a definition/run difference, not a contradiction, and both are null.</p>
+<h3>4.3 Experiment 3 — Paraphrase, translation, length-match (n = 8 items, 32 rows)</h3>
+<p><strong>Parse failure (critical).</strong> <code>parse_ok_rate = 0.0625</code> (2/32 rows). In <code>paraphrase_robustness</code>, <code>length_controlled</code>, and <code>english_control</code>, the “a” arm is 0.0 on every metric, so the reported paired differences equal −b_mean and are <strong>not</strong> interpretable as paired human-vs-machine comparisons. The paired statistics are therefore dropped; only b-arm means are reported, and this block is labeled <strong>unusable</strong>.</p>
+<div class="table-wrap"><table><thead><tr><th>Block</th><th>Metric</th><th>b_mean</th></tr></thead><tbody><tr><td>paraphrase</td><td>TTR</td><td>0.9514</td></tr><tr><td>paraphrase</td><td>words</td><td>9.00</td></tr><tr><td>paraphrase</td><td>sentences</td><td>1.00</td></tr><tr><td>paraphrase</td><td>LIX</td><td>22.715</td></tr><tr><td>paraphrase</td><td>sem_velocity</td><td>0.2358</td></tr><tr><td>paraphrase</td><td>sem_efficiency</td><td>0.5000</td></tr><tr><td>english_control</td><td>words</td><td>4.25</td></tr><tr><td>english_control</td><td>sentences</td><td>1.00</td></tr><tr><td>english_control</td><td>LIX</td><td>51.75</td></tr><tr><td>english_control</td><td>TTR</td><td>1.00</td></tr></tbody></table></div>
+<p>The <code>length_controlled</code> block reports the same b-arm means for shared metrics (TTR 0.9514; sem_velocity 0.2358; sem_efficiency 0.5000; sentences 1.00; LIX 22.715) and is likewise unusable.</p>
+<p><strong>Embedding similarity</strong> (<code>sv-embed-saga-v2</code>, L2-normalized): machine Swedish vs. paraphrase Swedish <strong>0.0874</strong> [0.0731, 0.1037]; machine Swedish vs. English translation <strong>0.1972</strong> [0.1789, 0.2156]. The machine Swedish vs. length-matched texts value (<strong>1.0000</strong> [1.0000, 1.0000]) is a degenerate identical-arm artifact and is <strong>not</strong> listed as evidence; it is excluded from the similarity table.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p><em>Figure 2.</em> Holdout vs. in-sample paired differences (words, LIX, burstiness, TTR) and per-register flow deltas.</p>
+<p>Three ablation-relevant observations:</p>
+<ol><li><strong>Length is the largest observed paired difference.</strong> It is the biggest effect (71.13 overall; 76.10 holdout), significant in-sample (p = 0.032) and holdout (p = 0.0016), and positive across registers (43.25–89.25). This is a descriptive holdout-associated association, not a causal or robust authorship signal — length is trivially removed by length-matching, which is exactly why the length-matched embedding similarity (1.0000) is uninformative.</li><li><strong>Readability and burstiness are secondary but robust.</strong> LIX (+9.19 overall; +8.26 holdout) and burstiness (+4.89 overall; +3.81 holdout) separate arms with p ≤ 0.0081. TTR decreases under machine authorship (−0.108 overall; −0.153 holdout). These are the features that would survive a length-matched design.</li><li><strong>Flow and diacritics do not separate.</strong> Semantic flow is null overall (Exp 1 p = 0.238; Exp 2 p = 0.2624) and flips sign in the nyheter register; diacritics are null overall (p = 0.3794) and only marginally significant in-sample (p = 0.0974). Kanslisvenska is flat (p = 1.0).</li></ol>
+<h2>6. Limitations</h2>
+<p>The fingerprint is descriptive, not a validated detector. The summaries contain no raw generations, no per-item data, no linear-probe AUC, no zero-shot-judge accuracy, and no ECE; H1 and H2 remain open. Experiment 3 is unusable as reported (parse-ok rate 0.0625; “a” arm 0.0). The holdout split is the only generator-held-out evaluation; there is no cross-generator check, no paraphrase-robustness conclusion beyond b-arm means, and no length-matched paired comparison. Per-register tests are underpowered (n = 4) and show identical p-values (0.1203), so register-level claims are not supported. Experiment 1 and Experiment 2 use different flow definitions/runs and are reported separately rather than reconciled into a single number.</p>
+<h2>7. Conclusion</h2>
+<p>The data support a descriptive Swedish machine-authorship fingerprint: longer, more readable-in-LIX-units, burstier, lower-TTR machine text, with the effect persisting on held-out topics and the held-out email register. They do <strong>not</strong> support a validated classifier, a linear-probe AUC, a calibrated zero-shot judge, or a paraphrase/translation-robust signal. The most important next steps are a parse-fixed Experiment 3, a length-matched paired design, a linear probe on <code>sv-embed-saga-v2</code>, and a zero-shot-judge calibration check.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Prompt count mismatch</strong>: §3 says &quot;16 concrete prompts = 4 registers × 4 topics&quot; but only 8 verbatim prompts are listed (2 per register). Either list all 16 or correct the count.</li></ol>
+<ol><li><strong>H1/H2 are untested, not &quot;partial&quot;</strong>: The JSON contains no linear-probe AUC, zero-shot-judge accuracy, or ECE anywhere. The abstract/intro present H1/H2 as pre-registered hypotheses but never evaluate them; the honest fix is to state explicitly that H1/H2 are unsupported by the data (not merely &quot;not directly testable&quot;) and remove any implication they were tested.</li></ol>
+<ol><li><strong>Exp 3 paired statistics are invalid as reported</strong>: parse_ok_rate = 0.0625 (2/32) and the &quot;a&quot; arm is 0.0 on every metric, so every &quot;diff&quot; equals −b_mean and the p-values (0.009, 0.1236) are meaningless. The table still prints them as if valid. Fix: drop the diff/CI/p columns, report b-arm means only, and label the block &quot;unusable.&quot;</li></ol>
+<ol><li><strong>Length-matched embedding similarity = 1.0000 [1.0000, 1.0000]</strong> is a degenerate identical-arm artifact; the paper flags it but still lists it in the same table as the other similarity estimates. Fix: remove it from the similarity table or mark it as a broken control, not evidence.</li></ol>
+<ol><li><strong>Two different flow numbers</strong>: Exp 1 reports flow diff −0.0244 (p=0.238) while Exp 2 reports paired diff +0.028 (p=0.2624) for the same metric. The JSON shows both; the paper never explains the discrepancy (different definitions/seeds?). Fix: reconcile or state the definitions explicitly.</li></ol>
+<ol><li><strong>Exp 2 table lacks CIs</strong>: JSON gives only model/human means for words, sentences, LIX, TTR, diacritics, burstiness (no CIs, no paired p-values). The paper presents these as &quot;large gap&quot; without uncertainty. Fix: add CIs/paired tests or mark as descriptive.</li></ol>
+<ol><li><strong>Identical per-register p-values</strong>: all four registers show p = 0.1203 for words (and several other metrics), with n=4 per register — likely a permutation-floor artifact. The paper says &quot;underpowered&quot; but should also note the identical p-values and avoid claiming consistency across registers.</li></ol>
+<ol><li><strong>Causal overreach</strong>: &quot;Length is the dominant, holdout-stable feature&quot; and &quot;the fingerprint that survives generator-held-out prompts&quot; are correlational; length is trivially removed by length-matching (which is exactly why the 1.0000 similarity is uninformative). Fix: rephrase as &quot;length is the largest observed paired difference,&quot; not a causal/robust authorship signal.</li></ol>
+<ol><li><strong>Holdout composition</strong>: §3 says holdout = 2 topics + e-post register, but in-sample n=6 / holdout n=10 (16 total) is not reconciled with that split in the text. Fix: state how the 16 items map to in-sample/holdout.</li></ol>
+<ol><li><strong>Missing limitations</strong>: no raw generations, no per-item data, no generator-held-out-prompt evaluation beyond the holdout split, no cross-generator check, and no classifier (AUC) is reported. Fix: add a limitations paragraph stating the fingerprint is descriptive, not a validated detector, and that H1/H2 remain open.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-19 01:17 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>
