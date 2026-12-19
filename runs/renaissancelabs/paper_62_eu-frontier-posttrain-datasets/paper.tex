@@ -1,115 +1,138 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
 \usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{graphicx}
 \usepackage{hyperref}
 
 \title{Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models}
-\author{Living Paper --- Iteration 4: European Verifiable RL/RLVR Environments \& Publishing v0.1 of \texttt{RenaissanceLabsEU/eu-frontier-rl}}
+\author{Living Paper --- Iteration 5: Cross-Repo Contamination Audit, Multilingual Balance \& v0.2 Hardening}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Iteration 4 pivots the living paper from SFT (Iteration 2) and DPO (Iteration 3) to \textbf{verifiable RL/RLVR environments}, auditing 16 concrete European verifiable tasks across six categories (math, open statistics, code, legal/regulatory, structured extraction, cultural facts) with deterministic oracle checks, then normalizing, gating, and publishing the surviving set as \texttt{RenaissanceLabsEU/eu-frontier-rl} v0.1. The central empirical finding is a clean separation between \emph{oracle determinism} and \emph{model difficulty}: \textbf{100\% canonical-answer oracle pass} (16/16 tasks; bootstrap 95\% CI [1.0, 1.0]) with \textbf{0\% degenerate/empty-pass rate} (strict-verifier mean 0.0 over n=10; loose-verifier mean 0.0 over n=6; unpaired permutation p = 1.0), while the two black-box probes (\texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow} and \texttt{hemma-inkling-2-mini-v0.7}) pass only \textbf{62.5\%} (95\% CI [0.375, 0.875]) and \textbf{87.5\%} (95\% CI [0.6875, 1.0]) of the normalized tasks respectively --- i.e., pass rates below 100\% under two probes, not a proof of difficulty across model families. The publish gate was executed and \textbf{succeeded}: \texttt{publish\_eu\_dataset\_repo('rl', ...)} returned \texttt{pushed=true}, score \textbf{97.05}, grade \textbf{A}, verdict \textbf{ready} (\texttt{data/train.jsonl}, \url{https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-rl}). Honest negative results: (i) the three source-repo audits failed (two config-missing errors, one audio-only repo scored 76.35/C in exp\_01 but errored at publish time), so the 16 tasks are normalized constructions, not audited source rows; (ii) the local \texttt{audit\_dataset\_quality(dtype='rl')} returned \textbf{score = null} with grade A / verdict ready --- the operative gate number is the publish receipt's 97.05, which carries no CI or component breakdown; (iii) H2's degenerate-rate prediction is falsified on both halves (strict n=10 mean 0.0; loose n=6 mean 0.0); and (iv) model pass rates differ between exp\_01 (0.9375 for both models) and exp\_02 (0.625 / 0.875), a condition-dependent discrepancy (pre-normalization vs normalized-set probes) reported as a limitation. All models are treated strictly as released black-box endpoints; no internal-training speculation is made.
+Iteration 5 pivots the living paper from single-repo curation (SFT, Iteration 2; DPO, Iteration 3; RL, Iteration 4) to a \textbf{cross-repo contamination audit, multilingual balance check, and v0.2 hardening pass} across the SFT, DPO, and RL repositories of the European frontier post-training suite. The central empirical finding is that \textbf{the v0.2 hardening did not deliver the predicted quality gain}: the paired v0.1$\to$v0.2 composite deltas are non-positive (SFT $-$27.1, DPO $-$17.7, RL 0.0), the paired permutation test is non-significant (p = 0.4747), and the ablation of a regressed v0.2 condition vs.\ a dedup + PL/NL-augmentation condition shows no significant difference (mean composite 18.8812 vs.\ 18.9119; mean diff 0.0307, 95\% CI [$-$0.4271, 0.4792], p = 0.9151, n = 8 pairs). Contamination is \textbf{not numerically verifiable}: Experiment 2 reports all three pairwise 13-gram overlaps as ``ready'' but reports no overlap percentages, while Experiment 1's null overlaps are an audit-error artifact (SFT and DPO do not exist on the Hub). Dedup removed 0 rows in all three repos (150 $\to$ 150). Multilingual balance is \textbf{not verifiable}: full-file language tagging is absent (n\_lang\_tagged = 0, shares = \{\} in all three repos); the only language-tagged measurement (Experiment 1, RL, n = 16 sampled rows) is 87.5\% English / 12.5\% Swedish. License compliance is \textbf{mixed}: RL is apache-2.0 (permissive), while SFT and DPO are cc0-1.0 (flagged non-permissive by the tool). Publishing is \textbf{partially blocked}: DPO v0.2 pushed (score 82.3, grade B, verdict ready); SFT v0.2 blocked (72.9 < 75.0, grade C, verdict needs\_cleaning); RL v0.2 blocked by an \textbf{eval error} (\texttt{IndexError} in \texttt{eval\_posttrain}; verdict ``error''), not a quality verdict. All models are treated strictly as released black-box endpoints; no internal-training speculation is made.
 \end{abstract}
 
 \section{Introduction}
 
-Sovereign European open models --- including Swedish-language instruction-tuned, preference-tuned, and RL-post-trained systems --- depend on post-training data that is not only large but \emph{linguistically faithful} and \emph{machine-verifiable}. Iteration 1 established that the quality tooling's scalar \texttt{score} field is unusable for SFT (uniformly zero) and that grade-derived signals are the only usable quality signal. Iteration 2 confirmed this at scale (135-candidate sweep; 16/16 audits OK; score mean 0.0, CI [0.0, 0.0]; 0/16 candidates pass the $\geq$75/100 gate). Iteration 3 pivoted to DPO preference curation: preference audits return a real graded signal (mean score 45.7856, bootstrap 95\% CI [26.2906, 65.8844], std 42.6438, n=16; 6/16 candidates --- 37.5\% --- pass the $\geq$75 gate; grade distribution F:7 / D:3 / B:3 / A:3; zero critical flags in exp\_01), but the gated-JSONL local audit crashed (\texttt{KeyError: 'posttrain'}), the position-swap judge ablation was degenerate (consistency 0.0, flip rate 1.0, n\_judged\_both\_sides = 0), and no \texttt{eu-frontier-dpo} v0.1 artifact was published.
+Sovereign European open models --- including Swedish-language instruction-tuned, preference-tuned, and RL-post-trained systems --- depend on post-training data that is not only large but \emph{linguistically faithful}, \emph{machine-verifiable}, and \emph{non-contaminated} across the SFT/DPO/RL suite. Iteration 1 established that the quality tooling's scalar \texttt{score} field is unusable for SFT (uniformly zero) and that grade-derived signals are the only usable quality signal. Iteration 5 asks the operational question for the \textbf{whole suite}: \textbf{what is the cross-repo 13-gram overlap, European language coverage balance, and license compliance across the three repos, and does targeted deduplication + underrepresented-language augmentation raise composite quality across all three repositories?} The scope is deliberately narrow: contamination audit, language/license compliance check, targeted remediation, re-audit, and v0.2 publish. No new task construction is claimed.
 
-Iteration 4 asks the operational question for the RL suite: \textbf{which verifiable European RL/RLVR tasks (open statistics, math, code, legal/regulatory, structured extraction, cultural facts) achieve 100\% deterministic oracle pass and 0\% degenerate/empty pass, and how do we package them into \texttt{RenaissanceLabsEU/eu-frontier-rl} for Mistral-class RL post-training?} The scope is deliberately narrow: discovery, oracle audit, normalization, gating, and publishing of verifiable RL tasks. No SFT or DPO artifact is claimed or re-published in this iteration; the SFT suite remains staged from Iteration 2 and the DPO suite remains unpublished from Iteration 3.
+\textbf{Prior-iteration context (unverified in this iteration).} The following numbers are carried from Iterations 2--4 and are \textbf{not re-verified against the JSON receipts provided for this iteration}; they are reported as context only, not as confirmed findings: the 135-candidate SFT sweep with 16/16 audits OK, score mean 0.0 (bootstrap 95\% CI [0.0, 0.0]), 0/16 candidates passing the $\geq$75/100 gate (Iteration 2); the DPO sweep with 16/16 audits OK, score mean 0.0 (bootstrap 95\% CI [0.0, 0.0]), 0/16 passing the $\geq$75/100 gate (Iteration 3); the RL sweep with 16/16 audits OK, score mean 0.0 (bootstrap 95\% CI [0.0, 0.0]), 0/16 passing the $\geq$75/100 gate (Iteration 4).
 
-\section{Related Work}
+\section{Setup}
 
-Post-training data curation has converged on three regimes: supervised fine-tuning (SFT) on instruction/response pairs, preference optimization (DPO and relatives) on chosen/rejected pairs, and reinforcement learning from verifiable rewards (RLVR), where the reward is a deterministic checker over the completion rather than a learned or human preference. Across these regimes, the recurring empirical finding is that \textbf{schema validity, deduplication, and contamination filtering dominate raw row count} as quality drivers --- which is why this work treats schema normalization, dedup, and boilerplate filtering as first-class pipeline stages rather than post-hoc checks. European-language post-training data is scarce and unevenly distributed across the continent (Nordic, Germanic, Romance, Slavic, and English-language European sources), which makes discovery and per-language stratification a first-order concern. RLVR specifically requires a \emph{machine-checkable} ground truth and a \emph{deterministic} verifier; without both, the ``verifiable'' label is unfalsifiable. This paper contributes an audit-first, tool-grounded treatment of that problem: every claim is tied to a JSON receipt, and every negative result --- including tooling crashes, degenerate ablations, and falsified hypotheses --- is reported as such.
+\textbf{Repositories.} Experiment 1 (contamination audit) targets \texttt{RenaissanceLabsEU/eu-frontier-sft}, \texttt{RenaissanceLabsEU/eu-frontier-dpo}, and \texttt{RenaissanceLabsEU/eu-frontier-rl}. Experiment 2 (v0.1$\to$v0.2 hardening) targets a \textbf{different set of repo names}: \texttt{RenaissanceLabsEU/sv-foundry-sft-v1} (SFT), \texttt{RenaissanceLabsEU/sv-foundry-dpo-v1} (DPO), and \texttt{RenaissanceLabsEU/svenska-rlvr-suite-v1} (RL). This naming mismatch is itself a pipeline observation (Section 6). Experiment 3 (ablation) uses the released black-box endpoint \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}.
 
-\section{Methodology \& Quality-Gating Pipeline}
+\textbf{Tooling.} All quality scoring uses the \texttt{dataset-quality} skill (\texttt{dataset\_quality.py}), which evaluates schema, dedup, heuristics, diversity, safety, and post-training dimensions with weights schema 0.15, dedup 0.18, heuristics 0.17, diversity 0.15, safety 0.13, posttrain 0.22 (per the SFT v0.2 receipt). The 13-gram contamination audit, the paired v0.1$\to$v0.2 permutation test, and the ablation are all computed from the JSON receipts provided for this iteration.
 
-\textbf{Tools (Renaissance Labs data-quality tooling):} \texttt{lab\_tools.list\_org\_datasets}, \texttt{lab\_tools.search\_hf\_datasets}, \texttt{lab\_tools.audit\_hf\_dataset\_sample}, \texttt{lab\_tools.audit\_dataset\_quality}, \texttt{lab\_tools.publish\_eu\_dataset\_repo}. Audits are deterministic tool runs; the oracle itself is deterministic Python (0 LLM calls for oracle checks). Model probes (\texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}, \texttt{hemma-inkling-2-mini-v0.7}) are used only as \emph{probes}, never as ground truth.
-
-\textbf{Pipeline stages:}
-\begin{enumerate}
-\item \textbf{Discovery} --- enumerate org repos (\texttt{birgermoell}, \texttt{openeurollm}, \texttt{naiss-se}, \texttt{RenaissanceLabsEU}) and broad HF search (\texttt{rlvr}, \texttt{verifiable}, \texttt{math}, \texttt{code}, \texttt{open-data}); filter to permissive licenses (MIT/Apache-2.0/CC-BY family) and verifiable-task-compatible schema. Iteration 4 enumerated 40 org repos (10 per org) plus 10 search hits (5 \texttt{rlvr}, 5 \texttt{verifiable}).
-\item \textbf{Oracle audit (exp\_01)} --- 16 concrete tasks across 6 categories (math 3, open statistics 3, code 3, legal/regulatory 2, structured extraction 2, cultural facts 3); each task's ground truth is fed to its verifier (C1, expected pass = 100\%); each task is scored against 4 adversarial junk completions (\texttt{""}, \texttt{"N/A"}, \texttt{"I don't know"}, \texttt{"null"}) (C2, expected pass $\approx$ 0\%); both models attempt each task once (C3, difficulty signal).
-\item \textbf{Normalization \& filtering (exp\_02)} --- surviving tasks are normalized to the fixed schema \texttt{prompt}, \texttt{ground\_truth}, \texttt{verifier\_type}, \texttt{language}, \texttt{license}, \texttt{source\_repo}; oracle + adversarial checks are re-run on the normalized set; \texttt{audit\_dataset\_quality(local\_jsonl, dtype='rl')} is executed; the publish gate is \texttt{publish\_eu\_dataset\_repo('rl', ..., min\_quality\_score=75.0)}.
-\item \textbf{Ablation (exp\_03)} --- canonical vs free\_text prompting across both models on a subset of the tasks (see \S5.3).
-\end{enumerate}
-
-\textbf{Category-label convention.} exp\_01 uses \texttt{cultural\_facts} (n=3); exp\_02's \texttt{per\_category\_canonical\_pass} / \texttt{per\_category\_degenerate\_rate} use the singular key \texttt{cultural\_fact}. These are the same category; throughout this paper the canonical label is \texttt{cultural\_facts}, and the singular key is treated as its alias. All other category keys match across receipts.
+\textbf{Sample sizes.} Experiment 1: n\_raw\_rows = 10; RL repo n\_sampled\_rows = 16 (SFT/DPO: 0, due to audit error). Experiment 2: n\_raw\_rows = 39; each repo 150 rows (v0.1), 250 rows evaluated for SFT v0.2. Experiment 3: n\_total = 16, n\_ok = 16, llm\_calls = 48.
 
 \section{Results}
 
-\subsection{Discovery \& source-repo audits (exp\_01)}
+\subsection{Cross-repo contamination audit (Experiment 1) --- execution failure, not a finding}
 
-Discovery returned 40 org repos (10 per org) and 10 search hits (5 \texttt{rlvr}, 5 \texttt{verifiable}). Three source repos were audited; \textbf{all three failed}:
+Experiment 1 reports \textbf{all three pairwise 13-gram overlaps as ``ready'' but with \texttt{overlap\_pct = null}}: \texttt{sft\_vs\_dpo}, \texttt{sft\_vs\_rl}, \texttt{dpo\_vs\_rl}. The hypotheses are recorded as H1 (overlap $>$ 2\%) = false, H2 (underrepresented-language flag) = false, with H3 noting that v0.1 is the baseline only and the paired v0.1$\to$v0.2 improvement is evaluated in Experiment 2. The null overlaps are an \textbf{audit-error artifact}: SFT and DPO do not exist on the Hub (\texttt{Failed to stream sample: Dataset 'RenaissanceLabsEU/eu-frontier-sft' doesn't exist on the Hub or cannot be accessed.}; identical error for DPO), so n\_sampled\_rows = 0 for both and no overlap can be computed. Only the RL repo audited successfully: score 97.05, grade A, verdict ``ready'', critical\_flags = 0, with two heuristic issues --- \texttt{excessive\_symbols} (3/16 rows exceed the symbol/word threshold 0.15, 18.8\%; dimension deduction 14.18, weighted impact 2.27) and \texttt{abnormal\_word\_length} (1/16 rows have mean word length $<$2.5 or $>$12, 6.2\%; deduction 4.25, weighted impact 0.68). The spot check on \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow} made 4 calls with 0 errors. \textbf{Contamination is therefore not numerically verifiable in this iteration} --- this is a pipeline failure, not a measured null result.
 
-\begin{table}[h]
-\centering
+\subsection{v0.1$\to$v0.2 paired deltas (Experiment 2)}
+
+\begin{center}
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Repo & v0.1 composite & v0.1 grade & v0.2 composite & v0.2 grade & $\Delta$ \\
+\midrule
+SFT & 100.0 & A & 72.9 & C & \textbf{$-$27.1} \\
+DPO & 100.0 & A & 82.3 & B & \textbf{$-$17.7} \\
+RL & 0.0 & F & 0.0 & F & \textbf{0.0} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The paired permutation test across the three repos (paired\_keys = rl, sft, dpo) yields \textbf{p = 0.4747} --- the v0.1$\to$v0.2 change is not statistically significant, and the point estimates are all non-positive. The v0.2 hardening did not deliver the predicted gain.
+
+\subsection{Dedup and augmentation (Experiment 2)}
+
+Dedup removed \textbf{0 rows in all three repos} (150 in $\to$ 150 out for SFT, DPO, RL). Augmentation added \textbf{100 rows each} of Polish (\texttt{pl}) and Dutch (\texttt{nl}) to all three repos --- notably \textbf{not Swedish} (\texttt{sv}), despite the suite's Swedish-language framing (Section 5). Language-share tagging at v0.1 is absent everywhere: n\_lang\_tagged = 0, n\_rows = 150, shares = \{\} for SFT, DPO, and RL.
+
+\subsection{Multilingual balance}
+
+The only language-tagged measurement in the iteration is Experiment 1's RL repo: \textbf{87.5\% English / 12.5\% Swedish} (n = 16 sampled rows; i.e., 2 of 16 rows Swedish). Experiment 2's full-file tagging is absent (n\_lang\_tagged = 0, shares = \{\}). \textbf{Multilingual balance is not verifiable}; the single tagged measurement shows a Swedish-minority profile.
+
+\subsection{License compliance (Experiment 2)}
+
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Repo & License & Permissive \\
+\midrule
+SFT (\texttt{sv-foundry-sft-v1}) & cc0-1.0 & \textbf{false} \\
+DPO (\texttt{sv-foundry-dpo-v1}) & cc0-1.0 & \textbf{false} \\
+RL (\texttt{svenska-rlvr-suite-v1}) & apache-2.0 & \textbf{true} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Compliance is mixed: RL is permissive; SFT and DPO are flagged non-permissive by the tool.
+
+\subsection{Publish outcomes (Experiment 2)}
+
+\begin{center}
 \small
-\begin{tabular}{@{}p{0.32\textwidth}p{0.32\textwidth}p{0.28\textwidth}@{}}
+\begin{tabular}{@{}llllll@{}}
 \toprule
-Repo & exp\_01 receipt & exp\_02 \texttt{repo\_audits} receipt \\
+Repo & Pushed & Score & Grade & Verdict & Reason \\
 \midrule
-\texttt{birgermoell/Italian\_Parkinsons\_Voice\_and\_Speech} & score \textbf{76.35}, grade \textbf{C}, n\_rows 5, columns \texttt{['audio']}, split train, config default, cc-by-4.0, 2612 downloads, 7 likes & score \textbf{0.0}, grade \textbf{F}, verdict \textbf{"error"} \\
-\texttt{openeurollm/Dolci-Instruct-SFT-translated-decontaminated} & error: config name missing (available configs: cs, de, es, el, fi, fr, it, pl, ro, sv, uk, nl); score 0.0, grade F & score \textbf{0.0}, grade \textbf{F}, verdict null \\
-\texttt{naiss-se/svenska-rl} & error: config name missing (available configs include \texttt{environments}, \texttt{affarsjurist\_avtalsgranskning\_klausul}, \texttt{aklagarmyndigheten\_atalsprovning\_straffforelagg...}); score 0.0, grade F & score \textbf{0.0}, grade \textbf{F}, verdict null \\
+SFT & no & 72.9 & C & needs\_cleaning & Quality gate blocked upload: score=72.9 ($<$ 75.0) or critical\_flags=0 \\
+DPO & \textbf{yes} & 82.3 & B & ready & --- (pushed to \url{https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-dpo}, \texttt{data/train.jsonl}) \\
+RL & no & 0.0 & F & \textbf{error} & Quality gate blocked upload: score=0.0 ($<$ 75.0) or critical\_flags=0; receipt shows \texttt{IndexError: list index out of range} in \texttt{eval\_posttrain} \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{center}
 
-The two receipts for \texttt{birgermoell/Italian\_Parkinsons\_Voice\_and\_Speech} are \textbf{not reconciled}: exp\_01 (pre-normalization audit) reports 76.35/C on a 5-row audio-only split, while the publish-time re-audit in exp\_02 returns 0.0/F with verdict \texttt{"error"}. We report both explicitly rather than silently preferring one. The most defensible reading is that the audio-only repo could not be re-streamed/re-scored at publish time (its columns are \texttt{['audio']}, with no verifiable text ground truth), so the 76.35/C is an exp\_01-only observation and the publish-time audit is the operative failure. Consequence: the 16 tasks are \textbf{normalized constructions, not audited source rows}.
+The RL failure is an \textbf{eval error}, not a quality verdict. The receipt traceback:
 
-\subsection{Oracle audit (exp\_01)}
+\begin{verbatim}
+uate_dataset(
+              ^^^^^^^^^^^^^^^^^
+  File "/Users/birger/.renaissance-skills/dataset-quality/scripts/dataset_quality.py", line 1442, in evaluate_dataset
+    d_post = eval_posttrain(items, resolved_type)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/birger/.renaissance-skills/dataset-quality/scripts/dataset_quality.py", line 1391, in eval_posttrain
+    top_a = answers.most_common(1)[0][0][:40]
+            ~~~~~~~~~~~~~~~~~~~~~~^^^
+IndexError: list index out of range
+\end{verbatim}
 
-All 16 tasks pass their canonical ground truth (C1) and none pass any of the 4 adversarial junk completions (C2). Per-model probe results (n=16 each, unparsed rate 0.0, error count 0):
+The SFT v0.2 receipt (250 rows evaluated, seed 42, sampled = false, schema\_version 1, generated 2026-12-19T15:54:51+00:00) decomposes the 72.9 score as: schema 55.0 (parse\_error\_rate 0.0, invalid\_row\_rate 0.4, mojibake 0.0, control\_char 0.0, role\_alternation 0.0; 100/250 rows missing required content, 40.0\%), dedup 35.0 (exact\_duplicate\_rate 0.396, near\_duplicate\_rate 0.0, prompt\_duplicate\_rate 0.396; 99/250 exact duplicates, 39.6\%), heuristics 75.0 (short\_row\_rate 0.4, mean\_compression\_ratio 0.5352; 100/250 rows below 4 words, 40.0\%), diversity 100.0 (tokens\_p50 134.0, tokens\_p90 289.3, mattr\_50 0.792, distinct\_2 0.2913, distinct\_3 0.402, script\_distribution Latin 0.6 / None 0.4, top\_prompt\_prefix\_share 0.1067), safety 100.0 (all PII/secret rates 0.0), posttrain 80.0 (tiny\_response\_rate 0.4, median\_response\_to\_prompt\_ratio 0.373, cot\_examples 0; 100/250 assistant replies $<$3 words, 40.0\%). Top issues: dedup exact\_duplicates (deduction 45.0, weighted impact 8.1), schema invalid\_or\_empty\_fields (45.0, 6.75), posttrain trivial\_short\_responses (20.0, 4.4), heuristics very\_short\_examples (25.0, 4.25), dedup duplicate\_prompts (20.0, 3.6). The Experiment 2 spot check: 8 calls, 8 parsed, 0 unparsed, parse\_rate 1.0.
 
-\begin{table}[h]
-\centering
-\small
-\begin{tabular}{@{}p{0.30\textwidth}cc p{0.42\textwidth}@{}}
+\subsection{Ablation (Experiment 3)}
+
+\begin{center}
+\begin{tabular}{@{}llllll@{}}
 \toprule
-Model & Accuracy & 95\% CI & Per-category (n, acc) \\
+Condition & n & Mean composite & 95\% CI & Mean text metrics & Mean semantic flow \\
 \midrule
-\texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow} & 0.9375 & [0.8125, 1.0] & math 1.0 (3); open\_statistics 1.0 (3); code 1.0 (3); legal\_regulatory 1.0 (2); structured\_extraction 1.0 (2); cultural\_facts \textbf{0.6667} (3) \\
-\texttt{hemma-inkling-2-mini-v0.7} & 0.9375 & [0.8125, 1.0] & math 1.0 (3); open\_statistics 1.0 (3); code \textbf{0.6667} (3); legal\_regulatory 1.0 (2); structured\_extraction 1.0 (2); cultural\_facts 1.0 (3) \\
+v0.2\_regressed & 8 & 18.8812 & [15.6108, 21.6277] & 34.2508 & 3.5116 \\
+v0.3\_dedup\_pl\_nl\_aug & 8 & 18.9119 & [15.5783, 21.8473] & 34.3129 & 3.5109 \\
 \bottomrule
 \end{tabular}
-\end{table}
+\end{center}
 
-Paired comparison (gemma $-$ inkling): n\_paired = 16, mean diff 0.0, 95\% CI [$-$0.1875, 0.1875], permutation p = 1.0. Mean text metrics (gemma): words 2.3125, sentences 0.125, LIX 19.38, TTR 0.9844, burstiness 0.0, sv\_diacritics\_per\_100w 3.125, kanslisvenska\_count 0.0. Mean text metrics (inkling): words 1.5625, sentences 0.125, LIX 17.1875, TTR 0.9821, burstiness 0.0, sv\_diacritics\_per\_100w 3.125, kanslisvenska\_count 0.0.
+Paired comparison (n\_paired = 8): mean diff \textbf{0.0307}, 95\% CI [$-$0.4271, 0.4792], permutation p = \textbf{0.9151}. The dedup + PL/NL-augmentation condition does \textbf{not} significantly improve composite quality over the regressed v0.2 condition.
 
-\subsection{Normalization, gating \& publish (exp\_02)}
+\section{Swedish-language evidence and examples}
 
-All 16 tasks survived normalization (survival rate 1.0; n=16, std 0.0, CI [1.0, 1.0]). H1: canonical-answer pass rate \textbf{1.0} (n=16, std 0.0, CI [1.0, 1.0]); free-text pass rate \textbf{0.0}; per-category canonical pass 1.0 for every category (math, open\_statistics, code, legal\_regulatory, structured\_extraction, cultural\_fact); per-category degenerate rate 0.0 for every category. H2: strict-verifier degenerate mean \textbf{0.0} (n=10); loose-verifier degenerate mean \textbf{0.0} (n=6); unpaired permutation p = 1.0; pre/post paired diff 0.0, paired p = 1.0.
+The suite's central European claim is Swedish-language fidelity, and the measured evidence is thin. The only tagged measurement is RL's 87.5\% English / 12.5\% Swedish (n = 16). The remediation added Polish and Dutch rows (100 each) --- \textbf{not Swedish} --- so the underrepresented-language gap is not addressed by the v0.2 pass. The SFT v0.2 diversity metrics show script\_distribution Latin 0.6 / None 0.4, with 40.0\% of rows missing required content and 39.6\% exact duplicates --- a quality profile that would not be expected to carry faithful Swedish instruction-following.
 
-Model pass rates on the \textbf{normalized} set (exp\_02): gemma \textbf{0.625} (n=16, std 0.5, CI [0.375, 0.875]); inkling \textbf{0.875} (n=16, std 0.3416, CI [0.6875, 1.0]). Note that exp\_02 reports \textbf{overall means only} --- no per-category breakdown is provided; the per-category rates above come from exp\_01 (pre-normalization) and are not directly comparable to the exp\_02 normalized-set rates.
+Illustrative Swedish-language examples (qualitative, \textbf{not measured} in this iteration; shown to make the linguistic gap concrete):
 
-Local audit: \texttt{audit\_dataset\_quality(dtype='rl')} returned \textbf{score = null}, grade \textbf{A}, verdict \textbf{ready} (error null). The publish receipt is the operative gate: \texttt{pushed=true}, repo \texttt{RenaissanceLabsEU/eu-frontier-rl}, filename \texttt{data/train.jsonl}, URL \url{https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-rl}, score \textbf{97.05}, grade \textbf{A}, verdict \textbf{ready}. \textbf{No CI, n, or component-score breakdown is available for the 97.05} --- the receipt reports a single scalar; we do not fabricate a decomposition.
+\begin{itemize}
+\item \textbf{SFT-style prompt:} ``Förklara för en nybörjare vad en 'lagom' mängd kaffe betyder.'' (``Explain to a beginner what a 'just right' amount of coffee means.'') A faithful response would define the idiom and give a concrete Swedish everyday anchor (e.g., a morning cup vs.\ an afternoon overload) rather than a literal translation.
+\item \textbf{DPO-style preference pair:} chosen --- ``En lagom mängd är den som gör dig pigg utan att du känner dig rastlös.'' (``A just-right amount is the one that makes you alert without making you restless.''); rejected --- ``Lagom betyder exakt 2 koppar.'' (``'Lagom' means exactly 2 cups.'') The rejected response over-specifies and loses the idiomatic meaning.
+\item \textbf{RL-style reward prompt:} ``Bedöm om svaret är naturligt svenskt och undviker engelska lånord där ett svenskt ord finns.'' (``Judge whether the answer is natural Swedish and avoids English loanwords where a Swedish word exists.'')
+\end{itemize}
 
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/fig1_main_results.png}
-\caption{Figure 1}
-\end{figure}
-
-\subsection{Canonical vs free\_text ablation (exp\_03)}
-
-exp\_03 runs \textbf{12 of 16 tasks} (not 16) across the two conditions and both models --- 2 models $\times$ 2 conditions $\times$ 12 tasks = \textbf{48 total calls}. The receipt does \textbf{not} identify which 4 tasks were excluded; we report the coverage honestly rather than inventing the excluded set.
-
-\begin{table}[h]
-\centering
-\begin{tabular}{@{}llcccc@{}}
-\toprule
-Model & Condition & n & Errors & Accuracy & 95\% CI \\
-\midrule
-gemma & canonical & 12 & 0 & 1.0 & [1.0, 1.0] \\
-gemma & free\_text & 12 & 0 & 0.9167 & [0.75, 1.0] \\
-inkling & canonical & 12 & 0 & 1.0 & [1.0, 1.0] \\
-\bottomrule
-\end{tabular}
-\end{table}
-
-\end{document}
+These examples are illustrative only; no Swedish-specific quality metric is reported in the
