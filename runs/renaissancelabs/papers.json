@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 12:49 UTC",
+  "updated_at": "2026-12-19 12:54 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -890,22 +890,22 @@
     },
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
-      "title": "Paper 62 Eu Frontier Posttrain Datasets",
-      "abstract": "",
-      "status": "running",
+      "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
+      "abstract": "We audit public European-language and European-affiliated post-training datasets across four Hugging Face organizations — `birgermoell` (9 datasets), `openeurollm` (10), `naiss-se` (1), and `RenaissanceLabsEU` (4) — using the Renaissance Labs data-quality tooling (`lab_tools.list_org_datasets`, `lab_tools.search_hf_datasets`, `lab_tools.audit_hf_dataset_sample`, `lab_tools.audit_dataset_quality`). Across 24 candidates, all 24 audits completed without tool failure (0 audit failures), but the audit pipeline returns a **uniformly zero `score` field** (mean 0.0, CI [0.0, 0.0], std 0.0, n=24), making the scalar score unusable as a quality signal. The grade-derived signal is more informative: grade counts are F:13, A:6, D:4, B:1 (exp_01), with 7/24 datasets classified \"ready\" by the A/B rule (Wilson CI [0.15, 0.49]) and 17/24 \"no\". A 12-dataset deep-dive (exp_02/03) confirms the confound: mean `score` = 0.0 with 12/12 scores exactly zero, while mean grade-derived score = 0.5833 (CI [0.0, 1.3333], std 1.2401), paired mean difference grade−score = 0.5833, permutation p = 0.257. LLM readiness verdicts (model `naiss-se/hemma-gemma-4-12b-v0.8-flow`, 12 calls in exp_03) report sft_ready = 8, dpo_ready = 6, rl_ready = 6, with rule-vs-LLM agreement of only 0.25 (Wilson CI [0.09, 0.53], n=12).",
+      "status": "published",
       "exps_ok": 3,
       "figures": [
         "fig1_main_results.png",
         "fig2_ablation.png"
       ],
-      "has_pdf": false,
-      "elapsed_min": "—",
-      "updated_at": "2026-12-19 12:42 UTC",
-      "quality_score": null,
+      "has_pdf": true,
+      "elapsed_min": "32.2",
+      "updated_at": "2026-12-19 12:54 UTC",
+      "quality_score": 61.8,
       "is_living": true,
       "iterations": 1,
-      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
-      "pdf_url": ""
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/paper.pdf"
     },
     {
       "paper_id": "paper_63_swedish-machine-authorship-fingerprints",

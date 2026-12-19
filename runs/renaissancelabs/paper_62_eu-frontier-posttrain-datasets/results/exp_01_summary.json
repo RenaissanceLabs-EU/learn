@@ -1,0 +1,67 @@
+{
+  "experiment": "exp_01_dataset_quality_audit",
+  "n_candidates": 24,
+  "n_audited_ok": 24,
+  "n_audit_failed": 0,
+  "overall_score": {
+    "n": 24,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+  },
+  "per_org": {
+    "openeurollm": {
+      "n": 10,
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "std": 0.0
+    },
+    "RenaissanceLabsEU": {
+      "n": 4,
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "std": 0.0
+    },
+    "naiss-se": {
+      "n": 1,
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "std": 0.0
+    },
+    "birgermoell": {
+      "n": 9,
+      "mean": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "std": 0.0
+    }
+  },
+  "grade_counts": {
+    "F": 13,
+    "A": 6,
+    "D": 4,
+    "B": 1
+  },
+  "readiness_class_counts": {
+    "no": 17,
+    "ready": 7
+  },
+  "paired_schema_minus_dedup": {
+    "n_pairs": 0,
+    "mean_diff": null,
+    "permutation_p": null
+  },
+  "llm_verdict_tally": {
+    "sft_ready": 1,
+    "dpo_ready": 1,
+    "rl_ready": 1,
+    "n_verdicts": 24
+  },
+  "llm_model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "llm_calls": 12,
+  "audit_tool": "lab_tools.audit_hf_dataset_sample"
+}
