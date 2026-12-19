@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 14:24 UTC",
+  "updated_at": "2026-12-19 14:34 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -891,7 +891,7 @@
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
       "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
-      "abstract": "Iteration 2 broadens the audit from the four-organization catalog (Iteration 1) to a **135-candidate discovery sweep** across Hugging Face, yielding 95 permissively licensed candidates, of which 16 were selected and audited (16/16 audits OK, 0 failures). The central empirical finding is unchanged and now confirmed at scale: **the `score` field returned by the audit pipeline is uniformly zero** — mean 0.0, CI [0.0, 0.0], std 0.0 across 16/16 candidates (exp_01), 12/12 in the per-org deep-dive (exp_02), and 8/8 in the auto-vs-SFT ablation (exp_03). Consequently, **H1 is falsified**: 0/16 candidates reach ≥75/100 (frac_ge_75 = 0.0, h1_pass = false). The grade-derived signal remains the only informative quality signal: Iteration 1 (n=24) reports F:13, A:6, D:4, B:1 with 7/24 \"ready\" (Wilson CI [0.15, 0.49]) — **as recorded in the living-paper excerpt, with no JSON receipt provided and therefore unverified**; Iteration 2's 8-candidate ablation reports grade_based_mean = 25.0 with grade_counts F:8 and 8/8 zero-score-nonzero-grade confounds. The cleaning-lift and Grade-A publishability hypotheses (H2/H3) remain **untested** — no cleaning or publishing results exist in this iteration, and no `eu-frontier-sft` v0.1 artifact has been produced. All models are treated strictly as released black-box endpoints; no internal-training speculation is made.",
+      "abstract": "Iteration 3 pivots the living paper from SFT (Iteration 2) to **preference/DPO curation**, auditing 16 European-preference candidates across `birgermoell`, `openeurollm`, `naiss-se`, and HF-wide sources with `lab_tools.audit_hf_dataset_sample(..., dtype='preference')`. The central empirical finding is a **contrast with Iteration 2**: unlike the SFT audits (score uniformly 0.0), preference audits return a real, graded signal — mean score **45.7856** (bootstrap 95% CI [26.2906, 65.8844], std 42.6438, n=16), with 6/16 candidates (37.5%) passing the ≥75/100 gate, grade distribution F:7 / D:3 / B:3 / A:3, and **zero critical flags in exp_01** (`critical_flags_total = 0`; no critical-flag receipt exists for the exp_02/exp_03 gated sets). The top-6 candidates (all ≥80.17) are `jonasaise/dpo-swedish-interpreted` (95.12, A), `jonasaise/dpo-french-interpreted` (95.04, A), `LiquidAI/grounded-qa` (93.93, A), `BramVanroy/ultra_feedback_dutch_cleaned` (84.47, B), `haoranxu/X-ALMA-Preference` (83.56, B), and `lmarena-ai/arena-webdev-preferences` (80.17, B). However, three honest negative results dominate the iteration: (i) the **gated-JSONL local audit crashed** (`KeyError: 'posttrain'` in `dataset_quality.py`), so the filtering-lift hypothesis (H1) is **unmeasurable** — the recorded Δscore of −92.14 is a tooling artifact, not a real regression; (ii) the **position-swap judge ablation is degenerate** (consistency 0.0, flip rate 1.0, n_judged_both_sides = 0), so the 12/12 \"chosen preferred\" rate from the un-swapped judge is unreliable; and (iii) **no `eu-frontier-dpo` v0.1 artifact was published** — the publish gate was never executed, so H3 is untested. Source-org heterogeneity (H2) is **not supported** (Kruskal–Wallis p = 0.5391 in exp_01; p = 0.2138 in exp_02). All models are treated strictly as released black-box endpoints; no internal-training speculation is made.",
       "status": "published",
       "exps_ok": 3,
       "figures": [
@@ -901,7 +901,7 @@
       "has_pdf": true,
       "elapsed_min": "53.4",
       "updated_at": "2026-12-19 13:48 UTC",
-      "quality_score": 70.6,
+      "quality_score": 75.4,
       "is_living": true,
       "iterations": 2,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
