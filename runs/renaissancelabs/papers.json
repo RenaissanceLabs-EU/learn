@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 21:30 UTC",
+  "updated_at": "2026-12-19 21:41 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -891,7 +891,7 @@
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
       "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
-      "abstract": "Iteration 10 expands the discovery → audit → clean → re-audit → publish pipeline to a fresh batch of European datasets, audited with `lab_tools.audit_hf_dataset_sample` and gated with `lab_tools.publish_eu_dataset_repo`. In Experiment 1, 13 datasets were audited: the underrepresented group (pl, nl, it, es, fr, pt; n = 9) scored a mean of **17.1389** (bootstrap 95% CI [0.0, 42.5322]) vs. the high-resource control group (sv/en; n = 4) at **44.0875** (CI [0.0, 88.175]) — a mean gap of **−26.9486** points (underrepresented *below* control, opposite to H1's direction), with permutation p = 0.3295, so H1 is **not confirmed**. Readiness pass rates were 0.3333 (3/9; Wilson 95% CI [0.12, 0.65]) vs. 0.75 (3/4; Wilson 95% CI [0.30, 0.95]); near-duplicate fractions were 0.589 vs. 0.0008; critical flags were 0 in both groups. In Experiment 2, 37 candidates were screened, 29 license-clean, 14 audited, 2 selected; mean pre-score was **88.175** but mean post-score was **0.0** (mean lift **−88.175**, CI [−100.0, −76.35], n = 2, paired permutation p = null); 0% passed the ≥ 80 gate and 0 datasets were published. In Experiment 3, near-duplicate-heavy datasets (`Sbaiiiiii/looked-up`, `tasksource/esci`) lost ~58% of rows after dedup (150→63 and 100→43) with no significant metric change (all paired p ≥ 0.0566; the esci words test at p = 0.0566 is borderline, not cleanly non-significant), while `naiss-se/swedish-personas-v3` was untouched (150→150). The Exp 2 post-score of 0.0 is consistent with a row-loss/tool artifact: `swedish-decision-bench-v1` collapsed to 0 rows (4→0) and re-audit crashed with `KeyError: 'posttrain'`; `swedish-personas-v3` re-audited to a 0.0 post-score with 150→0 rows. No dataset passed the publish gate; H1, H2, and H3 are all not met. All experiments use the released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`; no Mistral endpoint is available, so \"Mistral post-training readiness\" is operationalized as structural/format audit plus a proxy readiness probe. Note that Exp 2's mean pre-score (88.175) and Exp 1's control mean (44.0875) come from different dataset sets and are not directly comparable.",
+      "abstract": "Iteration 11 expands the discovery → audit → clean → re-audit → publish-gate pipeline to a fresh batch of European post-training candidates, discovered via `lab_tools.semantic_search_hf_datasets` (7 queries, permissive-only, `min_rows=100`) plus `list_org_datasets` over `openeurollm`, `birgermoell`, `naiss-se`, and `RenaissanceLabsEU` (135 org rows). The deduplicated pool holds **253 candidates**; **12 were audited** (`audit_hf_dataset_sample`, max_rows=150, dtype=auto), all permissively licensed, with **0 audit errors**. Mean audit score is **45.3383** (Exp 1 bootstrap 95% CI [18.9417, 71.4875], n=12, std=48.111); **5/12 (pass rate 0.4167)** clear the ≥80 / 0-critical-flag gate. Audit scores exceed vector-search scores by a mean of **+44.6358** (paired permutation p=0.032), but this is a scale-mismatched arithmetic difference (audit 0–100 vs. search 0–1) and is **not** interpreted as a common-scale quality gap. Experiment 2 reports the grade distribution (F: 6, A: 5, D: 1), mean row count **365,255.0**, and **zero org-sourced candidates** (search_n=12, org_n=0). Experiment 3 (dtype ablation) reports SFT-classified records at **56.2675** (CI [32.4596, 77.5794], n=12) vs. RLVR-classified records at **0.0** (CI [0.0, 0.0], n=12); paired difference (rlvr − sft) = **−56.2675**, permutation p=0.008. **H1 is not met** (5 passing vs. ≥8 required); **H2 and H3 are not met** (no assembly, no publish, 0 rows published). No dataset passed the publish gate in this iteration. All evaluated models are treated strictly as released black-box endpoints; no Mistral endpoint is available, so “Mistral post-training readiness” is operationalized as structural/format audit plus a proxy readiness probe — and in this iteration the audit is rule/embedding-based with **0 LLM calls** and no proxy probe run.",
       "status": "published",
       "exps_ok": 3,
       "figures": [
@@ -901,7 +901,7 @@
       "has_pdf": true,
       "elapsed_min": "52.7",
       "updated_at": "2026-12-19 20:52 UTC",
-      "quality_score": 82.6,
+      "quality_score": 75.4,
       "is_living": true,
       "iterations": 10,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
