@@ -1,108 +1,345 @@
 {
-  "experiment": "exp_02",
-  "n_tasks": 16,
-  "n_survivors": 16,
-  "survival_rate": 1.0,
-  "survival_ci": {
-    "n": 16,
-    "mean": 1.0,
-    "std": 0.0,
-    "ci_low": 1.0,
-    "ci_high": 1.0
+  "repos": {
+    "rl": "RenaissanceLabsEU/svenska-rlvr-suite-v1",
+    "sft": "RenaissanceLabsEU/sv-foundry-sft-v1",
+    "dpo": "RenaissanceLabsEU/sv-foundry-dpo-v1"
   },
-  "h1": {
-    "canonical_pass_rate": 1.0,
-    "canonical_pass_ci": {
-      "n": 16,
-      "mean": 1.0,
-      "std": 0.0,
-      "ci_low": 1.0,
-      "ci_high": 1.0
+  "license_compliance": {
+    "rl": {
+      "license": "apache-2.0",
+      "permissive": true
     },
-    "free_text_pass_rate": 0.0,
-    "per_category_canonical_pass": {
-      "math": 1.0,
-      "open_statistics": 1.0,
-      "code": 1.0,
-      "legal_regulatory": 1.0,
-      "structured_extraction": 1.0,
-      "cultural_fact": 1.0
+    "sft": {
+      "license": "cc0-1.0",
+      "permissive": false
     },
-    "per_category_degenerate_rate": {
-      "math": 0.0,
-      "open_statistics": 0.0,
-      "code": 0.0,
-      "legal_regulatory": 0.0,
-      "structured_extraction": 0.0,
-      "cultural_fact": 0.0
+    "dpo": {
+      "license": "cc0-1.0",
+      "permissive": false
     }
   },
-  "h2": {
-    "strict_degenerate_mean": 0.0,
-    "loose_degenerate_mean": 0.0,
-    "strict_n": 10,
-    "loose_n": 6,
-    "unpaired_perm_p": 1.0,
-    "pre_post_paired_diff": 0.0,
-    "pre_post_paired_p": 1.0
-  },
-  "model_pass_rates": {
-    "naiss-se/hemma-gemma-4-12b-v0.8-flow": {
-      "mean": 0.625,
-      "ci": {
-        "n": 16,
-        "mean": 0.625,
-        "std": 0.5,
-        "ci_low": 0.375,
-        "ci_high": 0.875
-      },
-      "n": 16
+  "v01": {
+    "rl": {
+      "composite": 0.0,
+      "grade": "F",
+      "score": 0.0
     },
-    "hemma-inkling-2-mini-v0.7": {
-      "mean": 0.875,
-      "ci": {
-        "n": 16,
-        "mean": 0.875,
-        "std": 0.3416,
-        "ci_low": 0.6875,
-        "ci_high": 1.0
-      },
-      "n": 16
+    "sft": {
+      "composite": 100.0,
+      "grade": "A",
+      "score": 100.0
+    },
+    "dpo": {
+      "composite": 100.0,
+      "grade": "A",
+      "score": 100.0
     }
   },
-  "audit": {
-    "score": null,
-    "grade": "A",
-    "verdict": "ready",
-    "error": null
-  },
-  "repo_audits": [
-    {
-      "repo": "naiss-se/svenska-rl",
-      "score": 0.0,
+  "v02": {
+    "rl": {
+      "composite": 0.0,
       "grade": "F",
-      "verdict": null
+      "score": 0.0,
+      "ci": null
     },
-    {
-      "repo": "birgermoell/Italian_Parkinsons_Voice_and_Speech",
-      "score": 0.0,
-      "grade": "F",
-      "verdict": "error"
+    "sft": {
+      "composite": 72.9,
+      "grade": "C",
+      "score": null,
+      "ci": null
     },
-    {
-      "repo": "openeurollm/Dolci-Instruct-SFT-translated-decontaminated",
-      "score": 0.0,
-      "grade": "F",
-      "verdict": null
+    "dpo": {
+      "composite": 82.3,
+      "grade": "B",
+      "score": null,
+      "ci": null
     }
+  },
+  "deltas": {
+    "rl": 0.0,
+    "sft": -27.099999999999994,
+    "dpo": -17.700000000000003
+  },
+  "paired_permutation_p_v01_vs_v02": 0.47471,
+  "paired_keys": [
+    "rl",
+    "sft",
+    "dpo"
   ],
+  "contamination_v01": {
+    "sft__dpo": "ready",
+    "sft__rl": "ready",
+    "dpo__rl": "ready"
+  },
+  "dedup": {
+    "rl": {
+      "in": 150,
+      "removed": 0,
+      "out": 150
+    },
+    "sft": {
+      "in": 150,
+      "removed": 0,
+      "out": 150
+    },
+    "dpo": {
+      "in": 150,
+      "removed": 0,
+      "out": 150
+    }
+  },
+  "augmentation": {
+    "rl": {
+      "languages": [
+        "pl",
+        "nl"
+      ],
+      "n_added": 100
+    },
+    "sft": {
+      "languages": [
+        "pl",
+        "nl"
+      ],
+      "n_added": 100
+    },
+    "dpo": {
+      "languages": [
+        "pl",
+        "nl"
+      ],
+      "n_added": 100
+    }
+  },
+  "lang_share_v01": {
+    "rl": {
+      "n_lang_tagged": 0,
+      "n_rows": 150,
+      "shares": {}
+    },
+    "sft": {
+      "n_lang_tagged": 0,
+      "n_rows": 150,
+      "shares": {}
+    },
+    "dpo": {
+      "n_lang_tagged": 0,
+      "n_rows": 150,
+      "shares": {}
+    }
+  },
   "publish": {
-    "pushed": true,
-    "repo_id": "RenaissanceLabsEU/eu-frontier-rl",
-    "url": "https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-rl",
-    "filename": "data/train.jsonl",
-    "score": 97.05,
-    "grade": "A",
-    "verdict": "ready"
-  }
+    "rl": {
+      "pushed": false,
+      "repo_id": "RenaissanceLabsEU/eu-frontier-rl",
+      "reason": "Quality gate blocked upload: score=0.0 (< 75.0) or critical_flags=0",
+      "receipt": {
+        "error": "uate_dataset(\n              ^^^^^^^^^^^^^^^^^\n  File \"/Users/birger/.renaissance-skills/dataset-quality/scripts/dataset_quality.py\", line 1442, in evaluate_dataset\n    d_post = eval_posttrain(items, resolved_type)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/birger/.renaissance-skills/dataset-quality/scripts/dataset_quality.py\", line 1391, in eval_posttrain\n    top_a = answers.most_common(1)[0][0][:40]\n            ~~~~~~~~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range\n",
+        "score": 0.0,
+        "grade": "F",
+        "verdict": "error"
+      }
+    },
+    "sft": {
+      "pushed": false,
+      "repo_id": "RenaissanceLabsEU/eu-frontier-sft",
+      "reason": "Quality gate blocked upload: score=72.9 (< 75.0) or critical_flags=0",
+      "receipt": {
+        "schema_version": 1,
+        "generated_at": "2026-12-19T15:54:51+00:00",
+        "source": {
+          "path": "/Users/birger/inkling-scientist/papers/paper_62_eu-frontier-posttrain-datasets/results/exp_02_sft_v02.jsonl",
+          "files": [
+            "exp_02_sft_v02.jsonl"
+          ],
+          "file_count": 1,
+          "total_rows_seen": 250,
+          "rows_evaluated": 250,
+          "sampled": false,
+          "seed": 42,
+          "eval_path": null
+        },
+        "dataset_type": "sft",
+        "domain": "general",
+        "quality_score": 72.9,
+        "grade": "C",
+        "verdict": "needs_cleaning",
+        "critical_flags": 0,
+        "weights": {
+          "schema": 0.15,
+          "dedup": 0.18,
+          "heuristics": 0.17,
+          "diversity": 0.15,
+          "safety": 0.13,
+          "posttrain": 0.22
+        },
+        "dimensions": {
+          "schema": {
+            "score": 55.0,
+            "metrics": {
+              "parse_error_rate": 0.0,
+              "invalid_row_rate": 0.4,
+              "mojibake_rate": 0.0,
+              "control_char_rate": 0.0,
+              "role_alternation_issue_rate": 0.0
+            },
+            "penalties": [
+              {
+                "reason": "invalid_or_empty_fields",
+                "deduction": 45.0,
+                "detail": "100/250 rows missing required content (40.0%)"
+              }
+            ]
+          },
+          "dedup": {
+            "score": 35.0,
+            "metrics": {
+              "exact_duplicate_rate": 0.396,
+              "near_duplicate_rate": 0.0,
+              "near_duplicate_pairs": 0,
+              "intra_doc_repetition_rate": 0.0,
+              "prompt_duplicate_rate": 0.396
+            },
+            "penalties": [
+              {
+                "reason": "exact_duplicates",
+                "deduction": 45.0,
+                "detail": "99/250 exact duplicate rows (39.6%)"
+              },
+              {
+                "reason": "duplicate_prompts",
+                "deduction": 20.0,
+                "detail": "39.6% of prompts are exact duplicates"
+              }
+            ]
+          },
+          "heuristics": {
+            "score": 75.0,
+            "metrics": {
+              "short_row_rate": 0.4,
+              "abnormal_word_length_rate": 0.0,
+              "high_symbol_rate": 0.0,
+              "boilerplate_rate": 0.0,
+              "raw_html_rate": 0.0,
+              "low_stopword_rate": 0.0,
+              "mean_compression_ratio": 0.5352,
+              "low_compression_rate": 0.0,
+              "high_compression_rate": 0.0
+            },
+            "penalties": [
+              {
+                "reason": "very_short_examples",
+                "deduction": 25.0,
+                "detail": "100/250 rows below 4 words (40.0%)"
+              }
+            ]
+          },
+          "diversity": {
+            "score": 100.0,
+            "metrics": {
+              "tokens_p10": 0.0,
+              "tokens_p50": 134.0,
+              "tokens_p90": 289.3,
+              "tokens_p99": 353.1,
+              "mattr_50": 0.792,
+              "distinct_2": 0.2913,
+              "distinct_3": 0.402,
+              "script_distribution": {
+                "Latin": 0.6,
+                "None": 0.4
+              },
+              "top_prompt_prefix_share": 0.1067
+            },
+            "penalties": []
+          },
+          "safety": {
+            "score": 100.0,
+            "metrics": {
+              "any_pii_rate": 0.0,
+              "email_rate": 0.0,
+              "phone_rate": 0.0,
+              "ssn_rate": 0.0,
+              "credit_card_rate": 0.0,
+              "ipv4_rate": 0.0,
+              "secret_key_rate": 0.0,
+              "placeholder_rate": 0.0
+            },
+            "penalties": []
+          },
+          "posttrain": {
+            "score": 80.0,
+            "metrics": {
+              "refusal_rate": 0.0,
+              "ai_slop_rate": 0.0,
+              "truncated_rate": 0.0,
+              "tiny_response_rate": 0.4,
+              "median_response_to_prompt_ratio": 0.373,
+              "cot_examples": 0,
+              "cot_broken_rate": 0.0
+            },
+            "penalties": [
+              {
+                "reason": "trivial_short_responses",
+                "deduction": 20.0,
+                "detail": "100/250 assistant replies have <3 words (40.0%)"
+              }
+            ]
+          }
+        },
+        "top_issues": [
+          {
+            "dimension": "dedup",
+            "reason": "exact_duplicates",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 8.1,
+            "detail": "99/250 exact duplicate rows (39.6%)"
+          },
+          {
+            "dimension": "schema",
+            "reason": "invalid_or_empty_fields",
+            "dimension_deduction": 45.0,
+            "weighted_impact": 6.75,
+            "detail": "100/250 rows missing required content (40.0%)"
+          },
+          {
+            "dimension": "posttrain",
+            "reason": "trivial_short_responses",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 4.4,
+            "detail": "100/250 assistant replies have <3 words (40.0%)"
+          },
+          {
+            "dimension": "heuristics",
+            "reason": "very_short_examples",
+            "dimension_deduction": 25.0,
+            "weighted_impact": 4.25,
+            "detail": "100/250 rows below 4 words (40.0%)"
+          },
+          {
+            "dimension": "dedup",
+            "reason": "duplicate_prompts",
+            "dimension_deduction": 20.0,
+            "weighted_impact": 3.6,
+            "detail": "39.6% of prompts are exact duplicates"
+          }
+        ]
+      }
+    },
+    "dpo": {
+      "pushed": true,
+      "repo_id": "RenaissanceLabsEU/eu-frontier-dpo",
+      "url": "https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-dpo",
+      "filename": "data/train.jsonl",
+      "score": 82.3,
+      "grade": "B",
+      "verdict": "ready"
+    }
+  },
+  "spot_check": {
+    "calls": 8,
+    "parsed": 8,
+    "unparsed": 0,
+    "parse_rate": 1.0
+  },
+  "n_raw_rows": 39
 }
