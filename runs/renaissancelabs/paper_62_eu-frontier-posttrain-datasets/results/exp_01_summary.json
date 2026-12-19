@@ -1,182 +1,278 @@
 {
-  "n_datasets": 13,
-  "n_underrepresented": 9,
-  "n_control": 4,
-  "underrepresented": {
-    "n": 9,
-    "mean": 17.13888888888889,
-    "ci": {
-      "n": 9,
-      "mean": 17.1389,
-      "std": 34.0385,
-      "ci_low": 0.0,
-      "ci_high": 42.5322
-    }
+  "experiment": "exp_01",
+  "n_search_queries": 7,
+  "n_org_listings": 4,
+  "n_candidates_pool": 253,
+  "n_audited": 12,
+  "n_audited_ok": 12,
+  "n_audit_failed": 0,
+  "n_passing_score80_0crit": 5,
+  "pass_rate": 0.4166666666666667,
+  "mean_audit_score": 45.33833333333333,
+  "audit_score_ci": {
+    "n": 12,
+    "mean": 45.3383,
+    "std": 48.111,
+    "ci_low": 18.9417,
+    "ci_high": 71.4875
   },
-  "control": {
-    "n": 4,
-    "mean": 44.0875,
-    "ci": {
-      "n": 4,
-      "mean": 44.0875,
-      "std": 51.8154,
-      "ci_low": 0.0,
-      "ci_high": 88.175
-    }
+  "paired_n": 12,
+  "paired_mean_diff_audit_minus_search": 44.63583333333333,
+  "paired_permutation_p": 0.03199,
+  "license_class_distribution": {
+    "permissive": 12
   },
-  "mean_gap_under_minus_ctrl": -26.94861111111111,
-  "permutation_p_group_means": 0.32953409318136373,
-  "readiness_pass_rate_under": 0.3333333333333333,
-  "readiness_pass_rate_ctrl": 0.75,
-  "readiness_paired_p": null,
-  "near_dup_mean_under": 0.5889795918367347,
-  "near_dup_mean_ctrl": 0.0008163265306122449,
-  "critical_flags_total_under": 0,
-  "critical_flags_total_ctrl": 0,
-  "h1_confirmed": false,
-  "per_dataset": [
+  "language_coverage": {
+    "en": 7,
+    "ca": 1,
+    "es": 1,
+    "eu": 1,
+    "gl": 1,
+    "zh": 1
+  },
+  "h1": {
+    "candidates_ge_12": true,
+    "passing_ge_8": false,
+    "verdict": "FAIL"
+  },
+  "search_log": [
     {
-      "repo_id": "wikimedia/wikipedia",
-      "lang": "pl",
-      "group": "underrepresented",
-      "score": 0.0,
-      "grade": "F",
-      "readiness_class": "PRETRAIN",
-      "readiness_pass": false,
-      "near_dup_frac": null,
-      "n_critical_flags": 0
+      "query": "European multilingual instruction chat SFT dataset",
+      "lang": "",
+      "n": 20
     },
     {
-      "repo_id": "HPLT/HPLT2.0_cleaned",
-      "lang": "pl",
-      "group": "underrepresented",
-      "score": 0.0,
-      "grade": "F",
-      "readiness_class": "PRETRAIN",
-      "readiness_pass": false,
-      "near_dup_frac": null,
-      "n_critical_flags": 0
+      "query": "Swedish instruction chat SFT dataset",
+      "lang": "sv",
+      "n": 20
     },
     {
-      "repo_id": "laion/small-overlapping-speech-bench",
-      "lang": "nl",
-      "group": "underrepresented",
-      "score": 0.0,
-      "grade": "F",
-      "readiness_class": "UNUSABLE",
-      "readiness_pass": false,
-      "near_dup_frac": null,
-      "n_critical_flags": 0
+      "query": "German French DPO preference pairs",
+      "lang": "de",
+      "n": 20
     },
     {
-      "repo_id": "G4KMU/LEMUR",
-      "lang": "nl",
-      "group": "underrepresented",
-      "score": 0.0,
-      "grade": "F",
-      "readiness_class": "SFT",
-      "readiness_pass": true,
-      "near_dup_frac": null,
-      "n_critical_flags": 0
+      "query": "European preference ranking DPO dataset",
+      "lang": "",
+      "n": 20
     },
     {
-      "repo_id": "EleutherAI/lambada_openai",
-      "lang": "it",
-      "group": "underrepresented",
-      "score": 0.0,
-      "grade": "F",
-      "readiness_class": "PRETRAIN",
-      "readiness_pass": false,
-      "near_dup_frac": null,
-      "n_critical_flags": 0
+      "query": "verifiable math code reasoning RLVR dataset",
+      "lang": "",
+      "n": 20
     },
     {
-      "repo_id": "tasksource/esci",
+      "query": "European math reasoning verifiable answer dataset",
+      "lang": "de",
+      "n": 20
+    },
+    {
+      "query": "European multilingual SFT chat dataset",
       "lang": "es",
-      "group": "underrepresented",
-      "score": 79.96,
-      "grade": "C",
-      "readiness_class": "unknown",
-      "readiness_pass": false,
-      "near_dup_frac": 0.17795918367346938,
-      "n_critical_flags": 0
+      "n": 20
+    }
+  ],
+  "org_log": [
+    {
+      "org": "openeurollm",
+      "n": 40
     },
     {
-      "repo_id": "CohereLabs/Global-MMLU",
-      "lang": "fr",
-      "group": "underrepresented",
-      "score": 0.0,
+      "org": "birgermoell",
+      "n": 40
+    },
+    {
+      "org": "naiss-se",
+      "n": 15
+    },
+    {
+      "org": "RenaissanceLabsEU",
+      "n": 40
+    }
+  ],
+  "candidates": [
+    {
+      "id": "RV-CodeBase/dataset",
+      "source": "search",
+      "search_score": 0.738,
+      "audit_score": 0.0,
       "grade": "F",
-      "readiness_class": "UNUSABLE",
-      "readiness_pass": false,
-      "near_dup_frac": null,
-      "n_critical_flags": 0
+      "verdict": null,
+      "n_critical_flags": 0,
+      "languages": [],
+      "license_class": "permissive",
+      "shapes": [],
+      "audit_error": null
     },
     {
-      "repo_id": "Sbaiiiiii/looked-up",
-      "lang": "pt",
-      "group": "underrepresented",
-      "score": 74.29,
-      "grade": "C",
-      "readiness_class": "SFT",
-      "readiness_pass": true,
-      "near_dup_frac": 1.0,
-      "n_critical_flags": 0
-    },
-    {
-      "repo_id": "facebook/belebele",
-      "lang": "pt",
-      "group": "underrepresented",
-      "score": 0.0,
+      "id": "Raviteja546/reasoning-rlvr-samples",
+      "source": "search",
+      "search_score": 0.733,
+      "audit_score": 0.0,
       "grade": "F",
-      "readiness_class": "SFT",
-      "readiness_pass": true,
-      "near_dup_frac": null,
-      "n_critical_flags": 0
+      "verdict": null,
+      "n_critical_flags": 0,
+      "languages": [
+        "en"
+      ],
+      "license_class": "permissive",
+      "shapes": [],
+      "audit_error": null
     },
     {
-      "repo_id": "naiss-se/svenska-rl",
-      "lang": "sv/en",
-      "group": "control",
-      "score": 0.0,
+      "id": "sungyub/big-math-rl-verl",
+      "source": "search",
+      "search_score": 0.715,
+      "audit_score": 0.0,
       "grade": "F",
-      "readiness_class": "RL",
-      "readiness_pass": true,
-      "near_dup_frac": null,
-      "n_critical_flags": 0
+      "verdict": null,
+      "n_critical_flags": 0,
+      "languages": [
+        "en"
+      ],
+      "license_class": "permissive",
+      "shapes": [],
+      "audit_error": null
     },
     {
-      "repo_id": "naiss-se/swedish-decision-bench-v1",
-      "lang": "sv/en",
-      "group": "control",
-      "score": 76.35,
-      "grade": "C",
-      "readiness_class": "UNUSABLE",
-      "readiness_pass": false,
-      "near_dup_frac": null,
-      "n_critical_flags": 0
-    },
-    {
-      "repo_id": "naiss-se/reward-sh",
-      "lang": "sv/en",
-      "group": "control",
-      "score": 0.0,
+      "id": "AmanPriyanshu/rlvr-guru-raw-data-extended",
+      "source": "search",
+      "search_score": 0.705,
+      "audit_score": 0.0,
       "grade": "F",
-      "readiness_class": "RL",
-      "readiness_pass": true,
-      "near_dup_frac": null,
-      "n_critical_flags": 0
+      "verdict": "error",
+      "n_critical_flags": 0,
+      "languages": [],
+      "license_class": "permissive",
+      "shapes": [],
+      "audit_error": null
     },
     {
-      "repo_id": "naiss-se/swedish-personas-v3",
-      "lang": "sv/en",
-      "group": "control",
-      "score": 100.0,
+      "id": "Yxanul/yxanul-instruct-small",
+      "source": "search",
+      "search_score": 0.699,
+      "audit_score": 99.69,
       "grade": "A",
-      "readiness_class": "SFT",
-      "readiness_pass": true,
-      "near_dup_frac": 0.0008163265306122449,
-      "n_critical_flags": 0
+      "verdict": "ready",
+      "n_critical_flags": 0,
+      "languages": [],
+      "license_class": "permissive",
+      "shapes": [
+        "chat"
+      ],
+      "audit_error": null
+    },
+    {
+      "id": "wflying/code-rlvr-15k",
+      "source": "search",
+      "search_score": 0.697,
+      "audit_score": 65.35,
+      "grade": "D",
+      "verdict": "needs_cleaning",
+      "n_critical_flags": 0,
+      "languages": [
+        "en"
+      ],
+      "license_class": "permissive",
+      "shapes": [],
+      "audit_error": null
+    },
+    {
+      "id": "Ringo1110/VeriEvol-RL",
+      "source": "search",
+      "search_score": 0.696,
+      "audit_score": 0.0,
+      "grade": "F",
+      "verdict": "error",
+      "n_critical_flags": 0,
+      "languages": [
+        "en"
+      ],
+      "license_class": "permissive",
+      "shapes": [],
+      "audit_error": null
+    },
+    {
+      "id": "jepetolee/Polaris-12K-RLVR",
+      "source": "search",
+      "search_score": 0.694,
+      "audit_score": 93.39,
+      "grade": "A",
+      "verdict": "ready",
+      "n_critical_flags": 0,
+      "languages": [
+        "en"
+      ],
+      "license_class": "permissive",
+      "shapes": [],
+      "audit_error": null
+    },
+    {
+      "id": "BSC-LT/ALIA-2606-SFT",
+      "source": "search",
+      "search_score": 0.692,
+      "audit_score": 94.63,
+      "grade": "A",
+      "verdict": "ready",
+      "n_critical_flags": 0,
+      "languages": [
+        "ca",
+        "en",
+        "es",
+        "eu",
+        "gl"
+      ],
+      "license_class": "permissive",
+      "shapes": [
+        "chat"
+      ],
+      "audit_error": null
+    },
+    {
+      "id": "jaival17/MATH",
+      "source": "search",
+      "search_score": 0.689,
+      "audit_score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "n_critical_flags": 0,
+      "languages": [
+        "en"
+      ],
+      "license_class": "permissive",
+      "shapes": [],
+      "audit_error": null
+    },
+    {
+      "id": "czuo03/bazi-reasoning-300",
+      "source": "search",
+      "search_score": 0.688,
+      "audit_score": 96.6,
+      "grade": "A",
+      "verdict": "ready",
+      "n_critical_flags": 0,
+      "languages": [
+        "zh"
+      ],
+      "license_class": "permissive",
+      "shapes": [
+        "qa",
+        "reasoning"
+      ],
+      "audit_error": null
+    },
+    {
+      "id": "VLyb/OpenThoughts-ReasonFluxPRM-distill",
+      "source": "search",
+      "search_score": 0.684,
+      "audit_score": 94.4,
+      "grade": "A",
+      "verdict": "ready",
+      "n_critical_flags": 0,
+      "languages": [],
+      "license_class": "permissive",
+      "shapes": [],
+      "audit_error": null
     }
   ]
 }
