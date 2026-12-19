@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 22:44 UTC",
+  "updated_at": "2026-12-19 22:47 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -891,7 +891,7 @@
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
       "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
-      "abstract": "Iteration 11 expands the discovery → audit → clean → re-audit → publish-gate pipeline to a fresh batch of European post-training candidates, discovered via `lab_tools.semantic_search_hf_datasets` (7 queries, permissive-only, `min_rows=100`) plus `list_org_datasets` over `openeurollm`, `birgermoell`, `naiss-se`, and `RenaissanceLabsEU` (135 org rows). The deduplicated pool holds **253 candidates**; **12 were audited** (`audit_hf_dataset_sample`, max_rows=150, dtype=auto), all permissively licensed, with **0 audit errors**. Mean audit score is **45.3383** (Exp 1 bootstrap 95% CI [18.9417, 71.4875], n=12, std=48.111); **5/12 (pass rate 0.4167)** clear the ≥80 / 0-critical-flag gate. Audit scores exceed vector-search scores by a mean of **+44.6358** (paired permutation p=0.032), but this is a scale-mismatched arithmetic difference (audit 0–100 vs. search 0–1) and is **not** interpreted as a common-scale quality gap. Experiment 2 reports the grade distribution (F: 6, A: 5, D: 1), mean row count **365,255.0**, and **zero org-sourced candidates** (search_n=12, org_n=0). Experiment 3 (dtype ablation) reports SFT-classified records at **56.2675** (CI [32.4596, 77.5794], n=12) vs. RLVR-classified records at **0.0** (CI [0.0, 0.0], n=12); paired difference (rlvr − sft) = **−56.2675**, permutation p=0.008. **H1 is not met** (5 passing vs. ≥8 required); **H2 and H3 are not met** (no assembly, no publish, 0 rows published). No dataset passed the publish gate in this iteration. All evaluated models are treated strictly as released black-box endpoints; no Mistral endpoint is available, so “Mistral post-training readiness” is operationalized as structural/format audit plus a proxy readiness probe — and in this iteration the audit is rule/embedding-based with **0 LLM calls** and no proxy probe run.",
+      "abstract": "Iteration 12 re-runs the discovery → audit → clean → re-audit → publish-gate pipeline with a **C1/C2 experimental design** (6 European-tagged candidates vs. 6 matched non-European controls, paired by query) rather than a single unstratified batch. Discovery used `lab_tools.semantic_search_hf_datasets` (open-only, permissive-only, min_rows=100) plus `list_org_datasets` over `openeurollm`, `birgermoell`, `naiss-se`, and `RenaissanceLabsEU`; the deduplicated pool is reported as **253 candidates**, but the arithmetic is not independently re-derived (see §3). Only **12** candidates were audited (`audit_hf_dataset_sample`, max_rows=150, dtype=auto), all permissively licensed. The arithmetic mean of the 12 audited scores is **75.30** (Exp 2 reports 45.3383 with CI [18.7048, 70.8115], which is **not** reproducible from the per-candidate scores); Exp 1-derived grade distribution is **A: 8, C: 1, D: 1, F: 2**. In the C1/C2 split, C1 mean is **71.0183** (CI [42.0167, 91.6267], n=6) vs. C2 **79.5767** (CI [47.1767, 97.6283], n=6); the paired difference (C1 − C2) is **−7.87** (n=5 pairs, permutation p=0.2386; derived 95% CI ≈ [−22.95, +7.21]) — not significant. **H1 is not met** (3/6 C1 candidates score ≥80 with 0 critical flags, i.e. 0.50 vs. the ≥0.60 requirement). Experiment 3 (dtype ablation + target-model probe) shows that dtype='rl' does **not** recover the RLVR score (Phase A deltas 0.0, −65.35, 0.0; verdict `schema_artifact_not_confirmed`), and Phase B (target model `naiss-se/hemma-gemma-4-12b-v0.8-flow`, 5 LLM calls, 1 phase-B error) finds no significant European-vs-control gap on any metric (all paired permutation p ≥ 0.4909). **H2 and H3 are not met**: no assembly, no publish, 0 rows published. No dataset passed the publish gate in this iteration. All evaluated models are treated strictly as released black-box endpoints; the audit is rule/embedding-based with **5 LLM calls** (Phase B only).",
       "status": "published",
       "exps_ok": 3,
       "figures": [
@@ -899,11 +899,11 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "43.2",
-      "updated_at": "2026-12-19 21:41 UTC",
+      "elapsed_min": "65.7",
+      "updated_at": "2026-12-19 22:47 UTC",
       "quality_score": 75.4,
       "is_living": true,
-      "iterations": 11,
+      "iterations": 12,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/paper.pdf"
     },

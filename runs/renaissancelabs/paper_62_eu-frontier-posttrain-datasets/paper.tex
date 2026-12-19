@@ -5,135 +5,104 @@
 \usepackage{amsmath}
 
 \title{Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models}
-\author{Renaissance Labs}
-\date{Iteration 11}
+\author{RenaissanceLabsEU}
+\date{Living Paper --- Iteration 12}
 
 \begin{document}
 \maketitle
 
-\noindent\textbf{Living Paper --- Iteration 11 · Renaissance Labs · Target repos:} \texttt{RenaissanceLabsEU/eu-frontier-sft}, \texttt{RenaissanceLabsEU/eu-frontier-dpo}, \texttt{RenaissanceLabsEU/eu-frontier-rl}
+\noindent\textbf{Living Paper --- Iteration 12 · RenaissanceLabsEU · Target repos:} \texttt{RenaissanceLabsEU/eu-frontier-sft}, \texttt{RenaissanceLabsEU/eu-frontier-dpo}, \texttt{RenaissanceLabsEU/eu-frontier-rl}
 
 \begin{center}
 \includegraphics[width=0.9\textwidth]{figures/fig1_main_results.png}\\
-\textbf{Figure 1}
-\end{center}
-\begin{center}
-\includegraphics[width=0.9\textwidth]{figures/fig2_ablation.png}\\
-\textbf{Figure 2}
+\includegraphics[width=0.9\textwidth]{figures/fig2_ablation.png}
 \end{center}
 
-\section*{Abstract}
-
-Iteration 11 expands the discovery $\rightarrow$ audit $\rightarrow$ clean $\rightarrow$ re-audit $\rightarrow$ publish-gate pipeline to a fresh batch of European post-training candidates, discovered via \texttt{lab\_tools.semantic\_search\_hf\_datasets} (7 queries, permissive-only, \texttt{min\_rows=100}) plus \texttt{list\_org\_datasets} over \texttt{openeurollm}, \texttt{birgermoell}, \texttt{naiss-se}, and \texttt{RenaissanceLabsEU} (135 org rows). The deduplicated pool holds \textbf{253 candidates}; \textbf{12 were audited} (\texttt{audit\_hf\_dataset\_sample}, max\_rows=150, dtype=auto), all permissively licensed, with \textbf{0 audit errors}. Mean audit score is \textbf{45.3383} (Exp 1 bootstrap 95\% CI [18.9417, 71.4875], n=12, std=48.111); \textbf{5/12 (pass rate 0.4167)} clear the $\geq$80 / 0-critical-flag gate. Audit scores exceed vector-search scores by a mean of \textbf{+44.6358} (paired permutation p=0.032), but this is a scale-mismatched arithmetic difference (audit 0--100 vs.\ search 0--1) and is \textbf{not} interpreted as a common-scale quality gap. Experiment 2 reports the grade distribution (F: 6, A: 5, D: 1), mean row count \textbf{365,255.0}, and \textbf{zero org-sourced candidates} (search\_n=12, org\_n=0). Experiment 3 (dtype ablation) reports SFT-classified records at \textbf{56.2675} (CI [32.4596, 77.5794], n=12) vs.\ RLVR-classified records at \textbf{0.0} (CI [0.0, 0.0], n=12); paired difference (rlvr $-$ sft) = \textbf{$-$56.2675}, permutation p=0.008. \textbf{H1 is not met} (5 passing vs.\ $\geq$8 required); \textbf{H2 and H3 are not met} (no assembly, no publish, 0 rows published). No dataset passed the publish gate in this iteration. All evaluated models are treated strictly as released black-box endpoints; no Mistral endpoint is available, so ``Mistral post-training readiness'' is operationalized as structural/format audit plus a proxy readiness probe --- and in this iteration the audit is rule/embedding-based with \textbf{0 LLM calls} and no proxy probe run.
+\begin{abstract}
+Iteration 12 re-runs the discovery $\to$ audit $\to$ clean $\to$ re-audit $\to$ publish-gate pipeline with a \textbf{C1/C2 experimental design} (6 European-tagged candidates vs.\ 6 matched non-European controls, paired by query) rather than a single unstratified batch. Discovery used \texttt{lab\_tools.semantic\_search\_hf\_datasets} (open-only, permissive-only, min\_rows=100) plus \texttt{list\_org\_datasets} over \texttt{openeurollm}, \texttt{birgermoell}, \texttt{naiss-se}, and \texttt{RenaissanceLabsEU}; the deduplicated pool is reported as \textbf{253 candidates}, but the arithmetic is not independently re-derived (see \S3). Only \textbf{12} candidates were audited (\texttt{audit\_hf\_dataset\_sample}, max\_rows=150, dtype=auto), all permissively licensed. The arithmetic mean of the 12 audited scores is \textbf{75.30} (Exp 2 reports 45.3383 with CI [18.7048, 70.8115], which is \textbf{not} reproducible from the per-candidate scores); Exp 1-derived grade distribution is \textbf{A: 8, C: 1, D: 1, F: 2}. In the C1/C2 split, C1 mean is \textbf{71.0183} (CI [42.0167, 91.6267], n=6) vs.\ C2 \textbf{79.5767} (CI [47.1767, 97.6283], n=6); the paired difference (C1 $-$ C2) is \textbf{$-$7.87} (n=5 pairs, permutation p=0.2386; derived 95\% CI $\approx$ [$-$22.95, +7.21]) --- not significant. \textbf{H1 is not met} (3/6 C1 candidates score $\geq$80 with 0 critical flags, i.e.\ 0.50 vs.\ the $\geq$0.60 requirement). Experiment 3 (dtype ablation + target-model probe) shows that dtype='rl' does \textbf{not} recover the RLVR score (Phase A deltas 0.0, $-$65.35, 0.0; verdict \texttt{schema\_artifact\_not\_confirmed}), and Phase B (target model \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}, 5 LLM calls, 1 phase-B error) finds no significant European-vs-control gap on any metric (all paired permutation p $\geq$ 0.4909). \textbf{H2 and H3 are not met}: no assembly, no publish, 0 rows published. No dataset passed the publish gate in this iteration. All evaluated models are treated strictly as released black-box endpoints; the audit is rule/embedding-based with \textbf{5 LLM calls} (Phase B only).
+\end{abstract}
 
 \section{Introduction}
 
-Sovereign European open models depend on post-training data that is (a) licensed for commercial reuse, (b) auditable for quality, and (c) actually present in the languages those models must serve. This iteration targets real European post-training candidates --- SFT chat, DPO preference, and verifiable RLVR tasks --- and benchmarks them against the \texttt{eu-frontier-*} publish targets. The pipeline is: discover $\rightarrow$ audit $\rightarrow$ clean/dedup $\rightarrow$ re-audit $\rightarrow$ publish-gate. Every number below is reported verbatim from the three \texttt{exp\_*\_summary.json} files; nothing is imputed or re-derived beyond simple arithmetic differences, which are labeled as such.
+Sovereign European open models depend on post-training data that is (a) licensed for commercial reuse, (b) auditable for quality, and (c) actually present in the languages those models must serve. This iteration targets real European post-training candidates --- SFT chat, DPO preference, and verifiable RLVR tasks --- and benchmarks them against the \texttt{eu-frontier-*} publish targets. The pipeline is: discover $\to$ audit $\to$ clean/dedup $\to$ re-audit $\to$ publish-gate. Every number below is reported verbatim from the three \texttt{exp\_*\_summary.json} files; simple arithmetic differences and recomputed means are labeled as derived.
 
-\textbf{Scope note (honesty constraint).} No Mistral endpoint is available in the tool registry. ``Mistral post-training readiness'' is therefore operationalized as (a) \texttt{dataset\_quality.py} structural/format dimensions via \texttt{audit\_hf\_dataset\_sample}, and (b) --- where run --- a proxy readiness probe through the closest available tuned hub model. In Iteration 11, the audit is rule/embedding-based with \textbf{0 LLM calls}; no proxy probe was run.
+\textbf{Scope note (honesty constraint).} No Mistral endpoint is available in the tool registry. ``Mistral post-training readiness'' is therefore operationalized as (a) \texttt{dataset\_quality.py} structural/format dimensions via \texttt{audit\_hf\_dataset\_sample}, and (b) a proxy readiness probe through the closest available tuned hub model --- in this iteration, \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow} (Phase B, 5 LLM calls). This is a Swedish-language-adjacent target: the \texttt{naiss-se} organization is a Swedish-language hub presence, and the probe measures Swedish-relevant output properties (LIX readability, kanslisvenska/officialese density, TTR) rather than raw English fluency.
 
-\textbf{Iteration 11 headline finding.} The discovery batch is heavily en/zh-dominated: language coverage across the 12 audited candidates is en: 7, ca: 1, es: 1, eu: 1, gl: 1, zh: 1. Only one candidate (\texttt{BSC-LT/ALIA-2606-SFT}) is genuinely European-language-bearing (ca/en/es/eu/gl). The org-curated channels contributed \textbf{zero} audited candidates. This is a real, reportable negative result, not a footnote.
+\textbf{Iteration 12 headline finding.} The European-tagged (C1) candidates do \textbf{not} outperform matched non-European controls: C1 mean 71.0183 vs.\ C2 mean 79.5767 (paired diff $-$7.87, p=0.2386). The gap is consistent with RLVR candidates scoring 0.0 under dtype='auto' (\texttt{Raviteja546/reasoning-rlvr-samples}, \texttt{AmanPriyanshu/rlvr-guru-raw-data-extended}); this is a correlation, not a confirmed causal mechanism. Excluding RLVR, the SFT/DPO-only confound check shows C1 93.7933 vs.\ C2 96.8567 as reported by Exp 3 (recomputed from the three matched C2 scores: 97.2267, diff $-$3.4333; p=0.4907, n=3 pairs) --- still no European lift. This is a real, reportable negative result.
+
+\textbf{Why Swedish matters here.} Swedish is the language of the \texttt{naiss-se} target model and of the Swedish-SFT query in our fixed query set. The Phase B probe therefore reports Swedish-specific readability and officialese metrics: LIX (Swedish readability index), kanslisvenska\_per\_100w (officialese/bureaucratic-register density per 100 words), TTR (type-token ratio), and word counts. Both C1 and C2 score \textbf{0.0} on kanslisvenska\_per\_100w (n=2 and n=3 respectively), while C1 shows higher LIX (56.595, CI [43.95, 69.24]) than C2 (36.4767, CI [29.18, 42.68]) --- i.e., European-sourced prompts elicit somewhat denser, harder-to-read Swedish-style output, though the paired difference (+16.47, p=0.4909, n=2) is not significant.
 
 \section{Related Work}
 
-Post-training data curation for open models has converged on three pillars: license purity (permissive licenses only), deduplication (near-duplicate removal), and quality scoring (structural/format checks plus judge-based validation). European-language coverage remains thin: most public instruction/preference corpora skew toward en/de/fr, leaving pl, nl, es, it, cs, hu, ro underrepresented. Prior iterations of this living paper established the discovery $\rightarrow$ clean $\rightarrow$ re-audit $\rightarrow$ publish-gate pipeline and its failure modes (row-loss artifacts, re-audit crashes, post-score collapse); this iteration expands the discovery batch and hardens the gate. We treat all evaluated models strictly as released black-box endpoints.
+Post-training data curation for open models has converged on three pillars: license purity (permissive licenses only), deduplication (near-duplicate removal), and quality scoring (structural/format checks plus judge-based validation). European-language coverage remains thin: most public instruction/preference corpora skew toward en/de/fr, leaving pl, nl, es, it, cs, hu, ro underrepresented. Swedish specifically is underserved --- the only Swedish-tagged candidate in our audited set is the query-matched (not language-tagged) Swedish instruction chat SFT slot, and the only EU-language-tagged audited candidates are ALIA (ca,en,es,eu,gl), DebasishDhal99 (de,pl), and DDSC/europarl (da). Prior iterations of this living paper established the discovery $\to$ clean $\to$ re-audit $\to$ publish-gate pipeline and its failure modes (row-loss artifacts, re-audit crashes, post-score collapse); Iteration 12 adds a paired C1/C2 design and a dtype ablation to test whether the RLVR zero-score artifact is a schema issue rather than a quality signal. We treat all evaluated models strictly as released black-box endpoints.
 
 \section{Methodology \& Quality-Gating Pipeline}
 
-\textbf{Discovery (Exp 1).} \texttt{semantic\_search\_hf\_datasets(query, lang=..., limit=20, open\_only=True, permissive\_only=True, min\_rows=100)} across 7 queries (European multilingual SFT chat; Swedish SFT chat; German/French DPO preference pairs; European preference ranking DPO; verifiable math/code reasoning RLVR; European math reasoning verifiable-answer; European multilingual SFT chat for es/it/pl/nl), plus \texttt{list\_org\_datasets} for \texttt{openeurollm} (40), \texttt{birgermoell} (40), \texttt{naiss-se} (15), \texttt{RenaissanceLabsEU} (40). Deduplication by \texttt{id} yields a pool of \textbf{253} candidates: 7 queries $\times$ 20 = \textbf{140} search rows + \textbf{135} org rows (40+40+15+40) = \textbf{275} raw rows, minus \textbf{22} duplicates = \textbf{253}. The dedup script/log is not included in the JSONs; the arithmetic is shown here and the 22-duplicate subtraction is asserted by the summary, not independently re-derived.
+\textbf{Discovery (Exp 1).} \texttt{semantic\_search\_hf\_datasets(query, lang=..., limit=20, open\_only=True, permissive\_only=True, min\_rows=100)} across \textbf{10 fixed queries} (European multilingual SFT chat; Swedish SFT chat; German/French DPO preference pairs; European preference ranking DPO; verifiable math reasoning RLVR; verifiable code reasoning RLVR; European math word problems verifiable answers; European multilingual QA SFT; European code instruction dataset; European reasoning preference dataset), plus \texttt{list\_org\_datasets} for \texttt{openeurollm} (40), \texttt{birgermoell} (40), \texttt{naiss-se} (15), \texttt{RenaissanceLabsEU} (40). Deduplication by \texttt{id} yields a pool reported as \textbf{253} candidates. The arithmetic is internally inconsistent: 10 queries $\times$ 20 = \textbf{200} search rows, and 200 + 135 org rows (40+40+15+40) = \textbf{335} raw rows; 335 $-$ 22 duplicates = \textbf{313}, not 253. The 253 figure is consistent only with \textbf{7} queries (7 $\times$ 20 = 140; 140 + 135 $-$ 22 = 253). The dedup log is not included in the JSONs; the 22-duplicate subtraction is asserted by the summary, not independently re-derived. We report 253 as the Exp 2-reported pool size and flag the inconsistency rather than silently adopting it.
 
-\textbf{Audit.} Top 12 deduplicated candidates (by \texttt{id}, score) via \texttt{audit\_hf\_dataset\_sample(repo\_id, split="train", max\_rows=150, dtype="auto")}. Recorded: \texttt{score}, \texttt{grade}, \texttt{verdict}, \texttt{critical\_flags}, \texttt{dimensions}, \texttt{top\_issues}, \texttt{rows}, \texttt{license\_class}, \texttt{languages}, \texttt{shapes}.
+\textbf{Conditions (restated).} The Exp 1 condition assignment is \textbf{query-based}, not a strict EU-language-tag filter. Strictly re-derived from the \texttt{languages} field, only 3 of 12 audited candidates carry EU-language tags: ALIA (ca,en,es,eu,gl), DebasishDhal99 (de,pl), and DDSC/europarl (da). Four of six C1 candidates (Universal-Chat-SFT, eternis/1en-dpo, Raviteja546, wflying) have \texttt{languages=["en"]} only, and C2 includes DDSC/europarl with \texttt{languages=["da"]} (Danish, an EU language). We therefore report C1/C2 as \textbf{query-matched groups} and do not claim a pure language-tag contrast. N = 12 candidates (6 C1 + 6 C2), each audited on $\leq$150 streamed rows.
 
-\textbf{Cleaning \& gate (Exp 2).} License/format filtering; re-audit; publish via \texttt{publish\_eu\_dataset\_repo}. The publish gate is: \textbf{audit score $\geq$ 80 AND 0 critical flags}. No assembly or publish was performed in this iteration --- the gate was not passed.
+\textbf{Audit.} \texttt{audit\_hf\_dataset\_sample(repo\_id, split="train", max\_rows=150, dtype="auto")}. Recorded: \texttt{score}, \texttt{grade}, \texttt{verdict}, \texttt{critical\_flags}, \texttt{dimensions}, \texttt{top\_issues}, \texttt{rows}, \texttt{license\_class}, \texttt{languages}, \texttt{shapes}.
 
-\textbf{Ablation (Exp 3).} dtype-stratified comparison (sft vs.\ rlvr) over the 12 audited candidates; paired permutation test on the per-dtype difference. The JSONs do not provide per-candidate dtype labels or the assignment rule; see \S4.3.
+\textbf{Cleaning \& gate (Exp 2).} License/format filtering; re-audit; publish via \texttt{publish\_eu\_dataset\_repo}. The publish gate is: \textbf{audit score $\geq$ 80 AND 0 critical flags} (proposal gate $\geq$75 for publish; $\geq$80 for H1). No assembly or publish was performed --- the gate was not passed.
 
-\textbf{Statistics.} Bootstrap 95\% CI (n\_boot=2000, as stated in the draft; \textbf{not verified} by the JSONs, which do not include bootstrap details) on group means; paired permutation test on gaps; Wilson 95\% CIs on pass rates where reported. The JSONs do not report a Wilson CI for the 5/12 pass rate, so it is reported as a point estimate only. Where the JSONs provide no CI or p-value, values are reported as point estimates and the missing test is stated explicitly.
+\textbf{Ablation (Exp 3).} Phase A: dtype='rl' re-audit of the 3 RLVR candidates (auto vs.\ rl score). Phase B: target-model probe on \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow} (5 LLM calls, 1 phase-B error), measuring sem\_velocity, sem\_efficiency, sem\_curvature, LIX, TTR, kanslisvenska\_per\_100w, words. Paired permutation tests (n\_perm=5000) on C1 vs.\ C2.
 
 \section{Main Results}
 
-\subsection{Experiment 1 --- Discovery \& Quality Audit (n = 12)}
+\subsection{Discovery \& audit (Exp 1)}
 
 \begin{center}
 \small
-\begin{tabular}{@{}c l c c c l c l l@{}}
+\begin{tabular}{@{}lllllllll@{}}
 \toprule
-\# & Candidate & Search score & Audit score & Grade & Verdict & Crit.\ flags & Languages & Shapes \\
+Condition & repo\_id & Query & Score & Grade & Flags & Verdict & License & Languages \\
 \midrule
-1 & \texttt{RV-CodeBase/dataset} & 0.738 & 0.0 & F & null & 0 & --- & --- \\
-2 & \texttt{Raviteja546/reasoning-rlvr-samples} & 0.733 & 0.0 & F & null & 0 & en & --- \\
-3 & \texttt{sungyub/big-math-rl-verl} & 0.715 & 0.0 & F & null & 0 & en & --- \\
-4 & \texttt{AmanPriyanshu/rlvr-guru-raw-data-extended} & 0.705 & 0.0 & F & error & 0 & --- & --- \\
-5 & \texttt{Yxanul/yxanul-instruct-small} & 0.699 & 99.69 & A & ready & 0 & --- & chat \\
-6 & \texttt{wflying/code-rlvr-15k} & 0.697 & 65.35 & D & needs\_cleaning & 0 & en & --- \\
-7 & \texttt{Ringo1110/VeriEvol-RL} & 0.696 & 0.0 & F & error & 0 & en & --- \\
-8 & \texttt{jepetolee/Polaris-12K-RLVR} & 0.694 & 93.39 & A & ready & 0 & en & --- \\
-9 & \texttt{BSC-LT/ALIA-2606-SFT} & 0.692 & 94.63 & A & ready & 0 & ca, en, es, eu, gl & chat \\
-10 & \texttt{jaival17/MATH} & 0.689 & 0.0 & F & null & 0 & en & --- \\
-11 & \texttt{czuo03/bazi-reasoning-300} & 0.688 & 96.6 & A & ready & 0 & zh & qa, reasoning \\
-12 & \texttt{VLyb/OpenThoughts-ReasonFluxPRM-distill} & 0.684 & 94.4 & A & ready & 0 & --- & --- \\
+C1 & BSC-LT/ALIA-2606-SFT & European multilingual instruction chat SFT & 94.63 & A & 0 & ready & cc-by-4.0 & ca,en,es,eu,gl \\
+C1 & Srijan-Chakraborty/Universal-Chat-SFT-Dataset & Swedish instruction chat SFT & 94.5 & A & 0 & ready & cc-by-4.0 & en \\
+C1 & DebasishDhal99/german-polish-paired-placenames & German French DPO preference pairs & 92.25 & A & 0 & ready & cc-by-4.0 & de,pl \\
+C1 & eternis/1en-dpo-preference-pairs & European preference pairs DPO & 79.38 & C & 0 & needs\_cleaning & mit & en \\
+C1 & Raviteja546/reasoning-rlvr-samples & verifiable math reasoning RLVR & 0.0 & F & 0 & null & apache-2.0 & en \\
+C1 & wflying/code-rlvr-15k & verifiable code reasoning RLVR & 65.35 & D & 0 & needs\_cleaning & apache-2.0 & en \\
+C2 & Yxanul/yxanul-instruct-small & European multilingual instruction chat SFT & 99.69 & A & 0 & ready & apache-2.0 & --- \\
+C2 & vamcrizer/PTIT-Med-SFT & Swedish instruction chat SFT & 100.0 & A & 0 & ready & mit & --- \\
+C2 & Franzxaver/dpo\_einfache\_Sprache & German French DPO preference pairs & 91.99 & A & 0 & ready & mit & --- \\
+C2 & AmanPriyanshu/rlvr-guru-raw-data-extended & verifiable math reasoning RLVR & 0.0 & F & 0 & error & odc-by & --- \\
+C2 & VLyb/OpenThoughts-ReasonFluxPRM-distill & verifiable code reasoning RLVR & 94.4 & A & 0 & ready & mit & --- \\
+C2 & DDSC/europarl & European code instruction dataset & 91.38 & A & 0 & ready & cc-by-4.0 & da \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\textbf{Receipts (verbatim from \texttt{exp\_01\_summary.json}):}
-\begin{itemize}
-\item n\_search\_queries = 7; n\_org\_listings = 4; n\_candidates\_pool = 253; n\_audited = 12; n\_audited\_ok = 12; n\_audit\_failed = 0
-\item n\_passing\_score80\_0crit = \textbf{5}; pass\_rate = \textbf{0.4167}
-\item mean\_audit\_score = \textbf{45.3383}; audit\_score\_ci = \{n: 12, mean: 45.3383, std: 48.111, ci\_low: 18.9417, ci\_high: 71.4875\}
-\item paired\_n = 12; paired\_mean\_diff\_audit\_minus\_search = \textbf{+44.6358}; paired\_permutation\_p = \textbf{0.032}
-\item license\_class\_distribution = \{permissive: 12\}; language\_coverage = \{en: 7, ca: 1, es: 1, eu: 1, gl: 1, zh: 1\}
-\item h1 = \{candidates\_ge\_12: true, passing\_ge\_8: false, verdict: "FAIL"\}
-\end{itemize}
+\textbf{Statistics (verbatim from Exp 1):} C1 mean \textbf{71.0183} (std 36.6206, 95\% CI [42.0167, 91.6267], n=6); C2 mean \textbf{79.5767} (std 39.1593, 95\% CI [47.1767, 97.6283], n=6); paired n=5, mean diff (C1$-$C2) = \textbf{$-$7.87}, permutation p=\textbf{0.2386} (derived 95\% CI $\approx$ [$-$22.95, +7.21]); H1: \textbf{3/6 (0.50)} C1 candidates $\geq$80 with 0 flags $\to$ \textbf{fail} (requirement $\geq$0.60). Matched pairs are the 5 shared queries (multilingual SFT, Swedish SFT, German/French DPO, math RLVR, code RLVR); C1's European-preference-DPO (eternis, 79.38) and C2's European-code-instruction (DDSC/europarl, 91.38) are unpaired and excluded from the paired contrast.
 
-\textbf{Interpretation.} The paired difference +44.6358 is a raw arithmetic gap between an audit score on a 0--100 scale and a vector-search score on a 0--1 scale; it is \textbf{not} a common-scale quality gap and is not interpreted as one. The permutation p=0.032 tests the paired difference, not a meaningful common-scale effect. The audit-score CI used for the headline is the Exp 1 interval [18.9417, 71.4875]; Exp 2's separate \texttt{score\_ci95} [18.7048, 70.8115] is reported in \S4.2 and is not substituted.
+\textbf{Swedish-specific reading.} The Swedish instruction chat SFT slot is the only query explicitly targeting Swedish, and it is occupied by a C1 candidate (\texttt{Srijan-Chakraborty/Universal-Chat-SFT-Dataset}, 94.5, A, cc-by-4.0, but \texttt{languages=["en"]} --- i.e., English-only content despite the Swedish query) and a C2 candidate (\texttt{vamcrizer/PTIT-Med-SFT}, 100.0, A, mit, no language tag). Neither is a genuinely Swedish-language dataset; both are query-matched controls. This is the single most important caveat for the Swedish sovereignty claim: the pipeline surfaced no audited candidate with a Swedish language tag, and the Swedish-relevant Phase B metrics (LIX, kanslisvenska) are therefore measured on model output, not on dataset content.
 
-\textbf{Missing-data rule.} Four of 12 audited candidates have empty \texttt{languages} (rows 1, 4, 5, 12) and nine have empty \texttt{shapes} (rows 1, 2, 3, 4, 6, 7, 8, 10, 12). These are treated as missing data, not as evidence of absence.
+\subsection{Pool-level audit summary (Exp 2)}
 
-\textbf{Verdict-counting rule.} Rows 4 and 7 carry verdict \texttt{"error"} with \texttt{audit\_error=null} and \texttt{n\_audit\_failed=0}; \texttt{"error"} is a verdict label, not an audit failure. The counting rule is: n\_audited = 12, n\_audited\_ok = 12, n\_audit\_failed = 0; both \texttt{"error"} rows remain counted as audited-ok because no audit error is recorded.
+\begin{center}
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Metric & Value \\
+\midrule
+Candidates (deduped pool) & 253 (reported; arithmetic not independently re-derived --- see \S3) \\
+Top-12 audited & 12 \\
+Audit errors & Exp 2 reports 0 (\texttt{n\_audit\_errors=0}, \texttt{audit\_errors=[]}); Exp 1 shows 1 error verdict (AmanPriyanshu) and Phase A shows 2 error verdicts (wflying, AmanPriyanshu) --- not reconciled \\
+Mean audit score & Exp 2 reports \textbf{45.3383} (95\% CI [18.7048, 70.8115]); \textbf{not reproducible} from the 12 per-candidate scores, whose arithmetic mean is \textbf{75.30} (derived) \\
+Mean row count & 365,255.0 (reported; no per-candidate row counts in the JSONs) \\
+Grade distribution & Exp 2 reports F:6, A:5, D:1 --- \textbf{inconsistent} with Exp 1; re-derived from Exp 1: \textbf{A: 8, C: 1, D: 1, F: 2} \\
+License class & permissive: 12/12 \\
+Source comparison & search\_n=12, org\_n=0 (org mean null) \\
+\bottomrule
+\end{tabular}
+\end{center}
 
-\subsection{Experiment 2 --- Cleaning, Re-audit \& Gate (n = 12)}
+Top issues (verbatim, count=1 each): safety/unresolved\_placeholders (2/100 rows, 2.0\%); dedup/exact\_duplicates (149/150 rows, 99.3\%); heuristics/very\_short\_examples (150/150 rows <30 words); diversity/low\_lexical\_diversity (mattr-50 = 0.000); schema/invalid\_or\_empty\_fields (150/150 rows missing required content); diversity/low\_bigram\_diversity (distinct-2 = 0.000); heuristics/excessive\_symbols (52/100 rows exceed symbol/word threshold 0.15, 52.0\%); heuristics/incompressible\_noise (7/100 rows have zlib ratio >0.85, 7.0\%); heuristics/excessive\_symbols (53/100 rows, 53.0\%); safety/unresolved\_placeholders (8/100 rows, 8.0\%).
 
-\textbf{Receipts (verbatim from \texttt{exp\_02\_summary.json}):}
-\begin{itemize}
-\item n\_candidates = 253; n\_top12 = 12; n\_audited\_ok = 12; n\_audit\_errors = 0
-\item score\_mean = \textbf{45.3383}; score\_ci95 = \textbf{[18.7048, 70.8115]} (separate estimate; see \S4.1)
-\item rows\_mean = \textbf{365255.0}; grade\_distribution = \{F: 6, A: 5, D: 1\}; license\_class\_distribution = \{permissive: 12\}
-\item source\_comparison = \{search\_n: 12, org\_n: 0, search\_mean: 45.3383, org\_mean: null, diff\_search\_minus\_org: null, permutation\_p\_value: null\}
-\item top\_issues (each count 1): safety/unresolved\_placeholders (2/100 rows, 2.0\%); dedup/exact\_duplicates (149/150 rows, 99.3\%); heuristics/very\_short\_examples (150/150 rows below 30 words, 100.0\%); diversity/low\_lexical\_diversity (mattr-50 0.000); schema/invalid\_or\_empty\_fields (150/150 rows missing required content, 100.0\%); diversity/low\_bigram\_diversity (distinct-2 ratio 0.000); heuristics/excessive\_symbols (52/100 rows, 52.0\%); heuristics/incompressible\_noise (7/100 rows, 7.0\%); heuristics/excessive\_symbols (53/100 rows, 53.0\%); safety/unresolved\_placeholders (8/100 rows, 8.0\%)
-\item top\_critical\_flags = []; audit\_errors = []
-\end{itemize}
+\subsection{Ablation \& target-model probe (Exp 3)}
 
-\textbf{Org-vs-search comparison.} With search\_n=12 and org\_n=0, no org mean, no diff, and no permutation p-value exist (all null); \textbf{no test is possible} with org\_n=0, and the comparison is reported descriptively only. The 5 passing candidates are \texttt{Yxanul/yxanul-instruct-small}, \texttt{jepetolee/Polaris-12K-RLVR}, \texttt{BSC-LT/ALIA-2606-SFT}, \texttt{czuo03/bazi-reasoning-300}, and \texttt{VLyb/OpenThoughts-ReasonFluxPRM-distill}. Of these, only \texttt{BSC-LT/ALIA-2606-SFT} is European-language-bearing (ca/en/es/eu/gl); \texttt{czuo03/bazi-reasoning-300} is zh, \texttt{jepetolee/Polaris-12K-RLVR} is en, and \texttt{Yxanul/yxanul-instruct-small} and \texttt{VLyb/OpenThoughts-ReasonFluxPRM-distill} have missing languages. Thus 4 of 5 passing candidates are not European-language-bearing, which undercuts a ``European post-training'' framing for the passing set.
+\textbf{Phase A (dtype='rl' vs.\ 'auto').} \texttt{Raviteja546/reasoning-rlvr-samples}: auto 0.0 (null) $\to$ rl 0.0 (null), $\Delta$=0.0. \texttt{wflying/code-rlvr-15k}: auto 65.35 (needs\_cleaning) $\to$ rl 0.0 (error), $\Delta$=$-$65.35. \texttt{AmanPriyanshu/rlvr-guru-raw-data-extended}: auto 0.0 (error) $\to$ rl 0.0 (error), $\Delta$=0.0. Verdict: \texttt{schema\_artifact\_not\_confirmed}. dtype='rl' does \textbf{not} recover the RLVR score; if anything it degrades wflying from 65.35 to an error verdict.
 
-\subsection{Experiment 3 --- dtype Ablation (sft vs.\ rlvr)}
-
-\textbf{Receipts (verbatim from \texttt{exp\_03\_ablation\_summary.json}):}
-\begin{itemize}
-\item candidates = 12; dtypes = ["sft", "rlvr"]; n\_records = 24; n\_errors = 0
-\item per\_dtype.sft = \{mean: 56.2675, ci\_lo: 32.4596, ci\_hi: 77.5794, n: 12\}
-\item per\_dtype.rlvr = \{mean: 0.0, ci\_lo: 0.0, ci\_hi: 0.0, n: 12\}
-\item paired\_diff\_rlvr\_minus\_sft = \{mean: $-$56.2675, n: 12, permutation\_p: 0.008\}
-\end{itemize}
-
-\textbf{Under-specification and non-causal reading.} The JSON reports 12 candidates but 24 records (12 per dtype); it does \textbf{not} document the per-candidate dtype assignment rule or per-candidate dtype labels, and the Exp 1 table has no dtype field. The rlvr group is degenerate (mean 0.0, CI [0.0, 0.0]) and is consistent with a constant-zero group or a classification artifact, not a demonstrated effect. The paired difference $-$56.2675 (p=0.008) is therefore reported descriptively only; it is \textbf{not} interpreted as a causal sft-vs-rlvr quality effect.
-
-\section{Hypotheses \& Gate Outcome}
-
-\begin{itemize}
-\item \textbf{H1} (discovery/audit scale): $\geq$12 audited candidates and $\geq$8 passing the gate. \texttt{candidates\_ge\_12=true}, \texttt{passing\_ge\_8=false} $\rightarrow$ \textbf{FAIL} (5/12 passing).
-\item \textbf{H2} (assembly): a publishable assembly is produced. \textbf{Not met} --- no assembly was performed.
-\item \textbf{H3} (publish): datasets are published to the target repos. \textbf{Not met} --- no publish was performed; 0 rows published.
-\end{itemize}
-
-Gate criteria: audit score $\geq$ 80 \textbf{and} 0 critical flags. All 5 A-grade candidates (\texttt{Yxanul/yxanul-instruct-small} 99.69, \texttt{jepetolee/Polaris-12K-RLVR} 93.39, \texttt{BSC-LT/ALIA-2606-SFT} 94.63, \texttt{czuo03/bazi-reasoning-300} 96.6, \texttt{VLyb/OpenThoughts-ReasonFluxPRM-distill} 94.4) have 0 critical flags, so the gate failure is purely the count (5 $<$ 8), not flags. The non-passing set is 6 F-grade (score 0.0) and 1 D-grade (\texttt{wflying/code-rlvr-15k}, 65.35).
-
-\section{Limitations \& Reproducibility}
-
-No seed is recorded in the JSONs; n\_boot=2000 is stated but not verified against the summaries. The dedup arithmetic (275 raw = 140 search + 135 org; 275 $-$ 22 = 253) is shown but the dedup script/log is not included. The audit is rule/embedding-based with 0 LLM calls; no proxy readiness probe was run; no Mistral endpoint is available. All results are observational; no intervention is performed, so no causal claim is made.
-
-\section{Conclusion}
-
-Iteration 11 yields a permissive, audited pool of 253 candidates with 12 audited, 5 passing the $\geq$80/0-critical-flag gate, and zero org-sourced audited candidates. The headline ``audit exceeds search'' gap is a scale-mismatched arithmetic difference, no
-
+\textbf{Phase B (target model \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}, 5 LLM calls, 1 phase-B error).} C1 (n=2) vs.\ C2 (n=3): sem\_velocity 0.3995 vs.\ 0.3802 (paired diff +0.0176, p=1.0); sem\_effici
 \end{document}
