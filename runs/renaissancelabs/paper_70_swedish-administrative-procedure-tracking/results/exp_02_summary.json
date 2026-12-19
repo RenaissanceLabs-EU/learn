@@ -1,0 +1,112 @@
+{
+  "experiment": "exp_02_authority_attribution",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 12,
+  "n_subq_per_task": 3,
+  "n_calls": 24,
+  "threshold_equivalence": 0.8,
+  "conditions": {
+    "C1": {
+      "n_subq": 36,
+      "equivalence_mean": 0.0,
+      "correct_mean": 0.3611111111111111,
+      "mean_cosine": 0.3508312660786841,
+      "ci_task_accuracy": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "ci_subq_equivalence": {
+        "n": 36,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "C2": {
+      "n_subq": 36,
+      "equivalence_mean": 0.0,
+      "correct_mean": 0.3888888888888889,
+      "mean_cosine": 0.3570050530963474,
+      "ci_subq_equivalence": {
+        "n": 36,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "paired_comparison": {
+    "metric": "per-task equivalence accuracy (mean over 3 sub-questions)",
+    "C1_mean": 0.0,
+    "C2_mean": 0.0,
+    "diff_C1_minus_C2": 0.0,
+    "permutation_p": 1.0,
+    "n_pairs": 12
+  },
+  "confusion_matrix_all": {
+    "kommun": {
+      "kommun": 17,
+      "region": 0,
+      "myndighet": 3,
+      "domstol": 0
+    },
+    "region": {
+      "kommun": 14,
+      "region": 3,
+      "myndighet": 1,
+      "domstol": 0
+    },
+    "myndighet": {
+      "kommun": 17,
+      "region": 0,
+      "myndighet": 5,
+      "domstol": 2
+    },
+    "domstol": {
+      "kommun": 8,
+      "region": 0,
+      "myndighet": 0,
+      "domstol": 2
+    }
+  },
+  "confusion_matrix_C1": {
+    "kommun": {
+      "kommun": 9,
+      "region": 0,
+      "myndighet": 1,
+      "domstol": 0
+    },
+    "region": {
+      "kommun": 7,
+      "region": 1,
+      "myndighet": 1,
+      "domstol": 0
+    },
+    "myndighet": {
+      "kommun": 8,
+      "region": 0,
+      "myndighet": 2,
+      "domstol": 2
+    },
+    "domstol": {
+      "kommun": 4,
+      "region": 0,
+      "myndighet": 0,
+      "domstol": 1
+    }
+  },
+  "confusion_summary": {
+    "total_subq": 72,
+    "off_diagonal_mass": 45,
+    "off_diagonal_fraction": 0.625,
+    "adjacent_off_diagonal_mass": 17,
+    "adjacent_fraction_of_off_diagonal": 0.37777777777777777
+  },
+  "parse_failures": 16,
+  "n_raw_rows": 24
+}

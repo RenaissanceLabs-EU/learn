@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 09:20 UTC",
+  "updated_at": "2026-12-19 09:27 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -202,7 +202,7 @@
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     },
@@ -234,7 +234,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_31_sv-flow-verify-then-polish-myndighet/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_31_sv-flow-verify-then-polish-myndighet/paper.pdf"
     },
@@ -423,7 +423,7 @@
       "figures": [],
       "has_pdf": false,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
       "pdf_url": ""
     },
@@ -861,19 +861,19 @@
     },
     {
       "paper_id": "paper_70_swedish-administrative-procedure-tracking",
-      "title": "Research Proposal: Does Hemma-Inkling-2-Mini Track Swedish Administrative Procedures Without Inventing Stages?",
-      "abstract": "# Research Proposal: Does Hemma-Inkling-2-Mini Track Swedish Administrative Procedures Without Inventing Stages? **Target model (exact ID):** `hemma-inkling-2-mini-v0.7` (local Inkling endpoint, `http://127.0.0.1:8089/v1/chat/completions`), called via `lab_tools.chat_model(\"hemma-inkling-2-mini-v0.7\", messages, temper",
-      "status": "running",
+      "title": "From Ansökan to Överklagan: Does Hemma-Inkling-2-Mini Track Swedish Administrative Procedures, Deadlines, and Appeal Rights Without Inventing Stages?",
+      "abstract": "We evaluate `hemma-inkling-2-mini-v0.7` (local Inkling endpoint, `http://127.0.0.1:8089/v1/chat/completions`) on three probes of Swedish administrative-procedure competence: (1) stage ordering (Ansökan → Beslut → Överklagan → Deadline), (2) authority attribution across kommun / region / myndighet / domstol, and (3) abstention under missing or contradictory facts. Under canonical Swedish prompts, exact stage-order accuracy is **0.0** (95% CI [0.0, 0.0]); the English-prompt control is *higher* (0.4167, CI [0.1667, 0.6667]) — the opposite of the hypothesized degradation (paired diff −0.4167, p = 0.065, n = 12 pairs). Authority attribution shows near-zero embedding equivalence (cosine ≥ 0.80: 0.0 in both conditions; exact-correct accuracy 0.3611 C1 / 0.3889 C2; mean cosine 0.3508 / 0.3570), with 45/72 sub-questions (0.625) off-diagonal in the institution-type confusion matrix and only 17/45 (0.3778) on adjacent types. Under missing-fact conditions, zero-shot canonical prompting hallucinates authority in 83.3% of cases (abstention 0.0), while the scaffold condition abstains in 66.7% (CI [0.3333, 1.0]) with 0.0 hallucination and exact-order accuracy of 0.6667 (CI [0.4167, 0.9167]). H1 (ordering) and H2 (authority) are **falsified**; H3 (scaffold/abstention) is **directionally supported but underpowered** (n = 6 pairs; p = 0.2361 and p = 0.5061). All results are aggregate-only; no raw generations are included in the summaries, and no verbatim model outputs are reported.",
+      "status": "published",
       "exps_ok": 3,
       "figures": [
         "fig1_main_results.png",
         "fig2_ablation.png"
       ],
-      "has_pdf": false,
-      "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
-      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
-      "pdf_url": ""
+      "has_pdf": true,
+      "elapsed_min": "64.9",
+      "updated_at": "2026-12-19 09:27 UTC",
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_70_swedish-administrative-procedure-tracking/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_70_swedish-administrative-procedure-tracking/paper.pdf"
     },
     {
       "paper_id": "paper_ds_01_sv-kommun-finans-rl",
@@ -886,7 +886,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_01_sv-kommun-finans-rl/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_01_sv-kommun-finans-rl/paper.pdf"
     },
@@ -901,7 +901,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_02_sv-kommun-index-opt-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_02_sv-kommun-index-opt-rl-v1/paper.pdf"
     },
@@ -916,7 +916,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_03_sv-skatt-marginal-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_03_sv-skatt-marginal-rl-v1/paper.pdf"
     },
@@ -931,7 +931,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_04_sv-riksdag-votering-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_04_sv-riksdag-votering-rl-v1/paper.pdf"
     },
@@ -946,7 +946,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_05_sv-klarsprak-constraint-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_05_sv-klarsprak-constraint-rl-v1/paper.pdf"
     },
@@ -961,7 +961,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_06_sv-vard-triage-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_06_sv-vard-triage-rl-v1/paper.pdf"
     },
@@ -976,7 +976,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_07_sv-elpris-se1-se4-rl-v1/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_07_sv-elpris-se1-se4-rl-v1/paper.pdf"
     },
@@ -991,7 +991,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_08_sv-kommun-index-opt-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_08_sv-kommun-index-opt-rl-v2/paper.pdf"
     },
@@ -1006,7 +1006,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_09_sv-skatt-marginal-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_09_sv-skatt-marginal-rl-v2/paper.pdf"
     },
@@ -1021,7 +1021,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_10_sv-riksdag-votering-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_10_sv-riksdag-votering-rl-v2/paper.pdf"
     },
@@ -1036,7 +1036,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_11_sv-klarsprak-constraint-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_11_sv-klarsprak-constraint-rl-v2/paper.pdf"
     },
@@ -1051,7 +1051,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_12_sv-vard-triage-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_12_sv-vard-triage-rl-v2/paper.pdf"
     },
@@ -1066,7 +1066,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_13_sv-elpris-se1-se4-rl-v2/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_13_sv-elpris-se1-se4-rl-v2/paper.pdf"
     },
@@ -1081,7 +1081,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_14_sv-kommun-index-opt-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_14_sv-kommun-index-opt-rl-v3/paper.pdf"
     },
@@ -1096,7 +1096,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_15_sv-skatt-marginal-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_15_sv-skatt-marginal-rl-v3/paper.pdf"
     },
@@ -1111,7 +1111,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_16_sv-riksdag-votering-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_16_sv-riksdag-votering-rl-v3/paper.pdf"
     },
@@ -1126,7 +1126,7 @@
       ],
       "has_pdf": true,
       "elapsed_min": "—",
-      "updated_at": "2026-12-19 09:20 UTC",
+      "updated_at": "2026-12-19 09:27 UTC",
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_17_sv-klarsprak-constraint-rl-v3/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_ds_17_sv-klarsprak-constraint-rl-v3/paper.pdf"
     }

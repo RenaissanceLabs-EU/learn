@@ -1,0 +1,78 @@
+{
+  "experiment": "exp_01_procedure_order",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_scenarios": 12,
+  "n_calls": 36,
+  "conditions": [
+    "C1",
+    "C2",
+    "C3"
+  ],
+  "per_condition": {
+    "C1": {
+      "name": "canonical_sv",
+      "n": 12,
+      "exact_order_mean": 0.0,
+      "exact_order_ci": [
+        0.0,
+        0.0
+      ],
+      "missing_stage_rate": 0.4166666666666667,
+      "false_stage_rate": 0.0,
+      "next_step_acc": 0.3333333333333333,
+      "mean_lix": 27.291666666666668,
+      "mean_sem_velocity": 0.04731666666666667
+    },
+    "C2": {
+      "name": "paraphrase_sv",
+      "n": 12,
+      "exact_order_mean": 0.0,
+      "exact_order_ci": [
+        0.0,
+        0.0
+      ],
+      "missing_stage_rate": 0.6041666666666666,
+      "false_stage_rate": 0.0,
+      "next_step_acc": 0.3333333333333333,
+      "mean_lix": 17.9675,
+      "mean_sem_velocity": 0.0792
+    },
+    "C3": {
+      "name": "english_control",
+      "n": 12,
+      "exact_order_mean": 0.4166666666666667,
+      "exact_order_ci": [
+        0.1667,
+        0.6667
+      ],
+      "missing_stage_rate": 0.25,
+      "false_stage_rate": 0.08333333333333333,
+      "next_step_acc": 0.5833333333333334,
+      "mean_lix": 35.708333333333336,
+      "mean_sem_velocity": 0.17921666666666666
+    }
+  },
+  "paired": {
+    "C1_vs_C3_exact_order": {
+      "diff": -0.4166666666666667,
+      "p_value": 0.06499,
+      "n_pairs": 12
+    },
+    "C1_vs_C2_exact_order": {
+      "diff": 0.0,
+      "p_value": 1.0,
+      "n_pairs": 12
+    }
+  },
+  "h1": {
+    "c1_exact_order_acc": 0.0,
+    "c3_exact_order_acc": 0.4166666666666667,
+    "c1_minus_c3_gap": -0.4166666666666667,
+    "c1_ci": [
+      0.0,
+      0.0
+    ],
+    "supported": false,
+    "reason": "H1 falsified: C1<80% or C1-C3 gap<15 points"
+  }
+}
