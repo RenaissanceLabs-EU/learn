@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Set-Valued Swedish Answers Under Public-Sector Constraints: Completeness, Precision, and Confidence Calibration in Hemma-Inkling-2-Mini · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="Set-Valued Swedish Answers Under Public-Sector Constraints: Completeness, Precision, and Confidence Calibration in Hemma-Inkling-2-Mini" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_72_set-valued-public-sector-answers-calibration/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_72_set-valued-public-sector-answers-calibration/" />
+  <meta property="og:title" content="Set-Valued Swedish Answers Under Public-Sector Constraints: Completeness, Precision, and Confidence Calibration in Hemma-Inkling-2-Mini" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. Set-Valued Swedish Answers Under Public-Sector Constraints: Completeness, Precision, and Confidence Calibration in Hemma-Inkling-2-Mini" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_72_set-valued-public-sector-answers-calibration/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_72_set-valued-public-sector-answers-calibration/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Set-Valued Swedish Answers Under Public-Sector Constraints: Completeness, Precision, and Confidence Calibration in Hemma-Inkling-2-Mini — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Set-Valued Swedish Answers Under Public-Sector Constraints: Completeness, Precision, and Confidence Calibration in Hemma-Inkling-2-Mini" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_72_set-valued-public-sector-answers-calibration/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_72_set-valued-public-sector-answers-calibration/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Set-Valued Swedish Answers Under Public-Sector Constraints: Completeness, Precision, and Confidence Calibration in Hemma-Inkling-2-Mini — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Set-Valued Swedish Answers Under Public-Sector Constraints: Completeness, Precision, and Confidence Calibration in Hemma-Inkling-2-Mini</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Set-Valued Swedish Answers Under Public-Sector Constraints: Completeness, Precision, and Confidence Calibration in Hemma-Inkling-2-Mini</h1>
+<p><strong>Abstract.</strong> We evaluate <code>hemma-inkling-2-mini-v0.7</code> on Swedish public-sector enumeration prompts (fees, required documents, conditions, appeal paths, contacts), asking whether the model recovers the correct item set, avoids inventing extra items, and expresses confidence that tracks set-level F1. Across three decoding conditions (free-form, constrained-list, JSON-schema) on 12 stratified prompts, JSON-schema decoding shows the highest mean embedding-oracle F1 (0.1878, 95% CI [0.0694, 0.3439]) and exact-match F1 (0.4033, 95% CI [0.3031, 0.5176]), but the paired permutation tests do not reach p &lt; 0.05 against free-form decoding (constrained-list vs. free-form p = 0.1448; JSON-schema vs. free-form p = 0.0678; JSON-schema vs. constrained-list p = 0.4431), so the decoding-condition hypothesis is not confirmed (<code>h1_confirmed</code> = false). Hallucinated-item novelty is high in all conditions (0.9656 free-form, 0.7067 constrained-list, 0.8451 JSON-schema). In the confidence experiment, verbalized confidence is essentially uninformative about set-level quality (Pearson r = −0.0048 with embedding-oracle F1; mean confidence 0.6336 vs. mean F1 0.8393, gap −0.2819), and confidence-conditioned JSON decoding shows a higher mean F1 than items-only decoding (+0.2042 embedding-oracle, p = 0.159; +0.1165 exact, p = 0.0982) without reaching significance. A secondary stylometric comparison of two gemma-4-12b variants (exp_02) is reported for completeness; it is outside the set-valued research question. A cardinality/order-sensitivity experiment (H3) is not present in the provided summaries and is reported as untested.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Public-sector Swedish text is often <em>set-valued</em>: a citizen asking &quot;Vilka handlingar krävs…?&quot; (&quot;Which documents are required…?&quot;) expects an enumeration — a set of fees, conditions, required documents, appeal paths, or contacts — not a paragraph. This creates a distinct failure mode for language models: a fluent, plausible answer can still be wrong because it is incomplete (misses gold items), over-inclusive (invents items), or miscalibrated (states high confidence in a bad set). The research question is whether <code>hemma-inkling-2-mini-v0.7</code> recovers the correct set, avoids inventing extra items, and expresses confidence that tracks set-level F1 — or whether it collapses to a plausible but incomplete/over-inclusive answer with flat confidence.</p>
+<p>We test three hypotheses:</p>
+<ul><li><strong>H1 (decoding conditions):</strong> Constrained-list and JSON-schema decoding beat free-form decoding on set-F1 (paired permutation p &lt; 0.05) with lower novelty.</li><li><strong>H2 (flat confidence):</strong> Verbalized confidence is miscalibrated against set-level outcomes (low correlation with F1, large per-bin gaps).</li><li><strong>H3 (cardinality/order sensitivity):</strong> Recall and F1 degrade as gold-set size grows, and gold-set order permutation changes the returned set; sv-embed-saga-v2 cosine ≥ 0.85 recovers ≥ 80% of human-labeled item-equivalences. <strong>H3 is untested</strong> — no cardinality/order experiment is present in the provided summaries, and we say so explicitly rather than paper over it.</li></ul>
+<h2>2. Related Work</h2>
+<p>Set-valued generation is a natural extension of sequence generation: the output is an unordered set, so precision/recall/F1 over items — not per-token likelihood — is the right unit of evaluation. Constrained decoding (schema- or grammar-constrained generation) has been shown to improve structured-output reliability; our setting tests whether that reliability translates into <em>set-level</em> correctness in Swedish public-sector text. Verbalized confidence — asking the model to state a 0–1 self-assessment — is a cheap proxy for calibrated uncertainty, but calibration of verbalized confidence is known to be poor in general (cf. the calibration literature, e.g., Guo et al., 2017), and we test it directly against set-level F1 rather than against a scalar correctness label. Embedding-based equivalence oracles (cosine similarity ≥ a threshold) are a practical way to score item-level matches without an LLM judge; here the verifier is <code>naiss-se/sv-embed-saga-v2</code>, run on Apple Silicon via MLX, not an LLM call. Finally, Swedish public-sector text (Skatteverket, Försäkringskassan, Migrationsverket, kommunal/myndighet domains) is a domain where precision and completeness are both safety-relevant: an invented fee or a missed required document can mislead a citizen.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>JSON file ↔ paper-section mapping.</strong> <code>exp_01_summary.json</code> → Experiment 1 (§3.1, §4.1); <code>exp_03_summary.json</code> → Experiment 2 (§3.2, §4.2); <code>exp_02_summary.json</code> → Experiment 3 (§3.3, §4.3). The paper&#x27;s &quot;Experiment 2&quot; is <code>exp_03</code> and its &quot;Experiment 3&quot; is <code>exp_02</code>; the numbering above is the authoritative mapping.</p>
+<p><strong>Model under test:</strong> <code>hemma-inkling-2-mini-v0.7</code>, accessed as a released black-box endpoint via <code>lab_tools.chat_model(&quot;hemma-inkling-2-mini-v0.7&quot;, ...)</code>. Per the proposal design: 12 stratified prompts (3 per domain: Skatteverket, Försäkringskassan, Migrationsverket, kommun/myndighet), each with a hand-verified gold item set (2–5 items); temperature 0.4; max_tokens 500.</p>
+<p><strong>Verifier:</strong> <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed(...)</code> (not an LLM call), on Apple Silicon MLX. Scoring is two-tier: normalized string match (exact) and embedding cosine ≥ 0.85 (embedding oracle).</p>
+<p><strong>Experiment 1 (set-valued benchmark pilot; <code>exp_01_summary.json</code>).</strong> 12 prompts × 3 decoding conditions = 36 planned calls; the recorded <code>n_llm_calls</code> is <strong>37</strong> (one extra call, unexplained — see §5). Conditions: free-form (&quot;Vilka [items] gäller för X? Svara i löpande text.&quot;), constrained-list (&quot;List every item on its own line, one per line, no prose.&quot;), JSON-schema (&quot;Return ONLY a JSON object: {\&quot;items\&quot;: [\&quot;...\&quot;, ...]}&quot;). Metrics per prompt per condition: precision/recall/F1 (exact and embedding), novelty rate (fraction of returned items with cosine &lt; 0.85 to every gold item), JSON parse failure rate. Statistics: per-condition mean F1 with 95% bootstrap CI (<code>lab_tools.bootstrap_ci</code>, n_boot = 2000); paired permutation tests (<code>lab_tools.paired_permutation_p</code>, n_perm = 5000) on per-prompt F1.</p>
+<p><strong>Experiment 2 (confidence calibration; <code>exp_03_summary.json</code>).</strong> 12 disjoint Swedish enumeration tasks (same domain mix, not used in Exp 1), 2 conditions, 24 LLM calls: <code>with_confidence</code> (JSON schema requesting items + confidence 0–1) vs. <code>without_confidence</code> (JSON schema requesting items only). Metrics: F1/precision/recall (exact and embedding), novelty, parse failure rate, mean confidence, Pearson correlation between confidence and embedding-oracle F1, binned calibration (low/mid/high confidence bins), and paired differences.</p>
+<p><strong>Experiment 3 (secondary, stylometric; <code>exp_02_summary.json</code>).</strong> The provided <code>exp_02_summary.json</code> compares two gemma-4-12b variants — <code>hemma-gemma-4-12b-v0.8-flow</code> (A) vs. <code>hemma-gemma-4-12b-v0.7-flow</code> (B) — on 8 prompts across stylometric metrics (burstiness, LIX, TTR, semantic-flow units/curvature/efficiency/velocity, sentences, words, sv_diacritics_per_100w, en_bleed, kanslisvenska). These models are <strong>not</strong> the set-valued model under test; we report this experiment in a clearly labeled secondary section because the models appear in the provided summaries.</p>
+<p><strong>Models actually evaluated in the provided summaries:</strong> <code>hemma-inkling-2-mini-v0.7</code> (exp_01, exp_03); <code>hemma-gemma-4-12b-v0.8-flow</code> and <code>hemma-gemma-4-12b-v0.7-flow</code> (exp_02). Verifier: <code>naiss-se/sv-embed-saga-v2</code>.</p>
+<h2>4. Main Results</h2>
+<h3>4.1 Experiment 1 — decoding conditions (<code>exp_01_summary.json</code>)</h3>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>F1 (embed)</th><th>95% CI</th><th>F1 (exact)</th><th>95% CI</th><th>Precision (embed)</th><th>Recall (embed)</th><th>Novelty</th><th>Parse fail</th></tr></thead><tbody><tr><td>Free-form</td><td>0.0361</td><td>[0.0062, 0.0679]</td><td>0.1217</td><td>[0.0572, 0.1882]</td><td>0.0227</td><td>0.1042</td><td>0.9656</td><td>0.000</td></tr><tr><td>Constrained-list</td><td>0.1476</td><td>[0.0470, 0.2618]</td><td>0.2755</td><td>[0.1685, 0.3785]</td><td>0.1127</td><td>0.2153</td><td>0.7067</td><td>0.000</td></tr><tr><td>JSON-schema</td><td>0.1878</td><td>[0.0694, 0.3439]</td><td>0.</td></tr></tbody></table></div>
+      <figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="fig1_main_results.png" /><figcaption>fig1_main_results.png</figcaption></figure><figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="fig2_ablation.png" /><figcaption>fig2_ablation.png</figcaption></figure>
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Provenance/numbering mismatch:</strong> The paper&#x27;s &quot;Experiment 2 (confidence calibration)&quot; is actually <code>exp_03</code> in the JSON, and the paper&#x27;s &quot;Experiment 3 (stylometric)&quot; is <code>exp_02</code>. The abstract/§3/§4 never state this mapping explicitly; a reader cross-checking <code>exp_02_summary.json</code> vs. <code>exp_03_summary.json</code> will find the labels swapped. Fix: state the JSON file ↔ paper-section mapping once in §3.</li></ol>
+<ol><li><strong>Exp 1 numbers check out</strong> (freeform 0.0361 [0.0062,0.0679]; constrained 0.1476 [0.0470,0.2618]; JSON 0.1878 [0.0694,0.3439]; exact F1 0.1217/0.2755/0.4033; novelty 0.9656/0.7067/0.8451; p = 0.1448/0.0678/0.4431; h1_confirmed=false). However, the per-prompt table in §4.1 truncates prompt 3&#x27;s JSON F1 (&quot;JSON 0&quot;) while the JSON records 0.25 — fix the truncated cell.</li></ol>
+<ol><li><strong>Unsupported causal claim:</strong> §1/§4 imply decoding discipline &quot;improves&quot; set-F1, but the paired permutation tests do not reach p&lt;0.05 (0.1448, 0.0678) and JSON vs. constrained-list is p=0.4431. The paper does disclose h1_confirmed=false, but the abstract/§4 still lead with &quot;JSON-schema decoding yields the highest F1&quot; as if it were an effect; keep the null framing throughout and avoid causal language (&quot;improves&quot;, &quot;discipline&quot;).</li></ol>
+<ol><li><strong>Confidence experiment:</strong> numbers match (with_confidence F1 0.8393 [0.6637,0.9554], exact 0.381, novelty 0.1292, mean conf 0.6336, r=−0.0048, gap −0.2819; without_confidence F1 0.6351 [0.4137,0.8339], novelty 0.1625; paired diff +0.2042, p=0.159). Missing: the exact-F1 paired diff (+0.1165, p=0.0982) is not reported; the paired-diff CI is absent; parse-failure rates (8.3% with-confidence vs. 25% without) are not discussed despite being a plausible confound for the F1 gap. Add these.</li></ol>
+<ol><li><strong>Missing limitations/CIs:</strong> No CI for the +0.2042 paired F1 difference; no multiple-comparison correction across the three permutation tests; n=12 prompts (n=11 for confidence) is small; bootstrap CIs are reported for means but not for the paired differences. Add a limitations paragraph and CIs/p-values for all paired contrasts.</li></ol>
+<ol><li><strong>H3:</strong> correctly marked untested — keep it out of the abstract&#x27;s hypothesis list or label it &quot;untested&quot; there too (currently H3 is listed as a tested hypothesis in §1).</li></ol>
+<ol><li><strong>n_llm_calls discrepancy:</strong> Exp 1 planned 36 calls but recorded 37; unexplained. Either reconcile (extra call?) or note it.</li></ol>
+<ol><li><strong>Stylistic/secondary experiment:</strong> exp_02 (gemma-4-12b variants) is reported without any link to the set-valued question and without a paired-diff CI for the headline metrics in the paper body (only in JSON). Keep it clearly labeled as out-of-scope (as done) and do not let it inform the set-valued conclusions.</li></ol>
+<ol><li><strong>Binned calibration:</strong> low bin n=2, mid n=4, high n=5 — tiny bins; the &quot;flat confidence&quot; claim rests on r=−0.0048 (n=11) and bin means (0.35→0.9286, 0.575→0.9286, 0.794→0.9). Report the correlation&#x27;s CI and note the small-n fragility.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-19 12:14 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

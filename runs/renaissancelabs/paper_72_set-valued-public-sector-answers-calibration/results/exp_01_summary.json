@@ -1,0 +1,144 @@
+{
+  "experiment": "exp_01",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_prompts": 12,
+  "n_conditions": 3,
+  "n_llm_calls": 37,
+  "n_parse_failures_json": 0,
+  "conditions": {
+    "freeform": {
+      "mean_f1_embed": 0.03605684439017772,
+      "f1_embed_ci_low": 0.0062,
+      "f1_embed_ci_high": 0.0679,
+      "mean_f1_exact": 0.12166117384125641,
+      "f1_exact_ci_low": 0.0572,
+      "f1_exact_ci_high": 0.1882,
+      "mean_precision_embed": 0.022714646464646465,
+      "mean_recall_embed": 0.10416666666666664,
+      "mean_novelty": 0.9656186868686869,
+      "parse_failure_rate": 0.0,
+      "n": 12
+    },
+    "constrained_list": {
+      "mean_f1_embed": 0.14755892255892256,
+      "f1_embed_ci_low": 0.047,
+      "f1_embed_ci_high": 0.2618,
+      "mean_f1_exact": 0.2755309505309505,
+      "f1_exact_ci_low": 0.1685,
+      "f1_exact_ci_high": 0.3785,
+      "mean_precision_embed": 0.1126984126984127,
+      "mean_recall_embed": 0.2152777777777778,
+      "mean_novelty": 0.7067460317460318,
+      "parse_failure_rate": 0.0,
+      "n": 12
+    },
+    "json_schema": {
+      "mean_f1_embed": 0.18783068783068782,
+      "f1_embed_ci_low": 0.0694,
+      "f1_embed_ci_high": 0.3439,
+      "mean_f1_exact": 0.40325276575276575,
+      "f1_exact_ci_low": 0.3031,
+      "f1_exact_ci_high": 0.5176,
+      "mean_precision_embed": 0.15486111111111112,
+      "mean_recall_embed": 0.24305555555555555,
+      "mean_novelty": 0.8451388888888888,
+      "parse_failure_rate": 0.0,
+      "n": 12
+    }
+  },
+  "paired_permutation_p": {
+    "constrained_vs_freeform": 0.14477,
+    "json_vs_freeform": 0.06779,
+    "json_vs_constrained": 0.44311
+  },
+  "per_prompt_f1_embed": {
+    "freeform": [
+      0.0,
+      0.0,
+      0.15384615384615383,
+      0.0,
+      0.13333333333333333,
+      0.0,
+      0.0,
+      0.07407407407407407,
+      0.0,
+      0.0,
+      0.07142857142857142,
+      0.0
+    ],
+    "constrained_list": [
+      0.0,
+      0.18181818181818182,
+      0.0,
+      0.4444444444444444,
+      0.0,
+      0.4444444444444444,
+      0.0,
+      0.0,
+      0.0,
+      0.5,
+      0.0,
+      0.2
+    ],
+    "json_schema": [
+      0.28571428571428575,
+      0.16666666666666666,
+      0.25,
+      0.25,
+      0.0,
+      0.4444444444444444,
+      0.0,
+      0.0,
+      0.0,
+      0.8571428571428571,
+      0.0,
+      0.0
+    ]
+  },
+  "per_prompt_f1_exact": {
+    "freeform": [
+      0.0,
+      0.28571428571428575,
+      0.15384615384615383,
+      0.16666666666666666,
+      0.0,
+      0.25,
+      0.0,
+      0.07407407407407407,
+      0.35294117647058826,
+      0.0,
+      0.07142857142857142,
+      0.10526315789473684
+    ],
+    "constrained_list": [
+      0.0,
+      0.36363636363636365,
+      0.0,
+      0.4444444444444444,
+      0.15384615384615383,
+      0.4444444444444444,
+      0.0,
+      0.3333333333333333,
+      0.5,
+      0.5,
+      0.16666666666666666,
+      0.4
+    ],
+    "json_schema": [
+      0.28571428571428575,
+      0.5,
+      0.25,
+      0.5,
+      0.2,
+      0.4444444444444444,
+      0.28571428571428575,
+      0.36363636363636365,
+      0.6666666666666666,
+      0.8571428571428571,
+      0.2,
+      0.28571428571428575
+    ]
+  },
+  "h1_confirmed": false,
+  "h1_note": "H1 confirmed iff constrained-list and JSON-schema both beat free-form at p<0.05 (embedding-oracle F1)."
+}

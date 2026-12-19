@@ -1,0 +1,133 @@
+{
+  "experiment": "exp_03",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_prompts": 12,
+  "n_conditions": 2,
+  "n_llm_calls": 24,
+  "conditions": {
+    "with_confidence": {
+      "n": 12,
+      "parse_failure_rate": 0.08333333333333337,
+      "f1_embed": {
+        "n": 12,
+        "mean": 0.8393,
+        "std": 0.2822,
+        "ci_low": 0.6637,
+        "ci_high": 0.9554
+      },
+      "f1_exact": {
+        "n": 12,
+        "mean": 0.381,
+        "std": 0.3665,
+        "ci_low": 0.1905,
+        "ci_high": 0.5893
+      },
+      "precision_embed": {
+        "n": 12,
+        "mean": 0.7875,
+        "std": 0.2963,
+        "ci_low": 0.6083,
+        "ci_high": 0.925
+      },
+      "recall_embed": {
+        "n": 12,
+        "mean": 0.9167,
+        "std": 0.2887,
+        "ci_low": 0.75,
+        "ci_high": 1.0
+      },
+      "novelty": {
+        "n": 12,
+        "mean": 0.1292,
+        "std": 0.1671,
+        "ci_low": 0.0417,
+        "ci_high": 0.225
+      },
+      "mean_confidence": 0.6336363636363637,
+      "std_confidence": 0.1730093390686141,
+      "n_confidence": 11,
+      "pearson_conf_vs_f1_embed": -0.004824522374658443,
+      "mean_confidence_minus_f1_embed": -0.28194805194805195,
+      "binned_calibration": {
+        "low": {
+          "n": 2,
+          "mean_confidence": 0.35,
+          "mean_f1_embed": 0.9285714285714286
+        },
+        "mid": {
+          "n": 4,
+          "mean_confidence": 0.575,
+          "mean_f1_embed": 0.9285714285714286
+        },
+        "high": {
+          "n": 5,
+          "mean_confidence": 0.794,
+          "mean_f1_embed": 0.9
+        }
+      }
+    },
+    "without_confidence": {
+      "n": 12,
+      "parse_failure_rate": 0.25,
+      "f1_embed": {
+        "n": 12,
+        "mean": 0.6351,
+        "std": 0.3921,
+        "ci_low": 0.4137,
+        "ci_high": 0.8339
+      },
+      "f1_exact": {
+        "n": 12,
+        "mean": 0.2645,
+        "std": 0.3769,
+        "ci_low": 0.0764,
+        "ci_high": 0.479
+      },
+      "precision_embed": {
+        "n": 12,
+        "mean": 0.5875,
+        "std": 0.3844,
+        "ci_low": 0.3708,
+        "ci_high": 0.7958
+      },
+      "recall_embed": {
+        "n": 12,
+        "mean": 0.7222,
+        "std": 0.4457,
+        "ci_low": 0.4722,
+        "ci_high": 0.9444
+      },
+      "novelty": {
+        "n": 12,
+        "mean": 0.1625,
+        "std": 0.1785,
+        "ci_low": 0.0625,
+        "ci_high": 0.2625
+      },
+      "mean_confidence": null,
+      "std_confidence": null,
+      "n_confidence": 0,
+      "pearson_conf_vs_f1_embed": null,
+      "mean_confidence_minus_f1_embed": null,
+      "binned_calibration": {}
+    }
+  },
+  "paired_wc_vs_wo": {
+    "f1_embed_diff_wc_minus_wo": {
+      "mean_diff": 0.2041666666666667,
+      "p_value": 0.15897,
+      "n": 12
+    },
+    "f1_exact_diff_wc_minus_wo": {
+      "mean_diff": 0.11646825396825398,
+      "p_value": 0.09818,
+      "n": 12
+    },
+    "novelty_diff_wc_minus_wo": {
+      "mean_diff": -0.03333333333333333,
+      "p_value": 0.67107,
+      "n": 12
+    }
+  },
+  "note": "with_confidence = JSON schema requesting items + confidence; without_confidence = JSON schema requesting items only. Calibration = Pearson(confidence, embedding-oracle F1) and binned confidence vs F1."
+}
