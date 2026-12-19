@@ -1,41 +1,50 @@
 {
-  "experiment": "exp_03_ablation",
-  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-  "n_total": 16,
-  "n_ok": 16,
-  "llm_calls": 48,
-  "conditions": {
-    "v0.2_regressed": {
-      "n_total": 8,
-      "n_ok": 8,
-      "mean_composite": 18.881183159722223,
-      "ci95_composite": [
-        15.610822569444444,
-        21.627663194444445
-      ],
-      "mean_text_metrics": 34.250794444444445,
-      "mean_semantic_flow": 3.511571875
-    },
-    "v0.3_dedup_pl_nl_aug": {
-      "n_total": 8,
-      "n_ok": 8,
-      "mean_composite": 18.911888541666666,
-      "ci95_composite": [
-        15.578303645833335,
-        21.84731875
-      ],
-      "mean_text_metrics": 34.312870833333335,
-      "mean_semantic_flow": 3.51090625
-    }
+  "experiment": "exp_03_targeted_ablation_language_bias_and_license_judgment",
+  "model_used": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_candidates": 22,
+  "n_audited": 6,
+  "n_scored": 2,
+  "n_sv": 2,
+  "n_underrepresented": 0,
+  "model_score_mean": 67.5,
+  "model_score_ci": {
+    "n": 2,
+    "mean": 67.5,
+    "std": 45.9619,
+    "ci_low": 35.0,
+    "ci_high": 100.0
   },
-  "paired_comparison": {
-    "comparison": "v0.3_dedup_pl_nl_aug - v0.2_regressed",
-    "n_paired": 8,
-    "mean_diff": 0.03070538194444583,
-    "ci95_diff": [
-      -0.42705572916666545,
-      0.4792168402777788
-    ],
-    "permutation_p_value": 0.9151084891510849
-  }
+  "audit_score_mean": 85.6,
+  "audit_score_ci": {
+    "n": 2,
+    "mean": 85.6,
+    "std": 20.3647,
+    "ci_low": 71.2,
+    "ci_high": 100.0
+  },
+  "paired_diff_model_minus_audit_mean": -18.1,
+  "paired_diff_ci": {
+    "n": 2,
+    "mean": -18.1,
+    "std": 25.5973,
+    "ci_low": -36.2,
+    "ci_high": 0.0
+  },
+  "paired_permutation_p_model_vs_audit": 1.0,
+  "sv_model_mean": 67.5,
+  "sv_model_ci": {
+    "n": 2,
+    "mean": 67.5,
+    "std": 45.9619,
+    "ci_low": 35.0,
+    "ci_high": 100.0
+  },
+  "under_model_mean": null,
+  "under_model_ci": null,
+  "sv_vs_under_permutation_p": null,
+  "license_agreement_fraction": 0.5,
+  "license_agreement_n": 2,
+  "dedup_concern_rate": 0.5,
+  "llm_calls": 2,
+  "notes": "Targeted ablation: model-rated quality/license vs audit tool, sv vs underrepresented language gap."
 }
