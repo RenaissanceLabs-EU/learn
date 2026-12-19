@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 17:11 UTC",
+  "updated_at": "2026-12-19 17:22 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -891,7 +891,7 @@
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
       "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
-      "abstract": "Iteration 5 pivots the living paper from single-repo curation (SFT, Iteration 2; DPO, Iteration 3; RL, Iteration 4) to a **cross-repo contamination audit, multilingual balance check, and v0.2 hardening pass** across the SFT, DPO, and RL repositories of the European frontier post-training suite. The central empirical finding is that **the v0.2 hardening did not deliver the predicted quality gain**: the paired v0.1→v0.2 composite deltas are non-positive (SFT −27.1, DPO −17.7, RL 0.0), the paired permutation test is non-significant (p = 0.4747), and the ablation of a regressed v0.2 condition vs. a dedup + PL/NL-augmentation condition shows no significant difference (mean composite 18.8812 vs. 18.9119; mean diff 0.0307, 95% CI [−0.4271, 0.4792], p = 0.9151, n = 8 pairs). Contamination is **not numerically verifiable**: Experiment 2 reports all three pairwise 13-gram overlaps as \"ready\" but reports no overlap percentages, while Experiment 1's null overlaps are an audit-error artifact (SFT and DPO do not exist on the Hub). Dedup removed 0 rows in all three repos (150 → 150). Multilingual balance is **not verifiable**: full-file language tagging is absent (n_lang_tagged = 0, shares = {} in all three repos); the only language-tagged measurement (Experiment 1, RL, n = 16 sampled rows) is 87.5% English / 12.5% Swedish. License compliance is **mixed**: RL is apache-2.0 (permissive), while SFT and DPO are cc0-1.0 (flagged non-permissive by the tool). Publishing is **partially blocked**: DPO v0.2 pushed (score 82.3, grade B, verdict ready); SFT v0.2 blocked (72.9 < 75.0, grade C, verdict needs_cleaning); RL v0.2 blocked by an **eval error** (`IndexError` in `eval_posttrain`; verdict \"error\"), not a quality verdict. All models are treated strictly as released black-box endpoints; no internal-training speculation is made.",
+      "abstract": "Iteration 6 pivots the living paper from cross-repo contamination auditing (Iteration 5) to **discovery and hardening of new European datasets** for the `RenaissanceLabsEU/eu-frontier-sft`, `RenaissanceLabsEU/eu-frontier-dpo`, and `RenaissanceLabsEU/eu-frontier-rl` repositories. The central empirical finding is that **the discovery-and-publish pipeline did not deliver any publishable datasets**: only 4 of the planned 12 datasets were audited (2 underrepresented-language per the JSON `n_underrepresented = 2`, though only one `pl` dataset has a per-language/pooled score CI; 2 `sv` controls), license purity was **0/2 (0.0; Wilson 95% CI ≈ [0.0, 0.66])**, zero datasets reached the ≥80 publish gate (0/3 scored), and Experiment 2 published **0 repos** (3 of 4 excluded: `allenai/c4` and `naiss-se/swedish-decision-bench-v1` on license, `ksolovev/fine-news` on no-score). Mistral-readiness was the one bright spot: 3/4 datasets (75.0%) passed the readiness spot-check. The paired model-vs-audit ablation (Experiment 3) shows the black-box model scoring **18.1 points lower** than the audit tool (mean 67.5 vs. 85.6; paired diff −18.1, 95% CI [−36.2, 0.0], p = 1.0, n = 2), with license agreement only 0.5 and dedup-concern rate 0.5. All experiments use the single released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`; no cross-model comparison is performed and no internal-training speculation is made.",
       "status": "published",
       "exps_ok": 3,
       "figures": [
@@ -901,7 +901,7 @@
       "has_pdf": true,
       "elapsed_min": "59.5",
       "updated_at": "2026-12-19 16:42 UTC",
-      "quality_score": 65.8,
+      "quality_score": 77.8,
       "is_living": true,
       "iterations": 5,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
