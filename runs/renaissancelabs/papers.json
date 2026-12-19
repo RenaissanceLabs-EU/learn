@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 19:48 UTC",
+  "updated_at": "2026-12-19 20:56 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -891,7 +891,7 @@
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
       "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
-      "abstract": "Iteration 8 extends the living paper's discovery → clean → re-audit → publish pipeline to a fresh batch of newly discovered European datasets, audited with `lab_tools.audit_hf_dataset_sample` and gated with `lab_tools.publish_eu_dataset_repo`. Twelve underrepresented-language datasets were discovered (pl, nl, it, es, fr, de families; 2 per language), plus 4 high-resource sv/en controls. Ten of the 12 underrepresented datasets were audited (2 errored: `mlfoundations/dcvlm-balanced-200b`, license `other`, excluded as non-permissive); 8 of the 10 audited underrepresented datasets were license-clean. Underrepresented-language mean score was 33.535 (bootstrap 95% CI [11.0875, 66.9338], n = 8) vs. control mean 44.0875 (CI [0.0, 88.175], n = 4) — an unpaired mean gap of −10.5525 points (33.535 − 44.0875). The paired comparison on 4 matched pairs gives a different quantity: mean diff −21.64 (paired permutation p = 0.4923, paired n = 4). Neither gap is significant. Only 3 of 8 license-clean underrepresented datasets reached ≥ 70 (H1 not met). Cleaning/dedup removed on average 0.95% of rows (descriptive, no CI), and the post-cleaning re-audit mean was 0.0 (CI [0.0, 0.0], degenerate) — the post-clean score collapsed from a pre-clean mean of 25.9443 (CI [0.0, 52.5014]). The JSON reports `mean_lift = −90.805` (CI [−92.95, −88.66]), which is **not derivable from the reported pre/post means** (0.0 − 25.9443 = −25.9443); both values are reported and the discrepancy is flagged, not reconciled. `lift_p_paired` is null in the JSON (not computed). Two of 7 selected candidates were published (2/7, 28.6%); both re-audited at 98.525 mean (100% ≥ 80). One license misflag was corrected (`MBZUAI/Bactrian-X`, cc-by-nc-4.0, permissive=true → false). All experiments use the single released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`; no internal training details are assumed.",
+      "abstract": "Iteration 10 expands the discovery → audit → clean → re-audit → publish pipeline to a fresh batch of European datasets, audited with `lab_tools.audit_hf_dataset_sample` and gated with `lab_tools.publish_eu_dataset_repo`. In Experiment 1, 13 datasets were audited: the underrepresented group (pl, nl, it, es, fr, pt; n = 9) scored a mean of **17.1389** (bootstrap 95% CI [0.0, 42.5322]) vs. the high-resource control group (sv/en; n = 4) at **44.0875** (CI [0.0, 88.175]) — a mean gap of **−26.9486** points (underrepresented *below* control, opposite to H1's direction), with permutation p = 0.3295, so H1 is **not confirmed**. Readiness pass rates were 0.3333 (3/9; Wilson 95% CI [0.12, 0.65]) vs. 0.75 (3/4; Wilson 95% CI [0.30, 0.95]); near-duplicate fractions were 0.589 vs. 0.0008; critical flags were 0 in both groups. In Experiment 2, 37 candidates were screened, 29 license-clean, 14 audited, 2 selected; mean pre-score was **88.175** but mean post-score was **0.0** (mean lift **−88.175**, CI [−100.0, −76.35], n = 2, paired permutation p = null); 0% passed the ≥ 80 gate and 0 datasets were published. In Experiment 3, near-duplicate-heavy datasets (`Sbaiiiiii/looked-up`, `tasksource/esci`) lost ~58% of rows after dedup (150→63 and 100→43) with no significant metric change (all paired p ≥ 0.0566; the esci words test at p = 0.0566 is borderline, not cleanly non-significant), while `naiss-se/swedish-personas-v3` was untouched (150→150). The Exp 2 post-score of 0.0 is consistent with a row-loss/tool artifact: `swedish-decision-bench-v1` collapsed to 0 rows (4→0) and re-audit crashed with `KeyError: 'posttrain'`; `swedish-personas-v3` re-audited to a 0.0 post-score with 150→0 rows. No dataset passed the publish gate; H1, H2, and H3 are all not met. All experiments use the released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`; no Mistral endpoint is available, so \"Mistral post-training readiness\" is operationalized as structural/format audit plus a proxy readiness probe. Note that Exp 2's mean pre-score (88.175) and Exp 1's control mean (44.0875) come from different dataset sets and are not directly comparable.",
       "status": "published",
       "exps_ok": 3,
       "figures": [
@@ -899,11 +899,11 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "42.6",
-      "updated_at": "2026-12-19 18:43 UTC",
-      "quality_score": 85.0,
+      "elapsed_min": "52.7",
+      "updated_at": "2026-12-19 20:52 UTC",
+      "quality_score": 82.6,
       "is_living": true,
-      "iterations": 8,
+      "iterations": 10,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/paper.pdf"
     },

@@ -1,124 +1,46 @@
 {
-  "n_datasets": 11,
-  "mean_pre_score": 20.827272727272728,
-  "mean_post_score": 20.827272727272728,
-  "mean_lift": 0.0,
+  "n_candidates": 37,
+  "n_license_clean": 29,
+  "n_audited": 14,
+  "n_selected": 2,
+  "mean_pre_score": 88.175,
+  "mean_post_score": 0.0,
+  "mean_lift": -88.175,
   "lift_ci": {
-    "n": 11,
-    "mean": 0.0,
-    "std": 0.0,
-    "ci_low": 0.0,
-    "ci_high": 0.0
+    "n": 2,
+    "mean": -88.175,
+    "std": 16.7231,
+    "ci_low": -100.0,
+    "ci_high": -76.35
   },
-  "paired_perm_p_lift": 1.0,
-  "gate_pass_rate": 0.0,
-  "gate_pass_wilson_ci": [
-    0.0,
-    0.5586576175961252
-  ],
-  "license_purity_pass_rate": 1.0,
-  "mean_dedup_rate": 0.02457912457912458,
-  "mean_format_compliance": 0.36363636363636365,
-  "spearman_post_vs_compliance": 0.4727272727272727,
+  "paired_permutation_p_pre_vs_post": null,
+  "pct_gate_80": 0.0,
+  "n_published": 0,
+  "readiness_pass_rate_published": null,
   "per_dataset": [
     {
-      "repo_id": "allenai/c4",
-      "lang": "pl",
-      "pre": 0.0,
-      "post": 0.0,
-      "dedup": 0.0,
-      "gate_published": false,
-      "compliant": 0
+      "repo_id": "naiss-se/swedish-decision-bench-v1",
+      "lang": "sv",
+      "license": "apache-2.0",
+      "pre_score": 76.35,
+      "post_score": 0.0,
+      "lift": -76.35,
+      "n_rows_pre": 4,
+      "n_rows_post": 0,
+      "near_dup_pre": 0.0,
+      "local_jsonl": "results/exp_02_clean_0.jsonl"
     },
     {
-      "repo_id": "wikimedia/wikipedia",
-      "lang": "pl",
-      "pre": 0.0,
-      "post": 0.0,
-      "dedup": 0.0,
-      "gate_published": false,
-      "compliant": 0
-    },
-    {
-      "repo_id": "PleIAs/common_corpus",
-      "lang": "pl",
-      "pre": 87.4,
-      "post": 87.4,
-      "dedup": 0.06666666666666665,
-      "gate_published": false,
-      "compliant": 0
-    },
-    {
-      "repo_id": "manu/project_gutenberg",
-      "lang": "pl",
-      "pre": 0.0,
-      "post": 0.0,
-      "dedup": 0.0,
-      "gate_published": false,
-      "compliant": 0
-    },
-    {
-      "repo_id": "aoiandroid/android-times-articles",
-      "lang": "es",
-      "pre": 76.35,
-      "post": 76.35,
-      "dedup": 0.20370370370370372,
-      "gate_published": false,
-      "compliant": 0
-    },
-    {
-      "repo_id": "HPLT/HPLT2.0_cleaned",
-      "lang": "cs",
-      "pre": 0.0,
-      "post": 0.0,
-      "dedup": 0.0,
-      "gate_published": false,
-      "compliant": 0
-    },
-    {
-      "repo_id": "openfoodfacts/product-database",
-      "lang": "cs",
-      "pre": 0.0,
-      "post": 0.0,
-      "dedup": 0.0,
-      "gate_published": false,
-      "compliant": 0
-    },
-    {
-      "repo_id": "allenai/objaverse",
-      "lang": "en",
-      "pre": 0.0,
-      "post": 0.0,
-      "dedup": 0.0,
-      "gate_published": false,
-      "compliant": 1
-    },
-    {
-      "repo_id": "Salesforce/wikitext",
-      "lang": "en",
-      "pre": 0.0,
-      "post": 0.0,
-      "dedup": 0.0,
-      "gate_published": false,
-      "compliant": 1
-    },
-    {
-      "repo_id": "agibot-world/AgiBotWorld2026",
-      "lang": "en",
-      "pre": 65.35,
-      "post": 65.35,
-      "dedup": 0.0,
-      "gate_published": false,
-      "compliant": 1
-    },
-    {
-      "repo_id": "3dcodeverse/3dcodeverse-2m",
-      "lang": "en",
-      "pre": 0.0,
-      "post": 0.0,
-      "dedup": 0.0,
-      "gate_published": false,
-      "compliant": 1
+      "repo_id": "naiss-se/swedish-personas-v3",
+      "lang": "sv",
+      "license": "cc-by-4.0",
+      "pre_score": 100.0,
+      "post_score": 0.0,
+      "lift": -100.0,
+      "n_rows_pre": 150,
+      "n_rows_post": 0,
+      "near_dup_pre": 0.0,
+      "local_jsonl": "results/exp_02_clean_1.jsonl"
     }
   ]
 }

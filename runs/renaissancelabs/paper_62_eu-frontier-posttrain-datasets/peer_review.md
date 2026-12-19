@@ -1,15 +1,19 @@
-1. **Exp 1 group counts inconsistent:** Table lists 9 underrepresented rows (c4, fine-news, wikipedia, aoiandroid, PleIAs, HPLT, openfoodfacts, MAVOS-DD, manu) but JSON reports n_underrepresented=8, n_high_resource=3 (sums to 11, not n_datasets=12). Fix: reconcile counts or state which row is unclassified.
+1. **Internal inconsistency (Exp 2 vs. Exp 3 Phase C):** Exp 2 JSON lists `swedish-personas-v3` post_score = 0.0 and rows 150→0, while Phase C lists post_score = null, rows 150→150, no error. The paper (Abstract/§5) says "re-audited to a null score" and "150→150" — this contradicts the Exp 2 per-dataset row. Fix: reconcile the two JSONs and report one consistent value; do not present both.
 
-2. **Null-score handling misstated:** Paper says `ksolovev/fine-news` (null score) is "excluded from the mean," but the reported under-mean 28.6375 equals (76.35+87.4+65.35)/8 = 229.10/8, i.e., the null is effectively counted as 0 over n=8. Excluding it would give 229.10/7 ≈ 32.73. Fix the text or the mean.
+2. **Unsupported causal claim:** "the raw rows are redundant, not high-quality" and "Exp 2 post-score collapse is a pipeline artifact" are interpretive. The data support "no significant metric change" and "empty/tiny row sets caused failure," but the redundancy claim is not directly tested (no quality-vs-dedup causal model). Rephrase as descriptive.
 
-3. **Exp 2 language labels contradict Exp 1:** wikimedia/wikipedia listed as pl in Exp 2 (nl in Exp 1); PleIAs/common_corpus as pl (it in Exp 1); openfoodfacts/product-database as cs (hu in Exp 1). Fix table or JSON.
+3. **Missing CIs / p-values:** Readiness pass rates (0.3333 vs 0.75) and near-dup means (0.589 vs 0.0008) are reported without Wilson/bootstrap CIs; H3's paired p is null (reported as "p = null" in Discussion). Report Wilson CIs and state the missing test explicitly.
 
-4. **License purity contradiction:** Exp 2 reports license_purity_pass_rate = 1.0, yet Exp 1 flags aoiandroid/android-times-articles (`other`) and openfoodfacts/product-database (agpl-3.0) as non-permissive, and the paper itself calls them license-failing. Either the purity metric is miscomputed or the claim is wrong.
+4. **Exp 2 lift CI:** CI [−100.0, −76.35] is reported, but paired permutation p is null and n=2 — the CI is uninformative; flag that the lift estimate rests on 2 datasets.
 
-5. **Exp 3 Phase A wording:** Paper says "0 of 4 zero-score datasets changed" — correct — but also implies real-score datasets are unaffected; actually all 4 real-score datasets drop to 64.65 under sft (87.4→64.65, 76.35→64.65, 65.35→64.65), a large dtype-sensitive shift. Report this explicitly; it undercuts the "not a config bug" framing.
+5. **Unused model in provenance:** `gemma-4-12b-base` (base control) is listed in §7 but never used in any experiment or result — remove or justify.
 
-6. **Missing CIs/uncertainty:** Spearman ρ values (0.3273, 0.4727, −0.8) reported without CIs; Exp 2 dedup mean (0.0246) and compliance mean (0.3636) lack CIs; Exp 1 high-resource group is degenerate (n=3, all 0.0) — the +28.6375 gap should be labeled uninformative, not a "gap in favor of underrepresented languages."
+6. **H1 direction/wording:** Paper correctly notes gap is opposite H1 and p=0.3295; keep this, but note the permutation test on group means with n=9/4 is underpowered — add a matched-pair/permutation caveat (already in roadmap; strengthen in Limitations).
 
-7. **Causal/overclaim risk:** "Cleaning did not lift scores" is fine, but "License purity is the binding constraint" is an inference not directly tested (no license-filtered re-audit); rephrase as a hypothesis. Also "H1 not observed" is stated as "underrepresented languages win" — the honest reading is both groups are unusable; keep that framing.
+7. **Exp 3 "~58%" claim:** 150→63 is 58.0% loss; 100→43 is 57.0% — "~58%" is fine, but the claim "no significant metric change" includes p=0.0566 (esci words), which is marginal; report it as borderline, not cleanly non-significant.
 
-8. **Provenance:** Exp 2 uses a different dataset set than Exp 1 (adds Salesforce/wikitext, 3dcodeverse; drops fine-news/MAVOS-DD/etc.) — the paper notes this, but the 28.6375 vs 20.8273 comparison should be explicitly marked non-comparable in the abstract, not just in Limitations.
+8. **Missing limitation:** Exp 1/2/3 use different dataset sets; means across experiments are not comparable — stated in Limitations, good, but the Abstract's "Exp 2 mean pre-score 88.175" vs Exp 1 control mean 44.0875 should not be read as comparable; add one sentence.
+
+9. **Publish-gate honesty:** n_published=0 and 0% gate pass are correctly reported; ensure the abstract/roadmap do not imply any dataset was published or that repos exist.
+
+10. **Fixes:** (a) reconcile personas-v3 post-score/rows; (b) add Wilson CIs for rates and near-dup means; (c) soften causal wording; (d) drop or use gemma-4-12b-base; (e) report p=0.0566 as marginal; (f) add minimum-rows guard and re-run Exp 2 with ≥10 candidates (already in roadmap — keep as explicit action).

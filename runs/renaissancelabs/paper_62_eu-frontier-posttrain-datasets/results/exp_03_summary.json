@@ -1,132 +1,359 @@
 {
   "experiment": "exp_03_targeted_ablation",
-  "hypothesis": "Audit score 0.0/null-verdict rows are tool artifacts (dtype/config mismatch), not genuine data-quality failures; and compliance lift tuned-vs-base is prompt-sensitive.",
-  "n_llm_calls": 16,
-  "phase_a_audit_ablation": {
-    "n_zero_score_datasets": 4,
-    "zero_score_auto": 4,
-    "zero_score_changed_under_dtype_ablation": 0,
-    "artifact_suspected_rate": 0.0,
-    "per_dataset": [
-      {
-        "repo_id": "PleIAs/common_corpus",
-        "lang": "it",
-        "group": "real",
-        "auto_score": 87.4,
-        "pretrain_score": 87.4,
-        "sft_score": 64.65,
-        "auto_verdict": "ready",
-        "pretrain_verdict": "ready"
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "question": "Does near-duplicate-heavy SFT data degrade model output quality vs deduplicated exemplars (Exp 1 near-dup gap 0.589 vs 0.0008), and is Exp 2's post-clean score 0.0 a row-loss artifact?",
+  "phase_b_ablation": {
+    "Sbaiiiiii/looked-up": {
+      "lang": "pt",
+      "n_rows_raw": 150,
+      "n_rows_dedup": 63,
+      "near_dup_frac_raw": 0.5800000000000001,
+      "metrics": {
+        "words": {
+          "raw_mean": 103.4,
+          "dedup_mean": 101.2,
+          "raw_ci": {
+            "n": 5,
+            "mean": 103.4,
+            "std": 14.3979,
+            "ci_low": 94.8,
+            "ci_high": 116.0
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 101.2,
+            "std": 6.8337,
+            "ci_low": 96.0,
+            "ci_high": 106.4
+          },
+          "paired_p": 0.75665,
+          "n": 5
+        },
+        "lix": {
+          "raw_mean": 54.948,
+          "dedup_mean": 56.766,
+          "raw_ci": {
+            "n": 5,
+            "mean": 54.948,
+            "std": 8.7624,
+            "ci_low": 49.494,
+            "ci_high": 62.426
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 56.766,
+            "std": 7.2371,
+            "ci_low": 51.734,
+            "ci_high": 62.14
+          },
+          "paired_p": 0.43251,
+          "n": 5
+        },
+        "kanslisvenska_per_100w": {
+          "raw_mean": 0.22000000000000003,
+          "dedup_mean": 0.0,
+          "raw_ci": {
+            "n": 5,
+            "mean": 0.22,
+            "std": 0.4919,
+            "ci_low": 0.0,
+            "ci_high": 0.66
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "paired_p": 1.0,
+          "n": 5
+        },
+        "sem_velocity": {
+          "raw_mean": 0.46088000000000007,
+          "dedup_mean": 0.44234,
+          "raw_ci": {
+            "n": 5,
+            "mean": 0.4609,
+            "std": 0.0887,
+            "ci_low": 0.3985,
+            "ci_high": 0.5348
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 0.4423,
+            "std": 0.0753,
+            "ci_low": 0.3852,
+            "ci_high": 0.5024
+          },
+          "paired_p": 0.12238,
+          "n": 5
+        },
+        "sem_efficiency": {
+          "raw_mean": 0.16240000000000002,
+          "dedup_mean": 0.17065999999999998,
+          "raw_ci": {
+            "n": 5,
+            "mean": 0.1624,
+            "std": 0.0441,
+            "ci_low": 0.1265,
+            "ci_high": 0.1952
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 0.1707,
+            "std": 0.044,
+            "ci_low": 0.1381,
+            "ci_high": 0.2033
+          },
+          "paired_p": 0.5071,
+          "n": 5
+        }
       },
-      {
-        "repo_id": "aoiandroid/android-times-articles",
-        "lang": "es",
-        "group": "real",
-        "auto_score": 76.35,
-        "pretrain_score": 76.35,
-        "sft_score": 64.65,
-        "auto_verdict": "needs_cleaning",
-        "pretrain_verdict": "needs_cleaning"
+      "en_bleed_raw": 0,
+      "en_bleed_dedup": 0,
+      "n_targets": 5
+    },
+    "tasksource/esci": {
+      "lang": "es",
+      "n_rows_raw": 100,
+      "n_rows_dedup": 43,
+      "near_dup_frac_raw": 0.5700000000000001,
+      "metrics": {
+        "words": {
+          "raw_mean": 106.6,
+          "dedup_mean": 97.6,
+          "raw_ci": {
+            "n": 5,
+            "mean": 106.6,
+            "std": 10.6442,
+            "ci_low": 98.6,
+            "ci_high": 114.8
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 97.6,
+            "std": 9.2358,
+            "ci_low": 91.2,
+            "ci_high": 105.0
+          },
+          "paired_p": 0.05659,
+          "n": 5
+        },
+        "lix": {
+          "raw_mean": 55.465999999999994,
+          "dedup_mean": 57.836,
+          "raw_ci": {
+            "n": 5,
+            "mean": 55.466,
+            "std": 6.6072,
+            "ci_low": 50.368,
+            "ci_high": 60.602
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 57.836,
+            "std": 7.1816,
+            "ci_low": 52.602,
+            "ci_high": 63.446
+          },
+          "paired_p": 0.18096,
+          "n": 5
+        },
+        "kanslisvenska_per_100w": {
+          "raw_mean": 0.41400000000000003,
+          "dedup_mean": 0.0,
+          "raw_ci": {
+            "n": 5,
+            "mean": 0.414,
+            "std": 0.5672,
+            "ci_low": 0.0,
+            "ci_high": 0.838
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 0.0,
+            "std": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "paired_p": 0.4967,
+          "n": 5
+        },
+        "sem_velocity": {
+          "raw_mean": 0.48826,
+          "dedup_mean": 0.47186000000000006,
+          "raw_ci": {
+            "n": 5,
+            "mean": 0.4883,
+            "std": 0.0549,
+            "ci_low": 0.446,
+            "ci_high": 0.5305
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 0.4719,
+            "std": 0.062,
+            "ci_low": 0.4228,
+            "ci_high": 0.5206
+          },
+          "paired_p": 0.55109,
+          "n": 5
+        },
+        "sem_efficiency": {
+          "raw_mean": 0.16918,
+          "dedup_mean": 0.16348000000000001,
+          "raw_ci": {
+            "n": 5,
+            "mean": 0.1692,
+            "std": 0.0351,
+            "ci_low": 0.1416,
+            "ci_high": 0.1958
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 0.1635,
+            "std": 0.0258,
+            "ci_low": 0.1438,
+            "ci_high": 0.1832
+          },
+          "paired_p": 0.63207,
+          "n": 5
+        }
       },
-      {
-        "repo_id": "j-shen3/MAVOS-DD",
-        "lang": "ro",
-        "group": "real",
-        "auto_score": 65.35,
-        "pretrain_score": 65.35,
-        "sft_score": 64.65,
-        "auto_verdict": "needs_cleaning",
-        "pretrain_verdict": "needs_cleaning"
+      "en_bleed_raw": 0,
+      "en_bleed_dedup": 0,
+      "n_targets": 5
+    },
+    "naiss-se/swedish-personas-v3": {
+      "lang": "sv",
+      "n_rows_raw": 150,
+      "n_rows_dedup": 150,
+      "near_dup_frac_raw": 0.0,
+      "metrics": {
+        "words": {
+          "raw_mean": 101.2,
+          "dedup_mean": 102.0,
+          "raw_ci": {
+            "n": 5,
+            "mean": 101.2,
+            "std": 7.4297,
+            "ci_low": 96.0,
+            "ci_high": 107.2
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 102.0,
+            "std": 6.1644,
+            "ci_low": 98.0,
+            "ci_high": 107.2
+          },
+          "paired_p": 0.93841,
+          "n": 5
+        },
+        "lix": {
+          "raw_mean": 57.977999999999994,
+          "dedup_mean": 61.205999999999996,
+          "raw_ci": {
+            "n": 5,
+            "mean": 57.978,
+            "std": 10.5563,
+            "ci_low": 52.616,
+            "ci_high": 67.236
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 61.206,
+            "std": 5.5064,
+            "ci_low": 56.566,
+            "ci_high": 64.856
+          },
+          "paired_p": 0.4855,
+          "n": 5
+        },
+        "kanslisvenska_per_100w": {
+          "raw_mean": 0.21800000000000003,
+          "dedup_mean": 0.40800000000000003,
+          "raw_ci": {
+            "n": 5,
+            "mean": 0.218,
+            "std": 0.4875,
+            "ci_low": 0.0,
+            "ci_high": 0.654
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 0.408,
+            "std": 0.9123,
+            "ci_low": 0.0,
+            "ci_high": 1.224
+          },
+          "paired_p": 1.0,
+          "n": 5
+        },
+        "sem_velocity": {
+          "raw_mean": 0.47828,
+          "dedup_mean": 0.46693999999999997,
+          "raw_ci": {
+            "n": 5,
+            "mean": 0.4783,
+            "std": 0.0645,
+            "ci_low": 0.4303,
+            "ci_high": 0.5262
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 0.4669,
+            "std": 0.1044,
+            "ci_low": 0.3933,
+            "ci_high": 0.5528
+          },
+          "paired_p": 0.87842,
+          "n": 5
+        },
+        "sem_efficiency": {
+          "raw_mean": 0.17248,
+          "dedup_mean": 0.17021999999999998,
+          "raw_ci": {
+            "n": 5,
+            "mean": 0.1725,
+            "std": 0.0494,
+            "ci_low": 0.1383,
+            "ci_high": 0.2111
+          },
+          "dedup_ci": {
+            "n": 5,
+            "mean": 0.1702,
+            "std": 0.0306,
+            "ci_low": 0.1479,
+            "ci_high": 0.1928
+          },
+          "paired_p": 0.94401,
+          "n": 5
+        }
       },
-      {
-        "repo_id": "agibot-world/AgiBotWorld2026",
-        "lang": "en",
-        "group": "real",
-        "auto_score": 65.35,
-        "pretrain_score": 65.35,
-        "sft_score": 64.65,
-        "auto_verdict": "needs_cleaning",
-        "pretrain_verdict": "needs_cleaning"
-      },
-      {
-        "repo_id": "allenai/c4",
-        "lang": "pl",
-        "group": "zero",
-        "auto_score": 0.0,
-        "pretrain_score": 0.0,
-        "sft_score": 0.0,
-        "auto_verdict": null,
-        "pretrain_verdict": null
-      },
-      {
-        "repo_id": "wikimedia/wikipedia",
-        "lang": "nl",
-        "group": "zero",
-        "auto_score": 0.0,
-        "pretrain_score": 0.0,
-        "sft_score": 0.0,
-        "auto_verdict": null,
-        "pretrain_verdict": null
-      },
-      {
-        "repo_id": "HPLT/HPLT2.0_cleaned",
-        "lang": "cs",
-        "group": "zero",
-        "auto_score": 0.0,
-        "pretrain_score": 0.0,
-        "sft_score": 0.0,
-        "auto_verdict": null,
-        "pretrain_verdict": null
-      },
-      {
-        "repo_id": "openfoodfacts/product-database",
-        "lang": "hu",
-        "group": "zero",
-        "auto_score": 0.0,
-        "pretrain_score": 0.0,
-        "sft_score": 0.0,
-        "auto_verdict": null,
-        "pretrain_verdict": null
-      }
-    ]
+      "en_bleed_raw": 0,
+      "en_bleed_dedup": 0,
+      "n_targets": 5
+    }
   },
-  "phase_b_compliance": {
-    "tuned_model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-    "base_model": "gemma-4-12b-base",
-    "tuned_compliance_mean": 1.0,
-    "base_compliance_mean": 1.0,
-    "tuned_ci": {
-      "n": 8,
-      "mean": 1.0,
-      "std": 0.0,
-      "ci_low": 1.0,
-      "ci_high": 1.0
+  "phase_c_exp2_artifact": [
+    {
+      "repo_id": "naiss-se/swedish-decision-bench-v1",
+      "pre_score": 76.35,
+      "post_score": 0.0,
+      "n_rows_pre": 4,
+      "n_rows_post": 0,
+      "post_error": "\n  File \"/Users/birger/.renaissance-skills/dataset-quality/scripts/dataset_quality.py\", line 1455, in evaluate_dataset\n    overall = sum(dimensions[k][\"score\"] * weights[k] for k in weights)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/birger/.renaissance-skills/dataset-quality/scripts/dataset_quality.py\", line 1455, in <genexpr>\n    overall = sum(dimensions[k][\"score\"] * weights[k] for k in weights)\n                  ~~~~~~~~~~^^^\nKeyError: 'posttrain'\n"
     },
-    "base_ci": {
-      "n": 8,
-      "mean": 1.0,
-      "std": 0.0,
-      "ci_low": 1.0,
-      "ci_high": 1.0
-    },
-    "paired_diff_tuned_minus_base": 0.0,
-    "paired_n": 8,
-    "paired_permutation_p": 1.0,
-    "per_prompt_variant": {
-      "strict": {
-        "tuned_compliance": 1.0,
-        "base_compliance": 1.0,
-        "n": 4,
-        "lift": 0.0
-      },
-      "free": {
-        "tuned_compliance": 1.0,
-        "base_compliance": 1.0,
-        "n": 4,
-        "lift": 0.0
-      }
-    },
-    "spearman_audit_score_vs_tuned_compliance": -0.7999999999999998,
-    "spearman_n": 4
-  }
+    {
+      "repo_id": "naiss-se/swedish-personas-v3",
+      "pre_score": 100.0,
+      "post_score": null,
+      "n_rows_pre": 150,
+      "n_rows_post": 150,
+      "post_error": null
+    }
+  ],
+  "n_llm_calls": 30
 }

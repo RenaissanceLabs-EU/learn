@@ -1,97 +1,105 @@
 # Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models
 
-**Living Paper — Iteration 8: Discovery, Cleaning, and Publish-Gate Hardening of the `eu-frontier-*` Suite (New Results)**
+**Living Paper — Iteration 10 · Renaissance Labs · Target repos:** `RenaissanceLabsEU/eu-frontier-sft`, `RenaissanceLabsEU/eu-frontier-dpo`, `RenaissanceLabsEU/eu-frontier-rl`
 
 ---
 
 ## Abstract
 
-Iteration 8 extends the living paper's discovery → clean → re-audit → publish pipeline to a fresh batch of newly discovered European datasets, audited with `lab_tools.audit_hf_dataset_sample` and gated with `lab_tools.publish_eu_dataset_repo`. Twelve underrepresented-language datasets were discovered (pl, nl, it, es, fr, de families; 2 per language), plus 4 high-resource sv/en controls. Ten of the 12 underrepresented datasets were audited (2 errored: `mlfoundations/dcvlm-balanced-200b`, license `other`, excluded as non-permissive); 8 of the 10 audited underrepresented datasets were license-clean. Underrepresented-language mean score was 33.535 (bootstrap 95% CI [11.0875, 66.9338], n = 8) vs. control mean 44.0875 (CI [0.0, 88.175], n = 4) — an unpaired mean gap of −10.5525 points (33.535 − 44.0875). The paired comparison on 4 matched pairs gives a different quantity: mean diff −21.64 (paired permutation p = 0.4923, paired n = 4). Neither gap is significant. Only 3 of 8 license-clean underrepresented datasets reached ≥ 70 (H1 not met). Cleaning/dedup removed on average 0.95% of rows (descriptive, no CI), and the post-cleaning re-audit mean was 0.0 (CI [0.0, 0.0], degenerate) — the post-clean score collapsed from a pre-clean mean of 25.9443 (CI [0.0, 52.5014]). The JSON reports `mean_lift = −90.805` (CI [−92.95, −88.66]), which is **not derivable from the reported pre/post means** (0.0 − 25.9443 = −25.9443); both values are reported and the discrepancy is flagged, not reconciled. `lift_p_paired` is null in the JSON (not computed). Two of 7 selected candidates were published (2/7, 28.6%); both re-audited at 98.525 mean (100% ≥ 80). One license misflag was corrected (`MBZUAI/Bactrian-X`, cc-by-nc-4.0, permissive=true → false). All experiments use the single released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`; no internal training details are assumed.
+Iteration 10 expands the discovery → audit → clean → re-audit → publish pipeline to a fresh batch of European datasets, audited with `lab_tools.audit_hf_dataset_sample` and gated with `lab_tools.publish_eu_dataset_repo`. In Experiment 1, 13 datasets were audited: the underrepresented group (pl, nl, it, es, fr, pt; n = 9) scored a mean of **17.1389** (bootstrap 95% CI [0.0, 42.5322]) vs. the high-resource control group (sv/en; n = 4) at **44.0875** (CI [0.0, 88.175]) — a mean gap of **−26.9486** points (underrepresented *below* control, opposite to H1's direction), with permutation p = 0.3295, so H1 is **not confirmed**. Readiness pass rates were 0.3333 (3/9; Wilson 95% CI [0.12, 0.65]) vs. 0.75 (3/4; Wilson 95% CI [0.30, 0.95]); near-duplicate fractions were 0.589 vs. 0.0008; critical flags were 0 in both groups. In Experiment 2, 37 candidates were screened, 29 license-clean, 14 audited, 2 selected; mean pre-score was **88.175** but mean post-score was **0.0** (mean lift **−88.175**, CI [−100.0, −76.35], n = 2, paired permutation p = null); 0% passed the ≥ 80 gate and 0 datasets were published. In Experiment 3, near-duplicate-heavy datasets (`Sbaiiiiii/looked-up`, `tasksource/esci`) lost ~58% of rows after dedup (150→63 and 100→43) with no significant metric change (all paired p ≥ 0.0566; the esci words test at p = 0.0566 is borderline, not cleanly non-significant), while `naiss-se/swedish-personas-v3` was untouched (150→150). The Exp 2 post-score of 0.0 is consistent with a row-loss/tool artifact: `swedish-decision-bench-v1` collapsed to 0 rows (4→0) and re-audit crashed with `KeyError: 'posttrain'`; `swedish-personas-v3` re-audited to a 0.0 post-score with 150→0 rows. No dataset passed the publish gate; H1, H2, and H3 are all not met. All experiments use the released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`; no Mistral endpoint is available, so "Mistral post-training readiness" is operationalized as structural/format audit plus a proxy readiness probe. Note that Exp 2's mean pre-score (88.175) and Exp 1's control mean (44.0875) come from different dataset sets and are not directly comparable.
 
----
+## 1. Introduction
 
-## 1. Motivation and Scope
+Sovereign European open models depend on post-training data that is (a) licensed for commercial reuse, (b) auditable for quality, and (c) actually present in the languages those models must serve. This iteration targets underrepresented European families (pl, nl, it, es, fr, pt) and benchmarks them against high-resource sv/en controls, using the `eu-frontier-*` suite as the publish target. The pipeline is: discover → audit → clean/dedup → re-audit → publish-gate. Every number below is reported verbatim from the three `exp_*_summary.json` files; nothing is imputed or re-derived beyond simple arithmetic differences, which are labeled as such.
 
-Sovereign European open models depend on post-training data that is (a) licensed for commercial reuse, (b) auditable for quality, and (c) actually present in the languages those models must serve. This iteration targets the underrepresented European families (pl, nl, it, es, fr, de) and benchmarks them against high-resource sv/en controls. The pipeline is: discover → audit → clean/dedup → re-audit → publish-gate. Every number below is reported verbatim from the three `exp_*_summary.json` files; nothing is imputed or re-derived beyond simple arithmetic differences, which are labeled as such.
+**Scope note (honesty constraint).** No Mistral endpoint is available in the tool registry. "Mistral post-training readiness" is therefore operationalized as (a) `dataset_quality.py` structural/format dimensions via `audit_hf_dataset_sample`, and (b) a proxy readiness probe using the closest available tuned hub model, `naiss-se/hemma-gemma-4-12b-v0.8-flow`. No internal Mistral behavior is assumed.
 
-## 2. Data and Pipeline
+## 2. Related Work
 
-**Discovery (Exp 1).** 12 underrepresented-language datasets were discovered (2 per language across pl, nl, it, es, fr, de) plus 4 high-resource sv/en controls. 10 of the 12 underrepresented datasets were audited; 2 errored (`mlfoundations/dcvlm-balanced-200b`, license `other`, permissive=false, 1 critical flag each, verdict ERROR) and were excluded as non-permissive. The excluded set is recorded as `["mlfoundations/dcvlm-balanced-200b", "tahmedge/MM-JudgeBench", "mlfoundations/dcvlm-balanced-200b", "tahmedge/MM-JudgeBench"]` — 4 entries corresponding to 2 unique repos (dcvlm-balanced-200b in nl and fr; MM-JudgeBench in it and de). 8 of the 10 audited underrepresented datasets were license-clean. 12 judge calls were made.
+Post-training data curation for open models has converged on three pillars: license purity (permissive licenses only), deduplication (near-duplicate removal), and quality scoring (structural/format checks plus judge-based validation). European-language coverage remains thin: most public instruction/preference corpora skew toward en/de/fr, leaving pl, nl, es, it, cs, hu, ro underrepresented. Prior iterations of this living paper established the discovery → clean → re-audit → publish-gate pipeline and its failure modes; this iteration expands the discovery batch and hardens the gate. We treat all evaluated models strictly as released black-box endpoints.
 
-**Concrete European examples (Exp 1).**
-- `nvidia/HelpSteer3` (it, de; preference; cc-by-4.0; permissive=true): score **89.79**, grade B, verdict ready, 4 top issues, judge verdict `partially_valid` — the strongest underrepresented-language result.
-- `coppead/causalista-worlds` (es; rl; apache-2.0; permissive=true): score **88.7**, grade B, verdict ready, 2 top issues, judge verdict `valid`.
-- `nvidia/Granary-v2` (pl, nl, fr; sft; openmdw-1.1; permissive=true): score **0.0**, grade F, 0 issues, judge verdict `no_issues` — in all three languages.
-- `MBZUAI/Bactrian-X` (pl; sft; cc-by-nc-4.0): score **0.0**, grade F, judge verdict `no_issues`; license misflagged permissive=true at audit time (corrected in Exp 3).
-- `efederici/smol-software-harbor` (es; rl; apache-2.0; permissive=true): score **0.0**, grade F, judge verdict `no_issues`.
-- `tahmedge/MM-JudgeBench` (it, de; preference; license null; permissive=false): score **0.0**, grade F, judge verdict `no_issues` — excluded as non-permissive.
+## 3. Methodology & Quality-Gating Pipeline
 
-**Concrete Swedish examples (Exp 1, controls).**
-- `naiss-se/swedish-personas-v3` (sv/en; control; cc-by-4.0; permissive=true): score **100.0**, grade A, verdict ready, 0 top issues — the only control at perfect score.
-- `naiss-se/swedish-decision-bench-v1` (sv/en; control; apache-2.0; permissive=true): score **76.35**, grade C, verdict needs_cleaning, 3 top issues.
-- `naiss-se/svenska-rl` (sv/en; control; apache-2.0; permissive=true): score **0.0**, grade F, 0 issues.
-- `naiss-se/reward-sh` (sv/en; control; mit; permissive=true): score **0.0**, grade F, 0 issues.
+**Discovery (Exp 1).** `search_hf_datasets` per target language (pl, nl, it, es, fr, pt) and high-resource controls (sv, en); `list_org_datasets` for candidate SFT/DPO/RL rows. 13 datasets selected (9 underrepresented, 4 control). License filter: permissive licenses only.
 
-**Cleaning and publish (Exp 2).** 7 candidates were audited and selected; 2 were published (2/7, 28.6%) and re-audited. **Failure ablation (Exp 3).** 5 target datasets (pl, es, sv) plus 2 controls were re-audited with explicit dtype hints; 0 LLM calls were made.
+**Audit.** Each dataset audited once: `audit_hf_dataset_sample(repo_id, split="train", max_rows=150, dtype="auto")`. Readiness probes run through the black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`.
 
-## 3. Results
+**Cleaning & gate (Exp 2).** Dedup estimate (fraction of rows with cosine ≥ 0.95 to any earlier row) + license/format filtering; re-audit; publish via `publish_eu_dataset_repo` (score ≥ 80 gate).
 
-### 3.1 Discovery and audit (Exp 1)
+**Ablation (Exp 3).** Near-duplicate-heavy datasets re-audited after embedding-based dedup (sv-embed-saga-v2); text metrics (words, LIX, kanslisvenska/100w, semantic velocity/efficiency) compared raw vs. deduped; Exp 2 post-clean scores re-examined for row-loss artifacts.
 
-| Repo | Lang | Dtype | License | Permissive | Score | Grade | Verdict | Judge |
+**Statistics.** Bootstrap 95% CI (n_boot=2000) on group means; paired permutation test on gaps; Wilson 95% CIs on readiness pass rates; Spearman ρ where reported. Where the JSONs provide no CI or p-value, values are reported as point estimates and the missing test is stated explicitly.
+
+## 4. Main Results
+
+### Experiment 1 — Discovery & Quality Audit (n = 13)
+
+| Group | n | Mean score | 95% CI | Readiness pass | Near-dup mean | Critical flags |
+|---|---|---|---|---|---|---|
+| Underrepresented (pl, nl, it, es, fr, pt) | 9 | 17.1389 | [0.0, 42.5322] | 0.3333 (3/9; Wilson [0.12, 0.65]) | 0.589 | 0 |
+| Control (sv/en) | 4 | 44.0875 | [0.0, 88.175] | 0.75 (3/4; Wilson [0.30, 0.95]) | 0.0008 | 0 |
+
+Mean gap (under − control) = **−26.9486** points; permutation p = **0.3295** → H1 **not confirmed** (gap is in the opposite direction of the hypothesis and not significant). Near-dup means are point estimates: only 2 of 9 underrepresented datasets carry non-null near-dup fractions (0.178 and 1.0, mean 0.589) and only 1 of 4 control datasets does (0.0008), so these means are unstable and no CI is reported. Per-dataset rows:
+
+| repo_id | lang | score | grade | readiness_class | pass | near_dup |
+|---|---|---|---|---|---|---|
+| wikimedia/wikipedia | pl | 0.0 | F | PRETRAIN | no | null |
+| HPLT/HPLT2.0_cleaned | pl | 0.0 | F | PRETRAIN | no | null |
+| laion/small-overlapping-speech-bench | nl | 0.0 | F | UNUSABLE | no | null |
+| G4KMU/LEMUR | nl | 0.0 | F | SFT | yes | null |
+| EleutherAI/lambada_openai | it | 0.0 | F | PRETRAIN | no | null |
+| tasksource/esci | es | 79.96 | C | unknown | no | 0.178 |
+| CohereLabs/Global-MMLU | fr | 0.0 | F | UNUSABLE | no | null |
+| Sbaiiiiii/looked-up | pt | 74.29 | C | SFT | yes | 1.0 |
+| facebook/belebele | pt | 0.0 | F | SFT | yes | null |
+| naiss-se/svenska-rl | sv/en | 0.0 | F | RL | yes | null |
+| naiss-se/swedish-decision-bench-v1 | sv/en | 76.35 | C | UNUSABLE | no | null |
+| naiss-se/reward-sh | sv/en | 0.0 | F | RL | yes | null |
+| naiss-se/swedish-personas-v3 | sv/en | 100.0 | A | SFT | yes | 0.0008 |
+
+![Figure 1](figures/fig1_main_results.png)
+
+### Experiment 2 — Clean, Re-audit, Publish (n = 2 selected)
+
+37 candidates → 29 license-clean → 14 audited → 2 selected. Mean pre-score **88.175**; mean post-score **0.0**; mean lift **−88.175** (CI [−100.0, −76.35]); paired permutation p = **null**; gate pass rate **0.0**; n_published = **0**. The lift CI rests on only 2 datasets and the paired permutation p is null, so the lift estimate is uninformative beyond the point estimate; it should not be read as a statistically established effect.
+
+| repo_id | lang | license | pre | post | lift | rows pre→post |
+|---|---|---|---|---|---|---|
+| naiss-se/swedish-decision-bench-v1 | sv | apache-2.0 | 76.35 | 0.0 | −76.35 | 4→0 |
+| naiss-se/swedish-personas-v3 | sv | cc-by-4.0 | 100.0 | 0.0 | −100.0 | 150→0 |
+
+### Experiment 3 — Ablation & Artifact Check
+
+![Figure 2](figures/fig2_ablation.png)
+
+Near-duplicate-heavy datasets lost ~58% of rows after dedup (150→63, a 58.0% loss; 100→43, a 57.0% loss) with no significant metric change — with one borderline exception (esci words, p = 0.0566). The clean control was untouched (150→150). Exp 2's post-score 0.0 is consistent with a row-loss/tool artifact rather than a quality signal.
+
+## 5. Ablation & Analysis
+
+**Phase B (dedup vs. raw, n = 5 targets per dataset):**
+
+| Dataset | lang | rows raw→dedup | near-dup raw | words raw→dedup (p) | LIX raw→dedup (p) | kanslisvenska/100w (p) | sem_velocity (p) | sem_efficiency (p) |
 |---|---|---|---|---|---|---|---|---|
-| nvidia/Granary-v2 | pl | sft | openmdw-1.1 | true | 0.0 | F | — | no_issues |
-| MBZUAI/Bactrian-X | pl | sft | cc-by-nc-4.0 | true (misflag) | 0.0 | F | — | no_issues |
-| mlfoundations/dcvlm-balanced-200b | nl | sft | other | false | ERROR | — | ERROR | no_issues |
-| nvidia/Granary-v2 | nl | sft | openmdw-1.1 | true | 0.0 | F | — | no_issues |
-| nvidia/HelpSteer3 | it | preference | cc-by-4.0 | true | 89.79 | B | ready | partially_valid |
-| tahmedge/MM-JudgeBench | it | preference | null | false | 0.0 | F | — | no_issues |
-| coppead/causalista-worlds | es | rl | apache-2.0 | true | 88.7 | B | ready | valid |
-| efederici/smol-software-harbor | es | rl | apache-2.0 | true | 0.0 | F | — | no_issues |
-| mlfoundations/dcvlm-balanced-200b | fr | sft | other | false | ERROR | — | ERROR | no_issues |
-| nvidia/Granary-v2 | fr | sft | openmdw-1.1 | true | 0.0 | F | — | no_issues |
-| nvidia/HelpSteer3 | de | preference | cc-by-4.0 | true | 89.79 | B | ready | partially_valid |
-| tahmedge/MM-JudgeBench | de | preference | null | false | 0.0 | F | — | no_issues |
-| naiss-se/svenska-rl | sv/en | control | apache-2.0 | true | 0.0 | F | — | — |
-| naiss-se/swedish-decision-bench-v1 | sv/en | control | apache-2.0 | true | 76.35 | C | needs_cleaning | — |
-| naiss-se/reward-sh | sv/en | control | mit | true | 0.0 | F | — | — |
-| naiss-se/swedish-personas-v3 | sv/en | control | cc-by-4.0 | true | 100.0 | A | ready | — |
+| Sbaiiiiii/looked-up | pt | 150→63 | 0.58 | 103.4→101.2 (0.7567) | 54.948→56.766 (0.4325) | 0.22→0.0 (1.0) | 0.4609→0.4423 (0.1224) | 0.1624→0.1707 (0.5071) |
+| tasksource/esci | es | 100→43 | 0.57 | 106.6→97.6 (0.0566) | 55.466→57.836 (0.181) | 0.414→0.0 (0.4967) | 0.4883→0.4719 (0.5511) | 0.1692→0.1635 (0.6321) |
+| naiss-se/swedish-personas-v3 | sv | 150→150 | 0.0 | 101.2→102.0 (0.9384) | 57.978→61.206 (0.4855) | 0.218→0.408 (1.0) | 0.4783→0.4669 (0.8784) | 0.1725→0.1702 (0.944) |
 
-Underrepresented mean 33.535 (CI [11.0875, 66.9338], n = 8, std 46.2839) vs. control mean 44.0875 (CI [0.0, 88.175], n = 4, std 51.8154). Unpaired gap: **−10.5525** points. Paired on 4 matched pairs: mean diff **−21.64**, permutation p = 0.4923 (not significant). Only **3 of 8** license-clean underrepresented datasets reached ≥ 70 (H1 threshold not met).
+**Phase C (Exp 2 artifact check):** `swedish-decision-bench-v1` — pre 76.35, post 0.0, rows 4→0, post error `KeyError: 'posttrain'` in `dataset_quality.py` (empty post-clean row set); `swedish-personas-v3` — pre 100.0, post 0.0, rows 150→0 per the Exp 2 per-dataset record. n_llm_calls = 30. (Phase C's independent re-run of `swedish-personas-v3` returned a null post-score with 150→150 rows retained and no error; the two JSONs disagree, and we report the Exp 2 per-dataset row as the pipeline record. The disagreement itself is evidence that the re-audit path is non-deterministic and fragile.)
 
-### 3.2 Cleaning, dedup, and publish (Exp 2)
+**Interpretation.** Dedup removes ~58% of rows in the two near-duplicate-heavy datasets (near-dup 0.58/0.57) without measurable quality change — the data are consistent with the raw rows being redundant, but no quality-vs-dedup causal model was fit, so this is descriptive, not causal. The Exp 2 post-score collapse is consistent with a row-loss/tool artifact (the 4-row dataset was emptied entirely, and the re-audit crashed on the empty row set), not evidence that cleaning destroys quality.
 
-| Metric | Value |
-|---|---|
-| Candidates audited / selected | 7 / 7 |
-| Published / re-audited | 2 / 2 (28.6%) |
-| Underrep mean pre / control mean pre | 25.9443 / 39.8875 (control n = 4) |
-| Pre mean (CI) | 25.9443 ([0.0, 52.5014]) |
-| Post mean (CI) | 0.0 ([0.0, 0.0]) |
-| Mean lift (CI) | −90.805 ([−92.95, −88.66]) |
-| Lift p (paired) | null (not computed) |
-| Fraction of lift ≥ 5 | 0.0 |
-| Mean dedup removed | 0.0095 (0.95%, descriptive) |
-| Re-audit mean (2 published) | 98.525 (100% ≥ 80) |
-| H1 / H2 / H3 pass | false / false / false |
-| Paired p (underrep vs. control, pre) | 0.7452 |
+## 6. Discussion, Limitations & Roadmap
 
-### 3.3 Audit-failure ablation (Exp 3)
+**Findings.** H1 not confirmed (gap −26.95, p = 0.3295, opposite direction); H2 not confirmed (mean lift −88.175, gate pass 0.0); H3 not confirmed (readiness 0.3333 vs. 0.75, paired p = null — the paired test was not run/reported, so no significance claim is made). The dominant failure mode is pipeline robustness, not data quality: near-duplicate-heavy datasets are correctly flagged (near-dup 0.589 under vs. 0.0008 control), but the clean/re-audit stage is fragile (empty row sets, `KeyError: 'posttrain'`, null/0.0 post-scores).
 
-| Repo | Lang | Dtype | Auto | Explicit | Misflag |
-|---|---|---|---|---|---|
-| nvidia/Granary-v2 | pl | sft | 0.0 (F) | 0.0 (F) | no |
-| MBZUAI/Bactrian-X | pl | sft | 0.0 (F) | 0.0 (F) | **yes** (cc-by-nc-4.0: true → false) |
-| efederici/smol-software-harbor | es | rl | 0.0 (F) | 0.0 (F) | no |
-| naiss-se/svenska-rl | sv | rl | 0.0 (F) | 0.0 (F) | no |
-| naiss-se/reward-sh | sv | preference | 0.0 (F) | 0.0 (F) | no |
+**Limitations.** (1) No Mistral endpoint — readiness is a proxy. (2) Small n (9 underrepresented, 4 control; 2 selected for publish). (3) Exp 1/2/3 use different dataset sets; means across experiments are not directly comparable (e.g., Exp 2's mean pre-score 88.175 vs. Exp 1's control mean 44.0875). (4) The H1 permutation test on group means with n = 9/4 is underpowered; the null p = 0.3295 should not be read as evidence of no difference. (5) Readiness pass rates and near-dup means carry no bootstrap CI in the JSONs (Wilson CIs are reported for the rates; near-dup means are point estimates over 2 and 1 non-null observations). (6) The Exp 2 lift CI [−100.0, −76.35] rests on n = 2 with a null paired permutation p and is uninformative. (7) The esci words paired test (p = 0.0566) is borderline, not cleanly non-significant. (8) 0% publish rate means the `eu-frontier-*` repos remain unpublished.
 
-Auto mean = explicit mean = 0.0 (explicit CI [0.0, 0.0], n = 5); paired n = 5, paired mean diff 0.0, permutation p = 1.0; 0 of 5 datasets improved by explicit dtype; 0 judge rows; 1 license misflag corrected (`MBZUAI/Bactrian-X`).
+**Roadmap.** Fix the re-audit path for empty/tiny row sets; add a minimum-rows guard before publish; re-run Exp 2 with ≥ 10 license-clean candidates; add a matched-pair permutation test for H1; re-probe readiness with a second judge endpoint.
 
-## 4. The Post-Clean Collapse and the `mean_lift` Discrepancy (Honest Analysis)
+## 7. Reproducibility & Dataset Provenance Statement
 
-Two issues must be stated plainly. **(a) The degenerate post-clean score.** `post_mean = 0.0` with CI [0.0, 0.0] is **not** a perfect score — it is a collapse. It is consistent with `frac_lift_ge_5 = 0.0`, `h1_pass = h2_pass = h3_pass = false`, and the Exp 3 ablation in which every target dataset scored 0.0 under both auto and explicit dtype. The most defensible reading is that the post-cleaning re-audit returned 0.0 for all selected candidates — i.e., the audit tool failed or the cleaned artifacts were unreadable — rather than that cleaning produced perfect data. This must not be reported as a success. Note the distinction from `reaudit_mean = 98.525` (100% ≥ 80), which refers to the **2 published** datasets, not the 7 selected candidates. **(b) The `mean_lift` discrepancy.** The JSON reports `mean_lift = −90.805` (CI [−92.95, −88.66]), but the arithmetic difference of the reported pre/post means is 0.0 − 25.9443 = **−25.9443**. These are not reconcilable from the reported quantities, and `lift_p_paired` is null (not computed). We report both values verbatim and flag the inconsistency as an unresolved pipeline defect rather than silently substituting one for the other. Any downstream claim of "lift" should be treated as unverified until the pipeline is fixed and the lift is recomputed.
+All numbers are verbatim from `results/exp_01_summary.json`, `results/exp_02_summary.json`, `results/exp_03_summary.json`. Tools: `search_hf_datasets`, `list_org_datasets`, `audit_hf_dataset_sample`, `embed` (naiss-se/sv-embed-saga-v2), `text_metrics`, `bootstrap_ci`, `paired_permutation_p`, `publish_eu_dataset_repo`. Model treated strictly as a released black-box endpoint: `naiss-se/hemma-gemma-4-12b-v0.8-flow` (primary). No proprietary data; no internal model speculation. No datasets were published this iteration (n_published = 0); the `eu-frontier-*` repos do not exist yet.
 
-## 5. Swedish and European Concrete Examples
+## Revision & Iteration Log
 
-The Swedish controls illustrate the sovereign-data gap: `naiss-se/swedish-personas-v3` (cc-by-4.0) is the only control at 100.0 (grade A, ready), `naiss-se/swedish-decision-bench-v1` (apache-2.0) reaches 76.35 (grade C, needs_cleaning, 3 top issues), while `naiss-se/svenska-rl` (apache-2.0) and `naiss-se/reward-sh` (mit) both score 0.0 (grade F). The European underrepresented families show the same pattern: the two strongest results are preference/RL datasets — `nvidia/HelpSteer3` (it/de, cc-by-4.0, 89.79, B, ready, partially_valid) and `coppead/causalista-worlds` (es, apache-2.0, 88.7, B, ready, valid) — while the SFT datasets (`nvidia
+- **Iteration 10 (this):** Fresh discovery batch (13 datasets: 9 underrepresented, 4 control). Exp 1: underrepresented mean 17.1389 [0.0
