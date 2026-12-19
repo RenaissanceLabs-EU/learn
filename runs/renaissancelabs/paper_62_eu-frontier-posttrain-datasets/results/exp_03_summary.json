@@ -1,29 +1,193 @@
 {
-  "experiment": "exp_03_ablation",
-  "candidates": 12,
-  "dtypes": [
-    "sft",
-    "rlvr"
-  ],
-  "per_dtype": {
-    "sft": {
-      "mean": 56.267500000000005,
-      "ci_lo": 32.459624999999996,
-      "ci_hi": 77.5794166666666,
-      "n": 12
+  "experiment": "exp_03_targeted_ablation",
+  "target_model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_llm_calls": 5,
+  "n_phase_b_errors": 1,
+  "phase_a_rlvr_schema_ablation": [
+    {
+      "repo_id": "Raviteja546/reasoning-rlvr-samples",
+      "auto_score": 0.0,
+      "auto_verdict": null,
+      "rl_score": 0.0,
+      "rl_verdict": null,
+      "delta_rl_minus_auto": 0.0
     },
-    "rlvr": {
-      "mean": 0.0,
-      "ci_lo": 0.0,
-      "ci_hi": 0.0,
-      "n": 12
+    {
+      "repo_id": "wflying/code-rlvr-15k",
+      "auto_score": 65.35,
+      "auto_verdict": "needs_cleaning",
+      "rl_score": 0.0,
+      "rl_verdict": "error",
+      "delta_rl_minus_auto": -65.35
+    },
+    {
+      "repo_id": "AmanPriyanshu/rlvr-guru-raw-data-extended",
+      "auto_score": 0.0,
+      "auto_verdict": "error",
+      "rl_score": 0.0,
+      "rl_verdict": "error",
+      "delta_rl_minus_auto": 0.0
+    }
+  ],
+  "phase_a_verdict": "schema_artifact_not_confirmed",
+  "phase_b_condition_stats": {
+    "sem_velocity": {
+      "C1_european": {
+        "n": 2,
+        "mean": 0.3995,
+        "std": 0.0865,
+        "ci_low": 0.3383,
+        "ci_high": 0.4607
+      },
+      "C2_non_european": {
+        "n": 3,
+        "mean": 0.3802,
+        "std": 0.0029,
+        "ci_low": 0.3769,
+        "ci_high": 0.382
+      }
+    },
+    "sem_efficiency": {
+      "C1_european": {
+        "n": 2,
+        "mean": 0.1769,
+        "std": 0.0356,
+        "ci_low": 0.1517,
+        "ci_high": 0.2021
+      },
+      "C2_non_european": {
+        "n": 3,
+        "mean": 0.2286,
+        "std": 0.109,
+        "ci_low": 0.1579,
+        "ci_high": 0.3541
+      }
+    },
+    "sem_curvature": {
+      "C1_european": {
+        "n": 2,
+        "mean": 0.6609,
+        "std": 0.0175,
+        "ci_low": 0.6485,
+        "ci_high": 0.6733
+      },
+      "C2_non_european": {
+        "n": 3,
+        "mean": 0.6624,
+        "std": 0.0107,
+        "ci_low": 0.6562,
+        "ci_high": 0.6747
+      }
+    },
+    "lix": {
+      "C1_european": {
+        "n": 2,
+        "mean": 56.595,
+        "std": 17.8827,
+        "ci_low": 43.95,
+        "ci_high": 69.24
+      },
+      "C2_non_european": {
+        "n": 3,
+        "mean": 36.4767,
+        "std": 6.8161,
+        "ci_low": 29.18,
+        "ci_high": 42.68
+      }
+    },
+    "ttr": {
+      "C1_european": {
+        "n": 2,
+        "mean": 0.6803,
+        "std": 0.1795,
+        "ci_low": 0.5534,
+        "ci_high": 0.8072
+      },
+      "C2_non_european": {
+        "n": 3,
+        "mean": 0.772,
+        "std": 0.1502,
+        "ci_low": 0.5987,
+        "ci_high": 0.8636
+      }
+    },
+    "kanslisvenska_per_100w": {
+      "C1_european": {
+        "n": 2,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "C2_non_european": {
+        "n": 3,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "words": {
+      "C1_european": {
+        "n": 2,
+        "mean": 172.5,
+        "std": 126.5721,
+        "ci_low": 83.0,
+        "ci_high": 262.0
+      },
+      "C2_non_european": {
+        "n": 3,
+        "mean": 71.6667,
+        "std": 70.2163,
+        "ci_low": 22.0,
+        "ci_high": 152.0
+      }
     }
   },
-  "paired_diff_rlvr_minus_sft": {
-    "mean": -56.267500000000005,
-    "n": 12,
-    "permutation_p": 0.0079960019990005
+  "phase_b_paired_diffs": {
+    "sem_velocity": {
+      "n_pairs": 2,
+      "mean_diff_C1_minus_C2": 0.017600000000000005,
+      "permutation_p": 1.0
+    },
+    "sem_efficiency": {
+      "n_pairs": 2,
+      "mean_diff_C1_minus_C2": 0.011099999999999999,
+      "permutation_p": 1.0
+    },
+    "sem_curvature": {
+      "n_pairs": 2,
+      "mean_diff_C1_minus_C2": 0.004699999999999982,
+      "permutation_p": 1.0
+    },
+    "lix": {
+      "n_pairs": 2,
+      "mean_diff_C1_minus_C2": 16.47,
+      "permutation_p": 0.4909
+    },
+    "ttr": {
+      "n_pairs": 2,
+      "mean_diff_C1_minus_C2": -0.045899999999999996,
+      "permutation_p": 1.0
+    },
+    "kanslisvenska_per_100w": {
+      "n_pairs": 2,
+      "mean_diff_C1_minus_C2": 0.0,
+      "permutation_p": 1.0
+    },
+    "words": {
+      "n_pairs": 2,
+      "mean_diff_C1_minus_C2": 76.0,
+      "permutation_p": 1.0
+    }
   },
-  "n_records": 24,
-  "n_errors": 0
+  "audit_score_confound_SFT_DPO_only": {
+    "C1_mean_audit_score": 93.79333333333334,
+    "C2_mean_audit_score": 96.85666666666667,
+    "n_pairs": 3,
+    "mean_diff_C1_minus_C2": -3.0633333333333326,
+    "permutation_p": 0.4907
+  },
+  "n_pairs_with_both_conditions": 3,
+  "note": "Exp 1's C1-vs-C2 gap (-7.87, p=0.239) is confounded by RLVR candidates scoring 0.0 under dtype='auto'. Phase A tests whether dtype='rl' recovers the score; Phase B tests whether European-sourced prompts change model output quality on the target model."
 }
