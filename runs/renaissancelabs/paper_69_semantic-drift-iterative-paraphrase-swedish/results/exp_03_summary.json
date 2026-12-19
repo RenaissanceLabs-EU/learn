@@ -1,0 +1,271 @@
+{
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_passages": 9,
+  "n_rounds": 3,
+  "chat_calls": 54,
+  "conditions": {
+    "with_anchor": {
+      "n": 27,
+      "n_parsed": 27,
+      "parse_rate": 1.0,
+      "semantic_flow": {
+        "mean": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      },
+      "fine_drift": {
+        "mean": 1.1111111111111112,
+        "ci95": [
+          0.0,
+          2.2222222222222223
+        ],
+        "n": 27
+      },
+      "coarse_drift": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "n": 27
+      },
+      "fine_vs_semantic_flow_spearman": {
+        "rho": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      },
+      "text_metrics": {
+        "burstiness": {
+          "mean": 0.0,
+          "n": 27
+        },
+        "kanslisvenska_count": {
+          "mean": 0.0,
+          "n": 27
+        },
+        "kanslisvenska_per_100w": {
+          "mean": 0.0,
+          "n": 27
+        },
+        "lix": {
+          "mean": 43.84111111111111,
+          "n": 27
+        },
+        "sentences": {
+          "mean": 1.1111111111111112,
+          "n": 27
+        },
+        "sv_diacritics_per_100w": {
+          "mean": 33.38407407407407,
+          "n": 27
+        },
+        "ttr": {
+          "mean": 0.9571888888888888,
+          "n": 27
+        },
+        "words": {
+          "mean": 13.962962962962964,
+          "n": 27
+        }
+      },
+      "by_register": {
+        "informal": {
+          "n": 9,
+          "n_parsed": 9,
+          "semantic_flow_mean": NaN,
+          "semantic_flow_ci95": [
+            NaN,
+            NaN
+          ]
+        },
+        "journalistic": {
+          "n": 9,
+          "n_parsed": 9,
+          "semantic_flow_mean": NaN,
+          "semantic_flow_ci95": [
+            NaN,
+            NaN
+          ]
+        },
+        "myndighet": {
+          "n": 9,
+          "n_parsed": 9,
+          "semantic_flow_mean": NaN,
+          "semantic_flow_ci95": [
+            NaN,
+            NaN
+          ]
+        }
+      },
+      "by_round": {
+        "1": {
+          "n": 0,
+          "semantic_flow_mean": NaN,
+          "semantic_flow_ci95": [
+            NaN,
+            NaN
+          ]
+        },
+        "2": {
+          "n": 0,
+          "semantic_flow_mean": NaN,
+          "semantic_flow_ci95": [
+            NaN,
+            NaN
+          ]
+        },
+        "3": {
+          "n": 0,
+          "semantic_flow_mean": NaN,
+          "semantic_flow_ci95": [
+            NaN,
+            NaN
+          ]
+        }
+      }
+    },
+    "no_anchor": {
+      "n": 27,
+      "n_parsed": 27,
+      "parse_rate": 1.0,
+      "semantic_flow": {
+        "mean": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      },
+      "fine_drift": {
+        "mean": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      },
+      "coarse_drift": {
+        "mean": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      },
+      "fine_vs_semantic_flow_spearman": {
+        "rho": NaN,
+        "ci95": [
+          NaN,
+          NaN
+        ],
+        "n": 0
+      },
+      "text_metrics": {
+        "burstiness": {
+          "mean": 0.037037037037037035,
+          "n": 27
+        },
+        "kanslisvenska_count": {
+          "mean": 0.0,
+          "n": 27
+        },
+        "kanslisvenska_per_100w": {
+          "mean": 0.0,
+          "n": 27
+        },
+        "lix": {
+          "mean": 43.65222222222223,
+          "n": 27
+        },
+        "sentences": {
+          "mean": 1.1111111111111112,
+          "n": 27
+        },
+        "sv_diacritics_per_100w": {
+          "mean": 33.98185185185185,
+          "n": 27
+        },
+        "ttr": {
+          "mean": 0.9500999999999998,
+          "n": 27
+        },
+        "words": {
+          "mean": 14.25925925925926,
+          "n": 27
+        }
+      },
+      "by_register": {
+        "informal": {
+          "n": 9,
+          "n_parsed": 9,
+          "semantic_flow_mean": NaN,
+          "semantic_flow_ci95": [
+            NaN,
+            NaN
+          ]
+        },
+        "journalistic": {
+          "n": 9,
+          "n_parsed": 9,
+          "semantic_flow_mean": NaN,
+          "semantic_flow_ci95": [
+            NaN,
+            NaN
+          ]
+        },
+        "myndighet": {
+          "n": 9,
+          "n_parsed": 9,
+          "semantic_flow_mean": NaN,
+          "semantic_flow_ci95": [
+            NaN,
+            NaN
+          ]
+        }
+      },
+      "by_round": {
+        "1": {
+          "n": 0,
+          "semantic_flow_mean": NaN,
+          "semantic_flow_ci95": [
+            NaN,
+            NaN
+          ]
+        },
+        "2": {
+          "n": 0,
+          "semantic_flow_mean": NaN,
+          "semantic_flow_ci95": [
+            NaN,
+            NaN
+          ]
+        },
+        "3": {
+          "n": 0,
+          "semantic_flow_mean": NaN,
+          "semantic_flow_ci95": [
+            NaN,
+            NaN
+          ]
+        }
+      }
+    }
+  },
+  "paired_comparison": {
+    "metric": "semantic_flow",
+    "direction": "with_anchor - no_anchor",
+    "n": 0,
+    "mean_diff": NaN,
+    "ci95": [
+      NaN,
+      NaN
+    ],
+    "permutation_p": NaN
+  }
+}

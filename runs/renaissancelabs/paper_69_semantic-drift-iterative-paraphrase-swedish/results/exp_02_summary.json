@@ -1,0 +1,88 @@
+{
+  "experiment": "exp_02_self_assessment_calibration",
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "chains_source": "generated_in_exp_02",
+  "n_items_total": 60,
+  "n_valid_ratings": 60,
+  "n_parse_failures": 0,
+  "n_retries": 0,
+  "spearman_self_vs_drift5": {
+    "n": 60,
+    "rho": 0.20036748801080653,
+    "ci_low": -0.07699096214842263,
+    "ci_high": 0.4679493769420154
+  },
+  "spearman_self_vs_drift_raw": 0.20036748801080653,
+  "mae_self_vs_drift5": 0.36479183634122214,
+  "permutation_p_mae_vs_null": 0.041391721655668866,
+  "binned_calibration": [
+    {
+      "bin": "[0.0,0.5)",
+      "n": 44,
+      "mean_self": 0.0,
+      "mean_drift5": 0.27606821195645764
+    },
+    {
+      "bin": "[1.0,1.5)",
+      "n": 16,
+      "mean_self": 1.0,
+      "mean_drift5": 0.3912181966006756
+    }
+  ],
+  "per_round": {
+    "1": {
+      "n": 12,
+      "mean_drift": 0.06144547462463379,
+      "mean_cos_sim": 0.9385545253753662,
+      "mean_self_rating": 0.16666666666666666
+    },
+    "2": {
+      "n": 12,
+      "mean_drift": 0.057327340046564736,
+      "mean_cos_sim": 0.9426726599534353,
+      "mean_self_rating": 0.16666666666666666
+    },
+    "3": {
+      "n": 12,
+      "mean_drift": 0.06254213054974873,
+      "mean_cos_sim": 0.9374578694502512,
+      "mean_self_rating": 0.4166666666666667
+    },
+    "4": {
+      "n": 12,
+      "mean_drift": 0.060864766438802086,
+      "mean_cos_sim": 0.9391352335611979,
+      "mean_self_rating": 0.3333333333333333
+    },
+    "5": {
+      "n": 12,
+      "mean_drift": 0.06459516286849976,
+      "mean_cos_sim": 0.9354048371315002,
+      "mean_self_rating": 0.25
+    }
+  },
+  "per_register_round5": {
+    "myndighet": {
+      "n": 4,
+      "mean_drift_r5": 0.06886008381843567,
+      "mean_self_r5": 0.0
+    },
+    "journalistisk": {
+      "n": 4,
+      "mean_drift_r5": 0.04960507154464722,
+      "mean_self_r5": 0.25
+    },
+    "informell": {
+      "n": 4,
+      "mean_drift_r5": 0.07532033324241638,
+      "mean_self_r5": 0.5
+    }
+  },
+  "human_annotation": {
+    "status": "not_available",
+    "note": "No human annotators in this environment; human meaning-preservation scores are NOT fabricated. Spearman vs human score and Cohen's kappa are reported as null.",
+    "spearman_self_vs_human": null,
+    "cohens_kappa": null
+  },
+  "note": "Self-ratings are model self-assessments; drift is embedding-measured (sv-embed-saga-v2 cosine). Drift scaled x5 for comparability with 0-5 ratings."
+}

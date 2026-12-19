@@ -1,0 +1,88 @@
+{
+  "experiment": "exp_01_drift_vs_round",
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_passages": 12,
+  "n_rounds": 5,
+  "total_llm_calls": 60,
+  "mean_drift_per_round": {
+    "1": {
+      "mean": 0.04581181208292643,
+      "ci_low": 0.0273,
+      "ci_high": 0.0731
+    },
+    "2": {
+      "mean": 0.038648128509521484,
+      "ci_low": 0.0268,
+      "ci_high": 0.0518
+    },
+    "3": {
+      "mean": 0.054733226696650185,
+      "ci_low": 0.0327,
+      "ci_high": 0.0835
+    },
+    "4": {
+      "mean": 0.05384485423564911,
+      "ci_low": 0.0318,
+      "ci_high": 0.0841
+    },
+    "5": {
+      "mean": 0.04378563662370046,
+      "ci_low": 0.0299,
+      "ci_high": 0.0592
+    }
+  },
+  "register_stats": {
+    "informal": {
+      "n_passages": 4,
+      "slope_drift_per_round": 0.0005809515714645386,
+      "slope_ci_low": 0.0,
+      "slope_ci_high": 0.001323196291923523,
+      "round5_mean_similarity": 0.9723515212535858,
+      "round5_similarity_ci": {
+        "n": 4,
+        "mean": 0.9724,
+        "std": 0.02,
+        "ci_low": 0.9551,
+        "ci_high": 0.9896
+      }
+    },
+    "journalistic": {
+      "n_passages": 4,
+      "slope_drift_per_round": 0.004254993796348572,
+      "slope_ci_low": 0.0014492809772491456,
+      "slope_ci_high": 0.007060706615447998,
+      "round5_mean_similarity": 0.9474398046731949,
+      "round5_similarity_ci": {
+        "n": 4,
+        "mean": 0.9474,
+        "std": 0.0235,
+        "ci_low": 0.9269,
+        "ci_high": 0.9649
+      }
+    },
+    "myndighet": {
+      "n_passages": 4,
+      "slope_drift_per_round": -0.0014926329255104064,
+      "slope_ci_low": -0.008289992809295654,
+      "slope_ci_high": 0.004268838465213776,
+      "round5_mean_similarity": 0.9488517642021179,
+      "round5_similarity_ci": {
+        "n": 4,
+        "mean": 0.9489,
+        "std": 0.0353,
+        "ci_low": 0.9134,
+        "ci_high": 0.9726
+      }
+    }
+  },
+  "paired_permutation_round1_vs_round5_all": 0.9874,
+  "paired_permutation_round1_vs_round5_by_register": {
+    "informal": 0.5127,
+    "journalistic": 0.12557,
+    "myndighet": 0.73485
+  },
+  "mean_similarity_round1_all": 0.9541881879170736,
+  "mean_similarity_round5_all": 0.9562143633762995,
+  "mean_drift_round1_all": 0.04581181208292643,
+  "mean_drift_round5_all": 0.04378563662370046
+}
