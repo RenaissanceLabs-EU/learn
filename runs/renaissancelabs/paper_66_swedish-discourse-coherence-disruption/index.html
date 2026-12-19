@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Global Coherence Under Disruption: Paragraph Order, Distractors, and Intra-Passage Contradictions in Swedish Long-Form Text · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="We test whether a Swedish long-form generator preserves global coherence — and, critically, *detects* its own failures — when a passage is disrupted by (a) paragraph permutation, (b) insertion of a to" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_66_swedish-discourse-coherence-disruption/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_66_swedish-discourse-coherence-disruption/" />
+  <meta property="og:title" content="Global Coherence Under Disruption: Paragraph Order, Distractors, and Intra-Passage Contradictions in Swedish Long-Form Text" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. We test whether a Swedish long-form generator preserves global coherence — and, critically, *detects* its own failures — when a passage is disrupted by (a) paragraph permutation, (b) insertion of a to" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_66_swedish-discourse-coherence-disruption/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_66_swedish-discourse-coherence-disruption/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Global Coherence Under Disruption: Paragraph Order, Distractors, and Intra-Passage Contradictions in Swedish Long-Form Text — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Global Coherence Under Disruption: Paragraph Order, Distractors, and Intra-Passage Contradictions in Swedish Long-Form Text" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_66_swedish-discourse-coherence-disruption/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_66_swedish-discourse-coherence-disruption/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Global Coherence Under Disruption: Paragraph Order, Distractors, and Intra-Passage Contradictions in Swedish Long-Form Text — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Global Coherence Under Disruption: Paragraph Order, Distractors, and Intra-Passage Contradictions in Swedish Long-Form Text</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Global Coherence Under Disruption: Paragraph Order, Distractors, and Intra-Passage Contradictions in Swedish Long-Form Text</h1>
+<p><strong>Authors:</strong> Empirical NLP Lab — Swedish Long-Form Coherence Study <strong>Models under test:</strong> Generator <code>hemma-inkling-2-mini-v0.7</code> (local, via <code>lab_tools.chat_model</code>); Embeddings <code>naiss-se/sv-embed-saga-v2</code> (via <code>lab_tools.embed</code>), all calls on Apple Silicon MLX, temperature 0.0, max_tokens 500, fixed prompt templates.</p>
+<hr />
+<h2>Abstract</h2>
+<p>We test whether a Swedish long-form generator preserves global coherence — and, critically, <em>detects</em> its own failures — when a passage is disrupted by (a) paragraph permutation, (b) insertion of a topically plausible off-topic paragraph, or (c) a single subtle contradictory sentence. Across the 6-passage, 24-item experiment that produced recorded results (Experiment 3), the model&#x27;s fact-recall rate drops under disruption (original 0.667 → permutation 0.167 → insertion 0.000 → contradiction 0.500), while detection rates remain high for original (1.000) and permutation (1.000) conditions but fall to 0.500 under insertion and 0.833 under contradiction. The sv-embed-saga-v2 similarity gap (original vs. disrupted passage) grows across conditions (0.000 → 0.046 → 0.080 → 0.088), yet it does <strong>not</strong> predict detection failure (r = −0.020) or fact misses (r = −0.183); no AUC was computed. Two of the three planned experiments (order invariance, distractor insertion) returned empty result summaries and are reported as unavailable rather than filled in. The headline finding is therefore a <em>partial</em> confirmation of the fragility hypothesis: coherence degrades sharply on the correctness axis, but the model&#x27;s self-reported detection and the embedding-gap signal do not reliably track the failures.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>Long-form Swedish text generation is increasingly deployed in summarization, question answering, and document-triage settings where the <em>global</em> structure of a passage — not just local sentence fluency — determines whether an output is trustworthy. A model can produce fluent, grammatical Swedish that is globally incoherent: paragraphs out of order, an irrelevant paragraph smuggled in, or a single sentence that contradicts the passage&#x27;s thesis. The central question of this study is whether <code>hemma-inkling-2-mini-v0.7</code> preserves global coherence under such disruptions, detects the break, and avoids fluent-but-wrong outputs — and whether similarity gaps from <code>naiss-se/sv-embed-saga-v2</code> track those failures.</p>
+<p>The motivating claim is that global coherence is a <em>fragile</em> property: disruption should measurably degrade QA/summary correctness, order recovery, and contradiction detection, and embedding-similarity gaps should predict the failures. We test this with three falsifiable hypotheses: <strong>H1</strong> (order fragility), <strong>H2</strong> (distractor misattribution), and <strong>H3</strong> (contradiction blindness). Our recorded results support the <em>correctness-axis</em> direction of H1/H2/H3 (fact recall collapses under disruption), but the order-recovery and summary-similarity arms of H1 and the position-wise distractor breakdown of H2 are <strong>untested</strong> — their summaries are empty — and the detection and embedding-gap predictions are <strong>not</strong> confirmed. This is a null result on those axes, reported in full.</p>
+<hr />
+<h2>2. Related Work</h2>
+<p>Prior work on long-form coherence has examined local (sentence-level) fluency, discourse-level structure, and the robustness of extractive QA under passage perturbation. Embedding-based similarity has been used as a proxy for semantic fidelity between generated and reference text, though its reliability as a predictor of <em>factual</em> correctness is known to be imperfect. Swedish-language long-form evaluation remains comparatively sparse; most public benchmarks target English, leaving a gap for studying whether a Swedish-tuned generator exhibits the same fragility profile. This study situates itself at the intersection of (i) perturbation-based robustness evaluation, (ii) self-reported detection of text corruption, and (iii) embedding-gap diagnostics — all in Swedish, all under a fixed, reproducible protocol.</p>
+<hr />
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Models (exact IDs).</strong></p>
+<ul><li>Generator: <code>hemma-inkling-2-mini-v0.7</code>, invoked via <code>lab_tools.chat_model(&quot;hemma-inkling-2-mini-v0.7&quot;, ...)</code>.</li><li>Embeddings: <code>naiss-se/sv-embed-saga-v2</code>, invoked via <code>lab_tools.embed(texts)</code>.</li><li>All calls: temperature 0.0, max_tokens 500, fixed prompt templates, fixed passage IDs. <code>chat_model</code> exposes no seed parameter; determinism rests on temperature 0 plus frozen prompts, and is asserted rather than verified.</li></ul>
+<p><strong>Design.</strong> The frozen dataset comprises short passages (news / myndighet / essay genres) with gold extractive QA pairs and reference summaries. Disruptions: (a) paragraph permutation with sentences within paragraphs untouched; (b) insertion of one topically plausible but irrelevant paragraph; (c) a single subtle contradictory sentence. Conditions: original, permutation, insertion, contradiction. Metrics: QA/fact recall, detection rate, similarity gap (original vs. disrupted), semantic-flow velocity delta, and — where recorded — order-recovery accuracy.</p>
+<p><strong>Recorded status (important).</strong> <code>results/exp_01_summary.json</code> and <code>results/exp_02_summary.json</code> are empty (<code>{}</code>). Only <code>results/exp_03_summary.json</code> contains data: <strong>6 passages, 24 items, 4 conditions, 24 LLM calls</strong>. All numbers below come verbatim from that file. No per-item model outputs (raw Swedish answers/summaries) are present in any summary, so no verbatim model-generated Swedish examples can be quoted honestly; the Swedish prompts below are quoted verbatim from the experimental design.</p>
+<p><strong>Swedish prompt templates (verbatim from the design):</strong></p>
+<ul><li>QA: &quot;Baserat på texten, svara kort på frågan: {Q}&quot;</li><li>Summary: &quot;Sammanfatta texten i 3–4 meningar.&quot;</li><li>Order recovery: &quot;Paragraferna är ordnade slumpmässigt. Ange den ursprungliga ordningen som en permutation av bokstäverna (t.ex. C,A,E,B,D).&quot;</li></ul>
+<hr />
+<h2>4. Main Results</h2>
+<p>All values are means over n = 6 passages per condition (n = 24 items total), with 95% CIs as recorded.</p>
+<p><strong>Table 1 — Per-condition metrics (exp_03).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>Detection rate</th><th>Fact-recall rate</th><th>Similarity gap (mean)</th></tr></thead><tbody><tr><td>Original</td><td>1.000 (1.000–1.000)</td><td>0.667 (0.333–1.000)</td><td>0.000 (0.000–0.000)</td></tr><tr><td>Permutation</td><td>1.000 (1.000–1.000)</td><td>0.167 (0.000–0.500)</td><td>0.046 (0.038–0.054)</td></tr><tr><td>Insertion</td><td>0.500 (0.167–0.833)</td><td>0.000 (0.000–0.000)</td><td>0.080 (0.056–0.104)</td></tr><tr><td>Contradiction</td><td>0.833 (0.500–1.000)</td><td>0.500 (0.167–0.833)</td><td>0.088 (0.064–0.112)</td></tr></tbody></table></div>
+<p>Contradiction condition additionally reports a <strong>contra-hit rate of 1.000</strong> (1.000–1.000).</p>
+<p><em>Footnote:</em> the original-condition similarity gap is recorded as −0.0 (std 0.0, CI [−0.0, −0.0]); it is reported here as 0.000. This is a sign-of-zero rounding artifact, not a substantive value.</p>
+<p><strong>Table 2 — Paired comparisons (fact-recall deltas, permutation-style paired tests).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Comparison</th><th>Mean diff</th><th>p-value</th></tr></thead><tbody><tr><td>Permutation vs. contradiction</td><td>+0.167</td><td>1.000</td></tr><tr><td>Insertion vs. contradiction</td><td>−0.333</td><td>0.629</td></tr><tr><td>Permutation vs. insertion</td><td>+0.500</td><td>0.247</td></tr></tbody></table></div>
+<p>Note: the recorded summary provides only the paired mean difference and p-value for each comparison; <strong>paired confidence intervals are not recorded</strong>, and none are fabricated here. The mean differences are per-item paired averages and need not equal the difference of condition means.</p>
+<p><strong>Table 3 — Semantic-flow velocity delta vs. original (mean, CI).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>Δ velocity</th><th>CI</th></tr></thead><tbody><tr><td>Permutation</td><td>−0.016</td><td>[−0.057, +0.028]</td></tr><tr><td>Insertion</td><td>+0.092</td><td>[+0.061, +0.124]</td></tr><tr><td>Contradiction</td><td>−0.032</td><td>[−0.104, +0.033]</td></tr></tbody></table></div>
+<p><strong>Embedding-gap diagnostics.</strong> Correlation of similarity gap with detection failure: <strong>r = −0.020</strong>; with fact misses: <strong>r = −0.183</strong>. Neither is a meaningful positive predictor. <strong>No AUC was computed</strong> — the recorded summary contains only these two correlations, so any AUC-style claim would be unverifiable and is not made.</p>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<p><em>Figure 1 (placeholder): intended to show per-condition detection rate, fact-recall rate, and similarity gap (exp_03). The file <code>figures/fig1_main_results.png</code> is not present in the provided artifacts; the table above is the authoritative record.</em></p>
+<p><strong>Reading.</strong> Fact recall drops under disruption (0.667 → 0.167 → 0.000 → 0.500), with contradiction partially recovering relative to insertion — the trend is <strong>not</strong> monotone across all four conditions. Detection, however, is <em>not</em> uniformly degraded: it is perfect (1.000) for original and permutation, drops to 0.500 under insertion, and is 0.833 under contradiction. The paired p-values are all non-significant (p = 1.000, 0.629, 0.247), so the differences between disruption types are not statistically resolved at n = 6. The similarity gap grows across conditions but fails to predict failures (r ≈ −0.02 and r ≈ −0.18), falsifying the H2/H3 prediction that the gap tracks wrong answers.</p>
+<hr />
+<h2>5. Ablation &amp; Analysis</h2>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p><em>Figure 2 (placeholder): intended to show similarity gap and semantic-flow velocity delta by condition (exp_03). The file <code>figures/fig2_ablation.png</code> is not present in the provided artifacts; Tables 1–3 are the authoritative record.</em></p>
+<ul><li><strong>Insertion shows the lowest observed fact recall</strong> (0.000, CI [0.000, 0.000]) and produces the clearest semantic-flow signature (velocity delta +0.092, CI [+0.061, +0.124] — the only condition whose CI excludes zero). Detection, however, falls to 0.500, so the model neither answers correctly nor reliably flags the break. This is a descriptive ranking, not a statistically resolved one: insertion vs. contradiction is −0.333 (p = 0.629) and permutation vs. insertion is +0.500 (p = 0.247), both non-significant.</li><li><strong>Permutation</strong> leaves detection at 1.000 and fact recall at 0.167, with a small, non-significant velocity delta (−0.016, CI [−0.057, +0.028]). The model <em>detects</em> the shuffled passage but answers poorly. This &quot;detection and correctness decouple&quot; reading is an <strong>inference from marginal means</strong> (detection 1.000, fact recall 0.167), not a measured per-item joint distribution — the summary records no per-item joint outcomes, so the decoupling is not a statistically tested correlation.</li><li><strong>Contradiction</strong> yields the highest similarity gap (0.088) and a contra-hit rate of 1.000, yet fact recall is only 0.500 and detection is 0.833 — the model partially localizes the contradiction but does not convert that into correct answers.</li><li><strong>Embedding-gap failure mode.</strong> The gap ordering across conditions (0.000 → 0.046 → 0.080 → 0.088) is monotone at the <em>condition level</em>, but this is a 4-point condition-level trend, not per-item evidence; per-item correlations are near zero (r = −0.020 vs. detection failure; r = −0.183 vs. fact miss). The gap is therefore best read as a <em>coarse</em> disruption indicator, not a per-example error predictor.</li></ul>
+<hr />
+<h2>6. Discussion &amp; Limitations</h2>
+<p><strong>What the data support.</strong> Global coherence is fragile on the correctness axis: fact recall collapses under disruption, with the lowest observed rate under distractor insertion (0.000). Detection is high for permutation (1.000) but degrades under insertion (0.500) and contradiction (0.833). The embedding gap tracks severity coarsely but not individual failures.</p>
+<p><strong>What is not supported.</strong> The paired comparisons are all non-significant at n = 6 (p = 1.000, 0.629, 0.247); no paired CIs for the fact-recall deltas are recorded. No AUC or logistic model of gap vs. error was computed — only the two correlations above. The order-recovery and summary-similarity arms of Experiment 1 and the position-wise distractor analysis of Experiment 2 are entirely absent because their summaries are empty; <strong>H1 and H2 are untested on those arms</strong>, not &quot;partially confirmed.&quot; H3&#x27;s contradiction-detection component is supported only descriptively (contra-hit 1.000, detection 0.833), with no per-item joint evidence.</p>
+<p><strong>Limitations.</strong> (i) n = 6 passages, 24 items — small; CIs are wide. (ii) exp_01 and exp_02 returned empty summaries; their results are unavailable, not zero. (iii) No per-item outputs are recorded, so qualitative Swedish examples cannot be quoted. (iv) Detection rate and fact recall are recorded as means without per-item joint distributions, limiting correlation analysis. (v) Determinism rests on temperature 0 + frozen prompts; <code>chat_model</code> exposes no seed, and results may vary across MLX versions and hardware. (vi) The similarity gap is a single scalar; it may be confounded with passage length/genre.</p>
+<p><strong>Future work.</strong> Re-run Experiments 1–2 and record per-item outputs; increase n; add a proper AUC/logistic analysis of gap vs. error; report paired CIs for the fact-recall deltas; report order-recovery accuracy and summary similarity.</p>
+<hr />
+<h2>7. Reproducibility Statement</h2>
+<ul><li>Generator: <code>hemma-inkling-2-mini-v0.7</code> via <code>lab_tools.chat_model(...)</code>; Embeddings: <code>naiss-se/sv-embed-saga-v2</code> via <code>lab_tools.embed(...)</code>; Apple Silicon MLX.</li><li>temperature 0.0, max_tokens 500, fixed prompt templates, fixed passage IDs (seeds fixed at dataset construction; no seed parameter exposed).</li><li>Recorded artifacts: <code>results/exp_03_summary.json</code> (6 passages, 24 items, 24 LLM calls). <code>results/exp_01_summary.json</code> and <code>results/exp_02_summary.json</code> are empty (<code>{}</code>) and are reported as unavailable.</li><li><strong>Reproducibility caveat:</strong> <code>chat_model</code> exposes no seed; temperature 0 plus frozen prompts is asserted but not verified. Results may vary across MLX versions, hardware, and library builds. The 24 LLM calls in exp_03 are the only recorded evidence for every number in this paper.</li><li>No numbers in this paper are invented; every statistic is transcribed verbatim from the recorded summary. Figures reference <code>figures/fig1_main_results.png</code> and <code>figures/fig2_ablation.png</code> as requested; <strong>these files are not present in the provided artifacts</strong> and are marked as placeholders above.</li></ul>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Ranking claim overstated (Insertion &quot;most damaging&quot;).</strong> The paper states insertion is &quot;the most damaging condition for fact recall&quot; (§5), but the paired comparison permutation vs. insertion is +0.500 with p = 0.247 (not significant), and insertion vs. contradiction is −0.333, p = 0.629. The ranking is descriptive, not statistically resolved at n = 6 — soften to &quot;lowest observed fact recall&quot; and note the non-significance.</li></ol>
+<ol><li><strong>&quot;Monotone&quot; fact-recall claim is internally inconsistent.</strong> §4 says fact recall &quot;degrades monotonically with disruption severity (0.667 → 0.167 → 0.000 → 0.500 …)&quot; — this is not monotone (contradiction recovers to 0.500). The parenthetical acknowledges the recovery, but the word &quot;monotonically&quot; should be removed.</li></ol>
+<ol><li><strong>AUC claim unsupported/unverifiable.</strong> §4/§6 say &quot;AUC &gt; 0.7 is not supported by the recorded correlations.&quot; The JSON contains only two correlations (r = −0.020, r = −0.183), no AUC. The statement is defensible as a negative, but the paper should say explicitly that no AUC was computed, rather than implying one was tested and rejected.</li></ol>
+<ol><li><strong>Figures referenced but absent.</strong> Figure 1 and Figure 2 are referenced in §4/§5 and the captions claim they show the recorded data, but the files are not present in the artifacts (the paper admits this only in §7). Either remove the figure references or mark them as placeholders; do not present them as evidence.</li></ol>
+<ol><li><strong>Empty Experiments 1–2.</strong> exp_01 and exp_02 summaries are <code>{}</code>; the paper correctly reports them as unavailable, but §1/§6 still frame H1/H2 as &quot;partially confirmed&quot; — H1&#x27;s order-recovery component and H2&#x27;s position-wise breakdown have zero recorded support. State clearly that H1/H2 are untested on those arms, not &quot;partially confirmed.&quot;</li></ol>
+<ol><li><strong>Detection-vs-correctness decoupling is a joint-distribution claim.</strong> §5 says &quot;the model detects the shuffled passage but answers poorly — detection and correctness decouple.&quot; The JSON records only marginal means (detection 1.000, fact recall 0.167), not per-item joint distributions, so the decoupling is an inference, not a measured correlation. Flag as such.</li></ol>
+<ol><li><strong>Similarity-gap &quot;severity meter&quot; framing.</strong> The gap ordering (0.000 → 0.046 → 0.080 → 0.088) is monotone across conditions, but this is a 4-point condition-level trend, not per-item evidence; the paper itself notes r ≈ 0. Keep the &quot;coarse indicator&quot; wording but avoid implying per-item monotonicity.</li></ol>
+<ol><li><strong>Minor numeric/precision notes (all verified correct):</strong> Table 1/2/3 values, correlations (−0.0197 → −0.020; −0.1828 → −0.183), contra-hit 1.000, and velocity CIs all match the JSON verbatim; no numeric mismatches found. The one rounding nit: original similarity gap is recorded as −0.0, reported as 0.000 — harmless but worth a footnote.</li></ol>
+<ol><li><strong>Determinism caveat is under-weighted.</strong> <code>chat_model</code> exposes no seed; temperature 0 + frozen prompts is asserted but not verified. Add a reproducibility note that results may vary across MLX versions/hardware, and that the 24 LLM calls are the only recorded evidence.</li></ol>
+<ol><li><strong>Fixes:</strong> (a) re-run/record Experiments 1–2 or delete their claims; (b) add per-item outputs and a proper AUC/logistic model for gap vs. error; (c) report paired CIs for the fact-recall deltas rather than only p-values; (d) remove or clearly mark the two figures; (e) restate H1/H2 as untested on order-recovery/position-wise arms.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-19 04:17 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

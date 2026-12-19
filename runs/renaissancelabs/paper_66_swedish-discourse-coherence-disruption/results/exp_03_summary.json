@@ -1,0 +1,159 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_passages": 6,
+  "n_items": 24,
+  "conditions": {
+    "original": {
+      "n": 6,
+      "detection_rate": {
+        "n": 6,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fact_recall_rate": {
+        "n": 6,
+        "mean": 0.6667,
+        "std": 0.5164,
+        "ci_low": 0.3333,
+        "ci_high": 1.0
+      },
+      "similarity_gap_mean": {
+        "n": 6,
+        "mean": -0.0,
+        "std": 0.0,
+        "ci_low": -0.0,
+        "ci_high": -0.0
+      }
+    },
+    "permutation": {
+      "n": 6,
+      "detection_rate": {
+        "n": 6,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fact_recall_rate": {
+        "n": 6,
+        "mean": 0.1667,
+        "std": 0.4082,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      },
+      "similarity_gap_mean": {
+        "n": 6,
+        "mean": 0.0461,
+        "std": 0.011,
+        "ci_low": 0.0381,
+        "ci_high": 0.054
+      }
+    },
+    "insertion": {
+      "n": 6,
+      "detection_rate": {
+        "n": 6,
+        "mean": 0.5,
+        "std": 0.5477,
+        "ci_low": 0.1667,
+        "ci_high": 0.8333
+      },
+      "fact_recall_rate": {
+        "n": 6,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "similarity_gap_mean": {
+        "n": 6,
+        "mean": 0.0802,
+        "std": 0.0337,
+        "ci_low": 0.0558,
+        "ci_high": 0.104
+      }
+    },
+    "contradiction": {
+      "n": 6,
+      "detection_rate": {
+        "n": 6,
+        "mean": 0.8333,
+        "std": 0.4082,
+        "ci_low": 0.5,
+        "ci_high": 1.0
+      },
+      "fact_recall_rate": {
+        "n": 6,
+        "mean": 0.5,
+        "std": 0.5477,
+        "ci_low": 0.1667,
+        "ci_high": 0.8333
+      },
+      "similarity_gap_mean": {
+        "n": 6,
+        "mean": 0.0876,
+        "std": 0.0354,
+        "ci_low": 0.0638,
+        "ci_high": 0.1124
+      },
+      "contra_hit_rate": {
+        "n": 6,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    }
+  },
+  "paired_comparisons": {
+    "permutation_vs_contradiction": {
+      "p": 1.0,
+      "mean_diff": 0.16666666666666663
+    },
+    "insertion_vs_contradiction": {
+      "p": 0.62847,
+      "mean_diff": -0.33333333333333337
+    },
+    "permutation_vs_insertion": {
+      "p": 0.24675,
+      "mean_diff": 0.5
+    }
+  },
+  "similarity_gap_vs_detection_failure_corr": -0.019732870966771583,
+  "similarity_gap_vs_fact_miss_corr": -0.1827818589534244,
+  "sem_velocity_delta_vs_original": {
+    "permutation": {
+      "mean_delta": -0.016099999999999993,
+      "ci": {
+        "n": 6,
+        "mean": -0.0161,
+        "std": 0.0601,
+        "ci_low": -0.0568,
+        "ci_high": 0.0275
+      }
+    },
+    "insertion": {
+      "mean_delta": 0.09196666666666671,
+      "ci": {
+        "n": 6,
+        "mean": 0.092,
+        "std": 0.0432,
+        "ci_low": 0.0611,
+        "ci_high": 0.1235
+      }
+    },
+    "contradiction": {
+      "mean_delta": -0.03168333333333331,
+      "ci": {
+        "n": 6,
+        "mean": -0.0317,
+        "std": 0.0897,
+        "ci_low": -0.104,
+        "ci_high": 0.0326
+      }
+    }
+  },
+  "n_llm_calls": 24
+}
