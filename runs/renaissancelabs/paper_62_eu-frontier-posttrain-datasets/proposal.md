@@ -1,57 +1,67 @@
-# Research Proposal — Iteration 5: Cross-Repo Contamination Audit, Multilingual Balance & v0.2 Hardening
+# Research Proposal: Curating a Frontier European Post-Training Dataset Suite
 
-**Living Paper:** *Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models*
-**Target repos:** `RenaissanceLabsEU/eu-frontier-sft`, `RenaissanceLabsEU/eu-frontier-dpo`, `RenaissanceLabsEU/eu-frontier-rl`
-**Primary tooling:** `lab_tools.list_org_datasets`, `search_hf_datasets`, `audit_hf_dataset_sample`, `audit_dataset_quality`, `publish_eu_dataset_repo`, `bootstrap_ci`, `paired_permutation_p`, `embed` (`naiss-se/sv-embed-saga-v2`)
+**Living Paper Iteration 6 | RenaissanceLabsEU | Target repos:** `eu-frontier-sft`, `eu-frontier-dpo`, `eu-frontier-rl`
 
 ---
 
 ## 1. Hypotheses (falsifiable)
 
-- **H1 (Contamination):** Cross-repo 13-gram overlap between SFT/DPO/RL splits is non-trivial (>2% of 13-grams shared). *Falsified if* all pairwise overlaps ≤2% after v0.2 dedup.
-- **H2 (Language balance):** Underrepresented EU languages (e.g., PL, NL, EL, HU) are under-covered relative to SV/DE/FR/EN in all three repos. *Falsified if* post-augmentation max/min language share ratio ≤2.0.
-- **H3 (Quality gain):** Targeted deduplication + underrepresented-language augmentation raises the composite quality score (mean of audit dimensions, grade-A threshold ≥75) across all three repos vs. v0.1. *Falsified if* the paired v0.1→v0.2 improvement is not significant (paired permutation p ≥ 0.05) or any repo drops below 75.
+- **H1 (Quality lift):** After language-aware cleaning + embedding-based dedup, audited datasets improve their `dataset_quality.py` score by ≥ 5 points (mean, paired across the same N datasets), with a 95% bootstrap CI on the delta excluding 0.
+- **H2 (License purity):** ≥ 70% of newly discovered underrepresented-EU-language datasets (pl, nl, es, it, fr, de) pass a license-purity screen (open license, no non-commercial/gated flags); the remainder are excluded from publish.
+- **H3 (Post-training readiness):** ≥ 60% of cleaned datasets reach quality score ≥ 80 (publish gate) and pass a Mistral-readiness check (SFT/DPO/RL format conformance), and the publish gate (`min_quality_score=80`) rejects 100% of pre-cleaning failures.
 
 ---
 
-## 2. Experiment 1 — Audit & Contamination (v0.1 baseline)
+## 2. Experiment 1 — Discovery & Quality Audit
 
-**Design.** Enumerate the three curated repos via `list_org_datasets("RenaissanceLabsEU")`; sample ≤150 rows per repo via `audit_hf_dataset_sample(repo_id, split="train")`; run `audit_dataset_quality(path, dtype=..., eval_path=<other repo>)` for all three pairwise contamination directions (SFT↔DPO, SFT↔RL, DPO↔RL), max_rows=2000.
+**Goal:** Audit 10–12 new European datasets across underrepresented EU languages/domains.
 
-**Concrete checks (N = 3 repos × 3 pairwise evals = 9 contamination runs + 3 single-repo audits):**
-1. SFT vs DPO 13-gram overlap
-2. SFT vs RL
-3. DPO vs RL
-4. Language distribution per repo (ISO-639-1 share; flag any language <5% share)
-5. License compliance (permissive only: MIT/Apache-2.0/CC-BY; flag non-permissive or missing)
-6. Quality dimensions: score, grade, critical_flags, top_issues per repo
+**Models / tools (exact IDs):**
+- Audit engine: `lab_tools.audit_hf_dataset_sample(repo_id, split="train", max_rows=150, dtype="auto")` — no LLM calls.
+- Discovery: `lab_tools.search_hf_datasets(query=..., lang=..., limit=15, open_only=True)` and `lab_tools.list_org_datasets("openeurollm"/"naiss-se"/"birgermoell")`.
+- Mistral post-training readiness spot-check (LLM): `"naiss-se/hemma-gemma-4-12b-v0.8-flow"` (via `lab_tools.chat_model`, temperature=0.4, max_tokens=450) — one call per dataset (N=12), asking the model to classify format conformance (SFT / DPO / RL / pretrain) and flag Mistral-incompatible fields.
+- Dedup signal: `lab_tools.embed(...)` (`naiss-se/sv-embed-saga-v2`) on sampled text rows; cosine-similarity pairs > 0.92 flagged as near-duplicates.
 
-**Metrics:** 13-gram overlap %, language share per ISO code, license pass rate, composite score (mean of audit dimensions), grade distribution.
-**Stats:** `bootstrap_ci` (n_boot=2000, 95%) on per-repo composite scores; report overlap CIs.
+**Conditions / N:**
+- N = 12 datasets: 2 each from `pl`, `nl`, `es`, `it`, `fr`, `de` (underrepresented-leaning), plus 2 `sv` controls from `naiss-se`.
+- Per dataset: ≤150 rows audited; 1 LLM readiness call; ~100 embedded rows for dedup.
+- LLM calls: 12 (well under 60).
 
----
+**Metrics:** quality score, grade, critical_flags, dimensions (format/language/dedup/license), near-dup rate, readiness verdict.
 
-## 3. Experiment 2 — Remediation & v0.2 Re-audit
-
-**Design.** Apply targeted fixes: (a) remove/flag 13-gram-overlapping examples across repos; (b) augment underrepresented EU languages (PL, NL, EL, HU, RO, CS) via `search_hf_datasets(lang=...)` from `birgermoell`, `openeurollm`, `naiss-se`, `RenaissanceLabsEU`; (c) re-audit all three repos; (d) publish v0.2 via `publish_eu_dataset_repo(..., min_quality_score=75.0)` with full quality receipts.
-
-**Concrete tasks (N = 12 augmentation/dedup actions + 3 re-audits + 3 publishes):**
-1. Dedup SFT (remove cross-repo 13-gram hits) → re-audit
-2. Dedup DPO (both chosen and rejected arms) → re-audit
-3. Dedup RL (prompt + reward-signal text) → re-audit
-4–9. One augmentation batch per underrepresented language per repo (6 batches, ≤150 rows each)
-10–12. Re-audit SFT/DPO/RL composite scores; publish v0.2 with receipts
-
-**Metrics:** Δ composite score per repo (v0.1→v0.2), overlap % after dedup, max/min language share ratio, license pass rate, publish gate pass/fail.
-**Stats:** Paired per-repo v0.1 vs v0.2 composite deltas via `paired_permutation_p(a, b, n_perm=5000)`; bootstrap CIs on each repo's v0.2 composite; publish gate requires score ≥75 and overlap ≤2%.
+**Statistics:** bootstrap CI (`lab_tools.bootstrap_ci`, n_boot=2000) on mean quality score per language group; paired permutation test (`lab_tools.paired_permutation_p`, n_perm=5000) comparing `sv` control vs. underrepresented-language group mean scores.
 
 ---
 
-## 4. Compute Budget (Mac mini, ≤15 min)
+## 3. Experiment 2 — Clean, Deduplicate, Verify Lift, Publish
 
-- **LLM calls:** 0 required for audits (pure data-quality tooling). Optional spot-check: 12 `chat_model` calls (e.g., `naiss-se/hemma-gemma-4-12b-v0.8-flow`) at max_tokens=450 for spot-checking 12 sampled examples for language/license sanity — well under 60.
-- **Embeddings:** `embed` on ≤150-row samples per repo (~450 texts) — negligible.
-- **Audits:** ~12 `audit_dataset_quality`/`audit_hf_dataset_sample` runs, max_rows=150–2000 — the dominant cost; each is streaming, no heavy downloads.
-- **Total:** ≤60 LLM calls, ≤450–600 max_tokens, ~15 min wall-clock.
+**Goal:** Clean the surviving datasets, verify quality lift, and update the corresponding `RenaissanceLabsEU/eu-frontier-*` repo only if score ≥ 80.
 
-**Decision rule:** Publish v0.2 only if H1 and H2 pass (overlap ≤2%, ratio ≤2.0) and H3 shows significant paired improvement (p<0.05) with all repos ≥75; otherwise iterate with stricter dedup/augmentation and re-audit.
+**Models / tools:**
+- Cleaning: local JSONL rewrite (drop near-dups from Exp 1, normalize language tags, strip license-flagged rows).
+- Re-audit: `lab_tools.audit_dataset_quality(path, dtype=<sft|preference|rl>, max_rows=2000)` pre- vs. post-cleaning (paired on the same dataset IDs).
+- Publish: `lab_tools.publish_eu_dataset_repo(repo_kind, local_jsonl, card_md, min_quality_score=80.0)` — `'sft'` → `eu-frontier-sft`, `'dpo'` → `eu-frontier-dpo`, `'rl'` → `eu-frontier-rl`.
+- Optional contamination check: `audit_dataset_quality(..., eval_path=<held-out eval file>)`.
+
+**Conditions / N:**
+- N = 8–10 datasets surviving H2 license screen (target: 3 SFT, 3 DPO, 2 RL).
+- Each: pre-audit → clean → post-audit → publish gate.
+- LLM calls: 0–4 (only optional readiness re-check; ≤ 60 budget respected).
+
+**Metrics:** Δ quality score (post − pre), grade transition, publish acceptance rate, near-dup rate reduction.
+
+**Statistics:** paired permutation test on Δ scores (n_perm=5000); bootstrap CI on mean Δ; report publish-gate precision (fraction of accepted repos with score ≥ 80).
+
+---
+
+## 4. Compute Budget
+
+| Experiment | LLM calls | max_tokens | Est. wall time |
+|---|---|---|---|
+| Exp 1 | 12 (1 per dataset) | 450 | < 10 min |
+| Exp 2 | 0–4 | 450–600 | < 10 min |
+| **Total** | **≤ 16** | — | **< 15 min** on Mac mini |
+
+No heavy downloads (streaming audit, ≤150 rows); embeddings batched; all artifacts saved via `lab_tools.save_json` / `save_jsonl`.
+
+**Decision rule:** Publish only datasets with post-cleaning score ≥ 80 and zero critical license/format flags; otherwise quarantine and log for iteration 7.

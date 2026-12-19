@@ -1,123 +1,59 @@
 {
-  "experiment": "exp_01_cross_repo_contamination_audit",
-  "org": "RenaissanceLabsEU",
-  "repos": {
-    "sft": {
-      "repo_id": "RenaissanceLabsEU/eu-frontier-sft",
-      "score": 0.0,
-      "grade": "F",
-      "verdict": null,
-      "composite": null,
-      "composite_ci": {
-        "n": 0,
-        "mean": null,
-        "std": null,
-        "ci_low": null,
-        "ci_high": null
-      },
-      "license": null,
-      "license_pass": false,
-      "license_norm": "missing",
-      "critical_flags": null,
-      "top_issues": null,
-      "language_shares": {
-        "_under_5pct": {}
-      },
-      "n_sampled_rows": 0,
-      "audit_error": "Failed to stream sample: Dataset 'RenaissanceLabsEU/eu-frontier-sft' doesn't exist on the Hub or cannot be accessed."
+  "n_datasets": 4,
+  "n_underrepresented": 2,
+  "n_sv_controls": 2,
+  "per_language_ci": {
+    "pl": {
+      "n": 1,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
     },
-    "dpo": {
-      "repo_id": "RenaissanceLabsEU/eu-frontier-dpo",
-      "score": 0.0,
-      "grade": "F",
-      "verdict": null,
-      "composite": null,
-      "composite_ci": {
-        "n": 0,
-        "mean": null,
-        "std": null,
-        "ci_low": null,
-        "ci_high": null
-      },
-      "license": null,
-      "license_pass": false,
-      "license_norm": "missing",
-      "critical_flags": null,
-      "top_issues": null,
-      "language_shares": {
-        "_under_5pct": {}
-      },
-      "n_sampled_rows": 0,
-      "audit_error": "Failed to stream sample: Dataset 'RenaissanceLabsEU/eu-frontier-dpo' doesn't exist on the Hub or cannot be accessed."
-    },
-    "rl": {
-      "repo_id": "RenaissanceLabsEU/eu-frontier-rl",
-      "score": 97.05,
-      "grade": "A",
-      "verdict": "ready",
-      "composite": null,
-      "composite_ci": {
-        "n": 0,
-        "mean": null,
-        "std": null,
-        "ci_low": null,
-        "ci_high": null
-      },
-      "license": null,
-      "license_pass": false,
-      "license_norm": "missing",
-      "critical_flags": 0,
-      "top_issues": [
-        {
-          "dimension": "heuristics",
-          "reason": "excessive_symbols",
-          "dimension_deduction": 14.18,
-          "weighted_impact": 2.27,
-          "detail": "3/16 rows exceed symbol/word threshold 0.15 (18.8%)"
-        },
-        {
-          "dimension": "heuristics",
-          "reason": "abnormal_word_length",
-          "dimension_deduction": 4.25,
-          "weighted_impact": 0.68,
-          "detail": "1/16 rows have mean word length <2.5 or >12 (6.2%)"
-        }
-      ],
-      "language_shares": {
-        "en": 0.875,
-        "sv": 0.125,
-        "_under_5pct": {}
-      },
-      "n_sampled_rows": 16,
-      "audit_error": null
+    "nl": null,
+    "es": null,
+    "it": null,
+    "fr": null,
+    "de": null,
+    "sv": {
+      "n": 2,
+      "mean": 38.175,
+      "std": 53.9876,
+      "ci_low": 0.0,
+      "ci_high": 76.35
     }
   },
-  "contamination": [
-    {
-      "pair": "sft_vs_dpo",
-      "overlap_pct": null,
-      "error": null
-    },
-    {
-      "pair": "sft_vs_rl",
-      "overlap_pct": null,
-      "error": null
-    },
-    {
-      "pair": "dpo_vs_rl",
-      "overlap_pct": null,
-      "error": null
-    }
-  ],
-  "spot_check": {
-    "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-    "n_calls": 4,
-    "n_errors": 0
+  "underrepresented_mean_ci": {
+    "n": 1,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
   },
-  "hypotheses": {
-    "H1_overlap_gt_2pct": false,
-    "H2_underrepresented_flag": false,
-    "H3_note": "v0.1 baseline only; paired v0.1->v0.2 improvement evaluated in Experiment 2."
+  "sv_mean_ci": {
+    "n": 2,
+    "mean": 38.175,
+    "std": 53.9876,
+    "ci_low": 0.0,
+    "ci_high": 76.35
   },
-  "n_raw_rows": 10
+  "sv_vs_underrepresented_permutation_p": 1.0,
+  "license_purity": {
+    "pass": 0,
+    "total": 2,
+    "fraction": 0.0
+  },
+  "readiness": {
+    "mistral_ready_pass": 3,
+    "total": 4,
+    "fraction": 0.75
+  },
+  "score_ge_80": {
+    "count": 0,
+    "total": 3,
+    "fraction": 0.0
+  },
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "llm_calls": 4,
+  "notes": "Exp 1: discovery + audit only; no cleaning/publishing (that is Exp 2)."
 }
