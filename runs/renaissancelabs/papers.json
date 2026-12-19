@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 12:21 UTC",
+  "updated_at": "2026-12-19 12:22 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -887,6 +887,22 @@
       "iterations": 1,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_clarification-vs-fabrication-swedish-public-sect/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_clarification-vs-fabrication-swedish-public-sect/paper.pdf"
+    },
+    {
+      "paper_id": "paper_62_eu-frontier-posttrain-datasets",
+      "title": "Paper 62 Eu Frontier Posttrain Datasets",
+      "abstract": "",
+      "status": "running",
+      "exps_ok": 0,
+      "figures": [],
+      "has_pdf": false,
+      "elapsed_min": "—",
+      "updated_at": "2026-12-19 12:22 UTC",
+      "quality_score": null,
+      "is_living": true,
+      "iterations": 1,
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
+      "pdf_url": ""
     },
     {
       "paper_id": "paper_63_swedish-machine-authorship-fingerprints",
