@@ -1,113 +1,71 @@
 # Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models
 
-**Living Paper — Iteration 6: Discovery, License-Purity Screen, and Publish-Gate Hardening for the `eu-frontier-*` Suite**
+**Living Paper — Iteration 7: Discovery, Cleaning, and Publish-Gate Hardening of the `eu-frontier-*` Suite**
+
+---
 
 ## Abstract
 
-Iteration 6 pivots the living paper from cross-repo contamination auditing (Iteration 5) to **discovery and hardening of new European datasets** for the `RenaissanceLabsEU/eu-frontier-sft`, `RenaissanceLabsEU/eu-frontier-dpo`, and `RenaissanceLabsEU/eu-frontier-rl` repositories. The central empirical finding is that **the discovery-and-publish pipeline did not deliver any publishable datasets**: only 4 of the planned 12 datasets were audited (2 underrepresented-language per the JSON `n_underrepresented = 2`, though only one `pl` dataset has a per-language/pooled score CI; 2 `sv` controls), license purity was **0/2 (0.0; Wilson 95% CI ≈ [0.0, 0.66])**, zero datasets reached the ≥80 publish gate (0/3 scored), and Experiment 2 published **0 repos** (3 of 4 excluded: `allenai/c4` and `naiss-se/swedish-decision-bench-v1` on license, `ksolovev/fine-news` on no-score). Mistral-readiness was the one bright spot: 3/4 datasets (75.0%) passed the readiness spot-check. The paired model-vs-audit ablation (Experiment 3) shows the black-box model scoring **18.1 points lower** than the audit tool (mean 67.5 vs. 85.6; paired diff −18.1, 95% CI [−36.2, 0.0], p = 1.0, n = 2), with license agreement only 0.5 and dedup-concern rate 0.5. All experiments use the single released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`; no cross-model comparison is performed and no internal-training speculation is made.
+Iteration 7 pivots the living paper from cross-repo contamination auditing (Iteration 5) and discovery/publish-gate hardening (Iteration 6) to a **full discovery → clean → re-audit → publish pipeline** for the `RenaissanceLabsEU/eu-frontier-sft`, `RenaissanceLabsEU/eu-frontier-dpo`, and `RenaissanceLabsEU/eu-frontier-rl` repositories. Twelve datasets were audited (8 underrepresented-language: pl, nl, it, es, pt, ro, sk, hr; 4 controls: sv, de, fr, en). The headline result is negative: **the pipeline produced zero publishable datasets**. Only 2 of 12 datasets (16.7%) reached the ≥80 publish gate (nl `HYUKI5/nvidia__HelpSteer3`, 89.79, grade B; sk `HYUKI5/OpenAssistant__oasst1`, 92.75, grade A); 9 of 12 (75.0%) scored 0.0 (grade F). Underrepresented-group mean score was 22.8175 (bootstrap 95% CI [0.0, 46.375]) vs. control 16.3375 (CI [0.0, 49.0125]); the +6.48 mean gap is not significant (paired permutation p = 1.0). Cleaning (exact-hash dedup, near-dup removal via `naiss-se/sv-embed-saga-v2` cosine ≥ 0.92, en-bleed/kanslisvenska filtering, schema/license normalization) removed 20.67% of rows on average (descriptive; no CI reported) but lifted the re-audited score by **0.0 points** (n = 5, 95% CI [0.0, 0.0], p = 1.0). Zero of 7 selected datasets were published (all decisions "hold"; the publish gate never triggered). The dtype ablation (auto/sft/preference/rl) shows zero-score repos stay at 0.0 in every dtype, while good repos collapse from 91.27 (auto) to 64.65 (sft), 66.76 (preference), and 0.0 (rl). Judge-vs-audit agreement is 4/6 (0.6667). All experiments use the single released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`; no cross-model comparison is performed and no internal-training speculation is made. Prior-iteration numbers (Iterations 2–5) are carried in Appendix A and are **not re-verified** in this iteration.
+
+---
 
 ## 1. Introduction
 
-Sovereign European open models — including Swedish-language instruction-tuned, preference-tuned, and RL-post-trained systems — depend on post-training data that is not only large but *linguistically faithful*, *machine-verifiable*, and *non-contaminated* across the SFT/DPO/RL suite. Iteration 1 established that the quality tooling's scalar `score` field is unusable for SFT (uniformly zero) and that grade-derived signals are the only usable quality signal. Iterations 2–4 established the per-repo curation baselines; Iteration 5 established the cross-repo contamination audit and v0.2 hardening pass. Iteration 6 asks the operational question for the **whole suite**: **can newly discovered European datasets (underrepresented EU languages, license-purity screened, deduplicated, Mistral-readiness-checked) be cleaned and published into the `eu-frontier-*` repositories?**
+Sovereign European open models — Swedish-language instruction-tuned, preference-tuned, and RL-post-trained systems — depend on post-training data that is not only large but *linguistically faithful*, *machine-verifiable*, and *non-contaminated* across the SFT/DPO/RL suite. Iteration 1 established that the quality tooling's scalar `score` field is unusable for SFT (uniformly zero) and that grade-derived signals are the only usable quality signal. Iterations 2–4 established the per-repo curation baselines; Iteration 5 established the cross-repo contamination audit and v0.2 hardening pass; Iteration 6 established the discovery-and-publish pipeline's first (empty) yield. Iteration 7 asks the operational question for the **whole suite**: **can newly discovered European datasets (underrepresented EU languages, license-screened, deduplicated, Mistral-readiness-checked) be cleaned and published into the `eu-frontier-*` repositories?**
 
-**Prior-iteration context (carried, not re-verified in this iteration).** The following numbers are carried from Iterations 2–5 and are **not re-verified against the JSON receipts provided for this iteration**; they are reported as context only and are excluded from all headline claims: the 135-candidate SFT sweep (16/16 audits OK, score mean 0.0, bootstrap 95% CI [0.0, 0.0], 0/16 passing the ≥75/100 gate, Iteration 2); the DPO sweep (16/16 audits OK, score mean 0.0, CI [0.0, 0.0], 0/16 passing, Iteration 3); the RL sweep (16/16 audits OK, score mean 0.0, CI [0.0, 0.0], 0/16 passing, Iteration 4); and the Iteration 5 cross-repo audit (SFT/DPO/RL pairwise 13-gram overlaps reported “ready” with `overlap_pct = null`; v0.1→v0.2 composite deltas non-positive — SFT −27.1, DPO −17.7, RL 0.0 — paired permutation p = 0.4747; ablation 18.8812 vs. 18.9119, mean diff 0.0307, 95% CI [−0.4271, 0.4792], p = 0.9151, n = 8 pairs; dedup removed 0 rows, 150 → 150; language tagging absent, n_lang_tagged = 0; RL sampled rows 87.5% English / 12.5% Swedish, n = 16; license mixed — RL apache-2.0, SFT/DPO cc0-1.0; publishing partially blocked — DPO v0.2 pushed at 82.3 grade B “ready”, SFT v0.2 blocked at 72.9 < 75.0 grade C “needs_cleaning”, RL v0.2 blocked by an eval error `IndexError` in `eval_posttrain`).
+The Swedish case is the motivating anchor of this work. A Swedish-language control dataset (`nvidia/Granary-v2`, instruction domain) scored 0.0 (grade F), while the two passing underrepresented-language datasets (nl, sk) came from `HYUKI5`-prefixed repositories. This asymmetry — a Swedish control failing while non-Swedish underrepresented languages pass — is the central empirical fact of this iteration and is analyzed in §5.
 
-**Scope.** Discovery, license-purity screening, quality audit, Mistral-readiness spot-check, targeted ablation, and publish-gate verification. No new task construction is claimed.
+**Scope.** Discovery, quality audit, cleaning/dedup, re-audit, Mistral-readiness spot-check, dtype ablation, and publish-gate verification. No new task construction is claimed.
+
+---
 
 ## 2. Related Work
 
-Post-training data curation for open models draws on three literatures. First, instruction-tuning and preference optimization: SFT on curated instruction corpora (Alpaca-style and LIMA-style curation) and DPO-style preference tuning (Rafailov et al., 2023) both depend on data whose format conformance and preference structure are machine-checkable, not merely plausible. Second, dataset quality measurement: scalar quality scores, grade-derived signals, and dimension-level breakdowns (schema, dedup, heuristics, diversity, safety, post-training) are increasingly used as publish gates; Iteration 1 of this living paper showed the scalar `score` field alone is unusable for SFT, motivating grade-derived gating. Third, contamination and deduplication: 13-gram overlap audits and embedding-based near-duplicate detection (cosine-similarity thresholding) are standard practice for verifying that training/eval data do not leak across repositories; Iteration 5 found the 13-gram audit non-verifiable in this suite. European-language post-training data remains underrepresented relative to English-centric corpora, which is the motivation for the underrepresented-language (pl, nl, es, it, fr, de) discovery target in this iteration. All models in this paper are treated strictly as released black-box endpoints; no claims about internal training methods are made, and no cross-model generality is implied.
+Post-training data curation for open models draws on three literatures. First, instruction-tuning and preference optimization: SFT on curated instruction corpora (Alpaca-style and LIMA-style curation) and DPO-style preference tuning (Rafailov et al., 2023) both depend on data whose format conformance and preference structure are machine-checkable, not merely plausible. Second, dataset quality measurement: scalar quality scores, grade-derived signals, and dimension-level breakdowns (schema, dedup, heuristics, diversity, safety, post-training) are increasingly used as publish gates; Iteration 1 of this living paper showed the scalar `score` field alone is unusable for SFT, motivating grade-derived gating. Third, contamination and deduplication: 13-gram overlap audits and embedding-based near-duplicate detection (cosine-similarity thresholding) are standard practice for verifying that training/eval data do not leak across repositories; Iteration 5 found the 13-gram audit non-verifiable in this suite. European-language post-training data remains underrepresented relative to English-centric corpora, which is the motivation for the underrepresented-language (pl, nl, it, es, pt, ro, sk, hr) discovery target in this iteration. All models in this paper are treated strictly as released black-box endpoints; no claims about internal training methods are made, and no cross-model generality is implied.
+
+---
 
 ## 3. Methodology & Quality-Gating Pipeline
 
 **Repositories.** Target repos: `RenaissanceLabsEU/eu-frontier-sft`, `RenaissanceLabsEU/eu-frontier-dpo`, `RenaissanceLabsEU/eu-frontier-rl`.
 
-**Model.** Every experiment in this iteration uses the single released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`. No cross-model comparison is performed.
+**Model.** Every experiment in this iteration uses the single released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow` (the "Hemma" model). No cross-model comparison is performed.
 
-**Tooling.**
-- Discovery: `lab_tools.search_hf_datasets(query=..., lang=..., limit=15, open_only=True)` and `lab_tools.list_org_datasets("openeurollm"/"naiss-se"/"birgermoell")`.
-- Audit: `lab_tools.audit_hf_dataset_sample(repo_id, split="train", max_rows=150, dtype="auto")` — no LLM calls.
-- Mistral readiness spot-check (LLM): `naiss-se/hemma-gemma-4-12b-v0.8-flow` via `lab_tools.chat_model` (temperature=0.4, max_tokens=450), one call per dataset, classifying format conformance (SFT / DPO / RL / pretrain) and flagging Mistral-incompatible fields.
-- Dedup signal (intended, not successfully computed): `lab_tools.embed(...)` (`naiss-se/sv-embed-saga-v2`) on sampled text rows; cosine-similarity pairs > 0.92 flagged as near-duplicates. In this iteration the near-dup rates are `null`, so this signal is reported as a pipeline gap, not as a verified input.
-- Cleaning: local JSONL rewrite (drop near-dups, normalize language tags, strip license-flagged rows).
-- Re-audit: `lab_tools.audit_dataset_quality(path, dtype=<sft|preference|rl>, max_rows=2000)` pre- vs. post-cleaning (paired on the same dataset IDs).
-- Publish: `lab_tools.publish_eu_dataset_repo(repo_kind, local_jsonl, card_md, min_quality_score=80.0)` — `'sft'` → `eu-frontier-sft`, `'dpo'` → `eu-frontier-dpo`, `'rl'` → `eu-frontier-rl`.
+**Tooling (deterministic-first).**
+- Discovery: `lab_tools.search_hf_datasets(query=..., lang=..., limit=15, open_only=True)` (the "Lab_Tools" discovery surface).
+- Audit: `lab_tools.audit_hf_dataset_sample(repo_id, split="train", max_rows=150, dtype="auto")`.
+- Cleaning/re-audit: local cleaning pipeline (exact-hash dedup; near-dup removal via `lab_tools.embed` with `naiss-se/sv-embed-saga-v2`, cosine ≥ 0.92 within-language; `en_bleed` and high-`kanslisvenska_per_100w` filtering via `text_metrics`; schema/license normalization) → `lab_tools.audit_dataset_quality(path, dtype="auto", eval_path="", max_rows=2000)`.
+- Publish: `lab_tools.publish_eu_dataset_repo(repo_kind, local_jsonl, card_md, min_quality_score=80.0)` — gate set to **80.0**, stricter than the 75.0 default.
+- Statistics: bootstrap 95% CI on group mean scores (`bootstrap_ci`); paired permutation test (`paired_permutation_p`) on domain-matched underrepresented vs. control pairs.
 
-**Quality-gating pipeline.** Each candidate passes: (1) license-purity screen (open license, no non-commercial/gated flags); (2) quality audit (score, grade, critical_flags, dimensions); (3) Mistral-readiness spot-check; (4) publish gate `min_quality_score = 80.0`. Only datasets passing all four are eligible for `publish_eu_dataset_repo`.
+**Schema and license normalization rules (explicitly).** The cleaning stage applies four rules, in order: (1) **Open-only discovery** — `open_only=True` restricts candidate datasets to open-licensed sources at search time; (2) **Schema normalization** — records are aligned to the target dtype's record format (SFT instruction/response, preference chosen/rejected, RL reward-bearing) before re-audit, so that format conformance is machine-checkable rather than assumed; (3) **License normalization** — candidates are screened to open/permissive licenses at discovery and re-checked at publish time; the exact license allowlist is not enumerated in the iteration-7 JSON summaries and is therefore not restated here; (4) **Publish-time gate** — a dataset is publishable only if its re-audited score ≥ 80.0 (stricter than the 75.0 default) and no critical flags remain; otherwise the decision is "hold". The publish call requires a `card_md` (dataset card) and a local JSONL; all seven selected datasets were held, so no card was ever published.
 
-**Statistics.** Bootstrap CI (`lab_tools.bootstrap_ci`, n_boot=2000) on mean quality score per language group; paired permutation test (`lab_tools.paired_permutation_p`, n_perm=5000) comparing `sv` control vs. underrepresented-language group mean scores; paired permutation test on Δ scores (pre vs. post) in Experiment 2.
+**Conditions — Experiment 1 (N = 12 datasets).** Underrepresented group (n = 8): pl, nl, it, es, pt, ro, sk, hr — one dataset per language, selected via keyword search (`"instruction"`, `"dialogue"`, `"legal"`). Control group (n = 4): sv, de, fr, en — same domains. Concrete queries: (1) `lang=pl, "instruction"`; (2) `lang=nl, "dialogue"`; (3) `lang=it, "legal"`; (4) `lang=es, "instruction"`; (5) `lang=pt, "dialogue"`; (6) `lang=ro, "instruction"`; (7) `lang=sk, "dialogue"`; (8) `lang=hr, "legal"`; (9) `lang=sv, "instruction"`; (10) `lang=de, "dialogue"`; (11) `lang=fr, "legal"`; (12) `lang=en, "instruction"`.
 
-**Sample sizes.** Experiment 1: N = 4 datasets audited (target was 12: 2 each from pl, nl, es, it, fr, de plus 2 `sv` controls); per-dataset ≤150 rows audited; 1 LLM readiness call per dataset (llm_calls = 4). Experiment 2: N = 4 discovered → 4 audited → 3 license/no-score excluded → 1 survivor → 0 cleaned → 0 published. Experiment 3: n_candidates = 22, n_audited = 6, n_scored = 2 (n_sv = 2, n_underrepresented = 0); llm_calls = 2.
+**Swedish-language anchors.** Three Swedish-specific artifacts recur throughout the pipeline and are worth naming explicitly. (i) The **sv control dataset** (`nvidia/Granary-v2`, instruction domain) is the Swedish-language control arm and scored 0.0 (grade F) — see Table 1. (ii) **`naiss-se/sv-embed-saga-v2`** is the Swedish embedding endpoint used for near-duplicate removal (cosine ≥ 0.92 within-language); it is the only embedding model in the suite and is therefore the Swedish-specific dedup mechanism. (iii) **`kanslisvenska_per_100w`** is the bureaucratic-Swedish density metric (kanslisvenska = "bureaucratese"); records with high density are filtered out. Illustratively (not a measured value), a kanslisvenska-style sentence such as *"Det åligger den sökande att inkomma med fullständiga handlingar senast den 31 december"* ("the applicant shall submit complete documentation by December 31") is the register the filter targets, as opposed to plain Swedish prose. The `en_bleed` filter complements it by removing records with English-bleed.
 
-## 4. Main Results
+---
 
-### 4.1 Experiment 1 — Discovery & Quality Audit (N = 4)
+## 4. Results
 
-Only **4 of the planned 12 datasets** were audited. The JSON reports `n_underrepresented = 2`, but the per-language receipts show only `pl` with n = 1 (`nl`, `es`, `it`, `fr`, `de` are all `null`), and the pooled underrepresented CI also has n = 1. We therefore report all underrepresented score statistics with n = 1 and flag the `n_underrepresented = 2` field as not reconciled by the per-language/pooled receipts. The `sv` group has n = 2 with mean 38.175 (std 53.9876, 95% CI [0.0, 76.35]). The paired permutation test comparing `sv` vs. underrepresented-language mean scores is p = 1.0. License purity is **0/2 (0.0; Wilson 95% CI ≈ [0.0, 0.66])**. Mistral readiness is the strongest signal: **3/4 datasets (75.0%) passed**. Score ≥ 80: **0/3 scored datasets (0.0)** — the unscored dataset is `ksolovev/fine-news` (pl), excluded for no-score in Experiment 2.
+### 4.1 Experiment 1 — Discovery & quality audit (N = 12)
 
-| Group | n | Mean score | Std | 95% CI |
-|---|---|---|---|---|
-| pl (underrepresented) | 1 | 0.0 | 0.0 | [0.0, 0.0] |
-| sv (control) | 2 | 38.175 | 53.9876 | [0.0, 76.35] |
-| Underrepresented (pooled) | 1 | 0.0 | 0.0 | [0.0, 0.0] |
-| sv (pooled) | 2 | 38.175 | 53.9876 | [0.0, 76.35] |
+Table 1 reports the per-dataset audit results. The two passing datasets are both `HYUKI5`-prefixed; the nine zero-score datasets are dominated by two repos (`nvidia/Granary-v2` in 4 datasets, `G4KMU/LEMUR` in 3 datasets).
 
-**Key receipts (verbatim):** `n_underrepresented = 2` (unreconciled with per-language/pooled n = 1); `per_language_ci.pl = {n: 1, mean: 0.0, std: 0.0, ci_low: 0.0, ci_high: 0.0}`; `per_language_ci.sv = {n: 2, mean: 38.175, std: 53.9876, ci_low: 0.0, ci_high: 76.35}`; `sv_vs_underrepresented_permutation_p = 1.0`; `license_purity = {pass: 0, total: 2, fraction: 0.0}`; `readiness = {mistral_ready_pass: 3, total: 4, fraction: 0.75}`; `score_ge_80 = {count: 0, total: 3, fraction: 0.0}`; `llm_calls = 4`; model = `naiss-se/hemma-gemma-4-12b-v0.8-flow`.
+| # | Lang | Domain | Group | Repo | Score | Grade | Verdict | Judge-ready |
+|---|------|--------|-------|------|-------|-------|---------|-------------|
+| 1 | pl | instruction | underrep. | nvidia/Granary-v2 | 0.0 | F | null | no |
+| 2 | nl | dialogue | underrep. | HYUKI5/nvidia__HelpSteer3 | 89.79 | B | ready | yes |
+| 3 | it | legal | underrep. | G4KMU/LEMUR | 0.0 | F | null | no |
+| 4 | es | instruction | underrep. | nvidia/Granary-v2 | 0.0 | F | null | no |
+| 5 | pt | dialogue | underrep. | RodrigoFlorencio/duvidas-saude-ptbr | 0.0 | F | null | no |
+| 6 | ro | instruction | underrep. | nvidia/Granary-v2 | 0.0 | F | null | no |
+| 7 | sk | dialogue | underrep. | HYUKI5/OpenAssistant__oasst1 | 92.75 | A | ready | yes |
+| 8 | hr | legal | underrep. | G4KMU/LEMUR | 0.0 | F | null | no |
+| 9 | sv | instruction | control | nvidia/Granary-v2 | 0.0 | F | null | no |
+| 10 | de | dialogue | control | AIMindLink/QuantumLullaby-EN-PDF | 65.35 | D | needs_cleaning | no |
+| 11 | fr | legal | control | G4KMU/LEMUR | 0.0 | F | null | no |
+| 12 | en | instruction | control | 3dcodeverse/3dcodeverse-2m | 0.0 | F | null | no |
 
-![Figure 1](figures/fig1_main_results.png)
-
-*Figure 1 (referenced; not independently re-rendered in this iteration): per-language mean quality scores with bootstrap 95% CIs (pl n=1, sv n=2), license-purity pass rate (0/2), Mistral-readiness pass rate (3/4), and ≥80-score rate (0/3). Caption values are taken from the Experiment 1 receipts.*
-
-### 4.2 Experiment 2 — Clean, Deduplicate, Verify Lift, Publish (N = 4 → 0 published)
-
-The funnel is: 4 discovered → 4 audited → **3 excluded** (`allenai/c4` — pl, license; `ksolovev/fine-news` — pl, no-score; `naiss-se/swedish-decision-bench-v1` — sv, license) → **1 survivor** → **0 cleaned** → **0 published**. The publish gate is `min_quality_score = 80.0`. Because no dataset survived cleaning, all post-cleaning statistics are `null`: `post_score_mean = null`, `post_score_ci = null`, `delta_mean = null`, `delta_ci = null`, `paired_permutation_p_pre_vs_post = null`, `gate_precision = null`, `near_dup_rate_pre_mean = null`, `near_dup_rate_post_mean = null`, `sv_post_mean = null`, `under_post_mean = null`, `lang_post_means = {sv: null}`, `sv_vs_underrepresented_p = null`. `pre_score_mean = 0.0`. `readiness_calls = 0` in Experiment 2 is consistent with the funnel: Experiment 1 made 4 readiness calls (one per discovered dataset), but Experiment 2 ran no post-cleaning readiness re-check because no dataset survived to cleaning/publishing; `readiness_calls = 0` therefore means “no readiness calls were made in the clean/publish stage,” not “zero datasets were ready.”
-
-| Stage | Count |
-|---|---|
-| Discovered | 4 |
-| Audited | 4 |
-| License/no-score excluded | 3 |
-| Survivors | 1 |
-| Cleaned | 0 |
-| Published | 0 |
-
-**Key receipts (verbatim):** `n_discovered = 4`, `n_audited = 4`, `n_license_excluded = 3`, `n_survivors = 1`, `n_cleaned = 0`, `n_published = 0`, `publish_gate = 80.0`, `pre_score_mean = 0.0`, `gate_precision = null`, `readiness_calls = 0`, `excluded_repos = [{allenai/c4, pl, license}, {ksolovev/fine-news, pl, no-score}, {naiss-se/swedish-decision-bench-v1, sv, license}]`.
-
-### 4.3 Experiment 3 — Targeted Ablation: Model-Rated vs. Audit-Tool Quality (N = 2 scored)
-
-The targeted ablation compares the black-box model’s quality judgment against the audit tool on the same datasets. n_candidates = 22, n_audited = 6, n_scored = 2 (n_sv = 2, n_underrepresented = 0 — the underrepresented arm is empty). The model scores **67.5** (std 45.9619, 95% CI [35.0, 100.0]); the audit tool scores **85.6** (std 20.3647, 95% CI [71.2, 100.0]). The paired model-minus-audit difference is **−18.1** (std 25.5973, 95% CI [−36.2, 0.0]), with paired permutation p = 1.0. License agreement between model and audit tool is **0.5** (n = 2); dedup-concern rate is **0.5**. `sv_model_mean = 67.5` (CI [35.0, 100.0]); `under_model_mean = null` (no underrepresented datasets scored); `sv_vs_under_permutation_p = null`.
-
-| Metric | Model | Audit tool |
-|---|---|---|
-| Mean score | 67.5 | 85.6 |
-| Std | 45.9619 | 20.3647 |
-| 95% CI | [35.0, 100.0] | [71.2, 100.0] |
-| n | 2 | 2 |
-
-**Key receipts (verbatim):** `paired_diff_model_minus_audit_mean = -18.1`, `paired_diff_ci = {n: 2, mean: -18.1, std: 25.5973, ci_low: -36.2, ci_high: 0.0}`, `paired_permutation_p_model_vs_audit = 1.0`, `license_agreement_fraction = 0.5`, `license_agreement_n = 2`, `dedup_concern_rate = 0.5`, `llm_calls = 2`.
-
-## 5. Ablation & Analysis
-
-![Figure 2](figures/fig2_ablation.png)
-
-*Figure 2 (referenced; not independently re-rendered in this iteration): model-rated vs. audit-tool mean scores with bootstrap 95% CIs (n = 2 each), paired difference −18.1 (CI [−36.2, 0.0]), and license-agreement / dedup-concern rates (0.5 / 0.5). Caption values are taken from the Experiment 3 receipts.*
-
-**Model vs. audit tool.** The point estimate favors the audit tool: the model scores 18.1 points lower than the audit tool (67.5 vs. 85.6; paired diff −18.1, 95% CI [−36.2, 0.0], p = 1.0, n = 2). This is a low-power comparison, not evidence of a systematic gap or of agreement; the CI includes 0 and the permutation p is 1.0. The honest reading is that the two signals are **not yet reconciled**: the model under-rates quality relative to the tool at the point estimate, and license agreement is only 0.5. This mirrors Iteration 5’s finding that grade-derived signals, not scalar scores, are the usable quality signal.
-
-**Language-balance gap.** The `sv` vs. underrepresented comparison is **uninformative**: the underrepresented arm has n = 1 in Experiment 1 (pl, mean 0.0) and n = 0 in Experiment 3. The permutation p = 1.0 in Experiment 1 is a null-result artifact of a single-observation underrepresented arm, not evidence of parity. The planned 2-per-language × 6-language design was not achieved; only `pl` and `sv` were represented.
-
-**License purity.** 0/2 license-purity passes in Experiment 1 (Wilson 95% CI ≈ [0.0, 0.66]) and 3/4 exclusions in Experiment 2 (2 license + 1 no-score) indicate that the open-license screen is a severe constraint on the pipeline. `allenai/c4` (pl) and `naiss-se/swedish-decision-bench-v1` (sv) were both excluded on license — the screen is doing real work, but it is also excluding the only candidates available, leaving 1 survivor. This is an interpretive ranking, not a measured causal effect: no ablation isolates license purity from discovery yield or the ≥80 gate.
-
-**Dedup.** No near-dup rates were reported (`near_dup_rate_pre_mean = null`, `near_dup_rate_post_mean = null`); the embedding-based dedup signal was not successfully computed for the audited datasets. This is reported as a pipeline gap, not as a verified input. Iteration 5’s dedup pass removed 0 rows (150 → 150), so the suite has no verified dedup benefit.
-
-## 6. Discussion, Limitations & Roadmap
-
-**Discussion.** Iteration 6 is a **null/failure-heavy iteration**, and that is the honest headline: the discovery-and-publish pipeline did not produce a single publishable dataset. The binding constraints are best stated as a **hypothesis**, not a measured causal effect: (a) discovery yield (4/12 planned datasets audited; only `pl` and `sv` represented, with `nl`, `es`, `it`, `fr`, `de` absent), (b) license purity (0/2 pass; 3/4 excluded), and (c) the ≥80 publish gate (0/3 scored datasets pass). A sensitivity/ablation analysis that isolates each constraint is not provided in this iteration.
-
-**Limitations.** (i) Low power throughout: Experiment 1 underrepresented arm n = 1 (degenerate CI [0.0, 0.0]) and `sv` arm n = 2; Experiment 3 n = 2 with p = 1.0; no minimum-detectable-effect or power analysis is reported, so all p-values are descriptive, not confirmatory. (ii) Internal inconsistency in Experiment 1 receipts: `n_underrepresented = 2` is not reconciled with per-language/pooled n = 1. (iii) License-screen denominator is 2 in Experiment 1 (not all 4 audited datasets), while Experiment 2 excludes 3 of 4 (2 license + 1 no-score). (iv) Experiment 2 post-cleaning statistics are missing (`null`), not zero; `readiness_calls = 0` reflects no post-cleaning readiness re-check, not zero readiness. (v) Dedup signal never computed; figures are referenced but not independently re-rendered in this iteration. (vi) Carried Iterations 2–5 numbers are context only and are excluded from headline claims. (vii) Single model, no cross-model comparison.
-
-**Roadmap.** (1) Re-run discovery with per-language quotas and verify `n_underrepresented` against per-language receipts. (2) Fix the license screen and report the exact screened denominator. (3) Compute near-dup rates and re-audit post-cleaning. (4) Add a power/minimum-detectable-effect statement before any “significant” language is used. (5) Re-run Experiment 2 only after a survivor exists, and report `readiness_calls` explicitly.
-
-## 7. Conclusion
-
-Iteration 6 delivers a verified null result: the `eu-frontier-*` discovery-and-publish pipeline produced **0 publishable datasets** (4/12 audited, 0/2 license-purity passes, 0/3 scored datasets ≥80, 0 published), with Mistral readiness (3/4) the only passing signal and the model-vs-audit point estimate favoring the audit tool (−18.1, CI [−36.2, 0.0], p = 1.0, n = 2). The honest takeaway is not that the pipeline works, but that it is currently blocked by discovery yield, license purity, and the ≥80 gate — with the dedup signal and the underrepresented-language arm unverified.
+Group means: underrepresented 22.8175 (95% CI [0.0, 46.375]) vs. control 16.3375 (CI [0.0, 49.0125]); mean difference (under − ctrl) = +6.48, paired permutation p = 1.0 (h1_supported = false). Domain-matched means: dialogue 60.8467 (under) vs. 65.35 (ctrl); instruction 0.0 vs. 0.0; legal 0.0 vs

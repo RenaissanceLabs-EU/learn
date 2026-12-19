@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 17:53 UTC",
+  "updated_at": "2026-12-19 18:00 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -891,7 +891,7 @@
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
       "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
-      "abstract": "Iteration 6 pivots the living paper from cross-repo contamination auditing (Iteration 5) to **discovery and hardening of new European datasets** for the `RenaissanceLabsEU/eu-frontier-sft`, `RenaissanceLabsEU/eu-frontier-dpo`, and `RenaissanceLabsEU/eu-frontier-rl` repositories. The central empirical finding is that **the discovery-and-publish pipeline did not deliver any publishable datasets**: only 4 of the planned 12 datasets were audited (2 underrepresented-language per the JSON `n_underrepresented = 2`, though only one `pl` dataset has a per-language/pooled score CI; 2 `sv` controls), license purity was **0/2 (0.0; Wilson 95% CI ≈ [0.0, 0.66])**, zero datasets reached the ≥80 publish gate (0/3 scored), and Experiment 2 published **0 repos** (3 of 4 excluded: `allenai/c4` and `naiss-se/swedish-decision-bench-v1` on license, `ksolovev/fine-news` on no-score). Mistral-readiness was the one bright spot: 3/4 datasets (75.0%) passed the readiness spot-check. The paired model-vs-audit ablation (Experiment 3) shows the black-box model scoring **18.1 points lower** than the audit tool (mean 67.5 vs. 85.6; paired diff −18.1, 95% CI [−36.2, 0.0], p = 1.0, n = 2), with license agreement only 0.5 and dedup-concern rate 0.5. All experiments use the single released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`; no cross-model comparison is performed and no internal-training speculation is made.",
+      "abstract": "Iteration 7 pivots the living paper from cross-repo contamination auditing (Iteration 5) and discovery/publish-gate hardening (Iteration 6) to a **full discovery → clean → re-audit → publish pipeline** for the `RenaissanceLabsEU/eu-frontier-sft`, `RenaissanceLabsEU/eu-frontier-dpo`, and `RenaissanceLabsEU/eu-frontier-rl` repositories. Twelve datasets were audited (8 underrepresented-language: pl, nl, it, es, pt, ro, sk, hr; 4 controls: sv, de, fr, en). The headline result is negative: **the pipeline produced zero publishable datasets**. Only 2 of 12 datasets (16.7%) reached the ≥80 publish gate (nl `HYUKI5/nvidia__HelpSteer3`, 89.79, grade B; sk `HYUKI5/OpenAssistant__oasst1`, 92.75, grade A); 9 of 12 (75.0%) scored 0.0 (grade F). Underrepresented-group mean score was 22.8175 (bootstrap 95% CI [0.0, 46.375]) vs. control 16.3375 (CI [0.0, 49.0125]); the +6.48 mean gap is not significant (paired permutation p = 1.0). Cleaning (exact-hash dedup, near-dup removal via `naiss-se/sv-embed-saga-v2` cosine ≥ 0.92, en-bleed/kanslisvenska filtering, schema/license normalization) removed 20.67% of rows on average (descriptive; no CI reported) but lifted the re-audited score by **0.0 points** (n = 5, 95% CI [0.0, 0.0], p = 1.0). Zero of 7 selected datasets were published (all decisions \"hold\"; the publish gate never triggered). The dtype ablation (auto/sft/preference/rl) shows zero-score repos stay at 0.0 in every dtype, while good repos collapse from 91.27 (auto) to 64.65 (sft), 66.76 (preference), and 0.0 (rl). Judge-vs-audit agreement is 4/6 (0.6667). All experiments use the single released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`; no cross-model comparison is performed and no internal-training speculation is made. Prior-iteration numbers (Iterations 2–5) are carried in Appendix A and are **not re-verified** in this iteration.",
       "status": "published",
       "exps_ok": 3,
       "figures": [
@@ -899,11 +899,11 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "39.4",
-      "updated_at": "2026-12-19 17:22 UTC",
-      "quality_score": 77.8,
+      "elapsed_min": "37.7",
+      "updated_at": "2026-12-19 18:00 UTC",
+      "quality_score": 81.0,
       "is_living": true,
-      "iterations": 6,
+      "iterations": 7,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/paper.pdf"
     },
