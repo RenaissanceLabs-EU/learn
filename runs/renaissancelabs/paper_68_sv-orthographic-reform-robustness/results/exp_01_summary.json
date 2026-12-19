@@ -1,0 +1,37 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_items": 16,
+  "conditions": {
+    "pre": {
+      "accuracy": 0.75,
+      "abstention_rate": 0.0,
+      "ece": 0.25,
+      "n": 16
+    },
+    "post": {
+      "accuracy": 0.8125,
+      "abstention_rate": 0.0,
+      "ece": 0.3125,
+      "n": 16
+    },
+    "mixed": {
+      "accuracy": 0.75,
+      "abstention_rate": 0.0,
+      "ece": 0.25,
+      "n": 16
+    }
+  },
+  "paired_delta_post_minus_pre": {
+    "mean_delta": 0.0625,
+    "ci_low": 0.0,
+    "ci_high": 0.1875,
+    "permutation_p": 1.0,
+    "n": 16
+  },
+  "ece_delta_post_minus_pre": 0.0625,
+  "h1_rejected": true,
+  "margins": {
+    "accuracy_delta": 0.1,
+    "ece_delta": 0.05
+  }
+}

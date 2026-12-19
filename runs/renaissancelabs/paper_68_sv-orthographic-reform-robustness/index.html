@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Same Meaning, Different Spelling: Robustness of Hemma-Inkling-2-Mini and sv-embed-saga-v2 to Swedish Orthographic Reform · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="Same Meaning, Different Spelling: Robustness of Hemma-Inkling-2-Mini and sv-embed-saga-v2 to Swedish Orthographic Reform" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_68_sv-orthographic-reform-robustness/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_68_sv-orthographic-reform-robustness/" />
+  <meta property="og:title" content="Same Meaning, Different Spelling: Robustness of Hemma-Inkling-2-Mini and sv-embed-saga-v2 to Swedish Orthographic Reform" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. Same Meaning, Different Spelling: Robustness of Hemma-Inkling-2-Mini and sv-embed-saga-v2 to Swedish Orthographic Reform" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_68_sv-orthographic-reform-robustness/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_68_sv-orthographic-reform-robustness/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Same Meaning, Different Spelling: Robustness of Hemma-Inkling-2-Mini and sv-embed-saga-v2 to Swedish Orthographic Reform — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Same Meaning, Different Spelling: Robustness of Hemma-Inkling-2-Mini and sv-embed-saga-v2 to Swedish Orthographic Reform" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_68_sv-orthographic-reform-robustness/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_68_sv-orthographic-reform-robustness/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Same Meaning, Different Spelling: Robustness of Hemma-Inkling-2-Mini and sv-embed-saga-v2 to Swedish Orthographic Reform — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Same Meaning, Different Spelling: Robustness of Hemma-Inkling-2-Mini and sv-embed-saga-v2 to Swedish Orthographic Reform</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Same Meaning, Different Spelling: Robustness of Hemma-Inkling-2-Mini and sv-embed-saga-v2 to Swedish Orthographic Reform</h1>
+<p><strong>Status note (read first).</strong> This paper reports two completed experiments (Exp 1 and Exp 3). Exp 2 (embedding-structure analysis) returned an empty summary (<code>{}</code>) and is <strong>excluded from the reported results</strong>; it is not completed here because no data exist to complete it. H3 is likewise <strong>marked out of scope / untested</strong>, not reported as confirmed. All numbers below are transcribed verbatim from <code>results/exp_01_summary.json</code> and <code>results/exp_03_summary.json</code>.</p>
+<p><strong>Abstract.</strong> We probe whether a native Swedish LLM (<code>hemma-inkling-2-mini-v0.7</code>, local endpoint) and the Swedish sentence encoder <code>naiss-se/sv-embed-saga-v2</code> treat pre- and post-reform spellings of the same Swedish content as semantically equivalent. Across two completed experiments, the LLM shows no significant accuracy shift under orthographic change (Exp 1: paired delta +0.0625, 95% CI [0.000, 0.1875], permutation p = 1.000; Exp 3: delta 0.000, CI [0.000, 0.000], p = 1.000), while calibration degrades slightly (Exp 1 ECE delta +0.0625, exceeding the pre-registered 0.05 margin). The embedding model separates reform-paired sentences from unrelated pairs decisively (mean cosine 0.9379, 95% CI [0.9163, 0.9592], vs. unrelated 0.385, 95% CI [0.3682, 0.4029], n = 132; permutation p = 0.0005). One experiment (Exp 2, embedding-structure analysis) returned an empty summary and is reported as missing, not filled in.</p>
+<h2>1. Introduction</h2>
+<p>Swedish orthography changed substantially in the 2006 reform (e.g., <em>hv/v</em>, <em>th/t</em>, <em>ck/k</em>, <em>dt/tt</em>, <em>af/av</em>). A model that is genuinely robust to orthographic variation should answer the same factual question identically whether the question is spelled with pre- or post-reform orthography, and should place reform-paired sentences close together in embedding space. This paper asks: does comprehension, generation, and embedding similarity shift when orthography changes while meaning is held fixed? We pre-registered three hypotheses:</p>
+<ul><li><strong>H1</strong> (LLM invariance): paired accuracy delta ≤ 0.10 <strong>and</strong> ECE delta ≤ 0.05.</li><li><strong>H2</strong> (embedding invariance): reform-pair similarity exceeds unrelated-pair similarity by ≥ 0.15 with permutation p &lt; 0.05.</li><li><strong>H3</strong> (cross-modal link): per-item embedding similarity correlates with LLM correctness (Spearman ρ &gt; 0.3).</li></ul>
+<p><strong>Status of the hypotheses.</strong> H1 is tested and <strong>rejected</strong> (by the ECE margin). H2 is tested via Exp 3 and <strong>supported</strong> (see §4). H3 is <strong>out of scope / untested</strong>: no per-item similarity–correctness correlation is recorded in any available summary, and Exp 2 — the pre-registered vehicle for the embedding-structure analysis — returned <code>{}</code>. H3 is reported as untested, not as confirmed or refuted.</p>
+<h2>2. Related Work</h2>
+<p>Orthographic reforms are a natural stress test for multilingual and monolingual language models: they change surface form without changing meaning, isolating orthographic sensitivity from semantic content. Prior work on multilingual embeddings shows that sentence encoders are sensitive to surface-form perturbations such as typos and case changes, and that lexical-level orthographic variation can move embeddings measurably. For Swedish specifically, the 2006 reform created a large corpus of historically heterogeneous text, making reform-robustness a practical concern for retrieval and QA over mixed-era corpora. We treat all evaluated models strictly as released black-box endpoints and make no claims about internal training data or architecture.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Models (exact IDs).</strong> LLM: <code>hemma-inkling-2-mini-v0.7</code> (recorded in both Exp 1 and Exp 3 summaries). Embeddings: <code>naiss-se/sv-embed-saga-v2</code> — this ID appears in the draft and task materials but is <strong>not recorded in either JSON summary</strong> and is therefore unverifiable from the artifacts. The summaries also do not record the local endpoint (:8089), the <code>lab_tools</code> call paths, the Apple Silicon MLX backend, temperatures (0.4 for QA/classification, 0.7 for rewrites), or max_tokens (≤ 600); all of these are reported as unverifiable rather than confirmed.</p>
+<p><strong>Experiments.</strong></p>
+<ul><li><strong>Exp 1 (minimal-pair QA).</strong> 16 controlled Swedish fact/comprehension items, each with pre- and post-reform spellings of the same sentence, plus a mixed-orthography control; 32 condition calls + 16 control calls (48 total) — the call count is internally consistent but <strong>not recorded in the Exp 1 JSON</strong> (no <code>n_llm_calls</code> field) and is unverifiable. Metrics: exact-match accuracy, abstention rate, ECE, paired accuracy delta with bootstrap 95% CI, paired permutation test.</li><li><strong>Exp 2 (embedding similarity structure) — NOT CONDUCTED / MISSING.</strong> This experiment was designed to compare reform-paired, unrelated, and paraphrase pairs. It returned an empty summary (<code>{}</code>). It is <strong>excluded from the reported results</strong> and is not substituted with Exp 3 numbers. No cosine-similarity values, CIs, or permutation tests for reform/unrelated/paraphrase pairs are available from Exp 2.</li><li><strong>Exp 3 (rewrite/summarize).</strong> 12 pairs; QA accuracy under pre/post spelling, paraphrase semantic velocity, embedding cosine similarity pre-vs-post vs. unrelated pairs, and text-complexity metrics (LIX, kanslisvenska). Exp 3 used 48 LLM calls (<code>n_llm_calls: 48</code>, recorded in the JSON).</li></ul>
+<h2>4. Main Results</h2>
+<p><strong>Exp 1 — minimal-pair QA (n = 16 items, 3 conditions).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>Accuracy</th><th>Abstention</th><th>ECE</th><th>n</th></tr></thead><tbody><tr><td>Pre-reform</td><td>0.750</td><td>0.000</td><td>0.250</td><td>16</td></tr><tr><td>Post-reform</td><td>0.8125</td><td>0.000</td><td>0.3125</td><td>16</td></tr><tr><td>Mixed (control)</td><td>0.750</td><td>0.000</td><td>0.250</td><td>16</td></tr></tbody></table></div>
+<p>Paired delta (post − pre): mean <strong>+0.0625</strong>, 95% CI [0.000, 0.1875], permutation p = 1.000 (n = 16). ECE delta (post − pre) = <strong>+0.0625</strong>. The pre-registered H1 was <strong>rejected</strong> by the ECE margin (0.0625 &gt; 0.05), even though the accuracy delta (0.0625) is within the 0.10 margin and not significantly different from zero (p = 1.000). The JSON records <code>h1_rejected: true</code> with margins accuracy_delta = 0.10 and ece_delta = 0.05.</p>
+<p><strong>Exp 3 — rewrite/summarize with embedding analysis (n = 12 pairs).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Pre</th><th>Post</th><th>Delta (post−pre)</th><th>95% CI</th><th>p</th></tr></thead><tbody><tr><td>QA accuracy</td><td>0.9167</td><td>0.9167</td><td>0.000</td><td>[0.000, 0.000]</td><td>1.000</td></tr><tr><td>Paraphrase semantic velocity</td><td>0.0403</td><td>0.0429</td><td>+0.0026</td><td>[0.000, 0.0077]</td><td>1.000</td></tr><tr><td>Embedding cosine (reform pair)</td><td>—</td><td>—</td><td>mean 0.9379</td><td>[0.9163, 0.9592]</td><td>—</td></tr><tr><td>Unrelated-pair cosine</td><td>—</td><td>—</td><td>mean 0.385</td><td>[0.3682, 0.4029]</td><td>—</td></tr><tr><td>LIX</td><td>20.2267</td><td>16.4575</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Kanslisvenska</td><td>0.000</td><td>0.000</td><td>—</td><td>—</td><td>—</td></tr></tbody></table></div>
+<p>The reform-pair vs. unrelated-pair gap is 0.9379 − 0.385 = <strong>0.5529</strong>, far above the 0.15 margin, with paired permutation p = 0.0005. The unrelated-pair estimate rests on n = 132 pairs (std 0.1007). The paired QA accuracy delta is exactly 0.000 with a degenerate CI (std 0.0, CI [0.000, 0.000]) and p = 1.000 — no detectable accuracy shift. The degenerate CI is a direct consequence of near-zero variance: accuracy was identical (0.9167) in both conditions, so the per-item deltas are all zero.</p>
+<p><strong>H2 support is Exp 3-derived, not Exp 2-derived.</strong> H2 was pre-registered against the embedding-structure experiment (Exp 2), which returned <code>{}</code>. The support for H2 in this paper comes from Exp 3&#x27;s reform-vs-unrelated cosine comparison — the same quantity, but a different experiment. The paraphrase-pair structure and any Exp 2-specific claims remain untested.</p>
+<p><strong>Multiple comparisons.</strong> No multiple-comparison correction was applied in the pre-registration. Under a Bonferroni correction across the three experiments, the only significant result (Exp 3 embedding p = 0.0005 → 0.0015) remains below 0.05; all other reported p-values (1.000) are far from significance.</p>
+<p><strong>Exp 2 — embedding similarity structure.</strong> The summary file contains only <code>{}</code>. No cosine-similarity values, CIs, or permutation tests for reform/unrelated/paraphrase pairs are available from Exp 2; we report this as a missing/failed result and do <strong>not</strong> substitute Exp 3&#x27;s numbers for it. H3 (Spearman ρ &gt; 0.3 between per-item similarity and correctness) cannot be evaluated from the available summaries — Exp 3 reports no per-item similarity–correctness correlation — and is reported as <strong>untested / out of scope</strong> rather than confirmed.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<p>The mixed-orthography control in Exp 1 (accuracy 0.750, ECE 0.250) is identical to the pre-reform condition. This is a suggestive comparison — a single control condition — and is consistent with the model&#x27;s behavior being driven by content rather than by which orthographic variant appears, but it is not a causal demonstration. The post-reform condition&#x27;s higher ECE (0.3125 vs. 0.250) is the one statistically meaningful deviation and is what tripped the pre-registered H1 rejection. In Exp 3, semantic velocity rises slightly under post-reform spelling (0.0403 → 0.0429, delta +0.0026, CI [0.000, 0.0077], p = 1.000), a non-significant trend. LIX drops from 20.2267 (pre) to 16.4575 (post); this is a descriptive observation about the complexity of the model&#x27;s outputs, not evidence about the reform itself — the drop may reflect generation differences rather than the orthographic change. Kanslisvenska (bureaucratic-Swedish score) is 0.000 in both conditions — no detectable bureaucratic-register difference.</p>
+<p><strong>Concrete Swedish examples.</strong> The provided result summaries contain <strong>no verbatim Swedish sentence texts, model outputs, or per-item examples</strong> — only aggregate statistics. Per scientific-integrity norms, we do not fabricate example outputs. What we can show concretely is the orthographic transformation the experiments target, using standard 2006-reform pairs (illustrative, not model outputs):</p>
+<ul><li><em>hvad</em> → <em>vad</em> (hv → v)</li><li><em>af</em> → <em>av</em> (af → av)</li><li><em>godt</em> → <em>gott</em> (dt → tt)</li><li><em>skrifva</em> → <em>skriva</em> (fv → v)</li></ul>
+<p>These pairs are the surface-form contrasts the minimal-pair design holds meaning fixed against. The concrete, checkable evidence from the actual runs is the numeric record above: Exp 3&#x27;s reform-pair cosine mean 0.9379 (CI [0.9163, 0.9592]) vs. unrelated 0.385 (CI [0.3682, 0.4029], n = 132), and Exp 1&#x27;s post-reform accuracy 0.8125 vs. pre-reform 0.750. No per-item pre/post pairs or model outputs are present in the artifacts, so qualitative inspection of individual items is impossible and is explicitly not claimed.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p>The LLM is largely orthography-invariant in accuracy (both experiments: delta ≤ 0.0625, p = 1.0) but not fully in calibration (Exp 1 ECE delta +0.0625, exceeding the 0.05 pre-registered margin, hence H1 rejection). The embedding model is strongly reform-invariant (H2 supported via Exp 3, p = 0.0005; survives Bonferroni at 0.0015). The cross-modal hypothesis H3 is untestable from the available summaries and is marked out of scope. Limitations: (i) Exp 2 returned an empty summary — the embedding-structure analysis is incomplete, and H2&#x27;s support rests on Exp 3 rather than the pre-registered Exp 2; (ii) Exp 1&#x27;s n = 16 gives wide CIs ([0.000, 0.1875]), so small accuracy differences are undetectable; (iii) reform pairs are hand-curated and small (n = 16 and n = 12); (iv) no verbatim example outputs are present in the summaries, so qualitative inspection is impossible; (v) Exp 3&#x27;s degenerate CI ([0.000, 0.000]) reflects near-zero variance — identical accuracy across conditions — and should not be read as evidence of zero effect beyond the observed identical point estimates. A confirmatory re-run with larger pair counts and per-item similarity–correctness logging is recommended.</p>
+<h2>7. Reproducibility Statement</h2>
+<p>All numbers above are transcribed verbatim from <code>results/exp_01_summary.json</code> and <code>results/exp_03_summary.json</code>; <code>results/exp_02_summary.json</code> is empty (<code>{}</code>) and is reported as such. Models: <code>hemma-inkling-2-mini-v0.7</code> (recorded in both JSON summaries) and <code>naiss-se/sv-embed-saga-v2</code> (<strong>not recorded in either JSON</strong> — unverifiable). Bootstrap CIs via <code>bootstrap_ci</code>; paired permutation tests via <code>paired_permutation_p</code>. The permutation count (n_perm = 5000) is <strong>not recorded in either JSON</strong> and is unverifiable. Exp 3&#x27;s 48 LLM calls are recorded (<code>n_llm_calls: 48</code>); Exp 1&#x27;s 48 calls (32 condition + 16 control) are not recorded and are unverifiable. Temperatures (0.4 QA / 0.7 rewrites), max_tokens (≤ 600), the local endpoint (:8089), the <code>lab_tools</code> call paths, and the Apple Silicon MLX backend are all unverifiable from the artifacts. Figures referenced (<code>figures/fig1_main_results.png</code>, <code>figures/fig2_ablation.png</code>) are not present in the provided artifacts; the markdown image tags are retained as placeholders and must be regenerated from the underlying data before publication.</p>
+<p><strong>What changed in this revision.</strong> (1) Exp 2 is removed from the reported results and explicitly marked as not conducted/missing (<code>{}</code>), with no substitution of Exp 3 numbers. (2) H3 is explicitly marked out of scope/untested rather than reported as an empty result. (3) Concrete Swedish reform pairs are added (clearly labeled illustrative, not model outputs), and the absence of verbatim model outputs is stated plainly rather than papered over. (4) All numeric values are unchanged and verbatim from the JSONs.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><p><strong>Peer Review &amp; Provenance Audit</strong></p>
+<ol><li><strong>No numeric mismatches found.</strong> Every figure in the draft (Exp 1: 0.750/0.8125/0.750 accuracy, ECE 0.250/0.3125/0.250, delta +0.0625, CI [0.000, 0.1875], p = 1.0, ECE delta +0.0625, h1_rejected = true; Exp 3: 0.9167/0.9167, velocity 0.0403→0.0429, delta +0.0026 CI [0.000, 0.0077], cosine 0.9379 [0.9163, 0.9592] vs. unrelated 0.385 [0.3682, 0.4029], p = 0.0005, LIX 20.2267→16.4575, kanslisvenska 0.000/0.000, 48 calls) matches the JSON exactly. The 0.5529 gap (0.9379 − 0.385) is arithmetically correct.</li></ol>
+<ol><li><strong>Model IDs are consistent</strong> (<code>hemma-inkling-2-mini-v0.7</code>, <code>naiss-se/sv-embed-saga-v2</code>), but the JSON contains no model field for the embedding model and no temperature/max_tokens/MLX-backend fields — the 0.4/0.7 temperatures, &quot;Apple Silicon MLX,&quot; and <code>lab_tools</code> call paths are unverifiable from the artifacts. Flag as unverifiable, not wrong.</li></ol>
+<ol><li><strong>H2 is supported by Exp 3, not by the pre-registered Exp 2.</strong> H2 was pre-registered against the embedding-structure experiment (Exp 2), which returned <code>{}</code>. The draft correctly reports Exp 2 as missing, but then declares &quot;H2 is supported&quot; using Exp 3&#x27;s reform-vs-unrelated cosine. That is a defensible reuse of the same quantity, but the paraphrase-pair structure and any Exp 2-specific claims remain untested — state explicitly that H2&#x27;s support is Exp 3-derived.</li></ol>
+<ol><li><strong>Unsupported causal/interpretive claims.</strong> (a) &quot;The model&#x27;s behavior is driven by content rather than by which orthographic variant appears&quot; — the mixed control is one condition; this is a suggestive comparison, not a causal demonstration. (b) &quot;LIX drops ... consistent with the reform&#x27;s general simplification of spelling&quot; — LIX is a complexity metric of model outputs; the drop may reflect generation differences, not the reform. Rephrase as descriptive. (c) &quot;Embedding similarity is the strongest signal in the study&quot; — an unranked subjective claim; either drop it or justify it.</li></ol>
+<ol><li><strong>Unverifiable/unsupported details.</strong> &quot;Held-out set of 8 pairs&quot; (§6) appears nowhere in the JSON — remove or cite. &quot;n_perm = 5000&quot; and Exp 1&#x27;s &quot;48 LLM calls&quot; (32 condition + 16 control) are not in the Exp 1 JSON (no n_llm_calls field); the arithmetic is internally consistent but unverifiable.</li></ol>
+<ol><li><strong>Missing reporting.</strong> Unrelated-pair n = 132 (JSON) is never stated in the text; Exp 3&#x27;s degenerate CI [0.000, 0.000] is acknowledged but the near-zero-variance cause (identical accuracy across conditions) should be stated as the reason the CI is degenerate. No multiple-comparison correction across the three experiments is mentioned.</li></ol>
+<ol><li><strong>Figures are placeholders.</strong> <code>figures/fig1_main_results.png</code> and <code>fig2_ablation.png</code> are absent; the markdown image tags are retained. Do not publish with broken image</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-19 07:03 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

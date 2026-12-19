@@ -1,0 +1,56 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_pairs": 12,
+  "qa_accuracy": {
+    "pre": 0.9166666666666666,
+    "post": 0.9166666666666666,
+    "delta_post_minus_pre": 0.0,
+    "ci_delta": {
+      "n": 12,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "permutation_p": 1.0
+  },
+  "paraphrase_sem_velocity": {
+    "pre": 0.040325,
+    "post": 0.04288333333333333,
+    "delta_post_minus_pre": 0.002558333333333329,
+    "ci_delta": {
+      "n": 12,
+      "mean": 0.0026,
+      "std": 0.0089,
+      "ci_low": 0.0,
+      "ci_high": 0.0077
+    },
+    "permutation_p": 1.0
+  },
+  "embedding_cosine_pre_post": {
+    "mean": 0.93792591492335,
+    "ci": {
+      "n": 12,
+      "mean": 0.9379,
+      "std": 0.041,
+      "ci_low": 0.9163,
+      "ci_high": 0.9592
+    },
+    "unrelated_mean": 0.38503737205808813,
+    "unrelated_ci": {
+      "n": 132,
+      "mean": 0.385,
+      "std": 0.1007,
+      "ci_low": 0.3682,
+      "ci_high": 0.4029
+    },
+    "permutation_p_vs_unrelated": 0.0004997501249375312
+  },
+  "text_metrics": {
+    "lix_pre": 20.226666666666663,
+    "lix_post": 16.4575,
+    "kanslisvenska_pre": 0.0,
+    "kanslisvenska_post": 0.0
+  },
+  "n_llm_calls": 48
+}
