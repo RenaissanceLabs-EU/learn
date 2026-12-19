@@ -1,19 +1,15 @@
-1. **Lift arithmetic inconsistent (Exp 2).** Pre-clean mean 25.9443 → post-clean mean 0.0 implies a lift of ≈ −25.94, not the reported −90.805 (CI [−92.95, −88.66]). Either the lift is computed on a different quantity or the number is wrong; recompute and report the definition.
+1. **Exp 1 group counts inconsistent:** Table lists 9 underrepresented rows (c4, fine-news, wikipedia, aoiandroid, PleIAs, HPLT, openfoodfacts, MAVOS-DD, manu) but JSON reports n_underrepresented=8, n_high_resource=3 (sums to 11, not n_datasets=12). Fix: reconcile counts or state which row is unclassified.
 
-2. **Abstract gap mislabeled.** Abstract reports "−10.55 mean gap" (unpaired 33.535 vs 44.0875) while §4.1 reports paired mean diff −21.64 (paired n = 4, p = 0.4923). State which gap is meant; do not present both as the same quantity.
+2. **Null-score handling misstated:** Paper says `ksolovev/fine-news` (null score) is "excluded from the mean," but the reported under-mean 28.6375 equals (76.35+87.4+65.35)/8 = 229.10/8, i.e., the null is effectively counted as 0 over n=8. Excluding it would give 229.10/7 ≈ 32.73. Fix the text or the mean.
 
-3. **Unsupported causal claim.** "Cleaning destroyed format conformance" / "cleaning actively harms the audited score" is a causal mechanism not established by the data (only pre/post means). Rephrase as descriptive ("post-clean score collapsed") and note the mechanism is unverified.
+3. **Exp 2 language labels contradict Exp 1:** wikimedia/wikipedia listed as pl in Exp 2 (nl in Exp 1); PleIAs/common_corpus as pl (it in Exp 1); openfoodfacts/product-database as cs (hu in Exp 1). Fix table or JSON.
 
-4. **Overstated license-screen claim.** §5 says the license screen is "the only reliable filter," but license-clean `nvidia/Granary-v2` (pl/nl/fr) and `efederici/smol-software-harbor` scored 0.0. License purity is necessary-ish but not sufficient; revise.
+4. **License purity contradiction:** Exp 2 reports license_purity_pass_rate = 1.0, yet Exp 1 flags aoiandroid/android-times-articles (`other`) and openfoodfacts/product-database (agpl-3.0) as non-permissive, and the paper itself calls them license-failing. Either the purity metric is miscomputed or the claim is wrong.
 
-5. **Exp 3 mislabel.** "both 0.0 for all 5 target datasets" — the 5 per-dataset rows include 2 Swedish controls (`svenska-rl`, `reward-sh`); only 3 are underrepresented targets. Clarify the denominator.
+5. **Exp 3 Phase A wording:** Paper says "0 of 4 zero-score datasets changed" — correct — but also implies real-score datasets are unaffected; actually all 4 real-score datasets drop to 64.65 under sft (87.4→64.65, 76.35→64.65, 65.35→64.65), a large dtype-sensitive shift. Report this explicitly; it undercuts the "not a config bug" framing.
 
-6. **H3 denominator mixing.** "2/7 published, below the 3/8 target" mixes n=7 (selected) with an 8-dataset target; state the actual H3 criterion and denominator.
+6. **Missing CIs/uncertainty:** Spearman ρ values (0.3273, 0.4727, −0.8) reported without CIs; Exp 2 dedup mean (0.0246) and compliance mean (0.3636) lack CIs; Exp 1 high-resource group is degenerate (n=3, all 0.0) — the +28.6375 gap should be labeled uninformative, not a "gap in favor of underrepresented languages."
 
-7. **Missing/degenerate uncertainty.** Post-clean CI [0.0, 0.0] and dedup fraction 0.95% are descriptive with no CI; paired n = 4 (Exp 1) and n = 7 (Exp 2) are small — add CIs/permutation tests or explicitly mark as descriptive. `lift_p_paired` is null in JSON; report that.
+7. **Causal/overclaim risk:** "Cleaning did not lift scores" is fine, but "License purity is the binding constraint" is an inference not directly tested (no license-filtered re-audit); rephrase as a hypothesis. Also "H1 not observed" is stated as "underrepresented languages win" — the honest reading is both groups are unusable; keep that framing.
 
-8. **Judge-verdict asymmetry.** HelpSteer3 (×2) is `partially_valid` yet counted as "ready"/published-eligible; state how partially_valid rows are treated in the publish gate.
-
-9. **Figures unverifiable.** `figures/fig1_main_results.png` and `fig2_ablation.png` are referenced but not checked against the JSON; confirm they match the reported means/CIs.
-
-10. **Provenance.** Appendix A prior-iteration numbers are explicitly not re-verified — keep that caveat prominent and do not let them be cited as current results.
+8. **Provenance:** Exp 2 uses a different dataset set than Exp 1 (adds Salesforce/wikitext, 3dcodeverse; drops fine-news/MAVOS-DD/etc.) — the paper notes this, but the 28.6375 vs 20.8273 comparison should be explicitly marked non-comparable in the abstract, not just in Limitations.
