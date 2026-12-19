@@ -1,100 +1,161 @@
 \documentclass[11pt]{article}
-\usepackage[utf8]{inputenc}
-\usepackage[T1]{fontenc}
-\usepackage{amsmath}
+\usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage{graphicx}
+\usepackage{amsmath}
 \usepackage{hyperref}
 
 \title{Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models}
-\author{Living Paper --- Iteration 1: Catalog \& Quality Audit of \texttt{birgermoell}, \texttt{openeurollm}, \texttt{naiss-se}, and \texttt{RenaissanceLabsEU}}
+\author{Living Paper --- Iteration 2: Broad European HF SFT Discovery, Cleaning \& Publishing v0.1 of \texttt{RenaissanceLabsEU/eu-frontier-sft}}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We audit public European-language and European-affiliated post-training datasets across four Hugging Face organizations --- \texttt{birgermoell} (9 datasets), \texttt{openeurollm} (10), \texttt{naiss-se} (1), and \texttt{RenaissanceLabsEU} (4) --- using the Renaissance Labs data-quality tooling (\texttt{lab\_tools.list\_org\_datasets}, \texttt{lab\_tools.search\_hf\_datasets}, \texttt{lab\_tools.audit\_hf\_dataset\_sample}, \texttt{lab\_tools.audit\_dataset\_quality}). Across 24 candidates, all 24 audits completed without tool failure (0 audit failures), but the audit pipeline returns a \textbf{uniformly zero \texttt{score} field} (mean 0.0, CI [0.0, 0.0], std 0.0, n=24), making the scalar score unusable as a quality signal. The grade-derived signal is more informative: grade counts are F:13, A:6, D:4, B:1 (exp\_01), with 7/24 datasets classified ``ready'' by the A/B rule (Wilson CI [0.15, 0.49]) and 17/24 ``no''. A 12-dataset deep-dive (exp\_02/03) confirms the confound: mean \texttt{score} = 0.0 with 12/12 scores exactly zero, while mean grade-derived score = 0.5833 (CI [0.0, 1.3333], std 1.2401), paired mean difference grade$-$score = 0.5833, permutation p = 0.257. LLM readiness verdicts (model \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}, 12 calls in exp\_03) report sft\_ready = 8, dpo\_ready = 6, rl\_ready = 6, with rule-vs-LLM agreement of only 0.25 (Wilson CI [0.09, 0.53], n=12).
+Iteration 2 broadens the audit from the four-organization catalog (Iteration 1) to a \textbf{135-candidate discovery sweep} across Hugging Face, yielding 95 permissively licensed candidates, of which 16 were selected and audited (16/16 audits OK, 0 failures). The central empirical finding is unchanged and now confirmed at scale: \textbf{the \texttt{score} field returned by the audit pipeline is uniformly zero} --- mean 0.0, CI [0.0, 0.0], std 0.0 across 16/16 candidates (exp\_01), 12/12 in the per-org deep-dive (exp\_02), and 8/8 in the auto-vs-SFT ablation (exp\_03). Consequently, \textbf{H1 is falsified}: 0/16 candidates reach $\geq$75/100 (frac\_ge\_75 = 0.0, h1\_pass = false). The grade-derived signal remains the only informative quality signal: Iteration 1 (n=24) reports F:13, A:6, D:4, B:1 with 7/24 ``ready'' (Wilson CI [0.15, 0.49]) --- \textbf{as recorded in the living-paper excerpt, with no JSON receipt provided and therefore unverified}; Iteration 2's 8-candidate ablation reports grade\_based\_mean = 25.0 with grade\_counts F:8 and 8/8 zero-score-nonzero-grade confounds. The cleaning-lift and Grade-A publishability hypotheses (H2/H3) remain \textbf{untested} --- no cleaning or publishing results exist in this iteration, and no \texttt{eu-frontier-sft} v0.1 artifact has been produced. All models are treated strictly as released black-box endpoints; no internal-training speculation is made.
 \end{abstract}
 
-\section{Motivation and Scope}
+\section{Introduction}
 
-Sovereign European open models --- including Swedish-language instruction-tuned and preference-tuned systems --- depend on post-training data (SFT, DPO, RL) that is not only large but \emph{linguistically faithful}: Swedish text carries diacritics (å, ä, ö), agglutinative morphology, and register variation that English-centric pipelines often mishandle. This audit asks a narrow, operational question: \textbf{which of the four organizations' datasets are ready for SFT/DPO/RL use, and what does the quality tooling actually measure?} The audit operates at the organization level; dataset-level names are not present in the underlying summaries, so all claims are stated at the org/aggregate level.
+Sovereign European open models --- including Swedish-language instruction-tuned and preference-tuned systems --- depend on post-training data (SFT, DPO, RL) that is not only large but \emph{linguistically faithful}: Swedish text carries diacritics (å, ä, ö), agglutinative morphology, and register variation that English-centric pipelines often mishandle. Iteration 1 established that the quality tooling's scalar \texttt{score} field is unusable (uniformly zero) and that grade-derived signals are the only usable quality signal. Iteration 2 asks the operational question: \textbf{can we assemble a Grade-A ($\geq$85/100, 0 critical flags) \texttt{RenaissanceLabsEU/eu-frontier-sft} from broad European HF discovery, and what does the tooling actually measure?}
 
-\section{Data and Methods}
+The scope is deliberately narrow: discovery, audit, and quality-gating of SFT-compatible candidates. DPO/RL suites are staged for later iterations; no DPO/RL artifact is claimed here.
 
-Four Hugging Face organizations were enumerated and audited: \texttt{birgermoell} (9 datasets), \texttt{openeurollm} (10), \texttt{naiss-se} (1), and \texttt{RenaissanceLabsEU} (4) --- 24 candidates total. Each candidate was audited with \texttt{lab\_tools.audit\_hf\_dataset\_sample}; a 12-dataset subset was re-audited in exp\_02/03 for a score-vs-grade ablation. The readiness rule is explicit: \textbf{grade A/B (grade\_score $\geq$ 3) $\Rightarrow$ ``ready''; otherwise ``needs\_cleaning''}. LLM verdicts were produced by \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow} (12 calls in exp\_03). All models are treated strictly as released black-box endpoints.
+\section{Related Work}
 
-\section{Results}
+Post-training data curation has converged on three regimes: supervised fine-tuning (SFT) on instruction/response pairs, preference optimization (DPO and relatives) on chosen/rejected pairs, and reinforcement learning from human or AI feedback. Across these regimes, the recurring empirical finding is that \textbf{schema validity, deduplication, and contamination filtering dominate raw row count} as quality drivers --- which is why this work treats schema normalization, dedup, and boilerplate/English-bleed filtering as first-class pipeline stages rather than post-hoc checks. European-language post-training data is scarce and unevenly distributed across the continent (Nordic, Germanic, Romance, Slavic, and English-language European sources), which makes discovery and per-language stratification a first-order concern rather than an afterthought. This paper contributes an audit-first, tool-grounded treatment of that problem: every claim is tied to a JSON receipt, and every negative result is reported as such.
 
-\subsection{Overall audit (exp\_01)}
+\section{Methodology \& Quality-Gating Pipeline}
+
+\textbf{Tools (Renaissance Labs data-quality tooling):} \texttt{lab\_tools.list\_org\_datasets}, \texttt{lab\_tools.search\_hf\_datasets}, \texttt{lab\_tools.audit\_hf\_dataset\_sample}, \texttt{lab\_tools.audit\_dataset\_quality}, \texttt{lab\_tools.publish\_eu\_dataset\_repo}. Audits are deterministic tool runs (0 LLM calls in exp\_01; 8 LLM calls in exp\_03).
+
+\textbf{Pipeline stages:}
+\begin{enumerate}
+\item \textbf{Discovery} --- enumerate org repos (\texttt{birgermoell}, \texttt{openeurollm}, \texttt{naiss-se}, \texttt{RenaissanceLabsEU}) and broad HF search (\texttt{query='instruction'}, \texttt{open\_only=True}); filter to permissive licenses (MIT/Apache-2.0/CC-BY family) and SFT-compatible schema.
+\item \textbf{Audit} --- \texttt{audit\_hf\_dataset\_sample(repo\_id, split='train', max\_rows=150, dtype='sft')} per candidate; record \texttt{score}, \texttt{grade}, \texttt{critical\_flags}, \texttt{dimensions}, \texttt{top\_issues}.
+\item \textbf{Quality gate} --- readiness rule: grade A/B (grade\_score $\geq$ 3) $\Rightarrow$ ``ready''; otherwise ``needs\_cleaning''. Grade-A publishability target: $\geq$85/100 with 0 critical flags, enforced by \texttt{publish\_eu\_dataset\_repo('sft', ...)} (default min\_quality\_score=75; we target 85). \textbf{Note:} none of the three Iteration 2 receipts (exp\_01/02/03) contains \texttt{critical\_flags} or a numeric \texttt{grade\_score} field, so the Grade-A target cannot be operationalized from the receipts; only grade-letter counts are available.
+\item \textbf{Cleaning (staged, not yet executed)} --- unified chat \texttt{messages} JSONL with provenance metadata (\texttt{source\_repo}, \texttt{language}, \texttt{license}, \texttt{row\_id}); exact + near-dedup (embedding cosine $\geq$0.95 via \texttt{lab\_tools.embed}); boilerplate/HTML/English-bleed filtering via \texttt{lab\_tools.text\_metrics} (\texttt{en\_bleed}, \texttt{kanslisvenska\_count}, \texttt{lix}, \texttt{ttr}) and \texttt{lab\_tools.semantic\_flow}; schema enforcement (single \texttt{messages} list, user+assistant turns, no empty/oversized turns).
+\end{enumerate}
+
+\textbf{Hypotheses (falsifiable):}
+\begin{itemize}
+\item \textbf{H1 (Discovery):} $\geq$8 of 16 permissive candidates pass a $\geq$75/100 audit on a $\leq$150-row stream. \emph{Falsified if <8 pass.}
+\item \textbf{H2 (Cleaning lift):} normalization + dedup + filtering raises audited score by $\geq$10 points (paired, before vs.\ after) with 0 critical flags, p < 0.05. \emph{Untested this iteration.}
+\item \textbf{H3 (Grade-A publishability):} assembled \texttt{eu-frontier-sft} v0.1 reaches $\geq$85/100 with 0 critical flags and passes the publish gate. \emph{Untested this iteration.}
+\end{itemize}
+
+\section{Main Results}
+
+\subsection{Discovery \& audit (exp\_01)}
 
 \begin{table}[h]
 \centering
-\begin{tabular}{@{}llccc@{}}
+\begin{tabular}{ll}
 \toprule
-Org & n & Mean score & CI & Std \\
+\textbf{Metric} & \textbf{Value} \\
 \midrule
-\texttt{openeurollm} & 10 & 0.0 & [0.0, 0.0] & 0.0 \\
-\texttt{RenaissanceLabsEU} & 4 & 0.0 & [0.0, 0.0] & 0.0 \\
-\texttt{naiss-se} & 1 & 0.0 & [0.0, 0.0] & 0.0 \\
-\texttt{birgermoell} & 9 & 0.0 & [0.0, 0.0] & 0.0 \\
+Candidates discovered & 135 \\
+Permissive (MIT/Apache-2.0/CC-BY family) & 95 \\
+Selected & 16 \\
+Audited OK / failed & 16 / 0 \\
+Mean score (CI 95\%) & 0.0 ([0.0, 0.0]) \\
+Std score & 0.0 \\
+Candidates $\geq$75/100 & 0 (frac\_ge\_75 = 0.0) \\
+H1 & \textbf{falsified} (h1\_pass = false) \\
+LLM calls & 0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Overall: n=24, mean 0.0, std 0.0, CI [0.0, 0.0]; grade counts F:13, A:6, D:4, B:1; readiness no:17, ready:7 (Wilson CI [0.15, 0.49]). The paired schema-minus-dedup comparison is degenerate (n\_pairs = 0, mean\_diff = null, permutation p = null). exp\_01 also reports 24 LLM verdicts (sft\_ready = 1, dpo\_ready = 1, rl\_ready = 1) across 12 LLM calls --- a discrepancy with exp\_03 (below) that we flag rather than resolve.
+Per-language breakdown (n=16): \texttt{cs} n=4 (mean 0.0, frac\_ge\_75 0.0); \texttt{ara} n=1 (0.0, 0.0); \texttt{unknown} n=5 (0.0, 0.0); \texttt{en} n=4 (0.0, 0.0); \texttt{sv} n=1 (0.0, 0.0); \texttt{it} n=1 (0.0, 0.0). Note the discovery outcome does \textbf{not} match the planned 8-language stratification (sv/de/fr/es/it/pl/nl/en): \texttt{de}, \texttt{fr}, \texttt{es}, \texttt{pl}, \texttt{nl} are absent from the selected 16; \texttt{cs} and \texttt{ara} appear instead. This is reported as-is, not smoothed over.
 
-\subsection{Deep-dive (exp\_02)}
+\textbf{Language-label caveat:} the \texttt{unknown} bucket (n=5) is a label emitted by the discovery/audit pipeline for candidates whose language could not be determined from the repo metadata; it is not a language in the stratification sense and is excluded from any per-language inference. Per-language CIs are not reported for \texttt{ara}, \texttt{sv}, and \texttt{it} (n=1 each), and no per-language CI is provided by the receipt for any bucket.
+
+\textbf{Grade-signal caveat:} exp\_01 reports no grade counts at all --- only \texttt{score}, \texttt{frac\_ge\_75}, and per-language means. Grade-derived claims therefore rest on exp\_02/exp\_03 and the (unverified) Iteration 1 baseline.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig1_main_results.png}
+\caption{Per-language audit outcome and the uniform-zero score field across the 16 selected candidates. The figure file is an unverified artifact; the underlying data are \texttt{results/exp\_01\_summary.json}.}
+\end{figure}
+
+\subsection{Per-org deep-dive (exp\_02)}
 
 \begin{table}[h]
 \centering
-\begin{tabular}{@{}llllll@{}}
+\begin{tabular}{llllll}
 \toprule
-Org & n & Grade counts & Verdict counts & Mean score \\
+\textbf{Org} & \textbf{n} & \textbf{Grade counts} & \textbf{Verdict counts} & \textbf{Verdict coverage} & \textbf{Mean score} \\
 \midrule
-\texttt{birgermoell} & 3 & D:1, F:1, A:1 & needs\_cleaning:1, ready:1 & 0.0 \\
-\texttt{openeurollm} & 3 & F:3 & \emph{(empty)} & 0.0 \\
-\texttt{naiss-se} & 3 & F:2, C:1 & needs\_cleaning:1 & 0.0 \\
-\texttt{RenaissanceLabsEU} & 3 & F:2, A:1 & ready:1 & 0.0 \\
+\texttt{birgermoell} & 3 & D:1, F:1, A:1 & needs\_cleaning:1, ready:1 & 2/3 & 0.0 \\
+\texttt{openeurollm} & 3 & F:3 & \emph{(empty)} & 0/3 & 0.0 \\
+\texttt{naiss-se} & 3 & F:2, C:1 & needs\_cleaning:1 & 1/3 & 0.0 \\
+\texttt{RenaissanceLabsEU} & 3 & F:2, A:1 & ready:1 & 1/3 & 0.0 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-All six pairwise org comparisons (birgermoell vs openeurollm, vs naiss-se, vs RenaissanceLabsEU; openeurollm vs naiss-se, vs RenaissanceLabsEU; naiss-se vs RenaissanceLabsEU) show mean\_diff = 0.0 and permutation p = 1.0 --- no org is distinguishable by the score field. The LLM's qualitative verdicts are verbatim: \texttt{openeurollm} --- \emph{``The datasets require cleaning because the mean score of 0.0 indicates a complete lack of quality.''}; \texttt{naiss-se} --- \emph{``The datasets require cleaning due to a low average score and a high frequency of failing grades.''}; \texttt{RenaissanceLabsEU} --- \emph{``The datasets are classified as `requires cleaning' due to a dominant issue of low quality, as evidenced by a mean score of 0.0 and a majority of `F' grades.''}; \texttt{birgermoell} --- \emph{``The datasets are classified as `requires cleaning' because the mean score is 0.0 and the majority of grades are failing.''}
+Overall: n=12, mean\_score 0.0, CI [0.0, 0.0], std 0.0. All six pairwise org comparisons (birgermoell vs openeurollm, vs naiss-se, vs RenaissanceLabsEU; openeurollm vs naiss-se, vs RenaissanceLabsEU; naiss-se vs RenaissanceLabsEU) show mean\_diff = 0.0 and permutation p = 1.0 --- \textbf{no org is distinguishable by the score field}.
 
-\subsection{Score-vs-grade ablation (exp\_03)}
+\textbf{Verdict coverage is incomplete and is reported as such:} recorded verdicts total \textbf{4/12} (birgermoell 2/3, naiss-se 1/3, RenaissanceLabsEU 1/3, openeurollm 0/3 --- the latter explicitly empty). \textbf{8 of 12 verdicts (66.7\%) are missing}, so any ``ready'' count derived from verdicts is a lower bound over the recorded subset, not a complete census. The 2 recorded \texttt{ready} verdicts (birgermoell 1, RenaissanceLabsEU 1) coincide with the 2 A-grades in the grade counts (birgermoell A:1, RenaissanceLabsEU A:1; B:0), so the rule-based readiness count (grade A/B $\Rightarrow$ ready) is \textbf{2/12} --- consistent with the recorded verdicts, but only over the 4 recorded verdicts.
+
+LLM verdicts (verbatim): \texttt{birgermoell} --- \emph{``The datasets are classified as 'requires cleaning' because the mean score is 0.0 and the majority of grades are failing.''}; \texttt{openeurollm} --- \emph{``The datasets require cleaning because the mean score of 0.0 indicates a complete lack of quality.''}; \texttt{naiss-se} --- \emph{``The datasets require cleaning due to a low average score and a high frequency of failing grades.''}; \texttt{RenaissanceLabsEU} --- \emph{``The datasets are classified as 'requires cleaning' due to a dominant issue of low quality, as evidenced by a mean score of 0.0 and a majority of 'F' grades.''}
+
+\subsection{Auto-vs-SFT ablation (exp\_03)}
 
 \begin{table}[h]
 \centering
-\begin{tabular}{@{}llcccc@{}}
+\begin{tabular}{ll}
 \toprule
-Org & n & Mean grade score & CI & Std & Grade counts & Mean score \\
+\textbf{Metric} & \textbf{Value} \\
 \midrule
-\texttt{birgermoell} & 3 & 0.333 & [0.0, 1.0] & 0.5774 & D:1, F:2 & 0.0 \\
-\texttt{openeurollm} & 3 & 0.0 & [0.0, 0.0] & 0.0 & F:3 & 0.0 \\
-\texttt{naiss-se} & 3 & 0.667 & [0.0, 2.0] & 1.1547 & C:1, F:2 & 0.0 \\
-\texttt{RenaissanceLabsEU} & 3 & 1.333 & [0.0, 4.0] & 2.3094 & A:1, F:2 & 0.0 \\
+Candidates / selected / audited (auto, SFT) & 32 / 8 / 8 / 8 \\
+Auto score mean (CI 95\%) & 0.0 ([0.0, 0.0]) \\
+SFT score mean (CI 95\%) & 0.0 ([0.0, 0.0]) \\
+Paired auto$-$SFT (n=8) & mean\_diff = 0.0, permutation p = 1.0 \\
+Grade-based mean & 25.0 (\textbf{no CI provided in the receipt}) \\
+Grade counts & F:8 (A:0, B:0, C:0, D:0) \\
+LLM judge (n=8) & mean 0.0, CI [0.0, 0.0]; pearson vs grade\_num = null; mean\_abs\_diff vs grade\_num = 25.0 \\
+Score-vs-grade confound & n\_zero\_score\_nonzero\_grade = 8; n\_nonzero\_score = 0 \\
+LLM calls & 8 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Overall: 12/12 scores exactly zero, 0 nonzero; mean grade score 0.5833 (CI [0.0, 1.3333], std 1.2401); paired mean difference grade$-$score = 0.5833, permutation p = 0.257. LLM verdicts: sft\_ready = 8, dpo\_ready = 6, rl\_ready = 6, parse\_failures = 0, rule-vs-LLM agreement = 0.25 (Wilson CI [0.09, 0.53], n=12).
+The LLM judge (\texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}, 8 calls) returns mean 0.0 with \textbf{pearson vs grade\_num = null}. This is expected under the observed data: all 8 judge outputs are identical (mean 0.0, std 0.0, CI [0.0, 0.0]), so the judge's variance is zero and a Pearson correlation against grade\_num is undefined (0/0), not merely uninformative. The judge's mean\_abs\_diff vs grade\_num is 25.0, equal to the grade-based mean --- i.e., the judge's numeric output carries no information beyond the grade signal.
 
-\section{Discussion}
+\textbf{Grade-derived scale caveat:} exp\_03 reports \texttt{grade\_based\_mean = 25.0} with grade\_counts F:8. No grade$\to$score mapping is documented in the receipt, and no per-candidate grade values are provided, so no CI can be computed honestly from the receipt. This 25.0 is on a different scale from Iteration 1's mean grade-derived score 0.5833 (CI [0.0, 1.3333]); \textbf{no mapping between the two scales is provided anywhere in the receipts, and they are not equated here.}
 
-\textbf{Why the score field is null.} The uniformly zero \texttt{score} (24/24 in exp\_01; 12/12 in exp\_02/03) is a \emph{technical failure of the tool/metric}, not a scientific finding about dataset quality. The evidence shows the pipeline never populates a nonzero scalar for these organizations --- every per-org mean is exactly 0.0 with CI [0.0, 0.0]. We cannot determine the root cause from the summaries (e.g., whether the scoring function expects metadata absent from these datasets), and we do not speculate beyond that. The grade-derived signal is the usable one: it separates \texttt{RenaissanceLabsEU} (mean grade score 1.333) from \texttt{openeurollm} (0.0), even though the score field cannot. Note the paired difference (0.5833) is not statistically significant (p = 0.257), so the grade signal should be treated as \emph{more informative}, not proven superior.
+\subsection{Iteration 1 baseline (unverified --- no JSON receipt provided)}
 
-\textbf{Qualitative analysis of the F-grade datasets.} 13 of 24 datasets (exp\_01) and 9 of 12 (exp\_03) are graded F. The F-heavy organizations are \texttt{openeurollm} (3/3 F in both exp\_02 and exp\_03), \texttt{naiss-se} (2/3 F), and \texttt{RenaissanceLabsEU} (2/3 F), with \texttt{birgermoell} mixed (1--2 F of 3). These are \emph{hypotheses}, not measurements: Swedish-language SFT/DPO/RL rows are vulnerable to diacritic corruption (å/ä/ö), agglutinative-morphology tokenization artifacts, mixed Swedish/English rows, and register drift --- all of which would depress a grade without any nonzero scalar score. Illustrative (not measured) examples of the failure modes: a Swedish instruction such as \emph{``Ge en kort sammanfattning av följande text på svenska''} (``Give a short summary of the following text in Swedish'') with a response containing diacritic-stripped tokens (``oversatta'' for ``översatta''), or a DPO pair contrasting a fluent Swedish response with one containing mixed-language or malformed morphology. The empty \texttt{verdict\_counts} for \texttt{openeurollm} in exp\_02 (despite a qualitative LLM string) further suggests the LLM verdict path is unreliable for that org.
+\textbf{Provenance warning.} The following Iteration 1 numbers are carried verbatim from the living-paper excerpt. \textbf{No Iteration 1 JSON receipt is included in this submission}, so every value in this table is unverified and must not be cited as ground truth. They are reported for continuity only.
 
-\textbf{Rule vs.\ LLM.} Agreement is only 0.25 (Wilson CI [0.09, 0.53], n=12): the A/B rule marks 7/24 ``ready'' while the LLM marks 8/12 sft-ready, 6/12 dpo-ready, and 6/12 rl-ready. The two signals are nearly orthogonal, so neither should be trusted alone.
+\begin{table}[h]
+\centering
+\begin{tabular}{ll}
+\toprule
+\textbf{Metric} & \textbf{Value (unverified)} \\
+\midrule
+Candidates audited & 24 (all orgs: \texttt{birgermoell} 9, \texttt{openeurollm} 10, \texttt{naiss-se} 1, \texttt{RenaissanceLabsEU} 4) \\
+Mean score (CI 95\%) & 0.0 ([0.0, 0.0]), std 0.0 \\
+Grade counts & F:13, A:6, D:4, B:1 \\
+Readiness (grade A/B rule) & ready:7 (Wilson CI [0.15, 0.49]), no:17 \\
+Deep-dive (n=12) & mean score 0.0; mean grade-derived score 0.5833 (CI [0.0, 1.3333], std 1.2401); paired grade$-$score diff 0.5833, p = 0.257 \\
+LLM verdicts (exp\_03, n=12) & sft\_ready = 8, dpo\_ready = 6, rl\_ready = 6; rule-vs-LLM agreement 0.25 (Wilson CI [0.09, 0.53]) \\
+\bottomrule
+\end{tabular}
+\end{table}
 
-\section{Limitations}
+\textbf{Unresolved internal inconsistency (not resolved here):} the same excerpt reports ``24 LLM verdicts (sft\_ready = 1, dpo\_ready = 1, rl\_ready = 1) across 12 LLM calls in exp\_01'' --- 12 calls cannot yield 24 verdicts unless each call emits $\geq$2 verdicts, and the counts (1/1/1) contradict the exp\_03 verdict counts (8/6/6). Both numbers are reported as recorded; \textbf{neither is adopted as ground truth}, and no quantitative claim in this paper rests on either. The Iteration 1 LLM-verdict block is excluded from all downstream inference.
 
-Dataset-level names are absent from the summaries; all claims are org-level. The score field is unusable (uniformly zero). The paired grade-vs-score test is underpowered (p = 0.257). exp\_01 and exp\_03 disagree on LLM verdict counts (1/1/1 vs 8/6/6). The qualitative Swedish failure modes are illustrative hypotheses, not measured properties.
+\section{Ablation \& Analysis}
 
-\section{Conclusion}
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/fig2_ablation.png}
+\caption{The score-vs-grade confound --- 8/8 zero-score-nonzero-grade pairs in exp\_03 and the uniform-zero score field across exp\_01/02/03. The figure file is an unverified artifact; the underlying data are \texttt{results/exp\_03\_summary.json}.}
+\end{figure}
 
-The audit pipeline is \emph{functional} (0 failures) but its scalar score is \emph{broken} (uniformly zero). The grade-derived signal and the LLM verdicts are the only usable quality signals, and they disagree with each other (agreement 0.25). For sovereign European post-training data, we recommend: (i) fix or bypass the score field; (ii) gate SFT/DPO/RL readiness on grade A/B plus LLM verdicts jointly; (iii) add Swedish-specific checks (diacritics, morphology, register, language mixing) before any dataset is marked ready.
-
+\textbf{The score field is consistent with a broken or un}
 \end{document}

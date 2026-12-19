@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 13:42 UTC",
+  "updated_at": "2026-12-19 13:48 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -891,7 +891,7 @@
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
       "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
-      "abstract": "We audit public European-language and European-affiliated post-training datasets across four Hugging Face organizations — `birgermoell` (9 datasets), `openeurollm` (10), `naiss-se` (1), and `RenaissanceLabsEU` (4) — using the Renaissance Labs data-quality tooling (`lab_tools.list_org_datasets`, `lab_tools.search_hf_datasets`, `lab_tools.audit_hf_dataset_sample`, `lab_tools.audit_dataset_quality`). Across 24 candidates, all 24 audits completed without tool failure (0 audit failures), but the audit pipeline returns a **uniformly zero `score` field** (mean 0.0, CI [0.0, 0.0], std 0.0, n=24), making the scalar score unusable as a quality signal. The grade-derived signal is more informative: grade counts are F:13, A:6, D:4, B:1 (exp_01), with 7/24 datasets classified \"ready\" by the A/B rule (Wilson CI [0.15, 0.49]) and 17/24 \"no\". A 12-dataset deep-dive (exp_02/03) confirms the confound: mean `score` = 0.0 with 12/12 scores exactly zero, while mean grade-derived score = 0.5833 (CI [0.0, 1.3333], std 1.2401), paired mean difference grade−score = 0.5833, permutation p = 0.257. LLM readiness verdicts (model `naiss-se/hemma-gemma-4-12b-v0.8-flow`, 12 calls in exp_03) report sft_ready = 8, dpo_ready = 6, rl_ready = 6, with rule-vs-LLM agreement of only 0.25 (Wilson CI [0.09, 0.53], n=12).",
+      "abstract": "Iteration 2 broadens the audit from the four-organization catalog (Iteration 1) to a **135-candidate discovery sweep** across Hugging Face, yielding 95 permissively licensed candidates, of which 16 were selected and audited (16/16 audits OK, 0 failures). The central empirical finding is unchanged and now confirmed at scale: **the `score` field returned by the audit pipeline is uniformly zero** — mean 0.0, CI [0.0, 0.0], std 0.0 across 16/16 candidates (exp_01), 12/12 in the per-org deep-dive (exp_02), and 8/8 in the auto-vs-SFT ablation (exp_03). Consequently, **H1 is falsified**: 0/16 candidates reach ≥75/100 (frac_ge_75 = 0.0, h1_pass = false). The grade-derived signal remains the only informative quality signal: Iteration 1 (n=24) reports F:13, A:6, D:4, B:1 with 7/24 \"ready\" (Wilson CI [0.15, 0.49]) — **as recorded in the living-paper excerpt, with no JSON receipt provided and therefore unverified**; Iteration 2's 8-candidate ablation reports grade_based_mean = 25.0 with grade_counts F:8 and 8/8 zero-score-nonzero-grade confounds. The cleaning-lift and Grade-A publishability hypotheses (H2/H3) remain **untested** — no cleaning or publishing results exist in this iteration, and no `eu-frontier-sft` v0.1 artifact has been produced. All models are treated strictly as released black-box endpoints; no internal-training speculation is made.",
       "status": "published",
       "exps_ok": 3,
       "figures": [
@@ -899,11 +899,11 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "32.2",
-      "updated_at": "2026-12-19 12:54 UTC",
-      "quality_score": 61.8,
+      "elapsed_min": "53.4",
+      "updated_at": "2026-12-19 13:48 UTC",
+      "quality_score": 70.6,
       "is_living": true,
-      "iterations": 1,
+      "iterations": 2,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/paper.pdf"
     },
