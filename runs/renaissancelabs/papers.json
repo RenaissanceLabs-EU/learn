@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 12:28 UTC",
+  "updated_at": "2026-12-19 12:39 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -893,8 +893,11 @@
       "title": "Paper 62 Eu Frontier Posttrain Datasets",
       "abstract": "",
       "status": "running",
-      "exps_ok": 1,
-      "figures": [],
+      "exps_ok": 3,
+      "figures": [
+        "fig1_main_results.png",
+        "fig2_ablation.png"
+      ],
       "has_pdf": false,
       "elapsed_min": "—",
       "updated_at": "2026-12-19 12:22 UTC",
