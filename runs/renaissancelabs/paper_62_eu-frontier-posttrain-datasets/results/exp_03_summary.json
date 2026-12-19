@@ -1,82 +1,138 @@
 {
-  "experiment": "exp_03_targeted_ablation_judge_position_bias_and_filter_gain",
-  "model": "hemma-inkling-2-mini-v0.7",
-  "n_candidates": 4,
-  "audits": [
-    {
-      "repo": "jonasaise/dpo-swedish-interpreted",
-      "score": 95.12,
-      "grade": "A",
-      "verdict": "ready"
-    },
-    {
-      "repo": "jonasaise/dpo-french-interpreted",
-      "score": 95.04,
-      "grade": "A",
-      "verdict": "ready"
-    },
-    {
-      "repo": "LiquidAI/grounded-qa",
-      "score": 93.93,
-      "grade": "A",
-      "verdict": "ready"
-    },
-    {
-      "repo": "BramVanroy/ultra_feedback_dutch_cleaned",
-      "score": 84.47,
-      "grade": "B",
-      "verdict": "ready"
-    }
+  "experiment": "exp_03_ablation",
+  "description": "Canonical vs free_text prompting ablation across two models",
+  "n_tasks": 12,
+  "conditions": [
+    "canonical",
+    "free_text"
   ],
-  "baseline_mean_score": 92.14,
-  "baseline_ci95": {
-    "n": 4,
-    "mean": 92.14,
-    "std": 5.1421,
-    "ci_low": 87.1125,
-    "ci_high": 95.08
-  },
-  "n_rows_streamed": 400,
-  "n_gated_rows": 12,
-  "gated_local_audit": {
-    "error": "\n  File \"/Users/birger/.renaissance-skills/dataset-quality/scripts/dataset_quality.py\", line 1455, in evaluate_dataset\n    overall = sum(dimensions[k][\"score\"] * weights[k] for k in weights)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/birger/.renaissance-skills/dataset-quality/scripts/dataset_quality.py\", line 1455, in <genexpr>\n    overall = sum(dimensions[k][\"score\"] * weights[k] for k in weights)\n                  ~~~~~~~~~~^^^\nKeyError: 'posttrain'\n",
-    "score": 0.0,
-    "grade": "F",
-    "verdict": "error"
-  },
-  "quality_gain_delta": -92.14,
-  "judge_ablation": {
-    "n_pairs": 12,
-    "consistency_rate": 0.0,
-    "consistency_ci95": {
-      "n": 12,
-      "mean": 0.0,
-      "std": 0.0,
-      "ci_low": 0.0,
-      "ci_high": 0.0
+  "models": {
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow": {
+      "conditions": {
+        "canonical": {
+          "n": 12,
+          "n_errors": 0,
+          "accuracy_mean": 1.0,
+          "accuracy_ci95": [
+            1.0,
+            1.0
+          ],
+          "text_metrics_mean": {
+            "burstiness": 0.0,
+            "kanslisvenska_count": 0.0,
+            "kanslisvenska_per_100w": 0.0,
+            "lix": 17.666666666666668,
+            "sentences": 0.0,
+            "sv_diacritics_per_100w": 0.0,
+            "ttr": 1.0,
+            "words": 1.0
+          },
+          "semantic_flow_mean": {
+            "n_units": 1.0,
+            "sem_curvature": 0.0,
+            "sem_efficiency": 0.0,
+            "sem_velocity": 0.0
+          }
+        },
+        "free_text": {
+          "n": 12,
+          "n_errors": 0,
+          "accuracy_mean": 0.9166666666666666,
+          "accuracy_ci95": [
+            0.75,
+            1.0
+          ],
+          "text_metrics_mean": {
+            "burstiness": 8.864166666666668,
+            "kanslisvenska_count": 0.0,
+            "kanslisvenska_per_100w": 0.0,
+            "lix": 40.21,
+            "sentences": 4.0,
+            "sv_diacritics_per_100w": 0.0,
+            "ttr": 0.6107083333333333,
+            "words": 69.66666666666667
+          },
+          "semantic_flow_mean": {
+            "n_units": 6.25,
+            "sem_curvature": 0.6523333333333333,
+            "sem_efficiency": 0.282725,
+            "sem_velocity": 0.3499916666666667
+          }
+        }
+      },
+      "paired_diff_free_minus_canonical": {
+        "n_pairs": 12,
+        "mean_diff": -0.08333333333333333,
+        "ci95": [
+          -0.25,
+          0.0
+        ],
+        "permutation_p_value": 1.0
+      }
     },
-    "flip_rate": 1.0,
-    "length_bias_rate": null,
-    "n_judged_both_sides": 0
+    "hemma-inkling-2-mini-v0.7": {
+      "conditions": {
+        "canonical": {
+          "n": 12,
+          "n_errors": 0,
+          "accuracy_mean": 1.0,
+          "accuracy_ci95": [
+            1.0,
+            1.0
+          ],
+          "text_metrics_mean": {
+            "burstiness": 0.0,
+            "kanslisvenska_count": 0.0,
+            "kanslisvenska_per_100w": 0.0,
+            "lix": 17.666666666666668,
+            "sentences": 0.0,
+            "sv_diacritics_per_100w": 0.0,
+            "ttr": 1.0,
+            "words": 1.0
+          },
+          "semantic_flow_mean": {
+            "n_units": 1.0,
+            "sem_curvature": 0.0,
+            "sem_efficiency": 0.0,
+            "sem_velocity": 0.0
+          }
+        },
+        "free_text": {
+          "n": 12,
+          "n_errors": 0,
+          "accuracy_mean": 1.0,
+          "accuracy_ci95": [
+            1.0,
+            1.0
+          ],
+          "text_metrics_mean": {
+            "burstiness": 0.4166666666666667,
+            "kanslisvenska_count": 0.0,
+            "kanslisvenska_per_100w": 0.0,
+            "lix": 33.83416666666667,
+            "sentences": 1.25,
+            "sv_diacritics_per_100w": 0.0,
+            "ttr": 0.8332416666666668,
+            "words": 18.0
+          },
+          "semantic_flow_mean": {
+            "n_units": 3.75,
+            "sem_curvature": 0.6381583333333333,
+            "sem_efficiency": 0.4432333333333333,
+            "sem_velocity": 0.3744
+          }
+        }
+      },
+      "paired_diff_free_minus_canonical": {
+        "n_pairs": 12,
+        "mean_diff": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "permutation_p_value": 1.0
+      }
+    }
   },
-  "semantic_flow": {
-    "n_pairs": 12,
-    "mean_chosen": 0.43093333333333333,
-    "mean_rejected": 0.41450000000000004,
-    "paired_diff_chosen_minus_rejected": 0.01643333333333334,
-    "paired_diff_ci95": {
-      "n": 12,
-      "mean": 0.0164,
-      "std": 0.0982,
-      "ci_low": -0.0342,
-      "ci_high": 0.0694
-    },
-    "paired_permutation_p": 0.58288
-  },
-  "llm_calls": 24,
-  "notes": [
-    "Position-swap ablation: each gated pair is judged twice (chosen as A vs rejected as A); flips reveal position/label bias.",
-    "Semantic flow now actually computed (Exp 2 left it null).",
-    "Quality gain = local audit of gated JSONL minus mean baseline audit score."
-  ]
+  "total_calls": 48
 }
