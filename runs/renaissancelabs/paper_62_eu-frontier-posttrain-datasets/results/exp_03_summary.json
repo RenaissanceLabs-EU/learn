@@ -1,138 +1,41 @@
 {
   "experiment": "exp_03_ablation",
-  "description": "Canonical vs free_text prompting ablation across two models",
-  "n_tasks": 12,
-  "conditions": [
-    "canonical",
-    "free_text"
-  ],
-  "models": {
-    "naiss-se/hemma-gemma-4-12b-v0.8-flow": {
-      "conditions": {
-        "canonical": {
-          "n": 12,
-          "n_errors": 0,
-          "accuracy_mean": 1.0,
-          "accuracy_ci95": [
-            1.0,
-            1.0
-          ],
-          "text_metrics_mean": {
-            "burstiness": 0.0,
-            "kanslisvenska_count": 0.0,
-            "kanslisvenska_per_100w": 0.0,
-            "lix": 17.666666666666668,
-            "sentences": 0.0,
-            "sv_diacritics_per_100w": 0.0,
-            "ttr": 1.0,
-            "words": 1.0
-          },
-          "semantic_flow_mean": {
-            "n_units": 1.0,
-            "sem_curvature": 0.0,
-            "sem_efficiency": 0.0,
-            "sem_velocity": 0.0
-          }
-        },
-        "free_text": {
-          "n": 12,
-          "n_errors": 0,
-          "accuracy_mean": 0.9166666666666666,
-          "accuracy_ci95": [
-            0.75,
-            1.0
-          ],
-          "text_metrics_mean": {
-            "burstiness": 8.864166666666668,
-            "kanslisvenska_count": 0.0,
-            "kanslisvenska_per_100w": 0.0,
-            "lix": 40.21,
-            "sentences": 4.0,
-            "sv_diacritics_per_100w": 0.0,
-            "ttr": 0.6107083333333333,
-            "words": 69.66666666666667
-          },
-          "semantic_flow_mean": {
-            "n_units": 6.25,
-            "sem_curvature": 0.6523333333333333,
-            "sem_efficiency": 0.282725,
-            "sem_velocity": 0.3499916666666667
-          }
-        }
-      },
-      "paired_diff_free_minus_canonical": {
-        "n_pairs": 12,
-        "mean_diff": -0.08333333333333333,
-        "ci95": [
-          -0.25,
-          0.0
-        ],
-        "permutation_p_value": 1.0
-      }
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_total": 16,
+  "n_ok": 16,
+  "llm_calls": 48,
+  "conditions": {
+    "v0.2_regressed": {
+      "n_total": 8,
+      "n_ok": 8,
+      "mean_composite": 18.881183159722223,
+      "ci95_composite": [
+        15.610822569444444,
+        21.627663194444445
+      ],
+      "mean_text_metrics": 34.250794444444445,
+      "mean_semantic_flow": 3.511571875
     },
-    "hemma-inkling-2-mini-v0.7": {
-      "conditions": {
-        "canonical": {
-          "n": 12,
-          "n_errors": 0,
-          "accuracy_mean": 1.0,
-          "accuracy_ci95": [
-            1.0,
-            1.0
-          ],
-          "text_metrics_mean": {
-            "burstiness": 0.0,
-            "kanslisvenska_count": 0.0,
-            "kanslisvenska_per_100w": 0.0,
-            "lix": 17.666666666666668,
-            "sentences": 0.0,
-            "sv_diacritics_per_100w": 0.0,
-            "ttr": 1.0,
-            "words": 1.0
-          },
-          "semantic_flow_mean": {
-            "n_units": 1.0,
-            "sem_curvature": 0.0,
-            "sem_efficiency": 0.0,
-            "sem_velocity": 0.0
-          }
-        },
-        "free_text": {
-          "n": 12,
-          "n_errors": 0,
-          "accuracy_mean": 1.0,
-          "accuracy_ci95": [
-            1.0,
-            1.0
-          ],
-          "text_metrics_mean": {
-            "burstiness": 0.4166666666666667,
-            "kanslisvenska_count": 0.0,
-            "kanslisvenska_per_100w": 0.0,
-            "lix": 33.83416666666667,
-            "sentences": 1.25,
-            "sv_diacritics_per_100w": 0.0,
-            "ttr": 0.8332416666666668,
-            "words": 18.0
-          },
-          "semantic_flow_mean": {
-            "n_units": 3.75,
-            "sem_curvature": 0.6381583333333333,
-            "sem_efficiency": 0.4432333333333333,
-            "sem_velocity": 0.3744
-          }
-        }
-      },
-      "paired_diff_free_minus_canonical": {
-        "n_pairs": 12,
-        "mean_diff": 0.0,
-        "ci95": [
-          0.0,
-          0.0
-        ],
-        "permutation_p_value": 1.0
-      }
+    "v0.3_dedup_pl_nl_aug": {
+      "n_total": 8,
+      "n_ok": 8,
+      "mean_composite": 18.911888541666666,
+      "ci95_composite": [
+        15.578303645833335,
+        21.84731875
+      ],
+      "mean_text_metrics": 34.312870833333335,
+      "mean_semantic_flow": 3.51090625
     }
   },
-  "total_calls": 48
+  "paired_comparison": {
+    "comparison": "v0.3_dedup_pl_nl_aug - v0.2_regressed",
+    "n_paired": 8,
+    "mean_diff": 0.03070538194444583,
+    "ci95_diff": [
+      -0.42705572916666545,
+      0.4792168402777788
+    ],
+    "permutation_p_value": 0.9151084891510849
+  }
 }
