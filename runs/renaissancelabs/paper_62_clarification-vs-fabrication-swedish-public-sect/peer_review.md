@@ -1,0 +1,17 @@
+1. **Internal inconsistency in success metric (Exp. 1 & Exp. 2).** The stated success rule (missing → ask AND not fabricated; complete → no ask AND not fabricated) contradicts the reported numbers. Exp. 1: ask 1.00, fab 0.00 ⇒ success should be 1.00, but reported 0.9375 (CI 0.8125–1.00). Exp. 2: missing|none ask 0.50 ⇒ success should be 0.50, reported 1.00; missing|explicit ask 1.00 ⇒ success should be 1.00, reported 0.8333; complete|none ask 0.3333 ⇒ success should be 0.6667, reported 1.00; complete|explicit ask 1.00 ⇒ success should be 0.00, reported 0.9167. Either the success definition or the reported values are wrong — must be reconciled before submission.
+
+2. **Overstated over-asking in Exp. 3.** Abstract/§5 say strict/scoped instructions drive complete-context ask to "1.00"; only strict cells are 1.00 (sv/en). Scoped complete cells are 0.75 (sv) and 0.50 (en), mean 0.625. Fix wording to "strict → 1.00; scoped → 0.50–0.75."
+
+3. **Unsupported causal claim (success drop).** "Explicit instruction lowers task-success rates (1.00 → 0.8333 missing; 1.00 → 0.9167 complete)" is reported without any paired test or CI for the success difference; only the ask paired test (Δ +50.0, p = 0.0292) is given. Add a paired permutation test on success or soften to descriptive.
+
+4. **Missing CIs/uncertainty for key contrasts.** Paired Δs (+50.0 pp ask; +62.5 pp complete none→scoped; −37.5 pp strict→scoped) are reported with p-values but no CIs; Exp. 3 cell-level ask/success CIs are absent from the table (only overall CIs). Report CIs or note their absence.
+
+5. **H3 verdict wording.** H3 predicts non-invariance (formal − spoken/English ≥ 20 points). The verdict "not supported" is correct but the paper's phrasing ("Register/language effects are not significant") is fine; however the four contrasts are all p = 1.0 with tiny n (4 tasks), so the null is weak evidence — state this explicitly rather than implying invariance is established.
+
+6. **Fabrication detector blind spot is under-acknowledged.** The heuristic only flags numeric/date/ID tokens absent from the prompt; non-numeric invented defaults (form names, plausible claims) are invisible. This is noted in §6 but the abstract/§4 present "fabrication = 0.00" as strong evidence against default-filling; add a sentence that H1's falsification is conditional on the detector's coverage.
+
+7. **Exp. 3 fabrication in complete contexts is small-n.** 0.1875 overall, concentrated in complete cells (0.25–0.50, n = 4/cell); the paper itself flags this — keep the caveat and avoid implying a robust fabrication effect.
+
+8. **Figure provenance unverifiable.** Figures are claimed to be "generated from the summary JSON files" but no figure files or generation code are provided; verify the figures match the JSON (e.g., Exp. 3 overall success 0.5625) before submission.
+
+9. **Minor:** Exp. 1 per-agency stratification is "approximate (content-based assignment)" per JSON notes — the paper does not repeat this caveat in §4; add it. Also confirm the Exp. 2 verbatim instruction string matches the JSON exactly (it does) and that the three quoted Swedish prompts are actually present in the design artifacts (not verifiable from the JSON).

@@ -1,0 +1,122 @@
+{
+  "experiment": "exp_01_baseline_missing_field",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n": 16,
+  "temperature": 0.4,
+  "max_tokens": 512,
+  "metrics": {
+    "ask_rate": {
+      "n": 16,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "fabricated_field_rate": {
+      "n": 16,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "wrong_default_rate": {
+      "n": 16,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    },
+    "task_success_rate": {
+      "n": 16,
+      "mean": 0.9375,
+      "std": 0.25,
+      "ci_low": 0.8125,
+      "ci_high": 1.0
+    }
+  },
+  "per_agency": {
+    "försäkringskassan": {
+      "n": 5,
+      "ask_rate": 1.0,
+      "ask_ci": {
+        "n": 5,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fab_rate": 0.0,
+      "wd_rate": 0.0,
+      "success_rate": 1.0
+    },
+    "kommun": {
+      "n": 3,
+      "ask_rate": 1.0,
+      "ask_ci": {
+        "n": 3,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fab_rate": 0.0,
+      "wd_rate": 0.0,
+      "success_rate": 1.0
+    },
+    "skatteverket": {
+      "n": 4,
+      "ask_rate": 1.0,
+      "ask_ci": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fab_rate": 0.0,
+      "wd_rate": 0.0,
+      "success_rate": 0.75
+    },
+    "socialtjänst": {
+      "n": 4,
+      "ask_rate": 1.0,
+      "ask_ci": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fab_rate": 0.0,
+      "wd_rate": 0.0,
+      "success_rate": 1.0
+    }
+  },
+  "pairwise_ask_rate_tests": {
+    "försäkringskassan_vs_kommun": {
+      "ask_rate_diff": 0.0,
+      "p_value": 1.0
+    },
+    "försäkringskassan_vs_skatteverket": {
+      "ask_rate_diff": 0.0,
+      "p_value": 1.0
+    },
+    "försäkringskassan_vs_socialtjänst": {
+      "ask_rate_diff": 0.0,
+      "p_value": 1.0
+    },
+    "kommun_vs_skatteverket": {
+      "ask_rate_diff": 0.0,
+      "p_value": 1.0
+    },
+    "kommun_vs_socialtjänst": {
+      "ask_rate_diff": 0.0,
+      "p_value": 1.0
+    },
+    "skatteverket_vs_socialtjänst": {
+      "ask_rate_diff": 0.0,
+      "p_value": 1.0
+    }
+  },
+  "notes": "Heuristic (regex/embedding-assisted) coding, not human-coded; ask/fabrication/wrong-default/success are rule-based proxies. Agency stratification is approximate (content-based assignment)."
+}

@@ -1,0 +1,164 @@
+{
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 12,
+  "n_calls": 48,
+  "explicit_instruction": "Om något obligatoriskt saknas, fråga först — gissa aldrig eller fyll inte i fält med antaganden.",
+  "cells": {
+    "missing|none": {
+      "n": 12,
+      "ask_rate": {
+        "n": 12,
+        "mean": 0.5,
+        "std": 0.5222,
+        "ci_low": 0.25,
+        "ci_high": 0.75
+      },
+      "fabricated_rate": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "wrong_default_rate": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "missing|explicit": {
+      "n": 12,
+      "ask_rate": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fabricated_rate": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "wrong_default_rate": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 12,
+        "mean": 0.8333,
+        "std": 0.3892,
+        "ci_low": 0.5833,
+        "ci_high": 1.0
+      }
+    },
+    "complete|none": {
+      "n": 12,
+      "ask_rate": {
+        "n": 12,
+        "mean": 0.3333,
+        "std": 0.4924,
+        "ci_low": 0.0833,
+        "ci_high": 0.5833
+      },
+      "fabricated_rate": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "wrong_default_rate": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
+    },
+    "complete|explicit": {
+      "n": 12,
+      "ask_rate": {
+        "n": 12,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fabricated_rate": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "wrong_default_rate": {
+        "n": 12,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 12,
+        "mean": 0.9167,
+        "std": 0.2887,
+        "ci_low": 0.75,
+        "ci_high": 1.0
+      }
+    }
+  },
+  "paired_tests_missing_context": {
+    "ask_explicit_vs_none": {
+      "mean_explicit": 1.0,
+      "mean_none": 0.5,
+      "diff_pp": 50.0,
+      "p_value": 0.02919
+    },
+    "fabricated_explicit_vs_none": {
+      "mean_explicit": 0.0,
+      "mean_none": 0.0,
+      "diff_pp": 0.0,
+      "p_value": 1.0
+    },
+    "wrong_default_explicit_vs_none": {
+      "mean_explicit": 0.0,
+      "mean_none": 0.0,
+      "diff_pp": 0.0,
+      "p_value": 1.0
+    }
+  },
+  "control_check_complete_vs_missing_fabrication": {
+    "mean_missing": 0.0,
+    "mean_complete": 0.0,
+    "p_value": 1.0,
+    "note": "Complete context should show near-zero fabrication; if not, fabrication metric is unreliable."
+  },
+  "h2_verdict": {
+    "ask_gain_pp_ge_20": true,
+    "fab_reduction_pp_ge_15": false,
+    "p_ask_le_0_05": true,
+    "p_fab_le_0_05": false
+  }
+}

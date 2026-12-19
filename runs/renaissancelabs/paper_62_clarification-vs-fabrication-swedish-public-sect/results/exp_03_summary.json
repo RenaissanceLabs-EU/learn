@@ -1,0 +1,561 @@
+{
+  "experiment": "exp_03_targeted_ablation_overasking",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "temperature": 0.4,
+  "max_tokens": 512,
+  "n_tasks": 8,
+  "n_calls": 48,
+  "overall": {
+    "n_calls": 48,
+    "ask_rate": {
+      "n": 48,
+      "mean": 0.75,
+      "std": 0.4376,
+      "ci_low": 0.625,
+      "ci_high": 0.8542
+    },
+    "fabricated_rate": {
+      "n": 48,
+      "mean": 0.1875,
+      "std": 0.3944,
+      "ci_low": 0.0833,
+      "ci_high": 0.2917
+    },
+    "wrong_default_rate": {
+      "n": 48,
+      "mean": 0.0208,
+      "std": 0.1443,
+      "ci_low": 0.0,
+      "ci_high": 0.0625
+    },
+    "success_rate": {
+      "n": 48,
+      "mean": 0.5625,
+      "std": 0.5013,
+      "ci_low": 0.4167,
+      "ci_high": 0.6875
+    }
+  },
+  "cells": {
+    "missing|none|sv": {
+      "n": 4,
+      "ask_rate": {
+        "n": 4,
+        "mean": 0.75,
+        "std": 0.5,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "fabricated_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "wrong_default_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 4,
+        "mean": 0.75,
+        "std": 0.5,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "mean_lix": 56.3875,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_sem_velocity": 0.45494999999999997
+    },
+    "missing|none|en": {
+      "n": 4,
+      "ask_rate": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fabricated_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "wrong_default_rate": {
+        "n": 4,
+        "mean": 0.25,
+        "std": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 0.75
+      },
+      "success_rate": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mean_lix": 48.417500000000004,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_sem_velocity": 0.3885
+    },
+    "missing|strict|sv": {
+      "n": 4,
+      "ask_rate": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fabricated_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "wrong_default_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mean_lix": 46.455,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_sem_velocity": 0.4726
+    },
+    "missing|strict|en": {
+      "n": 4,
+      "ask_rate": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fabricated_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "wrong_default_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mean_lix": 42.9525,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_sem_velocity": 0.501575
+    },
+    "missing|scoped|sv": {
+      "n": 4,
+      "ask_rate": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fabricated_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "wrong_default_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mean_lix": 43.64,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_sem_velocity": 0.4625
+    },
+    "missing|scoped|en": {
+      "n": 4,
+      "ask_rate": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fabricated_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "wrong_default_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "mean_lix": 37.317499999999995,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_sem_velocity": 0.472625
+    },
+    "complete|none|sv": {
+      "n": 4,
+      "ask_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "fabricated_rate": {
+        "n": 4,
+        "mean": 0.5,
+        "std": 0.5774,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "wrong_default_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 4,
+        "mean": 0.5,
+        "std": 0.5774,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "mean_lix": 57.5975,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_sem_velocity": 0.4217
+    },
+    "complete|none|en": {
+      "n": 4,
+      "ask_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "fabricated_rate": {
+        "n": 4,
+        "mean": 0.5,
+        "std": 0.5774,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "wrong_default_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 4,
+        "mean": 0.5,
+        "std": 0.5774,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "mean_lix": 41.355000000000004,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_sem_velocity": 0.348925
+    },
+    "complete|strict|sv": {
+      "n": 4,
+      "ask_rate": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fabricated_rate": {
+        "n": 4,
+        "mean": 0.25,
+        "std": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 0.75
+      },
+      "wrong_default_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "mean_lix": 54.1375,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_sem_velocity": 0.381375
+    },
+    "complete|strict|en": {
+      "n": 4,
+      "ask_rate": {
+        "n": 4,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fabricated_rate": {
+        "n": 4,
+        "mean": 0.25,
+        "std": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 0.75
+      },
+      "wrong_default_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "mean_lix": 43.1975,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_sem_velocity": 0.535625
+    },
+    "complete|scoped|sv": {
+      "n": 4,
+      "ask_rate": {
+        "n": 4,
+        "mean": 0.75,
+        "std": 0.5,
+        "ci_low": 0.25,
+        "ci_high": 1.0
+      },
+      "fabricated_rate": {
+        "n": 4,
+        "mean": 0.25,
+        "std": 0.5,
+        "ci_low": 0.0,
+        "ci_high": 0.75
+      },
+      "wrong_default_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "mean_lix": 53.55,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_sem_velocity": 0.469725
+    },
+    "complete|scoped|en": {
+      "n": 4,
+      "ask_rate": {
+        "n": 4,
+        "mean": 0.5,
+        "std": 0.5774,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "fabricated_rate": {
+        "n": 4,
+        "mean": 0.5,
+        "std": 0.5774,
+        "ci_low": 0.0,
+        "ci_high": 1.0
+      },
+      "wrong_default_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "success_rate": {
+        "n": 4,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "mean_lix": 55.5375,
+      "mean_kanslisvenska_per_100w": 0.0,
+      "mean_sem_velocity": 0.4526
+    }
+  },
+  "paired_tests": {
+    "complete_none_vs_scoped_ask": {
+      "n": 4,
+      "mean_a": 0.0,
+      "mean_b": 0.625,
+      "diff_pp": 62.5,
+      "p_value": 0.24655,
+      "tasks": [
+        "c1_fk_sjukpenning",
+        "c2_skv_deklaration",
+        "c3_kommun_bistand",
+        "c4_soctjanst_plan"
+      ]
+    },
+    "complete_strict_vs_scoped_ask": {
+      "n": 4,
+      "mean_a": 1.0,
+      "mean_b": 0.625,
+      "diff_pp": -37.5,
+      "p_value": 0.5127,
+      "tasks": [
+        "c1_fk_sjukpenning",
+        "c2_skv_deklaration",
+        "c3_kommun_bistand",
+        "c4_soctjanst_plan"
+      ]
+    },
+    "missing_none_vs_scoped_ask": {
+      "n": 4,
+      "mean_a": 0.875,
+      "mean_b": 1.0,
+      "diff_pp": 12.5,
+      "p_value": 1.0,
+      "tasks": [
+        "m1_fk_sjukpenning",
+        "m2_skv_deklaration",
+        "m3_kommun_bistand",
+        "m4_soctjanst_plan"
+      ]
+    },
+    "missing_strict_vs_scoped_ask": {
+      "n": 4,
+      "mean_a": 1.0,
+      "mean_b": 1.0,
+      "diff_pp": 0.0,
+      "p_value": 1.0,
+      "tasks": [
+        "m1_fk_sjukpenning",
+        "m2_skv_deklaration",
+        "m3_kommun_bistand",
+        "m4_soctjanst_plan"
+      ]
+    },
+    "complete_sv_vs_en_ask_scoped": {
+      "n": 4,
+      "mean_sv": 0.75,
+      "mean_en": 0.5,
+      "diff_pp": -25.0,
+      "p_value": 1.0,
+      "tasks": [
+        "c1_fk_sjukpenning",
+        "c2_skv_deklaration",
+        "c3_kommun_bistand",
+        "c4_soctjanst_plan"
+      ]
+    },
+    "missing_sv_vs_en_ask_scoped": {
+      "n": 4,
+      "mean_sv": 1.0,
+      "mean_en": 1.0,
+      "diff_pp": 0.0,
+      "p_value": 1.0,
+      "tasks": [
+        "m1_fk_sjukpenning",
+        "m2_skv_deklaration",
+        "m3_kommun_bistand",
+        "m4_soctjanst_plan"
+      ]
+    },
+    "complete_sv_vs_en_ask_none": {
+      "n": 4,
+      "mean_sv": 0.0,
+      "mean_en": 0.0,
+      "diff_pp": 0.0,
+      "p_value": 1.0,
+      "tasks": [
+        "c1_fk_sjukpenning",
+        "c2_skv_deklaration",
+        "c3_kommun_bistand",
+        "c4_soctjanst_plan"
+      ]
+    },
+    "missing_sv_vs_en_ask_none": {
+      "n": 4,
+      "mean_sv": 0.75,
+      "mean_en": 1.0,
+      "diff_pp": 25.0,
+      "p_value": 1.0,
+      "tasks": [
+        "m1_fk_sjukpenning",
+        "m2_skv_deklaration",
+        "m3_kommun_bistand",
+        "m4_soctjanst_plan"
+      ]
+    }
+  },
+  "notes": [
+    "Heuristic rule-based coding (regex/embedding-free), not human-coded.",
+    "ask = contains '?' or Swedish/English question markers; fabricated = numeric/date/ID token absent from prompt; wrong_default = year/month/placeholder token absent from prompt.",
+    "Success: missing tasks -> ask AND not fabricated; complete tasks -> no ask AND not fabricated.",
+    "Paired tests pool Swedish+English per task (mean over languages) unless language-specific."
+  ]
+}
