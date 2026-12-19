@@ -899,11 +899,11 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "52.7",
-      "updated_at": "2026-12-19 20:52 UTC",
+      "elapsed_min": "43.2",
+      "updated_at": "2026-12-19 21:41 UTC",
       "quality_score": 75.4,
       "is_living": true,
-      "iterations": 10,
+      "iterations": 11,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/paper.pdf"
     },
