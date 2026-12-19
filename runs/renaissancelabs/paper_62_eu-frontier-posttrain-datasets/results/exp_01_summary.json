@@ -1,278 +1,182 @@
 {
-  "experiment": "exp_01",
-  "n_search_queries": 7,
-  "n_org_listings": 4,
-  "n_candidates_pool": 253,
-  "n_audited": 12,
-  "n_audited_ok": 12,
-  "n_audit_failed": 0,
-  "n_passing_score80_0crit": 5,
-  "pass_rate": 0.4166666666666667,
-  "mean_audit_score": 45.33833333333333,
-  "audit_score_ci": {
-    "n": 12,
-    "mean": 45.3383,
-    "std": 48.111,
-    "ci_low": 18.9417,
-    "ci_high": 71.4875
+  "experiment": "exp_01_discovery_audit",
+  "n_candidates": 12,
+  "n_c1": 6,
+  "n_c2": 6,
+  "c1_mean_score": 71.01833333333333,
+  "c2_mean_score": 79.57666666666667,
+  "c1_ci": {
+    "n": 6,
+    "mean": 71.0183,
+    "std": 36.6206,
+    "ci_low": 42.0167,
+    "ci_high": 91.6267
   },
-  "paired_n": 12,
-  "paired_mean_diff_audit_minus_search": 44.63583333333333,
-  "paired_permutation_p": 0.03199,
-  "license_class_distribution": {
-    "permissive": 12
+  "c2_ci": {
+    "n": 6,
+    "mean": 79.5767,
+    "std": 39.1593,
+    "ci_low": 47.1767,
+    "ci_high": 97.6283
   },
-  "language_coverage": {
-    "en": 7,
-    "ca": 1,
-    "es": 1,
-    "eu": 1,
-    "gl": 1,
-    "zh": 1
-  },
-  "h1": {
-    "candidates_ge_12": true,
-    "passing_ge_8": false,
-    "verdict": "FAIL"
-  },
-  "search_log": [
+  "paired_n": 5,
+  "paired_mean_diff_c1_minus_c2": -7.870000000000002,
+  "paired_permutation_p": 0.23855,
+  "h1_fraction_c1_score_ge80_and_0_flags": 0.5,
+  "h1_pass_count": 3,
+  "h1_total_c1": 6,
+  "h1_verdict": "fail",
+  "per_candidate": [
     {
+      "condition": "C1_european",
       "query": "European multilingual instruction chat SFT dataset",
-      "lang": "",
-      "n": 20
-    },
-    {
-      "query": "Swedish instruction chat SFT dataset",
-      "lang": "sv",
-      "n": 20
-    },
-    {
-      "query": "German French DPO preference pairs",
-      "lang": "de",
-      "n": 20
-    },
-    {
-      "query": "European preference ranking DPO dataset",
-      "lang": "",
-      "n": 20
-    },
-    {
-      "query": "verifiable math code reasoning RLVR dataset",
-      "lang": "",
-      "n": 20
-    },
-    {
-      "query": "European math reasoning verifiable answer dataset",
-      "lang": "de",
-      "n": 20
-    },
-    {
-      "query": "European multilingual SFT chat dataset",
-      "lang": "es",
-      "n": 20
-    }
-  ],
-  "org_log": [
-    {
-      "org": "openeurollm",
-      "n": 40
-    },
-    {
-      "org": "birgermoell",
-      "n": 40
-    },
-    {
-      "org": "naiss-se",
-      "n": 15
-    },
-    {
-      "org": "RenaissanceLabsEU",
-      "n": 40
-    }
-  ],
-  "candidates": [
-    {
-      "id": "RV-CodeBase/dataset",
-      "source": "search",
-      "search_score": 0.738,
-      "audit_score": 0.0,
-      "grade": "F",
-      "verdict": null,
-      "n_critical_flags": 0,
-      "languages": [],
-      "license_class": "permissive",
-      "shapes": [],
-      "audit_error": null
-    },
-    {
-      "id": "Raviteja546/reasoning-rlvr-samples",
-      "source": "search",
-      "search_score": 0.733,
-      "audit_score": 0.0,
-      "grade": "F",
-      "verdict": null,
-      "n_critical_flags": 0,
-      "languages": [
-        "en"
-      ],
-      "license_class": "permissive",
-      "shapes": [],
-      "audit_error": null
-    },
-    {
-      "id": "sungyub/big-math-rl-verl",
-      "source": "search",
-      "search_score": 0.715,
-      "audit_score": 0.0,
-      "grade": "F",
-      "verdict": null,
-      "n_critical_flags": 0,
-      "languages": [
-        "en"
-      ],
-      "license_class": "permissive",
-      "shapes": [],
-      "audit_error": null
-    },
-    {
-      "id": "AmanPriyanshu/rlvr-guru-raw-data-extended",
-      "source": "search",
-      "search_score": 0.705,
-      "audit_score": 0.0,
-      "grade": "F",
-      "verdict": "error",
-      "n_critical_flags": 0,
-      "languages": [],
-      "license_class": "permissive",
-      "shapes": [],
-      "audit_error": null
-    },
-    {
-      "id": "Yxanul/yxanul-instruct-small",
-      "source": "search",
-      "search_score": 0.699,
-      "audit_score": 99.69,
+      "repo_id": "BSC-LT/ALIA-2606-SFT",
+      "score": 94.63,
       "grade": "A",
+      "critical_flags": 0,
       "verdict": "ready",
-      "n_critical_flags": 0,
-      "languages": [],
-      "license_class": "permissive",
-      "shapes": [
-        "chat"
-      ],
-      "audit_error": null
-    },
-    {
-      "id": "wflying/code-rlvr-15k",
-      "source": "search",
-      "search_score": 0.697,
-      "audit_score": 65.35,
-      "grade": "D",
-      "verdict": "needs_cleaning",
-      "n_critical_flags": 0,
-      "languages": [
-        "en"
-      ],
-      "license_class": "permissive",
-      "shapes": [],
-      "audit_error": null
-    },
-    {
-      "id": "Ringo1110/VeriEvol-RL",
-      "source": "search",
-      "search_score": 0.696,
-      "audit_score": 0.0,
-      "grade": "F",
-      "verdict": "error",
-      "n_critical_flags": 0,
-      "languages": [
-        "en"
-      ],
-      "license_class": "permissive",
-      "shapes": [],
-      "audit_error": null
-    },
-    {
-      "id": "jepetolee/Polaris-12K-RLVR",
-      "source": "search",
-      "search_score": 0.694,
-      "audit_score": 93.39,
-      "grade": "A",
-      "verdict": "ready",
-      "n_critical_flags": 0,
-      "languages": [
-        "en"
-      ],
-      "license_class": "permissive",
-      "shapes": [],
-      "audit_error": null
-    },
-    {
-      "id": "BSC-LT/ALIA-2606-SFT",
-      "source": "search",
-      "search_score": 0.692,
-      "audit_score": 94.63,
-      "grade": "A",
-      "verdict": "ready",
-      "n_critical_flags": 0,
+      "license": "cc-by-4.0",
       "languages": [
         "ca",
         "en",
         "es",
         "eu",
         "gl"
-      ],
-      "license_class": "permissive",
-      "shapes": [
-        "chat"
-      ],
-      "audit_error": null
+      ]
     },
     {
-      "id": "jaival17/MATH",
-      "source": "search",
-      "search_score": 0.689,
-      "audit_score": 0.0,
-      "grade": "F",
-      "verdict": null,
-      "n_critical_flags": 0,
+      "condition": "C1_european",
+      "query": "Swedish instruction chat SFT dataset",
+      "repo_id": "Srijan-Chakraborty/Universal-Chat-SFT-Dataset",
+      "score": 94.5,
+      "grade": "A",
+      "critical_flags": 0,
+      "verdict": "ready",
+      "license": "cc-by-4.0",
       "languages": [
         "en"
-      ],
-      "license_class": "permissive",
-      "shapes": [],
-      "audit_error": null
+      ]
     },
     {
-      "id": "czuo03/bazi-reasoning-300",
-      "source": "search",
-      "search_score": 0.688,
-      "audit_score": 96.6,
+      "condition": "C1_european",
+      "query": "German French DPO preference pairs",
+      "repo_id": "DebasishDhal99/german-polish-paired-placenames",
+      "score": 92.25,
       "grade": "A",
+      "critical_flags": 0,
       "verdict": "ready",
-      "n_critical_flags": 0,
+      "license": "cc-by-4.0",
       "languages": [
-        "zh"
-      ],
-      "license_class": "permissive",
-      "shapes": [
-        "qa",
-        "reasoning"
-      ],
-      "audit_error": null
+        "de",
+        "pl"
+      ]
     },
     {
-      "id": "VLyb/OpenThoughts-ReasonFluxPRM-distill",
-      "source": "search",
-      "search_score": 0.684,
-      "audit_score": 94.4,
+      "condition": "C1_european",
+      "query": "European preference pairs DPO",
+      "repo_id": "eternis/1en-dpo-preference-pairs",
+      "score": 79.38,
+      "grade": "C",
+      "critical_flags": 0,
+      "verdict": "needs_cleaning",
+      "license": "mit",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "condition": "C1_european",
+      "query": "verifiable math reasoning RLVR dataset",
+      "repo_id": "Raviteja546/reasoning-rlvr-samples",
+      "score": 0.0,
+      "grade": "F",
+      "critical_flags": 0,
+      "verdict": null,
+      "license": "apache-2.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "condition": "C1_european",
+      "query": "verifiable code reasoning RLVR dataset",
+      "repo_id": "wflying/code-rlvr-15k",
+      "score": 65.35,
+      "grade": "D",
+      "critical_flags": 0,
+      "verdict": "needs_cleaning",
+      "license": "apache-2.0",
+      "languages": [
+        "en"
+      ]
+    },
+    {
+      "condition": "C2_non_european",
+      "query": "European multilingual instruction chat SFT dataset",
+      "repo_id": "Yxanul/yxanul-instruct-small",
+      "score": 99.69,
       "grade": "A",
+      "critical_flags": 0,
       "verdict": "ready",
-      "n_critical_flags": 0,
-      "languages": [],
-      "license_class": "permissive",
-      "shapes": [],
-      "audit_error": null
+      "license": "apache-2.0",
+      "languages": []
+    },
+    {
+      "condition": "C2_non_european",
+      "query": "Swedish instruction chat SFT dataset",
+      "repo_id": "vamcrizer/PTIT-Med-SFT",
+      "score": 100.0,
+      "grade": "A",
+      "critical_flags": 0,
+      "verdict": "ready",
+      "license": "mit",
+      "languages": []
+    },
+    {
+      "condition": "C2_non_european",
+      "query": "German French DPO preference pairs",
+      "repo_id": "Franzxaver/dpo_einfache_Sprache",
+      "score": 91.99,
+      "grade": "A",
+      "critical_flags": 0,
+      "verdict": "ready",
+      "license": "mit",
+      "languages": []
+    },
+    {
+      "condition": "C2_non_european",
+      "query": "verifiable math reasoning RLVR dataset",
+      "repo_id": "AmanPriyanshu/rlvr-guru-raw-data-extended",
+      "score": 0.0,
+      "grade": "F",
+      "critical_flags": 0,
+      "verdict": "error",
+      "license": "odc-by",
+      "languages": []
+    },
+    {
+      "condition": "C2_non_european",
+      "query": "verifiable code reasoning RLVR dataset",
+      "repo_id": "VLyb/OpenThoughts-ReasonFluxPRM-distill",
+      "score": 94.4,
+      "grade": "A",
+      "critical_flags": 0,
+      "verdict": "ready",
+      "license": "mit",
+      "languages": []
+    },
+    {
+      "condition": "C2_non_european",
+      "query": "European code instruction dataset",
+      "repo_id": "DDSC/europarl",
+      "score": 91.38,
+      "grade": "A",
+      "critical_flags": 0,
+      "verdict": "ready",
+      "license": "cc-by-4.0",
+      "languages": [
+        "da"
+      ]
     }
   ]
 }
