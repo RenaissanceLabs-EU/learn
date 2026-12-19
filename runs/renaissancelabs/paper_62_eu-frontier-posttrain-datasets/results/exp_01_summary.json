@@ -1,59 +1,183 @@
 {
-  "n_datasets": 4,
-  "n_underrepresented": 2,
-  "n_sv_controls": 2,
-  "per_language_ci": {
-    "pl": {
-      "n": 1,
-      "mean": 0.0,
-      "std": 0.0,
-      "ci_low": 0.0,
-      "ci_high": 0.0
+  "experiment": "exp_01_discovery_quality_audit",
+  "n_queries": 12,
+  "n_valid": 12,
+  "n_underrepresented": 8,
+  "n_control": 4,
+  "underrepresented_mean_score": 22.8175,
+  "underrepresented_ci95": [
+    0.0,
+    46.375
+  ],
+  "control_mean_score": 16.3375,
+  "control_ci95": [
+    0.0,
+    49.0125
+  ],
+  "mean_score_diff_under_minus_ctrl": 6.48,
+  "paired_permutation_p_domain_matched": 1.0,
+  "paired_domains": [
+    "dialogue",
+    "instruction",
+    "legal"
+  ],
+  "under_dom_means": [
+    60.84666666666667,
+    0.0,
+    0.0
+  ],
+  "ctrl_dom_means": [
+    65.35,
+    0.0,
+    0.0
+  ],
+  "judge_n": 12,
+  "judge_ready_n": 2,
+  "per_dataset": [
+    {
+      "lang": "pl",
+      "domain": "instruction",
+      "group": "underrepresented",
+      "repo_id": "nvidia/Granary-v2",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "critical_flags": 0,
+      "judge_ready": false,
+      "error": null
     },
-    "nl": null,
-    "es": null,
-    "it": null,
-    "fr": null,
-    "de": null,
-    "sv": {
-      "n": 2,
-      "mean": 38.175,
-      "std": 53.9876,
-      "ci_low": 0.0,
-      "ci_high": 76.35
+    {
+      "lang": "nl",
+      "domain": "dialogue",
+      "group": "underrepresented",
+      "repo_id": "HYUKI5/nvidia__HelpSteer3",
+      "score": 89.79,
+      "grade": "B",
+      "verdict": "ready",
+      "critical_flags": 0,
+      "judge_ready": true,
+      "error": null
+    },
+    {
+      "lang": "it",
+      "domain": "legal",
+      "group": "underrepresented",
+      "repo_id": "G4KMU/LEMUR",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "critical_flags": 0,
+      "judge_ready": false,
+      "error": null
+    },
+    {
+      "lang": "es",
+      "domain": "instruction",
+      "group": "underrepresented",
+      "repo_id": "nvidia/Granary-v2",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "critical_flags": 0,
+      "judge_ready": false,
+      "error": null
+    },
+    {
+      "lang": "pt",
+      "domain": "dialogue",
+      "group": "underrepresented",
+      "repo_id": "RodrigoFlorencio/duvidas-saude-ptbr",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "critical_flags": 0,
+      "judge_ready": false,
+      "error": null
+    },
+    {
+      "lang": "ro",
+      "domain": "instruction",
+      "group": "underrepresented",
+      "repo_id": "nvidia/Granary-v2",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "critical_flags": 0,
+      "judge_ready": false,
+      "error": null
+    },
+    {
+      "lang": "sk",
+      "domain": "dialogue",
+      "group": "underrepresented",
+      "repo_id": "HYUKI5/OpenAssistant__oasst1",
+      "score": 92.75,
+      "grade": "A",
+      "verdict": "ready",
+      "critical_flags": 0,
+      "judge_ready": true,
+      "error": null
+    },
+    {
+      "lang": "hr",
+      "domain": "legal",
+      "group": "underrepresented",
+      "repo_id": "G4KMU/LEMUR",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "critical_flags": 0,
+      "judge_ready": false,
+      "error": null
+    },
+    {
+      "lang": "sv",
+      "domain": "instruction",
+      "group": "control",
+      "repo_id": "nvidia/Granary-v2",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "critical_flags": 0,
+      "judge_ready": false,
+      "error": null
+    },
+    {
+      "lang": "de",
+      "domain": "dialogue",
+      "group": "control",
+      "repo_id": "AIMindLink/QuantumLullaby-EN-PDF",
+      "score": 65.35,
+      "grade": "D",
+      "verdict": "needs_cleaning",
+      "critical_flags": 0,
+      "judge_ready": false,
+      "error": null
+    },
+    {
+      "lang": "fr",
+      "domain": "legal",
+      "group": "control",
+      "repo_id": "G4KMU/LEMUR",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "critical_flags": 0,
+      "judge_ready": false,
+      "error": null
+    },
+    {
+      "lang": "en",
+      "domain": "instruction",
+      "group": "control",
+      "repo_id": "3dcodeverse/3dcodeverse-2m",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "critical_flags": 0,
+      "judge_ready": false,
+      "error": null
     }
-  },
-  "underrepresented_mean_ci": {
-    "n": 1,
-    "mean": 0.0,
-    "std": 0.0,
-    "ci_low": 0.0,
-    "ci_high": 0.0
-  },
-  "sv_mean_ci": {
-    "n": 2,
-    "mean": 38.175,
-    "std": 53.9876,
-    "ci_low": 0.0,
-    "ci_high": 76.35
-  },
-  "sv_vs_underrepresented_permutation_p": 1.0,
-  "license_purity": {
-    "pass": 0,
-    "total": 2,
-    "fraction": 0.0
-  },
-  "readiness": {
-    "mistral_ready_pass": 3,
-    "total": 4,
-    "fraction": 0.75
-  },
-  "score_ge_80": {
-    "count": 0,
-    "total": 3,
-    "fraction": 0.0
-  },
-  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-  "llm_calls": 4,
-  "notes": "Exp 1: discovery + audit only; no cleaning/publishing (that is Exp 2)."
+  ],
+  "h1_supported": false
 }
