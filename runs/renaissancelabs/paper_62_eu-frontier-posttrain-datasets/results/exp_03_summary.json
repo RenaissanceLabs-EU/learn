@@ -1,59 +1,82 @@
 {
-  "experiment": "exp_03_targeted_ablation_audit_score_vs_grade",
-  "timestamp": 1797686257.5718699,
-  "elapsed_s": 68.4,
-  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-  "n_candidates": 32,
-  "n_selected": 8,
-  "n_audited_auto": 8,
-  "n_audited_sft": 8,
-  "auto_score_mean": 0.0,
-  "sft_score_mean": 0.0,
-  "auto_score_ci": {
-    "n": 8,
-    "mean": 0.0,
-    "std": 0.0,
-    "ci_low": 0.0,
-    "ci_high": 0.0
+  "experiment": "exp_03_targeted_ablation_judge_position_bias_and_filter_gain",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_candidates": 4,
+  "audits": [
+    {
+      "repo": "jonasaise/dpo-swedish-interpreted",
+      "score": 95.12,
+      "grade": "A",
+      "verdict": "ready"
+    },
+    {
+      "repo": "jonasaise/dpo-french-interpreted",
+      "score": 95.04,
+      "grade": "A",
+      "verdict": "ready"
+    },
+    {
+      "repo": "LiquidAI/grounded-qa",
+      "score": 93.93,
+      "grade": "A",
+      "verdict": "ready"
+    },
+    {
+      "repo": "BramVanroy/ultra_feedback_dutch_cleaned",
+      "score": 84.47,
+      "grade": "B",
+      "verdict": "ready"
+    }
+  ],
+  "baseline_mean_score": 92.14,
+  "baseline_ci95": {
+    "n": 4,
+    "mean": 92.14,
+    "std": 5.1421,
+    "ci_low": 87.1125,
+    "ci_high": 95.08
   },
-  "sft_score_ci": {
-    "n": 8,
-    "mean": 0.0,
-    "std": 0.0,
-    "ci_low": 0.0,
-    "ci_high": 0.0
+  "n_rows_streamed": 400,
+  "n_gated_rows": 12,
+  "gated_local_audit": {
+    "error": "\n  File \"/Users/birger/.renaissance-skills/dataset-quality/scripts/dataset_quality.py\", line 1455, in evaluate_dataset\n    overall = sum(dimensions[k][\"score\"] * weights[k] for k in weights)\n              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/birger/.renaissance-skills/dataset-quality/scripts/dataset_quality.py\", line 1455, in <genexpr>\n    overall = sum(dimensions[k][\"score\"] * weights[k] for k in weights)\n                  ~~~~~~~~~~^^^\nKeyError: 'posttrain'\n",
+    "score": 0.0,
+    "grade": "F",
+    "verdict": "error"
   },
-  "paired_auto_vs_sft": {
-    "n": 8,
-    "mean_auto": 0.0,
-    "mean_sft": 0.0,
-    "mean_diff_auto_minus_sft": 0.0,
-    "permutation_p": 1.0
-  },
-  "grade_based_mean": 25.0,
-  "grade_counts": {
-    "A": 0,
-    "B": 0,
-    "C": 0,
-    "D": 0,
-    "F": 8
-  },
-  "llm_judge": {
-    "n": 8,
-    "mean": 0.0,
-    "ci": {
-      "n": 8,
+  "quality_gain_delta": -92.14,
+  "judge_ablation": {
+    "n_pairs": 12,
+    "consistency_rate": 0.0,
+    "consistency_ci95": {
+      "n": 12,
       "mean": 0.0,
       "std": 0.0,
       "ci_low": 0.0,
       "ci_high": 0.0
     },
-    "pearson_vs_grade_num": null,
-    "mean_abs_diff_vs_grade_num": 25.0
+    "flip_rate": 1.0,
+    "length_bias_rate": null,
+    "n_judged_both_sides": 0
   },
-  "score_vs_grade_confound": {
-    "n_zero_score_nonzero_grade": 8,
-    "n_nonzero_score": 0
+  "semantic_flow": {
+    "n_pairs": 12,
+    "mean_chosen": 0.43093333333333333,
+    "mean_rejected": 0.41450000000000004,
+    "paired_diff_chosen_minus_rejected": 0.01643333333333334,
+    "paired_diff_ci95": {
+      "n": 12,
+      "mean": 0.0164,
+      "std": 0.0982,
+      "ci_low": -0.0342,
+      "ci_high": 0.0694
+    },
+    "paired_permutation_p": 0.58288
   },
-  "llm_calls": 8
+  "llm_calls": 24,
+  "notes": [
+    "Position-swap ablation: each gated pair is judged twice (chosen as A vs rejected as A); flips reveal position/label bias.",
+    "Semantic flow now actually computed (Exp 2 left it null).",
+    "Quality gain = local audit of gated JSONL minus mean baseline audit score."
+  ]
 }

@@ -1,156 +1,77 @@
 {
-  "experiment": "exp_02_dataset_quality_audit",
-  "overall": {
-    "n_datasets": 12,
-    "n_audited": 12,
-    "mean_score": 0.0,
-    "ci": {
-      "n": 12,
-      "mean": 0.0,
-      "std": 0.0,
-      "ci_low": 0.0,
-      "ci_high": 0.0
-    }
-  },
-  "per_org": {
-    "birgermoell": {
-      "n_selected": 3,
-      "n_audited": 3,
-      "mean_score": 0.0,
-      "ci": {
-        "n": 3,
-        "mean": 0.0,
-        "std": 0.0,
+  "model": "hemma-inkling-2-mini-v0.7",
+  "exp1": {
+    "n_candidates": 10,
+    "n_audited": 10,
+    "n_failed_audits": 0,
+    "baseline_mean_score": 55.533,
+    "baseline_ci_low": 30.86,
+    "baseline_ci_high": 76.989,
+    "org_summary": {
+      "birgermoell": {
+        "n": 7,
+        "mean": 69.79571428571428,
+        "ci_low": 44.52,
+        "ci_high": 87.3986,
+        "p_vs_baseline": 0.32054
+      },
+      "openeurollm": {
+        "n": 2,
+        "mean": 33.38,
         "ci_low": 0.0,
-        "ci_high": 0.0
+        "ci_high": 66.76,
+        "p_vs_baseline": 1.0
       },
-      "grade_counts": {
-        "D": 1,
-        "F": 1,
-        "A": 1
-      },
-      "verdict_counts": {
-        "needs_cleaning": 1,
-        "ready": 1
+      "naiss-se": {
+        "n": 1,
+        "mean": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0,
+        "p_vs_baseline": null
       }
     },
-    "openeurollm": {
-      "n_selected": 3,
-      "n_audited": 3,
-      "mean_score": 0.0,
-      "ci": {
-        "n": 3,
-        "mean": 0.0,
-        "std": 0.0,
-        "ci_low": 0.0,
-        "ci_high": 0.0
-      },
-      "grade_counts": {
-        "F": 3
-      },
-      "verdict_counts": {}
+    "kruskal_wallis_H": 3.085714285714282,
+    "kruskal_wallis_p": 0.21376945818647153,
+    "permissive_license_rate": 0.4
+  },
+  "exp2": {
+    "n_raw_rows": 950,
+    "n_gated_rows": 318,
+    "n_judged": 15,
+    "n_parsed": 12,
+    "unparsed_rate": 0.2,
+    "mean_semantic_flow": null,
+    "semantic_flow_ci_low": null,
+    "semantic_flow_ci_high": null,
+    "cot_chosen_rate": 0.13333333333333333,
+    "cot_rejected_rate": 0.13333333333333333,
+    "mean_chosen_words": 241.66666666666666,
+    "mean_rejected_words": 215.93333333333334,
+    "paired_diff_chosen_minus_rejected_mean": 25.733333333333334,
+    "paired_diff_ci_low": -44.2,
+    "paired_diff_ci_high": 111.6667,
+    "paired_diff_permutation_p": 0.56309,
+    "judge_better_counts": {
+      "chosen": 12
     },
-    "naiss-se": {
-      "n_selected": 3,
-      "n_audited": 3,
-      "mean_score": 0.0,
-      "ci": {
-        "n": 3,
-        "mean": 0.0,
-        "std": 0.0,
-        "ci_low": 0.0,
-        "ci_high": 0.0
+    "judge_valid_rate": 1.0,
+    "org_judge_summary": {
+      "birgermoell": {
+        "n": 10,
+        "mean_semantic_flow": null,
+        "cot_chosen_rate": 0.2,
+        "cot_rejected_rate": 0.2,
+        "chosen_preferred_rate": 0.9,
+        "unparsed_rate": 0.1
       },
-      "grade_counts": {
-        "F": 2,
-        "C": 1
-      },
-      "verdict_counts": {
-        "needs_cleaning": 1
-      }
-    },
-    "RenaissanceLabsEU": {
-      "n_selected": 3,
-      "n_audited": 3,
-      "mean_score": 0.0,
-      "ci": {
-        "n": 3,
-        "mean": 0.0,
-        "std": 0.0,
-        "ci_low": 0.0,
-        "ci_high": 0.0
-      },
-      "grade_counts": {
-        "F": 2,
-        "A": 1
-      },
-      "verdict_counts": {
-        "ready": 1
+      "openeurollm": {
+        "n": 5,
+        "mean_semantic_flow": null,
+        "cot_chosen_rate": 0.0,
+        "cot_rejected_rate": 0.0,
+        "chosen_preferred_rate": 0.6,
+        "unparsed_rate": 0.4
       }
     }
-  },
-  "pairwise_comparisons": [
-    {
-      "org_a": "birgermoell",
-      "org_b": "openeurollm",
-      "n_paired": 3,
-      "mean_a": 0.0,
-      "mean_b": 0.0,
-      "mean_diff_a_minus_b": 0.0,
-      "permutation_p": 1.0
-    },
-    {
-      "org_a": "birgermoell",
-      "org_b": "naiss-se",
-      "n_paired": 3,
-      "mean_a": 0.0,
-      "mean_b": 0.0,
-      "mean_diff_a_minus_b": 0.0,
-      "permutation_p": 1.0
-    },
-    {
-      "org_a": "birgermoell",
-      "org_b": "RenaissanceLabsEU",
-      "n_paired": 3,
-      "mean_a": 0.0,
-      "mean_b": 0.0,
-      "mean_diff_a_minus_b": 0.0,
-      "permutation_p": 1.0
-    },
-    {
-      "org_a": "openeurollm",
-      "org_b": "naiss-se",
-      "n_paired": 3,
-      "mean_a": 0.0,
-      "mean_b": 0.0,
-      "mean_diff_a_minus_b": 0.0,
-      "permutation_p": 1.0
-    },
-    {
-      "org_a": "openeurollm",
-      "org_b": "RenaissanceLabsEU",
-      "n_paired": 3,
-      "mean_a": 0.0,
-      "mean_b": 0.0,
-      "mean_diff_a_minus_b": 0.0,
-      "permutation_p": 1.0
-    },
-    {
-      "org_a": "naiss-se",
-      "org_b": "RenaissanceLabsEU",
-      "n_paired": 3,
-      "mean_a": 0.0,
-      "mean_b": 0.0,
-      "mean_diff_a_minus_b": 0.0,
-      "permutation_p": 1.0
-    }
-  ],
-  "llm_readiness_verdicts": {
-    "birgermoell": "The datasets are classified as 'requires cleaning' because the mean score is 0.0 and the majority of grades are failing.",
-    "openeurollm": "The datasets require cleaning because the mean score of 0.0 indicates a complete lack of quality.",
-    "naiss-se": "The datasets require cleaning due to a low average score and a high frequency of failing grades.",
-    "RenaissanceLabsEU": "The datasets are classified as 'requires cleaning' due to a dominant issue of low quality, as evidenced by a mean score of 0.0 and a majority of 'F' grades."
-  },
-  "errors": [],
-  "n_raw_rows": 12
+  }
 }
