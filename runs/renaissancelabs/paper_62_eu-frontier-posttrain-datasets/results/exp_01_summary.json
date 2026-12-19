@@ -1,53 +1,184 @@
 {
-  "experiment": "exp_01_discovery_audit",
-  "timestamp": 1797685350.183591,
-  "elapsed_s": 30.8,
-  "n_candidates_discovered": 135,
-  "n_permissive": 95,
-  "n_selected": 16,
+  "experiment": "exp_01_discovery_audit_preference_datasets",
+  "n_candidates": 16,
   "n_audited_ok": 16,
-  "n_audit_failed": 0,
-  "mean_score": 0.0,
-  "std_score": 0.0,
-  "ci95_low": 0.0,
-  "ci95_high": 0.0,
-  "n_scores": 16,
-  "n_ge_75": 0,
-  "frac_ge_75": 0.0,
-  "h1_hypothesis": ">=8 of 16 permissive candidates pass >=75/100 audit",
-  "h1_pass": false,
-  "per_language": {
-    "cs": {
-      "n": 4,
-      "mean": 0.0,
-      "frac_ge_75": 0.0
-    },
-    "ara": {
+  "n_failed": 0,
+  "failed_repos": [],
+  "llm_calls": 0,
+  "score_mean": 45.7856,
+  "score_ci95": {
+    "low": 26.2906,
+    "high": 65.8844
+  },
+  "score_std": 42.6438,
+  "score_n": 16,
+  "pass_gate_75": 6,
+  "pass_rate_75": 0.375,
+  "grade_distribution": {
+    "F": 7,
+    "D": 3,
+    "B": 3,
+    "A": 3
+  },
+  "critical_flags_total": 0,
+  "per_org": {
+    "tahmedge": {
       "n": 1,
       "mean": 0.0,
-      "frac_ge_75": 0.0
+      "ci": null
     },
-    "unknown": {
-      "n": 5,
-      "mean": 0.0,
-      "frac_ge_75": 0.0
+    "RyokoAI": {
+      "n": 1,
+      "mean": 66.76,
+      "ci": null
     },
-    "en": {
-      "n": 4,
-      "mean": 0.0,
-      "frac_ge_75": 0.0
+    "laion": {
+      "n": 3,
+      "mean": 22.253333333333334,
+      "ci": {
+        "n": 3,
+        "mean": 22.2533,
+        "std": 38.5439,
+        "ci_low": 0.0,
+        "ci_high": 66.76
+      }
     },
-    "sv": {
+    "CohereLabsCommunity": {
       "n": 1,
       "mean": 0.0,
-      "frac_ge_75": 0.0
+      "ci": null
     },
-    "it": {
+    "lmarena-ai": {
+      "n": 1,
+      "mean": 80.17,
+      "ci": null
+    },
+    "BramVanroy": {
+      "n": 1,
+      "mean": 84.47,
+      "ci": null
+    },
+    "facebook": {
+      "n": 1,
+      "mean": 66.76,
+      "ci": null
+    },
+    "haoranxu": {
+      "n": 1,
+      "mean": 83.56,
+      "ci": null
+    },
+    "jonasaise": {
+      "n": 3,
+      "mean": 63.38666666666668,
+      "ci": {
+        "n": 3,
+        "mean": 63.3867,
+        "std": 54.8945,
+        "ci_low": 0.0,
+        "ci_high": 95.12
+      }
+    },
+    "openeurollm": {
       "n": 1,
       "mean": 0.0,
-      "frac_ge_75": 0.0
+      "ci": null
+    },
+    "Archangel-system": {
+      "n": 1,
+      "mean": 0.0,
+      "ci": null
+    },
+    "LiquidAI": {
+      "n": 1,
+      "mean": 93.93,
+      "ci": null
     }
   },
-  "failed_repos": [],
-  "llm_calls": 0
+  "kruskal_wallis": {
+    "H": 9.903225806451607,
+    "p": 0.5391125612477057,
+    "n_orgs": 12
+  },
+  "paired_permutation_vs_baseline_mean": {
+    "p": 1.0,
+    "baseline_mean": 45.785625
+  },
+  "top_datasets": [
+    {
+      "repo_id": "jonasaise/dpo-swedish-interpreted",
+      "source_org": "jonasaise",
+      "score": 95.12,
+      "grade": "A",
+      "verdict": "ready"
+    },
+    {
+      "repo_id": "jonasaise/dpo-french-interpreted",
+      "source_org": "jonasaise",
+      "score": 95.04,
+      "grade": "A",
+      "verdict": "ready"
+    },
+    {
+      "repo_id": "LiquidAI/grounded-qa",
+      "source_org": "LiquidAI",
+      "score": 93.93,
+      "grade": "A",
+      "verdict": "ready"
+    },
+    {
+      "repo_id": "BramVanroy/ultra_feedback_dutch_cleaned",
+      "source_org": "BramVanroy",
+      "score": 84.47,
+      "grade": "B",
+      "verdict": "ready"
+    },
+    {
+      "repo_id": "haoranxu/X-ALMA-Preference",
+      "source_org": "haoranxu",
+      "score": 83.56,
+      "grade": "B",
+      "verdict": "ready"
+    },
+    {
+      "repo_id": "lmarena-ai/arena-webdev-preferences",
+      "source_org": "lmarena-ai",
+      "score": 80.17,
+      "grade": "B",
+      "verdict": "ready"
+    },
+    {
+      "repo_id": "RyokoAI/ShareGPT52K",
+      "source_org": "RyokoAI",
+      "score": 66.76,
+      "grade": "D",
+      "verdict": "needs_cleaning"
+    },
+    {
+      "repo_id": "facebook/community-alignment-dataset",
+      "source_org": "facebook",
+      "score": 66.76,
+      "grade": "D",
+      "verdict": "needs_cleaning"
+    },
+    {
+      "repo_id": "laion/tts-realspeech-dpo-en-de",
+      "source_org": "laion",
+      "score": 66.76,
+      "grade": "D",
+      "verdict": "needs_cleaning"
+    },
+    {
+      "repo_id": "tahmedge/MM-JudgeBench",
+      "source_org": "tahmedge",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null
+    }
+  ],
+  "notes": [
+    "Audits are deterministic (dataset_quality.py eval); no LLM calls used.",
+    "Idiom/CoT spot-checks require row-level text not returned by audit_hf_dataset_sample; deferred to Exp 2 with local JSONL.",
+    "Kruskal-Wallis p uses scipy if available, else Wilson-Hilferty chi2 approximation."
+  ]
 }
