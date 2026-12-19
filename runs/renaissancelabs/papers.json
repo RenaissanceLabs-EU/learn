@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 15:37 UTC",
+  "updated_at": "2026-12-19 15:43 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -891,7 +891,7 @@
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
       "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
-      "abstract": "Iteration 3 pivots the living paper from SFT (Iteration 2) to **preference/DPO curation**, auditing 16 European-preference candidates across `birgermoell`, `openeurollm`, `naiss-se`, and HF-wide sources with `lab_tools.audit_hf_dataset_sample(..., dtype='preference')`. The central empirical finding is a **contrast with Iteration 2**: unlike the SFT audits (score uniformly 0.0), preference audits return a real, graded signal — mean score **45.7856** (bootstrap 95% CI [26.2906, 65.8844], std 42.6438, n=16), with 6/16 candidates (37.5%) passing the ≥75/100 gate, grade distribution F:7 / D:3 / B:3 / A:3, and **zero critical flags in exp_01** (`critical_flags_total = 0`; no critical-flag receipt exists for the exp_02/exp_03 gated sets). The top-6 candidates (all ≥80.17) are `jonasaise/dpo-swedish-interpreted` (95.12, A), `jonasaise/dpo-french-interpreted` (95.04, A), `LiquidAI/grounded-qa` (93.93, A), `BramVanroy/ultra_feedback_dutch_cleaned` (84.47, B), `haoranxu/X-ALMA-Preference` (83.56, B), and `lmarena-ai/arena-webdev-preferences` (80.17, B). However, three honest negative results dominate the iteration: (i) the **gated-JSONL local audit crashed** (`KeyError: 'posttrain'` in `dataset_quality.py`), so the filtering-lift hypothesis (H1) is **unmeasurable** — the recorded Δscore of −92.14 is a tooling artifact, not a real regression; (ii) the **position-swap judge ablation is degenerate** (consistency 0.0, flip rate 1.0, n_judged_both_sides = 0), so the 12/12 \"chosen preferred\" rate from the un-swapped judge is unreliable; and (iii) **no `eu-frontier-dpo` v0.1 artifact was published** — the publish gate was never executed, so H3 is untested. Source-org heterogeneity (H2) is **not supported** (Kruskal–Wallis p = 0.5391 in exp_01; p = 0.2138 in exp_02). All models are treated strictly as released black-box endpoints; no internal-training speculation is made.",
+      "abstract": "Iteration 4 pivots the living paper from SFT (Iteration 2) and DPO (Iteration 3) to **verifiable RL/RLVR environments**, auditing 16 concrete European verifiable tasks across six categories (math, open statistics, code, legal/regulatory, structured extraction, cultural facts) with deterministic oracle checks, then normalizing, gating, and publishing the surviving set as `RenaissanceLabsEU/eu-frontier-rl` v0.1. The central empirical finding is a clean separation between *oracle determinism* and *model difficulty*: **100% canonical-answer oracle pass** (16/16 tasks; bootstrap 95% CI [1.0, 1.0]) with **0% degenerate/empty-pass rate** (strict-verifier mean 0.0 over n=10; loose-verifier mean 0.0 over n=6; unpaired permutation p = 1.0), while the two black-box probes (`naiss-se/hemma-gemma-4-12b-v0.8-flow` and `hemma-inkling-2-mini-v0.7`) pass only **62.5%** (95% CI [0.375, 0.875]) and **87.5%** (95% CI [0.6875, 1.0]) of the normalized tasks respectively — i.e., pass rates below 100% under two probes, not a proof of difficulty across model families. The publish gate was executed and **succeeded**: `publish_eu_dataset_repo('rl', ...)` returned `pushed=true`, score **97.05**, grade **A**, verdict **ready** (`data/train.jsonl`, https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-rl). Honest negative results: (i) the three source-repo audits failed (two config-missing errors, one audio-only repo scored 76.35/C in exp_01 but errored at publish time), so the 16 tasks are normalized constructions, not audited source rows; (ii) the local `audit_dataset_quality(dtype='rl')` returned **score = null** with grade A / verdict ready — the operative gate number is the publish receipt's 97.05, which carries no CI or component breakdown; (iii) H2's degenerate-rate prediction is falsified on both halves (strict n=10 mean 0.0; loose n=6 mean 0.0); and (iv) model pass rates differ between exp_01 (0.9375 for both models) and exp_02 (0.625 / 0.875), a condition-dependent discrepancy (pre-normalization vs normalized-set probes) reported as a limitation. All models are treated strictly as released black-box endpoints; no internal-training speculation is made.",
       "status": "published",
       "exps_ok": 3,
       "figures": [
@@ -899,11 +899,11 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "47.9",
-      "updated_at": "2026-12-19 14:36 UTC",
-      "quality_score": 75.4,
+      "elapsed_min": "66.2",
+      "updated_at": "2026-12-19 15:43 UTC",
+      "quality_score": 77.8,
       "is_living": true,
-      "iterations": 3,
+      "iterations": 4,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/paper.pdf"
     },
