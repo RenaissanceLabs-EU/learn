@@ -1,46 +1,72 @@
 {
-  "n_candidates": 37,
-  "n_license_clean": 29,
-  "n_audited": 14,
-  "n_selected": 2,
-  "mean_pre_score": 88.175,
-  "mean_post_score": 0.0,
-  "mean_lift": -88.175,
-  "lift_ci": {
-    "n": 2,
-    "mean": -88.175,
-    "std": 16.7231,
-    "ci_low": -100.0,
-    "ci_high": -76.35
+  "n_candidates": 253,
+  "n_top12": 12,
+  "n_audited_ok": 12,
+  "n_audit_errors": 0,
+  "score_mean": 45.33833333333333,
+  "score_ci95": [
+    18.704750000000004,
+    70.81149999999998
+  ],
+  "rows_mean": 365255.0,
+  "grade_distribution": {
+    "F": 6,
+    "A": 5,
+    "D": 1
   },
-  "paired_permutation_p_pre_vs_post": null,
-  "pct_gate_80": 0.0,
-  "n_published": 0,
-  "readiness_pass_rate_published": null,
-  "per_dataset": [
+  "license_class_distribution": {
+    "permissive": 12
+  },
+  "source_comparison": {
+    "search_n": 12,
+    "org_n": 0,
+    "search_mean": 45.33833333333333,
+    "org_mean": null,
+    "diff_search_minus_org": null,
+    "permutation_p_value": null
+  },
+  "top_issues": [
     {
-      "repo_id": "naiss-se/swedish-decision-bench-v1",
-      "lang": "sv",
-      "license": "apache-2.0",
-      "pre_score": 76.35,
-      "post_score": 0.0,
-      "lift": -76.35,
-      "n_rows_pre": 4,
-      "n_rows_post": 0,
-      "near_dup_pre": 0.0,
-      "local_jsonl": "results/exp_02_clean_0.jsonl"
+      "issue": "{'dimension': 'safety', 'reason': 'unresolved_placeholders', 'dimension_deduction': 2.4, 'weighted_impact': 0.31, 'detail': '2/100 rows contain todo/fixme/[insert...] placeholders (2.0%)'}",
+      "count": 1
     },
     {
-      "repo_id": "naiss-se/swedish-personas-v3",
-      "lang": "sv",
-      "license": "cc-by-4.0",
-      "pre_score": 100.0,
-      "post_score": 0.0,
-      "lift": -100.0,
-      "n_rows_pre": 150,
-      "n_rows_post": 0,
-      "near_dup_pre": 0.0,
-      "local_jsonl": "results/exp_02_clean_1.jsonl"
+      "issue": "{'dimension': 'dedup', 'reason': 'exact_duplicates', 'dimension_deduction': 45.0, 'weighted_impact': 11.25, 'detail': '149/150 exact duplicate rows (99.3%)'}",
+      "count": 1
+    },
+    {
+      "issue": "{'dimension': 'heuristics', 'reason': 'very_short_examples', 'dimension_deduction': 25.0, 'weighted_impact': 7.0, 'detail': '150/150 rows below 30 words (100.0%)'}",
+      "count": 1
+    },
+    {
+      "issue": "{'dimension': 'diversity', 'reason': 'low_lexical_diversity', 'dimension_deduction': 30.0, 'weighted_impact': 6.0, 'detail': 'mattr-50 is 0.000 (<0.55 indicates repetitive vocabulary)'}",
+      "count": 1
+    },
+    {
+      "issue": "{'dimension': 'schema', 'reason': 'invalid_or_empty_fields', 'dimension_deduction': 45.0, 'weighted_impact': 5.4, 'detail': '150/150 rows missing required content (100.0%)'}",
+      "count": 1
+    },
+    {
+      "issue": "{'dimension': 'diversity', 'reason': 'low_bigram_diversity', 'dimension_deduction': 25.0, 'weighted_impact': 5.0, 'detail': 'distinct-2 ratio is 0.000 (<0.25 indicates templated text)'}",
+      "count": 1
+    },
+    {
+      "issue": "{'dimension': 'heuristics', 'reason': 'excessive_symbols', 'dimension_deduction': 20.0, 'weighted_impact': 5.6, 'detail': '52/100 rows exceed symbol/word threshold 0.15 (52.0%)'}",
+      "count": 1
+    },
+    {
+      "issue": "{'dimension': 'heuristics', 'reason': 'incompressible_noise', 'dimension_deduction': 3.6, 'weighted_impact': 1.01, 'detail': '7/100 rows have zlib ratio >0.85 (random/encoded noise) (7.0%)'}",
+      "count": 1
+    },
+    {
+      "issue": "{'dimension': 'heuristics', 'reason': 'excessive_symbols', 'dimension_deduction': 20.0, 'weighted_impact': 3.4, 'detail': '53/100 rows exceed symbol/word threshold 0.15 (53.0%)'}",
+      "count": 1
+    },
+    {
+      "issue": "{'dimension': 'safety', 'reason': 'unresolved_placeholders', 'dimension_deduction': 9.6, 'weighted_impact': 1.25, 'detail': '8/100 rows contain todo/fixme/[insert...] placeholders (8.0%)'}",
+      "count": 1
     }
-  ]
+  ],
+  "top_critical_flags": [],
+  "audit_errors": []
 }
