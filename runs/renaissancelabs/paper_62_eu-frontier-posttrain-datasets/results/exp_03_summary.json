@@ -1,158 +1,132 @@
 {
-  "experiment": "exp_03_zero_score_confound_ablation",
-  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-  "n_audit_calls": 24,
-  "n_llm_calls": 12,
-  "zero_score_repos": [
-    "nvidia/Granary-v2",
-    "G4KMU/LEMUR",
-    "RodrigoFlorencio/duvidas-saude-ptbr",
-    "3dcodeverse/3dcodeverse-2m"
+  "experiment": "exp_03_audit_failure_ablation",
+  "timestamp": 1797704310.014006,
+  "model_judge": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_target_datasets": 5,
+  "n_controls": 2,
+  "n_llm_calls": 0,
+  "auto_mean": 0.0,
+  "explicit_mean": 0.0,
+  "explicit_ci95": {
+    "n": 5,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+  },
+  "paired_n": 5,
+  "paired_mean_diff": 0.0,
+  "paired_permutation_p": 1.0,
+  "n_datasets_improved_by_explicit_dtype": 0,
+  "n_judge_rows": 0,
+  "judge_verdict_counts": {},
+  "judge_mean_score": null,
+  "judge_ci95": null,
+  "n_license_misflagged": 1,
+  "license_misflag_detail": [
+    {
+      "repo_id": "MBZUAI/Bactrian-X",
+      "license": "cc-by-nc-4.0",
+      "exp1_permissive": true,
+      "corrected_permissive": false
+    }
   ],
-  "good_repos": [
-    "HYUKI5/nvidia__HelpSteer3",
-    "HYUKI5/OpenAssistant__oasst1"
+  "per_dataset": [
+    {
+      "repo_id": "nvidia/Granary-v2",
+      "lang": "pl",
+      "expected_dtype": "sft",
+      "license": "openmdw-1.1",
+      "exp1_permissive": true,
+      "corrected_permissive": true,
+      "license_misflagged": false,
+      "auto_score": 0.0,
+      "explicit_score": 0.0,
+      "auto_grade": "F",
+      "explicit_grade": "F",
+      "auto_verdict": null,
+      "explicit_verdict": null,
+      "auto_n_flags": 0,
+      "explicit_n_flags": 0,
+      "auto_n_issues": 0,
+      "explicit_n_issues": 0
+    },
+    {
+      "repo_id": "MBZUAI/Bactrian-X",
+      "lang": "pl",
+      "expected_dtype": "sft",
+      "license": "cc-by-nc-4.0",
+      "exp1_permissive": true,
+      "corrected_permissive": false,
+      "license_misflagged": true,
+      "auto_score": 0.0,
+      "explicit_score": 0.0,
+      "auto_grade": "F",
+      "explicit_grade": "F",
+      "auto_verdict": null,
+      "explicit_verdict": null,
+      "auto_n_flags": 0,
+      "explicit_n_flags": 0,
+      "auto_n_issues": 0,
+      "explicit_n_issues": 0
+    },
+    {
+      "repo_id": "efederici/smol-software-harbor",
+      "lang": "es",
+      "expected_dtype": "rl",
+      "license": "apache-2.0",
+      "exp1_permissive": true,
+      "corrected_permissive": true,
+      "license_misflagged": false,
+      "auto_score": 0.0,
+      "explicit_score": 0.0,
+      "auto_grade": "F",
+      "explicit_grade": "F",
+      "auto_verdict": null,
+      "explicit_verdict": null,
+      "auto_n_flags": 0,
+      "explicit_n_flags": 0,
+      "auto_n_issues": 0,
+      "explicit_n_issues": 0
+    },
+    {
+      "repo_id": "naiss-se/svenska-rl",
+      "lang": "sv",
+      "expected_dtype": "rl",
+      "license": "apache-2.0",
+      "exp1_permissive": true,
+      "corrected_permissive": true,
+      "license_misflagged": false,
+      "auto_score": 0.0,
+      "explicit_score": 0.0,
+      "auto_grade": "F",
+      "explicit_grade": "F",
+      "auto_verdict": null,
+      "explicit_verdict": null,
+      "auto_n_flags": 0,
+      "explicit_n_flags": 0,
+      "auto_n_issues": 0,
+      "explicit_n_issues": 0
+    },
+    {
+      "repo_id": "naiss-se/reward-sh",
+      "lang": "sv",
+      "expected_dtype": "preference",
+      "license": "mit",
+      "exp1_permissive": true,
+      "corrected_permissive": true,
+      "license_misflagged": false,
+      "auto_score": 0.0,
+      "explicit_score": 0.0,
+      "auto_grade": "F",
+      "explicit_grade": "F",
+      "auto_verdict": null,
+      "explicit_verdict": null,
+      "auto_n_flags": 0,
+      "explicit_n_flags": 0,
+      "auto_n_issues": 0,
+      "explicit_n_issues": 0
+    }
   ],
-  "dtype_stats": {
-    "auto": {
-      "zero_score_repos_mean": 0.0,
-      "zero_score_repos_ci95": [
-        0.0,
-        0.0
-      ],
-      "zero_score_repos_n": 4,
-      "good_repos_mean": 91.27000000000001,
-      "good_repos_n": 2
-    },
-    "sft": {
-      "zero_score_repos_mean": 0.0,
-      "zero_score_repos_ci95": [
-        0.0,
-        0.0
-      ],
-      "zero_score_repos_n": 4,
-      "good_repos_mean": 64.65,
-      "good_repos_n": 2
-    },
-    "preference": {
-      "zero_score_repos_mean": 0.0,
-      "zero_score_repos_ci95": [
-        0.0,
-        0.0
-      ],
-      "zero_score_repos_n": 4,
-      "good_repos_mean": 66.76,
-      "good_repos_n": 2
-    },
-    "rl": {
-      "zero_score_repos_mean": 0.0,
-      "zero_score_repos_ci95": [
-        0.0,
-        0.0
-      ],
-      "zero_score_repos_n": 4,
-      "good_repos_mean": 0.0,
-      "good_repos_n": 2
-    }
-  },
-  "dtype_paired_auto_vs": {
-    "auto_minus_sft": {
-      "mean_diff": 0.0,
-      "ci95": [
-        0.0,
-        0.0
-      ],
-      "paired_permutation_p": 1.0,
-      "n": 4
-    },
-    "auto_minus_preference": {
-      "mean_diff": 0.0,
-      "ci95": [
-        0.0,
-        0.0
-      ],
-      "paired_permutation_p": 1.0,
-      "n": 4
-    },
-    "auto_minus_rl": {
-      "mean_diff": 0.0,
-      "ci95": [
-        0.0,
-        0.0
-      ],
-      "paired_permutation_p": 1.0,
-      "n": 4
-    }
-  },
-  "gate_lift_zero_score_repos": {
-    "nvidia/Granary-v2": {
-      "auto": 0.0,
-      "sft": 0.0,
-      "preference": 0.0,
-      "rl": 0.0
-    },
-    "G4KMU/LEMUR": {
-      "auto": 0.0,
-      "sft": 0.0,
-      "preference": 0.0,
-      "rl": 0.0
-    },
-    "RodrigoFlorencio/duvidas-saude-ptbr": {
-      "auto": 0.0,
-      "sft": 0.0,
-      "preference": 0.0,
-      "rl": 0.0
-    },
-    "3dcodeverse/3dcodeverse-2m": {
-      "auto": 0.0,
-      "sft": 0.0,
-      "preference": 0.0,
-      "rl": 0.0
-    }
-  },
-  "judge_agreement": {
-    "n_compared": 6,
-    "n_agree": 4,
-    "agreement_rate": 0.6666666666666666,
-    "per_repo": [
-      {
-        "repo": "nvidia/Granary-v2",
-        "with_score": "HOLD",
-        "without_score": "HOLD"
-      },
-      {
-        "repo": "G4KMU/LEMUR",
-        "with_score": "HOLD",
-        "without_score": "HOLD"
-      },
-      {
-        "repo": "RodrigoFlorencio/duvidas-saude-ptbr",
-        "with_score": "HOLD",
-        "without_score": "HOLD"
-      },
-      {
-        "repo": "3dcodeverse/3dcodeverse-2m",
-        "with_score": "HOLD",
-        "without_score": "HOLD"
-      },
-      {
-        "repo": "HYUKI5/nvidia__HelpSteer3",
-        "with_score": "READY",
-        "without_score": "HOLD"
-      },
-      {
-        "repo": "HYUKI5/OpenAssistant__oasst1",
-        "with_score": "READY",
-        "without_score": "HOLD"
-      }
-    ]
-  },
-  "judge_vs_audit_score": {
-    "ready_mean_score": 91.27000000000001,
-    "hold_mean_score": 0.0,
-    "n_ready": 2,
-    "n_hold": 4
-  },
-  "h1_dtype_artifact_supported": false,
-  "h1_note": "auto_mean=0.00 vs best_other_mean=0.00"
+  "judge_rows_summary": []
 }

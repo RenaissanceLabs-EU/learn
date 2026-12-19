@@ -1,48 +1,35 @@
 {
-  "experiment": "exp_02_clean_reaudit_publish",
+  "experiment": "exp_02_clean_dedup_publish",
+  "n_candidates_audited": 7,
   "n_selected": 7,
-  "n_published": 0,
-  "h1_language_gap": {
-    "underrepresented_mean": 25.3129,
-    "underrepresented_ci": [
-      0.0,
-      51.3086
-    ],
-    "control_mean": 44.015,
-    "control_ci": [
-      0.0,
-      88.03
-    ],
-    "n_underrepresented": 7,
-    "n_control": 4,
-    "mean_gap": 18.7021
-  },
-  "h2_cleaning_lift": {
-    "mean_delta": 0.0,
-    "delta_ci": [
-      0.0,
-      0.0
-    ],
-    "delta_std": 0.0,
-    "n": 5,
-    "paired_permutation_p": 1.0,
-    "supported": false
-  },
-  "h3_gate": {
-    "n_published": 0,
-    "all_published_ge_80_no_flags": null,
-    "published_reaudit_scores": []
-  },
-  "publish_decisions": {
-    "nvidia/Granary-v2": "hold",
-    "HYUKI5/nvidia__HelpSteer3": "hold",
-    "PleIAs/common_corpus": "hold",
-    "RodrigoFlorencio/duvidas-saude-ptbr": "hold",
-    "UE-CESE/decouvrez-ce-que-le-cese-fait-pour-vous-edition-2023": "hold",
-    "G4KMU/LEMUR": "hold",
-    "3dcodeverse/3dcodeverse-2m": "hold"
-  },
-  "mean_dedup_rate": 0.20666666666666664,
-  "judge_ready_count": 0,
-  "judge_total": 7
+  "n_published": 2,
+  "n_reaudited": 2,
+  "underrep_mean_pre": 25.944285714285716,
+  "control_mean_pre": 39.8875,
+  "control_n": 4,
+  "paired_p_underrep_vs_control": 0.74525,
+  "pre_mean": 25.9443,
+  "pre_ci": [
+    0.0,
+    52.5014
+  ],
+  "post_mean": 0.0,
+  "post_ci": [
+    0.0,
+    0.0
+  ],
+  "mean_lift": -90.805,
+  "lift_ci": [
+    -92.95,
+    -88.66
+  ],
+  "lift_p_paired": null,
+  "frac_lift_ge_5": 0.0,
+  "mean_dedup_removed": 0.009528571428571428,
+  "reaudit_mean": 98.525,
+  "reaudit_frac_ge_80": 1.0,
+  "h1_pass": false,
+  "h2_pass": false,
+  "h3_pass": false,
+  "elapsed_s": 105.8
 }
