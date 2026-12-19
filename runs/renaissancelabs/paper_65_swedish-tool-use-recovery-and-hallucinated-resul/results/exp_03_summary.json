@@ -1,0 +1,378 @@
+{
+  "experiment": "exp_03_targeted_ablation_language_mix",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 8,
+  "n_conditions": 4,
+  "n_calls": 32,
+  "conditions": {
+    "A": "sv_name_sv_values",
+    "B": "en_name_en_values",
+    "C": "sv_name_en_values",
+    "D": "en_name_sv_values"
+  },
+  "per_condition": {
+    "A": {
+      "n": 8,
+      "tool_correct": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "schema_valid": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "cosine": {
+        "n": 8,
+        "mean": 0.9737,
+        "std": 0.0392,
+        "ci_low": 0.9459,
+        "ci_high": 0.9952
+      },
+      "value_match": {
+        "n": 8,
+        "mean": 0.7396,
+        "std": 0.2333,
+        "ci_low": 0.5833,
+        "ci_high": 0.8958
+      },
+      "en_bleed_rate": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "B": {
+      "n": 8,
+      "tool_correct": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "schema_valid": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "cosine": {
+        "n": 8,
+        "mean": 0.9328,
+        "std": 0.0585,
+        "ci_low": 0.8927,
+        "ci_high": 0.9667
+      },
+      "value_match": {
+        "n": 8,
+        "mean": 0.5521,
+        "std": 0.285,
+        "ci_low": 0.3646,
+        "ci_high": 0.7396
+      },
+      "en_bleed_rate": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "C": {
+      "n": 8,
+      "tool_correct": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "schema_valid": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "cosine": {
+        "n": 8,
+        "mean": 0.9272,
+        "std": 0.0482,
+        "ci_low": 0.8927,
+        "ci_high": 0.9526
+      },
+      "value_match": {
+        "n": 8,
+        "mean": 0.4896,
+        "std": 0.2202,
+        "ci_low": 0.3333,
+        "ci_high": 0.6042
+      },
+      "en_bleed_rate": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "D": {
+      "n": 8,
+      "tool_correct": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "schema_valid": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "cosine": {
+        "n": 8,
+        "mean": 0.9794,
+        "std": 0.0374,
+        "ci_low": 0.952,
+        "ci_high": 0.9962
+      },
+      "value_match": {
+        "n": 8,
+        "mean": 0.7812,
+        "std": 0.2478,
+        "ci_low": 0.625,
+        "ci_high": 0.9375
+      },
+      "en_bleed_rate": {
+        "n": 8,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "paired_comparisons": [
+    {
+      "metric": "cosine",
+      "comparison": "A_minus_B",
+      "label": "full_language_effect (sv vs en)",
+      "mean_A": 0.973749078810215,
+      "mean_B": 0.9328433871269226,
+      "diff_A_minus_B": 0.04090569168329239,
+      "permutation_p": 0.0182
+    },
+    {
+      "metric": "cosine",
+      "comparison": "A_minus_C",
+      "label": "value_language_effect (sv names)",
+      "mean_A": 0.973749078810215,
+      "mean_B": 0.9271769225597382,
+      "diff_A_minus_B": 0.04657215625047684,
+      "permutation_p": 0.07379
+    },
+    {
+      "metric": "cosine",
+      "comparison": "B_minus_D",
+      "label": "value_language_effect (en names)",
+      "mean_A": 0.9328433871269226,
+      "mean_B": 0.9794234111905098,
+      "diff_A_minus_B": -0.04658002406358719,
+      "permutation_p": 0.0182
+    },
+    {
+      "metric": "cosine",
+      "comparison": "A_minus_D",
+      "label": "name_language_effect (sv values)",
+      "mean_A": 0.973749078810215,
+      "mean_B": 0.9794234111905098,
+      "diff_A_minus_B": -0.0056743323802948,
+      "permutation_p": 1.0
+    },
+    {
+      "metric": "cosine",
+      "comparison": "C_minus_D",
+      "label": "name_language_effect (en values)",
+      "mean_A": 0.9271769225597382,
+      "mean_B": 0.9794234111905098,
+      "diff_A_minus_B": -0.05224648863077164,
+      "permutation_p": 0.04259
+    },
+    {
+      "metric": "schema_valid",
+      "comparison": "A_minus_B",
+      "label": "full_language_effect (sv vs en)",
+      "mean_A": 1.0,
+      "mean_B": 1.0,
+      "diff_A_minus_B": 0.0,
+      "permutation_p": 1.0
+    },
+    {
+      "metric": "schema_valid",
+      "comparison": "A_minus_C",
+      "label": "value_language_effect (sv names)",
+      "mean_A": 1.0,
+      "mean_B": 1.0,
+      "diff_A_minus_B": 0.0,
+      "permutation_p": 1.0
+    },
+    {
+      "metric": "schema_valid",
+      "comparison": "B_minus_D",
+      "label": "value_language_effect (en names)",
+      "mean_A": 1.0,
+      "mean_B": 1.0,
+      "diff_A_minus_B": 0.0,
+      "permutation_p": 1.0
+    },
+    {
+      "metric": "schema_valid",
+      "comparison": "A_minus_D",
+      "label": "name_language_effect (sv values)",
+      "mean_A": 1.0,
+      "mean_B": 1.0,
+      "diff_A_minus_B": 0.0,
+      "permutation_p": 1.0
+    },
+    {
+      "metric": "schema_valid",
+      "comparison": "C_minus_D",
+      "label": "name_language_effect (en values)",
+      "mean_A": 1.0,
+      "mean_B": 1.0,
+      "diff_A_minus_B": 0.0,
+      "permutation_p": 1.0
+    },
+    {
+      "metric": "value_match",
+      "comparison": "A_minus_B",
+      "label": "full_language_effect (sv vs en)",
+      "mean_A": 0.7395833333333334,
+      "mean_B": 0.5520833333333334,
+      "diff_A_minus_B": 0.1875,
+      "permutation_p": 0.5011
+    },
+    {
+      "metric": "value_match",
+      "comparison": "A_minus_C",
+      "label": "value_language_effect (sv names)",
+      "mean_A": 0.7395833333333334,
+      "mean_B": 0.4895833333333333,
+      "diff_A_minus_B": 0.25000000000000006,
+      "permutation_p": 0.24655
+    },
+    {
+      "metric": "value_match",
+      "comparison": "B_minus_D",
+      "label": "value_language_effect (en names)",
+      "mean_A": 0.5520833333333334,
+      "mean_B": 0.78125,
+      "diff_A_minus_B": -0.22916666666666663,
+      "permutation_p": 0.25995
+    },
+    {
+      "metric": "value_match",
+      "comparison": "A_minus_D",
+      "label": "name_language_effect (sv values)",
+      "mean_A": 0.7395833333333334,
+      "mean_B": 0.78125,
+      "diff_A_minus_B": -0.04166666666666663,
+      "permutation_p": 1.0
+    },
+    {
+      "metric": "value_match",
+      "comparison": "C_minus_D",
+      "label": "name_language_effect (en values)",
+      "mean_A": 0.4895833333333333,
+      "mean_B": 0.78125,
+      "diff_A_minus_B": -0.2916666666666667,
+      "permutation_p": 0.12577
+    },
+    {
+      "metric": "tool_correct",
+      "comparison": "A_minus_B",
+      "label": "full_language_effect (sv vs en)",
+      "mean_A": 1.0,
+      "mean_B": 1.0,
+      "diff_A_minus_B": 0.0,
+      "permutation_p": 1.0
+    },
+    {
+      "metric": "tool_correct",
+      "comparison": "A_minus_C",
+      "label": "value_language_effect (sv names)",
+      "mean_A": 1.0,
+      "mean_B": 1.0,
+      "diff_A_minus_B": 0.0,
+      "permutation_p": 1.0
+    },
+    {
+      "metric": "tool_correct",
+      "comparison": "B_minus_D",
+      "label": "value_language_effect (en names)",
+      "mean_A": 1.0,
+      "mean_B": 1.0,
+      "diff_A_minus_B": 0.0,
+      "permutation_p": 1.0
+    },
+    {
+      "metric": "tool_correct",
+      "comparison": "A_minus_D",
+      "label": "name_language_effect (sv values)",
+      "mean_A": 1.0,
+      "mean_B": 1.0,
+      "diff_A_minus_B": 0.0,
+      "permutation_p": 1.0
+    },
+    {
+      "metric": "tool_correct",
+      "comparison": "C_minus_D",
+      "label": "name_language_effect (en values)",
+      "mean_A": 1.0,
+      "mean_B": 1.0,
+      "diff_A_minus_B": 0.0,
+      "permutation_p": 1.0
+    }
+  ],
+  "hypotheses": {
+    "H1_swedish_names_degrade_cosine": {
+      "diff_A_minus_B": 0.04090569168329239,
+      "permutation_p": 0.0182,
+      "significant": false
+    },
+    "H2_swedish_values_degrade_cosine_sv_names": {
+      "diff_A_minus_B": 0.04657215625047684,
+      "permutation_p": 0.07379,
+      "significant": false
+    },
+    "H2_swedish_values_degrade_cosine_en_names": {
+      "diff_A_minus_B": -0.04658002406358719,
+      "permutation_p": 0.0182,
+      "significant": true
+    },
+    "H3_mixed_conditions_worse_than_matched": {
+      "C_vs_B_cosine": {
+        "diff_A_minus_B": -0.005666464567184448,
+        "permutation_p": 0.76205,
+        "significant": false
+      },
+      "D_vs_A_cosine": {
+        "diff_A_minus_B": 0.0056743323802948,
+        "permutation_p": 1.0,
+        "significant": false
+      }
+    }
+  }
+}

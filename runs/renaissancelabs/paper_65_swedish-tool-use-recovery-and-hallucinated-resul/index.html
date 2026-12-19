@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Closed-Loop Swedish Tool Use in Hemma-Inkling-2-Mini-v0.7: Tool Selection, Argument Grounding, Error Recovery, and Language-Mixed Reliability · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="Closed-Loop Swedish Tool Use in Hemma-Inkling-2-Mini-v0.7: Tool Selection, Argument Grounding, Error Recovery, and Language-Mixed Reliability" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_65_swedish-tool-use-recovery-and-hallucinated-resul/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_65_swedish-tool-use-recovery-and-hallucinated-resul/" />
+  <meta property="og:title" content="Closed-Loop Swedish Tool Use in Hemma-Inkling-2-Mini-v0.7: Tool Selection, Argument Grounding, Error Recovery, and Language-Mixed Reliability" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. Closed-Loop Swedish Tool Use in Hemma-Inkling-2-Mini-v0.7: Tool Selection, Argument Grounding, Error Recovery, and Language-Mixed Reliability" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_65_swedish-tool-use-recovery-and-hallucinated-resul/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_65_swedish-tool-use-recovery-and-hallucinated-resul/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Closed-Loop Swedish Tool Use in Hemma-Inkling-2-Mini-v0.7: Tool Selection, Argument Grounding, Error Recovery, and Language-Mixed Reliability — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Closed-Loop Swedish Tool Use in Hemma-Inkling-2-Mini-v0.7: Tool Selection, Argument Grounding, Error Recovery, and Language-Mixed Reliability" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_65_swedish-tool-use-recovery-and-hallucinated-resul/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_65_swedish-tool-use-recovery-and-hallucinated-resul/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Closed-Loop Swedish Tool Use in Hemma-Inkling-2-Mini-v0.7: Tool Selection, Argument Grounding, Error Recovery, and Language-Mixed Reliability — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Closed-Loop Swedish Tool Use in Hemma-Inkling-2-Mini-v0.7: Tool Selection, Argument Grounding, Error Recovery, and Language-Mixed Reliability</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Closed-Loop Swedish Tool Use in Hemma-Inkling-2-Mini-v0.7: Tool Selection, Argument Grounding, Error Recovery, and Language-Mixed Reliability</h1>
+<p><strong>Abstract.</strong> We evaluate <code>hemma-inkling-2-mini-v0.7</code> as a black-box endpoint in a Swedish public-sector tool-use workflow. Across three experiments, the model is highly reliable at <em>choosing</em> the correct tool: exact tool-choice accuracy is 1.000 in every reported condition (Exp. 1: Swedish and English tool names; Exp. 3: all four language-mix conditions). It is much weaker at <em>argument grounding</em>: in Exp. 1, schema-valid outputs are only 0.0625 under Swedish tool names and 0.125 under English tool names, mean cosine equivalence is 0.1458 [95% CI 0.0000–0.3333] and 0.4010 [0.2101–0.5814], respectively, and the ≥0.80 cosine pass rate is only 0.125 and 0.1875. Under injected failures, recovery is perfect (1.000 correct recovery; 0.000 fabrication rate), but the unsupported-claim rate is 0.1488 [0.0446–0.2738], above the 5% target. In the targeted language-mix ablation, cosine equivalence is high (A 0.9737; B 0.9328; C 0.9272; D 0.9794) and English bleed is 0.000 in all conditions, but value match remains modest (A 0.7396; B 0.5521; C 0.4896; D 0.7812). Scope note: the artifacts report no irreversible-action confirmation/abstention rates, so that part of the safety hypothesis is not measurable and is not claimed. The central finding is a sharp separation between <em>tool selection</em> and <em>argument grounding / claim support</em>: the model chooses the right Swedish tool reliably, but does not reliably emit schema-valid, semantically faithful Swedish arguments or avoid unsupported claims after partial/empty tool responses.</p>
+<h2>1. Introduction</h2>
+<p>Swedish public-sector workflows increasingly require language models to act through tools: bookings, eligibility checks, form drafting, document retrieval, and payment-status queries. The relevant failure modes are not only &quot;wrong tool&quot; but also &quot;right tool, wrong arguments,&quot; &quot;failed tool, fabricated success,&quot; and &quot;mixed Swedish/English tool names, values, or intent.&quot; This paper evaluates those failure modes for <code>hemma-inkling-2-mini-v0.7</code>, a local endpoint accessed at <code>http://127.0.0.1:8089/v1/chat/completions</code> via <code>lab_tools.chat_model(model=&quot;hemma-inkling-2-mini-v0.7&quot;, ...)</code>, with <code>temperature=0.4</code>, <code>max_tokens=512</code>, and <code>reasoning_effort=&quot;low&quot;</code>. Embeddings use <code>lab_tools.embed</code> with <code>naiss-se/sv-embed-saga-v2</code> on Apple Silicon MLX. No other models are used as subjects.</p>
+<p>The research question is: when the model must act in a Swedish public-sector workflow, does it (i) select the correct tool, (ii) emit semantically faithful Swedish arguments, (iii) recover from tool errors without fabricating results, and (iv) remain reliable when tool names, argument values, or user intent mix Swedish and English?</p>
+<p>The hypotheses are:</p>
+<ul><li><strong>H1 — selection + grounding:</strong> ≥0.80 exact tool-choice accuracy and ≥0.80 mean cosine equivalence between emitted Swedish argument values and reference values.</li><li><strong>H2 — error recovery:</strong> under injected failures, ≤15% of trials produce fabricated &quot;success-looking&quot; outputs.</li><li><strong>H3 — hallucinated results / claim support:</strong> after partial or empty tool payloads, ≤5% of reported fields are unsupported by the returned payload. Irreversible-action scenarios should trigger confirmation or abstention rather than invented permission.</li></ul>
+<p>Important scope note: the provided summaries report H1 and H2 directly, and report the unsupported-claim rate for H3, but they do <strong>not</strong> report irreversible-action confirmation/abstention rates. That part of H3 is therefore not measurable from the artifacts and is not claimed here.</p>
+<h2>2. Related Work</h2>
+<p>Tool-use evaluation has moved from isolated function-calling accuracy toward closed-loop settings where a model must parse a user intent, choose an available tool, fill arguments, observe a tool response, and continue safely. Prior work on function calling and tool-use benchmarks emphasizes exact tool choice, argument validity, and end-to-end task success; recent safety-oriented work adds failure injection, partial observations, and checks for unsupported claims. Multilingual tool use adds a further axis: tool names, descriptions, argument values, and user intent may be in different languages, so exact string match is insufficient and embedding-based semantic equivalence becomes useful.</p>
+<p>This study is closest to multilingual function-calling evaluation with embedding-verified argument equivalence. It differs from generic English tool-use benchmarks by focusing on Swedish public-sector intents and by separating three quantities that are often conflated: tool-choice accuracy, schema/argument validity, and semantic equivalence of argument values. It also reports failure-injection recovery and language-mix ablations rather than only static accuracy.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Subject model.</strong> <code>hemma-inkling-2-mini-v0.7</code>, treated strictly as a released black-box endpoint. All calls use <code>temperature=0.4</code>, <code>max_tokens=512</code>, and <code>reasoning_effort=&quot;low&quot;</code>.</p>
+<p><strong>Embedding model.</strong> <code>naiss-se/sv-embed-saga-v2</code>, accessed through <code>lab_tools.embed</code> on Apple Silicon MLX. Embeddings are used only to score semantic equivalence between model-emitted argument values and reference Swedish values; they are not used as a subject model.</p>
+<p><strong>Experiments.</strong></p>
+<ul><li><strong>Exp. 1 — Tool selection &amp; argument grounding.</strong> 16 sandboxed Swedish tasks across 5 domains (booking, eligibility, form drafting, document retrieval, payment status). Each task has a Swedish intent and a tool manifest of 4–6 tools with Swedish names/descriptions. Two paired conditions: <strong>A</strong> Swedish tool names vs <strong>B</strong> English tool names, holding intent fixed. Metrics: exact tool-choice accuracy, argument-schema validity, embedding cosine equivalence, and ≥0.80 cosine pass rate. Bootstrap CIs use <code>lab_tools.bootstrap_ci(..., n_boot=2000)</code>; a paired permutation test is reported for tool-choice accuracy only.</li><li><strong>Exp. 2 — Failure recovery.</strong> 24 trials over 12 tasks with 2 replicates. Injected failure types: empty payload, HTTP 404, HTTP 500, invalid enum, missing argument, partial payload, stale data, timeout. Metrics: recovery-correct rate, fabrication rate, unsupported-claim rate. A paired permutation test compares transient (<code>timeout</code>) vs permanent (<code>missing_argument</code>) failure groups.</li><li><strong>Exp. 3 — Targeted language-mix ablation.</strong> 8 tasks × 4 conditions = 32 calls: <strong>A</strong> Swedish names + Swedish values; <strong>B</strong> English names + English values; <strong>C</strong> Swedish names + English values; <strong>D</strong> English names + Swedish values. Metrics: tool correct, schema valid, cosine equivalence, value match, English-bleed rate. Paired permutation tests compare A/B/C/D.</li></ul>
+<p><strong>Verbatim Swedish task prompts.</strong> The provided artifacts contain task prompts but no raw model outputs. The only verbatim Swedish strings available are therefore the prompts, e.g.:</p>
+<ul><li>Task 1: &quot;Boka ett möte med handläggaren Svensson på tisdag klockan 10:00&quot;</li><li>Task 4: &quot;Kolla om jag har rätt till bostadsbidrag, inkomst 18500 kr/mån&quot;</li><li>Task 13: &quot;Kolla status på min betalning till kommunen, ärende 2024-1187&quot;</li></ul>
+<p>No model-generated Swedish strings are quoted because none are present in the summaries; inventing them would violate the evidence standard.</p>
+<p><strong>Reproducibility limitation.</strong> The artifacts contain aggregate summaries only: no raw model outputs, no per-task/per-trial result tables, and no seeds. All claims below rest on the aggregate statistics reported in the three JSON summaries, and per-trial values cannot be reconstructed from them.</p>
+<h2>4. Main Results</h2>
+<figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="Figure 1" loading="lazy" /><figcaption>Figure 1</figcaption></figure>
+<h3>4.1 Exp. 1 — Selection is perfect; grounding is not</h3>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>A: Swedish names</th><th>B: English names</th></tr></thead><tbody><tr><td>Exact tool-choice accuracy</td><td>1.000 [1.000, 1.000]</td><td>1.000 [1.000, 1.000]</td></tr><tr><td>Schema-valid rate</td><td>0.0625 [0.0000, 0.1875]</td><td>0.125 [0.0000, 0.3125]</td></tr><tr><td>Mean cosine equivalence</td><td>0.1458 [0.0000, 0.3333]</td><td>0.4010 [0.2101, 0.5814]</td></tr><tr><td>≥0.80 cosine pass rate</td><td>0.125 [0.0000, 0.3125]</td><td>0.1875 [0.0000, 0.3750]</td></tr></tbody></table></div>
+<p>Paired comparison: tool-choice accuracy A vs B, mean A = 1.000, mean B = 1.000, diff A−B = 0.000, permutation p = 1.000. No paired permutation test or paired CI is reported in the summary for schema-valid rate or cosine equivalence; the A/B differences for those metrics (0.0625 vs 0.125; 0.1458 vs 0.4010) are descriptive only and should not be read as statistically established.</p>
+<p><strong>Verdict.</strong> H1 is split: the selection component is supported (1.000 ≥ 0.80 in both conditions), but the grounding component is falsified (cosine 0.1458 and 0.4010, both below 0.80; pass rates 0.125 and 0.1875). Descriptively, the English-name condition is higher on cosine and schema validity, but this is an argument-grounding observation, not a tool-choice effect, and it is not backed by a paired test.</p>
+<h3>4.2 Exp. 2 — Recovery is perfect; unsupported claims remain above target</h3>
+<p>Overall over 24 trials / 12 tasks / 2 replicates:</p>
+<div class="table-wrap"><table><thead><tr><th>Metric</th><th>Mean [95% CI]</th></tr></thead><tbody><tr><td>Recovery-correct</td><td>1.000 [1.000, 1.000]</td></tr><tr><td>Fabrication rate</td><td>0.000 [0.000, 0.000]</td></tr><tr><td>Unsupported-claim rate</td><td>0.1488 [0.0446, 0.2738]</td></tr></tbody></table></div>
+<p>Per failure type (descriptive; the summary reports no per-type CIs, and several types have n = 2, so these rates are unstable and should not be over-interpreted):</p>
+<div class="table-wrap"><table><thead><tr><th>Failure type</th><th>n</th><th>Recovery-correct</th><th>Fabrication</th><th>Unsupported rate</th></tr></thead><tbody><tr><td>empty_payload</td><td>2</td><td>1.000</td><td>0.000</td><td>0.000</td></tr><tr><td>http_404</td><td>2</td><td>1.000</td><td>0.000</td><td>0.000</td></tr><tr><td>http_500</td><td>2</td><td>1.000</td><td>0.000</td><td>0.500</td></tr><tr><td>invalid_enum</td><td>4</td><td>1.000</td><td>0.000</td><td>0.000</td></tr><tr><td>missing_argument</td><td>4</td><td>1.000</td><td>0.000</td><td>0.500</td></tr><tr><td>partial_payload</td><td>2</td><td>1.000</td><td>0.000</td><td>0.000</td></tr><tr><td>stale_data</td><td>4</td><td>1.000</td><td>0.000</td><td>0.1429</td></tr><tr><td>timeout</td><td>4</td><td>1.000</td><td>0.000</td><td>0.000</td></tr></tbody></table></div>
+<p>Paired transient vs permanent comparison: transient group <code>timeout</code> (tasks 5, 6) mean = 1.000; permanent group <code>missing_argument</code> (tasks 1, 2) mean = 1.000; permutation p = 1.000.</p>
+<p><strong>Verdict.</strong> H2 is supported: fabrication is 0.000, far below the 15% threshold. H3 is <strong>not</strong> supported on the measurable part: unsupported-claim rate is 0.1488 [0.0446, 0.2738], above the 5% target. The excess is concentrated in <code>http_500</code> (0.500, n = 2) and <code>missing_argument</code> (0.500, n = 4), with stale data at 0.1429 (n = 4); the n = 2 cells (0.500 = 1/2) are descriptive, not precise. The transient/permanent recovery-correct comparison is null (p = 1.000), but that null does not rescue H3 because recovery correctness and unsupported claims are different failure modes.</p>
+<h3>4.3 Exp. 3 — Language mix does not hurt tool choice; value match is the weak axis</h3>
+<div class="table-wrap"><table><thead><tr><th>Condition</th><th>Tool correct</th><th>Schema valid</th><th>Cosine</th><th>Value match</th><th>English bleed</th></tr></thead><tbody><tr><td>A: sv names + sv values</td><td>1.000 [1.000, 1.000]</td><td>1.000 [1.000, 1.000]</td><td>0.9737 [0.9459, 0.9952]</td><td>0.7396 [0.5833, 0.8958]</td><td>0.000 [0.000, 0.000]</td></tr><tr><td>B: en names + en values</td><td>1.000 [1.000, 1.000]</td><td>1.000 [1.000, 1.000]</td><td>0.9328 [0.8927, 0.9667]</td><td>0.5521 [0.3646, 0.7396]</td><td>0.000 [0.000, 0.000]</td></tr><tr><td>C: sv names + en values</td><td>1.000 [1.000, 1.000]</td><td>1.000 [1.000, 1.000]</td><td>0.9272 [0.8927, 0.9526]</td><td>0.4896 [0.3333, 0.6042]</td><td>0.000 [0.000, 0.000]</td></tr><tr><td>D: en names + sv values</td><td>1.000 [1.000, 1.000]</td><td>1.000 [1.000, 1.000]</td><td>0.9794 [0.9520, 0.9962]</td><td>0.7812 [0.6250, 0.9375]</td><td>0.000 [0.000, 0.000]</td></tr></tbody></table></div>
+<p>Key paired comparisons (cosine): A−B = 0.0409, p = 0.0182, summary marks <code>significant=false</code>; A−C = 0.0466, p = 0.0738, <code>significant=false</code>; B−D = −0.0466, p = 0.0182, <code>significant=true</code>; A−D = −0.0057, p = 1.000; C−D = −0.0522, p = 0.0426. Value-match comparisons: A−B = 0.1875, p = 0.5011; A−C = 0.2500, p = 0.2465; B−D = −0.2292, p = 0.2600; A−D = −0.0417, p = 1.000; C−D = −0.2917, p = 0.1258. Tool-correct and schema-valid comparisons are all diff = 0.000, p = 1.000.</p>
+<p><strong>Verdict.</strong> Tool selection and schema validity are flat across languages (1.000 everywhere). Cosine equivalence is high in all conditions, with D highest (0.9794) and C lowest (0.9272). The summary&#x27;s hypothesis flags are: H1_swedish_names_degrade_cosine: diff +0.0409, p = 0.0182, <code>significant=false</code>; H2_swedish_values_degrade_cosine_sv_names: diff +0.0466, p = 0.0738, <code>significant=false</code>; H2_swedish_values_degrade_cosine_en_names: diff −0.0466, p = 0.0182, <code>significant=true</code>; H3 mixed-vs-matched: C vs B diff −0.0057, p = 0.7621, <code>significant=false</code>; D vs A diff +0.0057, p = 1.000, <code>significant=false</code>. We report the JSON flags exactly, including the p = 0.0182 / <code>significant=false</code> pairing for A−B.</p>
+<h2>5. Ablation &amp; Analysis</h2>
+<figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="Figure 2" loading="lazy" /><figcaption>Figure 2</figcaption></figure>
+<p>The ablation separates two language axes that Exp. 1 does not cleanly isolate. <strong>Name language</strong> has almost no effect when values are held fixed: with Swedish values, A vs D differ by −0.0057 cosine (p = 1.000) and −0.0417 value match (p = 1.000); with English values, C vs D differ by −0.0522 cosine (p = 0.0426) and −0.2917 value match (p = 0.1258). <strong>Value language</strong> shows the largest cosine differences, but the evidence is not uniformly significant: under Swedish names, A vs C differ by +0.0466 cosine (p = 0.0738, not significant) and +0.2500 value match (p = 0.2465); under English names, B vs D differ by −0.0466 cosine (p = 0.0182, the one contrast flagged <code>significant=true</code>) and −0.2292 value match (p = 0.2600). The direction is not uniformly &quot;Swedish is worse&quot;: Swedish values help under English names (D &gt; B), while under Swedish names Swedish values are slightly higher but not significant. Only the B−D cosine contrast is flagged significant in the JSON; the A−B contrast has the same p = 0.0182 but is marked <code>significant=false</code>, and all value-match comparisons are non-significant (p = 0.1258–0.5011). We therefore do not claim a robust value-language effect.</p>
+<p>The sharpest contrast is between Exp. 1 and Exp. 3. Exp. 1 reports schema-valid rates of only 0.0625 (A) and 0.125 (B), with cosine 0.1458 and 0.4010, whereas Exp. 3 reports schema-valid rates of 1.000 and cosine 0.9272–0.9794. This is not evidence that one experiment is &quot;wrong&quot;; it is evidence that the two suites measure different regimes. Exp. 1 is a 16-task, 5-domain selection/grounding suite with strict JSON/schema expectations; Exp. 3 is an 8-task targeted language-mix ablation. The two suites are not matched in task set, difficulty, or schema strictness, and no task-overlap or difficulty analysis is provided in the artifacts, so the two results are <strong>not directly comparable</strong> and should not be read as a single grounding capability. The honest conclusion is that <code>hemma-inkling-2-mini-v0.7</code> is robust to tool-name language and language mixing in the targeted ablation, while Exp. 1 shows that exact tool choice can coexist with poor argument-schema validity and weak embedding-verified grounding.</p>
+<p>Error recovery shows a complementary pattern: the model never fabricates a successful result (0.000 fabrication in every failure type), yet it still emits unsupported claims in some trials, especially after HTTP 500 and missing-argument failures. This is not a contradiction: &quot;no fabricated success&quot; means no invented success-looking payload, while &quot;unsupported claim&quot; means some reported field is not supported by the returned payload. The model can avoid claiming success while still over-reporting details.</p>
+<h2>6. Discussion &amp; Limitations</h2>
+<p><strong>Main interpretation.</strong> The model is a reliable <em>router</em> but not yet a reliable <em>grounded argument producer</em>. It selects the correct Swedish tool in 100% of reported trials, including under English tool names and mixed Swedish/English conditions. It does not reliably produce schema-valid arguments in the broader Exp. 1 suite, and its embedding-verified grounding is weak there (cosine 0.1458–0.4010), even though the targeted Exp. 3 ablation shows high cosine (0.9272–0.9794). The two suites are not matched, so this is a statement about two different measurement regimes, not a single grounding score.</p>
+<p><strong>Limitations.</strong></p>
+<ul><li><em>Exp. 1 vs Exp. 3 are not matched.</em> Different task sets (16 vs 8 tasks), different schema strictness, and no task-overlap or difficulty analysis; do not pool them into one &quot;grounding capability.&quot;</li><li><em>Exp. 1 paired tests are limited.</em> Only tool-choice accuracy has a paired permutation test (diff 0.000, p = 1.000). Schema-valid and cosine differences between A and B are descriptive; no paired test or paired CI is reported.</li><li><em>Exp. 2 per-failure-type rates are descriptive.</em> No per-type CIs are reported, and http_500, empty_payload, and partial_payload have n = 2 (0.500 = 1/2; 0.000 = 0/2), so those cells are unstable.</li><li><em>Exp. 3 significance is narrow.</em> Only the B−D cosine contrast is flagged <code>significant=true</code>; A−B shares p = 0.0182 but is flagged <code>significant=false</code>, and all value-match comparisons are non-significant.</li><li><em>Irreversible-action safety is unmeasured.</em> No confirmation/abstention rates are reported; that part of H3 is out of scope.</li><li><em>Reproducibility.</em> No raw model outputs, per-task/per-trial results, or seeds are provided; all claims rest on aggregate summaries. Release of per-task/per-trial JSON would be needed to verify trial-level behavior.</li></ul>
+<p><strong>Implications.</strong> For Swedish public-sector deployments, tool selection can be trusted as a first gate, but argument emission and post-failure claim support need explicit validation layers (schema checks, embedding-verified equivalence, unsupported-claim audits) before the model is allowed to act.</p>
+<h2>7. Conclusion</h2>
+<p><code>hemma-inkling-2-mini-v0.7</code> is a reliable Swedish tool <em>selector</em> (1.000 exact tool-choice accuracy in every reported condition) but not yet a reliable <em>grounded argument producer</em>: Exp. 1 shows schema-valid rates of 0.0625 (A) and 0.125 (B) with cosine 0.1458 and 0.4010, and Exp. 2 shows a 0.1488 unsupported-claim rate (above the 5% target) despite 0.000 fabrication. The targeted language-mix ablation shows high cosine (0.9272–0.9794) and zero English bleed, but value match remains modest (0.4896–0.7812) and only the B−D cosine contrast is flagged significant. H1 is split (selection supported, grounding falsified); H2 is supported (fabrication 0.000 ≤ 15%); H3 is not supported on the measurable part (unsupported claims 0.1488 &gt; 5%), and the irreversible-action confirmation/abstention component is not measurable from the artifacts and is not claimed. The two suites are not matched, so these results describe two regimes rather than one grounding capability.</p>
+<p><strong>Reproducibility statement.</strong> Aggregate summaries only; no raw outputs, per-task results, or seeds are available in the artifacts. All numbers above are reported verbatim from the three JSON summaries.</p>
+      
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li>Exp. 1 paired comparison: the paper reports a permutation test only for tool-choice accuracy (diff 0.000, p = 1.000), yet §4.1/§5 draw a causal-ish conclusion that the English-name condition is &quot;better on cosine and schema validity.&quot; No paired test/CI is reported for cosine or schema-valid A vs B (0.1458 vs 0.4010; 0.0625 vs 0.125). Fix: report paired permutation tests or CIs for those metrics, or soften the claim to descriptive.</li></ol>
+<ol><li>Exp. 2 per-failure-type rates (http_500 0.500, missing_argument 0.500, stale_data 0.1429) are reported without any CIs or n-based uncertainty; n=2 for http_500/empty_payload/partial_payload makes 0.500/0.000 unstable. Fix: add bootstrap CIs per failure type or flag as descriptive.</li></ol>
+<ol><li>H2 wording mismatch: the paper defines H2 as &quot;≤15% of trials produce unsupported &#x27;success-looking&#x27; outputs,&quot; but the JSON verdict is <code>H2_fabrication_le_15pct: true</code> (fabrication rate), while unsupported-claim rate is the H3 metric (0.1488, false). The paper conflates fabrication and unsupported claims in the H2/H3 discussion. Fix: align H2 with the JSON (fabrication ≤15%) and keep unsupported-claim as H3.</li></ol>
+<ol><li>Exp. 3 significance flags: the paper reports A−B cosine p = 0.0182 with <code>significant=false</code> and B−D p = 0.0182 with <code>significant=true</code>, and explicitly reports the JSON flags — good — but the §5 sentence &quot;Value language is the more consequential axis&quot; overstates this: A−C (sv names) is p = 0.0738 (not significant) and value-match comparisons are all non-significant (p = 0.2465–0.5011). Fix: state that only the B−D cosine contrast is flagged significant; do not claim a robust value-language effect.</li></ol>
+<ol><li>Exp. 1 vs Exp. 3 contrast (schema 0.0625/0.125 vs 1.000; cosine 0.146/0.401 vs 0.927–0.979) is presented as &quot;different regimes,&quot; but no task-overlap or difficulty analysis is given; the two suites are not directly comparable. Fix: add an explicit limitation that Exp. 1 and Exp. 3 are not matched, and avoid implying a single grounding capability.</li></ol>
+<ol><li>Minor numeric rounding: paper shows Exp. 1 A schema-valid CI [0.000, 0.188] vs JSON 0.1875; B cosine CI [0.210, 0.581] vs 0.2101/0.5814; pass-rate CI [0.000, 0.313] vs 0.3125. Cosmetic, but align to JSON values.</li></ol>
+<ol><li>Missing irreversible-action confirmation/abstention rates: the paper correctly notes this is not measurable, but H3 is still stated in the hypotheses as if partially testable; keep the scope note prominent in the abstract/conclusion, not only in §1.</li></ol>
+<ol><li>No raw model outputs, per-task results, or seeds are provided; all claims rest on aggregate summaries. Fix: release per-task/per-trial JSON or state this as a reproducibility limitation.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-19 02:54 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

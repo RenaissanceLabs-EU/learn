@@ -1,0 +1,84 @@
+{
+  "experiment": "exp_01_tool_selection_argument_grounding",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 16,
+  "condition_A_swedish_names": {
+    "n": 16,
+    "accuracy": {
+      "n": 16,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "schema_valid": {
+      "n": 16,
+      "mean": 0.0625,
+      "std": 0.25,
+      "ci_low": 0.0,
+      "ci_high": 0.1875
+    },
+    "cosine": {
+      "n": 16,
+      "mean": 0.1458,
+      "std": 0.3436,
+      "ci_low": 0.0,
+      "ci_high": 0.3333
+    },
+    "pass_rate": {
+      "n": 16,
+      "mean": 0.125,
+      "std": 0.3416,
+      "ci_low": 0.0,
+      "ci_high": 0.3125
+    }
+  },
+  "condition_B_english_names": {
+    "n": 16,
+    "accuracy": {
+      "n": 16,
+      "mean": 1.0,
+      "std": 0.0,
+      "ci_low": 1.0,
+      "ci_high": 1.0
+    },
+    "schema_valid": {
+      "n": 16,
+      "mean": 0.125,
+      "std": 0.3416,
+      "ci_low": 0.0,
+      "ci_high": 0.3125
+    },
+    "cosine": {
+      "n": 16,
+      "mean": 0.401,
+      "std": 0.4033,
+      "ci_low": 0.2101,
+      "ci_high": 0.5814
+    },
+    "pass_rate": {
+      "n": 16,
+      "mean": 0.1875,
+      "std": 0.4031,
+      "ci_low": 0.0,
+      "ci_high": 0.375
+    }
+  },
+  "paired_comparison": {
+    "metric": "tool_choice_accuracy",
+    "mean_A_swedish": 1.0,
+    "mean_B_english": 1.0,
+    "diff_A_minus_B": 0.0,
+    "permutation_p": 1.0
+  },
+  "hypotheses": {
+    "H1_selection_accuracy_ge_0.80": {
+      "A_swedish": true,
+      "B_english": true
+    },
+    "H1_cosine_ge_0.80": {
+      "A_swedish": false,
+      "B_english": false
+    }
+  }
+}
