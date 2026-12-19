@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-19 18:35 UTC",
+  "updated_at": "2026-12-19 18:43 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -891,7 +891,7 @@
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
       "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
-      "abstract": "Iteration 7 pivots the living paper from cross-repo contamination auditing (Iteration 5) and discovery/publish-gate hardening (Iteration 6) to a **full discovery → clean → re-audit → publish pipeline** for the `RenaissanceLabsEU/eu-frontier-sft`, `RenaissanceLabsEU/eu-frontier-dpo`, and `RenaissanceLabsEU/eu-frontier-rl` repositories. Twelve datasets were audited (8 underrepresented-language: pl, nl, it, es, pt, ro, sk, hr; 4 controls: sv, de, fr, en). The headline result is negative: **the pipeline produced zero publishable datasets**. Only 2 of 12 datasets (16.7%) reached the ≥80 publish gate (nl `HYUKI5/nvidia__HelpSteer3`, 89.79, grade B; sk `HYUKI5/OpenAssistant__oasst1`, 92.75, grade A); 9 of 12 (75.0%) scored 0.0 (grade F). Underrepresented-group mean score was 22.8175 (bootstrap 95% CI [0.0, 46.375]) vs. control 16.3375 (CI [0.0, 49.0125]); the +6.48 mean gap is not significant (paired permutation p = 1.0). Cleaning (exact-hash dedup, near-dup removal via `naiss-se/sv-embed-saga-v2` cosine ≥ 0.92, en-bleed/kanslisvenska filtering, schema/license normalization) removed 20.67% of rows on average (descriptive; no CI reported) but lifted the re-audited score by **0.0 points** (n = 5, 95% CI [0.0, 0.0], p = 1.0). Zero of 7 selected datasets were published (all decisions \"hold\"; the publish gate never triggered). The dtype ablation (auto/sft/preference/rl) shows zero-score repos stay at 0.0 in every dtype, while good repos collapse from 91.27 (auto) to 64.65 (sft), 66.76 (preference), and 0.0 (rl). Judge-vs-audit agreement is 4/6 (0.6667). All experiments use the single released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`; no cross-model comparison is performed and no internal-training speculation is made. Prior-iteration numbers (Iterations 2–5) are carried in Appendix A and are **not re-verified** in this iteration.",
+      "abstract": "Iteration 8 extends the living paper's discovery → clean → re-audit → publish pipeline to a fresh batch of newly discovered European datasets, audited with `lab_tools.audit_hf_dataset_sample` and gated with `lab_tools.publish_eu_dataset_repo`. Twelve underrepresented-language datasets were discovered (pl, nl, it, es, fr, de families; 2 per language), plus 4 high-resource sv/en controls. Ten of the 12 underrepresented datasets were audited (2 errored: `mlfoundations/dcvlm-balanced-200b`, license `other`, excluded as non-permissive); 8 of the 10 audited underrepresented datasets were license-clean. Underrepresented-language mean score was 33.535 (bootstrap 95% CI [11.0875, 66.9338], n = 8) vs. control mean 44.0875 (CI [0.0, 88.175], n = 4) — an unpaired mean gap of −10.5525 points (33.535 − 44.0875). The paired comparison on 4 matched pairs gives a different quantity: mean diff −21.64 (paired permutation p = 0.4923, paired n = 4). Neither gap is significant. Only 3 of 8 license-clean underrepresented datasets reached ≥ 70 (H1 not met). Cleaning/dedup removed on average 0.95% of rows (descriptive, no CI), and the post-cleaning re-audit mean was 0.0 (CI [0.0, 0.0], degenerate) — the post-clean score collapsed from a pre-clean mean of 25.9443 (CI [0.0, 52.5014]). The JSON reports `mean_lift = −90.805` (CI [−92.95, −88.66]), which is **not derivable from the reported pre/post means** (0.0 − 25.9443 = −25.9443); both values are reported and the discrepancy is flagged, not reconciled. `lift_p_paired` is null in the JSON (not computed). Two of 7 selected candidates were published (2/7, 28.6%); both re-audited at 98.525 mean (100% ≥ 80). One license misflag was corrected (`MBZUAI/Bactrian-X`, cc-by-nc-4.0, permissive=true → false). All experiments use the single released black-box endpoint `naiss-se/hemma-gemma-4-12b-v0.8-flow`; no internal training details are assumed.",
       "status": "published",
       "exps_ok": 3,
       "figures": [
@@ -899,11 +899,11 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "37.7",
-      "updated_at": "2026-12-19 18:00 UTC",
-      "quality_score": 81.0,
+      "elapsed_min": "42.6",
+      "updated_at": "2026-12-19 18:43 UTC",
+      "quality_score": 85.0,
       "is_living": true,
-      "iterations": 7,
+      "iterations": 8,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/paper.pdf"
     },
