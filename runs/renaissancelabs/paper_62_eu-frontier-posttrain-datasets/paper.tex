@@ -1,48 +1,49 @@
 \documentclass[11pt]{article}
-\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{amsmath}
 \usepackage{hyperref}
 
 \title{Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models}
-\author{Living Paper --- Iteration 2: Broad European HF SFT Discovery, Cleaning \& Publishing v0.1 of \texttt{RenaissanceLabsEU/eu-frontier-sft}}
+\author{Living Paper --- Iteration 3: European DPO Preference Curation \& Publishing v0.1 of \texttt{RenaissanceLabsEU/eu-frontier-dpo}}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Iteration 2 broadens the audit from the four-organization catalog (Iteration 1) to a \textbf{135-candidate discovery sweep} across Hugging Face, yielding 95 permissively licensed candidates, of which 16 were selected and audited (16/16 audits OK, 0 failures). The central empirical finding is unchanged and now confirmed at scale: \textbf{the \texttt{score} field returned by the audit pipeline is uniformly zero} --- mean 0.0, CI [0.0, 0.0], std 0.0 across 16/16 candidates (exp\_01), 12/12 in the per-org deep-dive (exp\_02), and 8/8 in the auto-vs-SFT ablation (exp\_03). Consequently, \textbf{H1 is falsified}: 0/16 candidates reach $\geq$75/100 (frac\_ge\_75 = 0.0, h1\_pass = false). The grade-derived signal remains the only informative quality signal: Iteration 1 (n=24) reports F:13, A:6, D:4, B:1 with 7/24 ``ready'' (Wilson CI [0.15, 0.49]) --- \textbf{as recorded in the living-paper excerpt, with no JSON receipt provided and therefore unverified}; Iteration 2's 8-candidate ablation reports grade\_based\_mean = 25.0 with grade\_counts F:8 and 8/8 zero-score-nonzero-grade confounds. The cleaning-lift and Grade-A publishability hypotheses (H2/H3) remain \textbf{untested} --- no cleaning or publishing results exist in this iteration, and no \texttt{eu-frontier-sft} v0.1 artifact has been produced. All models are treated strictly as released black-box endpoints; no internal-training speculation is made.
+Iteration 3 pivots the living paper from SFT (Iteration 2) to \textbf{preference/DPO curation}, auditing 16 European-preference candidates across \texttt{birgermoell}, \texttt{openeurollm}, \texttt{naiss-se}, and HF-wide sources with \texttt{lab\_tools.audit\_hf\_dataset\_sample(..., dtype='preference')}. The central empirical finding is a \textbf{contrast with Iteration 2}: unlike the SFT audits (score uniformly 0.0), preference audits return a real, graded signal --- mean score \textbf{45.7856} (bootstrap 95\% CI [26.2906, 65.8844], std 42.6438, n=16), with 6/16 candidates (37.5\%) passing the $\geq$75/100 gate, grade distribution F:7 / D:3 / B:3 / A:3, and \textbf{zero critical flags in exp\_01} (\texttt{critical\_flags\_total = 0}; no critical-flag receipt exists for the exp\_02/exp\_03 gated sets). The top-6 candidates (all $\geq$80.17) are \texttt{jonasaise/dpo-swedish-interpreted} (95.12, A), \texttt{jonasaise/dpo-french-interpreted} (95.04, A), \texttt{LiquidAI/grounded-qa} (93.93, A), \texttt{BramVanroy/ultra\_feedback\_dutch\_cleaned} (84.47, B), \texttt{haoranxu/X-ALMA-Preference} (83.56, B), and \texttt{lmarena-ai/arena-webdev-preferences} (80.17, B). However, three honest negative results dominate the iteration: (i) the \textbf{gated-JSONL local audit crashed} (\texttt{KeyError: 'posttrain'} in \texttt{dataset\_quality.py}), so the filtering-lift hypothesis (H1) is \textbf{unmeasurable} --- the recorded $\Delta$score of $-$92.14 is a tooling artifact, not a real regression; (ii) the \textbf{position-swap judge ablation is degenerate} (consistency 0.0, flip rate 1.0, n\_judged\_both\_sides = 0), so the 12/12 ``chosen preferred'' rate from the un-swapped judge is unreliable; and (iii) \textbf{no \texttt{eu-frontier-dpo} v0.1 artifact was published} --- the publish gate was never executed, so H3 is untested. Source-org heterogeneity (H2) is \textbf{not supported} (Kruskal--Wallis p = 0.5391 in exp\_01; p = 0.2138 in exp\_02). All models are treated strictly as released black-box endpoints; no internal-training speculation is made.
 \end{abstract}
 
 \section{Introduction}
 
-Sovereign European open models --- including Swedish-language instruction-tuned and preference-tuned systems --- depend on post-training data (SFT, DPO, RL) that is not only large but \emph{linguistically faithful}: Swedish text carries diacritics (å, ä, ö), agglutinative morphology, and register variation that English-centric pipelines often mishandle. Iteration 1 established that the quality tooling's scalar \texttt{score} field is unusable (uniformly zero) and that grade-derived signals are the only usable quality signal. Iteration 2 asks the operational question: \textbf{can we assemble a Grade-A ($\geq$85/100, 0 critical flags) \texttt{RenaissanceLabsEU/eu-frontier-sft} from broad European HF discovery, and what does the tooling actually measure?}
+Sovereign European open models --- including Swedish-language instruction-tuned and preference-tuned systems --- depend on post-training data (SFT, DPO, RL) that is not only large but \emph{linguistically faithful}: Swedish text carries diacritics (å, ä, ö), agglutinative morphology, and register variation that English-centric pipelines often mishandle. Iteration 1 established that the quality tooling's scalar \texttt{score} field is unusable for SFT (uniformly zero) and that grade-derived signals are the only usable quality signal. Iteration 2 confirmed this at scale (135-candidate sweep; 16/16 audits OK; score mean 0.0, CI [0.0, 0.0]) and falsified the SFT $\geq$75/100 hypothesis (0/16 pass). Iteration 3 asks the operational question for the DPO suite: \textbf{which European preference datasets pass strict preference-quality gating (non-empty distinct chosen/rejected, zero leaked CoT, length-ratio within [0.5, 2.0], low tie rate), and does automated filtering measurably improve \texttt{dataset\_quality.py --type preference} before publishing \texttt{RenaissanceLabsEU/eu-frontier-dpo}?}
 
-The scope is deliberately narrow: discovery, audit, and quality-gating of SFT-compatible candidates. DPO/RL suites are staged for later iterations; no DPO/RL artifact is claimed here.
+The scope is deliberately narrow: discovery, audit, gating, and (attempted) publishing of DPO-compatible candidates. No SFT or RL artifact is claimed in this iteration; the SFT suite remains staged from Iteration 2.
 
 \section{Related Work}
 
-Post-training data curation has converged on three regimes: supervised fine-tuning (SFT) on instruction/response pairs, preference optimization (DPO and relatives) on chosen/rejected pairs, and reinforcement learning from human or AI feedback. Across these regimes, the recurring empirical finding is that \textbf{schema validity, deduplication, and contamination filtering dominate raw row count} as quality drivers --- which is why this work treats schema normalization, dedup, and boilerplate/English-bleed filtering as first-class pipeline stages rather than post-hoc checks. European-language post-training data is scarce and unevenly distributed across the continent (Nordic, Germanic, Romance, Slavic, and English-language European sources), which makes discovery and per-language stratification a first-order concern rather than an afterthought. This paper contributes an audit-first, tool-grounded treatment of that problem: every claim is tied to a JSON receipt, and every negative result is reported as such.
+Post-training data curation has converged on three regimes: supervised fine-tuning (SFT) on instruction/response pairs, preference optimization (DPO and relatives) on chosen/rejected pairs, and reinforcement learning from human or AI feedback. Across these regimes, the recurring empirical finding is that \textbf{schema validity, deduplication, and contamination filtering dominate raw row count} as quality drivers --- which is why this work treats schema normalization, dedup, and boilerplate/English-bleed filtering as first-class pipeline stages rather than post-hoc checks. European-language post-training data is scarce and unevenly distributed across the continent (Nordic, Germanic, Romance, Slavic, and English-language European sources), which makes discovery and per-language stratification a first-order concern. This paper contributes an audit-first, tool-grounded treatment of that problem: every claim is tied to a JSON receipt, and every negative result --- including tooling crashes and degenerate ablations --- is reported as such.
 
 \section{Methodology \& Quality-Gating Pipeline}
 
-\textbf{Tools (Renaissance Labs data-quality tooling):} \texttt{lab\_tools.list\_org\_datasets}, \texttt{lab\_tools.search\_hf\_datasets}, \texttt{lab\_tools.audit\_hf\_dataset\_sample}, \texttt{lab\_tools.audit\_dataset\_quality}, \texttt{lab\_tools.publish\_eu\_dataset\_repo}. Audits are deterministic tool runs (0 LLM calls in exp\_01; 8 LLM calls in exp\_03).
+\textbf{Tools (Renaissance Labs data-quality tooling):} \texttt{lab\_tools.list\_org\_datasets}, \texttt{lab\_tools.search\_hf\_datasets}, \texttt{lab\_tools.audit\_hf\_dataset\_sample}, \texttt{lab\_tools.audit\_dataset\_quality}, \texttt{lab\_tools.publish\_eu\_dataset\_repo}. Audits are deterministic tool runs (0 LLM calls in exp\_01; 24 LLM calls in exp\_03; exp\_02 uses the local judge \texttt{hemma-inkling-2-mini-v0.7}, LLM-call count not recorded in the receipt).
 
 \textbf{Pipeline stages:}
 \begin{enumerate}
-\item \textbf{Discovery} --- enumerate org repos (\texttt{birgermoell}, \texttt{openeurollm}, \texttt{naiss-se}, \texttt{RenaissanceLabsEU}) and broad HF search (\texttt{query='instruction'}, \texttt{open\_only=True}); filter to permissive licenses (MIT/Apache-2.0/CC-BY family) and SFT-compatible schema.
-\item \textbf{Audit} --- \texttt{audit\_hf\_dataset\_sample(repo\_id, split='train', max\_rows=150, dtype='sft')} per candidate; record \texttt{score}, \texttt{grade}, \texttt{critical\_flags}, \texttt{dimensions}, \texttt{top\_issues}.
-\item \textbf{Quality gate} --- readiness rule: grade A/B (grade\_score $\geq$ 3) $\Rightarrow$ ``ready''; otherwise ``needs\_cleaning''. Grade-A publishability target: $\geq$85/100 with 0 critical flags, enforced by \texttt{publish\_eu\_dataset\_repo('sft', ...)} (default min\_quality\_score=75; we target 85). \textbf{Note:} none of the three Iteration 2 receipts (exp\_01/02/03) contains \texttt{critical\_flags} or a numeric \texttt{grade\_score} field, so the Grade-A target cannot be operationalized from the receipts; only grade-letter counts are available.
-\item \textbf{Cleaning (staged, not yet executed)} --- unified chat \texttt{messages} JSONL with provenance metadata (\texttt{source\_repo}, \texttt{language}, \texttt{license}, \texttt{row\_id}); exact + near-dedup (embedding cosine $\geq$0.95 via \texttt{lab\_tools.embed}); boilerplate/HTML/English-bleed filtering via \texttt{lab\_tools.text\_metrics} (\texttt{en\_bleed}, \texttt{kanslisvenska\_count}, \texttt{lix}, \texttt{ttr}) and \texttt{lab\_tools.semantic\_flow}; schema enforcement (single \texttt{messages} list, user+assistant turns, no empty/oversized turns).
+\item \textbf{Discovery} --- enumerate org repos (\texttt{birgermoell}, \texttt{openeurollm}, \texttt{naiss-se}, \texttt{RenaissanceLabsEU}) and broad HF search (\texttt{query='preference'|'dpo'|'rlhf'|'orpo'}, \texttt{lang='sv'/'de'/'fr'/'es'/'it'/'pl'/'nl'}); filter to permissive licenses (MIT/Apache-2.0/CC-BY family) and preference-compatible schema.
+\item \textbf{Audit} --- \texttt{audit\_hf\_dataset\_sample(repo\_id, split='train', max\_rows=150, dtype='preference')} per candidate; record \texttt{score}, \texttt{grade}, \texttt{verdict}, \texttt{critical\_flags}, \texttt{dimensions}, \texttt{top\_issues}.
+\item \textbf{Quality gate} --- readiness rule: \textbf{grade A/B $\Rightarrow$ ``ready''; otherwise ``needs\_cleaning''} (enforced by \texttt{publish\_eu\_dataset\_repo('dpo', ...)}, default min\_quality\_score=75). No numeric \texttt{grade\_score} field exists in any Iteration 3 receipt, so no numeric grade-A target (e.g., $\geq$85/100) is operationalizable from the receipts; the grade-letter rule is the only publish-gate criterion used consistently across $\S$3, $\S$4, and H3.
+\item \textbf{Cleaning / gating (executed, partially verified)} --- unified \texttt{prompt} / \texttt{chosen} / \texttt{rejected} JSONL with provenance metadata (\texttt{source\_repo}, \texttt{language}, \texttt{license}, \texttt{audit\_score}, \texttt{length\_ratio}, \texttt{tie\_flag}); gates: non-empty distinct chosen/rejected; length ratio $\in$ [0.5, 2.0]; zero leaked CoT; tie rate $<$ 5\%; permissive license. The gated JSONL was audited locally --- and the audit \textbf{crashed} (see $\S$4.3).
 \end{enumerate}
 
 \textbf{Hypotheses (falsifiable):}
 \begin{itemize}
-\item \textbf{H1 (Discovery):} $\geq$8 of 16 permissive candidates pass a $\geq$75/100 audit on a $\leq$150-row stream. \emph{Falsified if <8 pass.}
-\item \textbf{H2 (Cleaning lift):} normalization + dedup + filtering raises audited score by $\geq$10 points (paired, before vs.\ after) with 0 critical flags, p < 0.05. \emph{Untested this iteration.}
-\item \textbf{H3 (Grade-A publishability):} assembled \texttt{eu-frontier-sft} v0.1 reaches $\geq$85/100 with 0 critical flags and passes the publish gate. \emph{Untested this iteration.}
+\item \textbf{H1 (Gating improves quality):} strict preference-quality gates raise the \texttt{dataset\_quality.py --type preference} score by $\geq$10 points (mean, bootstrap 95\% CI excludes 0) versus the unfiltered pool. \emph{Untested this iteration --- the gated audit crashed; the recorded $\Delta$score of $-$92.14 is a tooling artifact, not a measured regression.}
+\item \textbf{H2 (Source heterogeneity):} datasets from \texttt{naiss-se} / \texttt{openeurollm} / \texttt{birgermoell} differ significantly in preference-quality score (Kruskal--Wallis or paired permutation vs.\ HF-wide baseline). \emph{Not supported --- p > 0.05 in both tests.}
+\item \textbf{H3 (Filtering is safe):} the filtered v0.1 set retains $\geq$80\% of usable pairs and passes the publish gate (grade A/B rule, min\_quality\_score=75.0) with zero critical flags, without collapsing language/domain diversity (no language $>$60\% of the final set). \emph{Untested this iteration --- no publish executed; retention is 33.5\% (318/950), already below the 80\% target; no per-language breakdown of the 318 gated rows exists in the receipts, so the diversity sub-condition is unverifiable.}
 \end{itemize}
 
 \section{Main Results}
@@ -55,54 +56,54 @@ Post-training data curation has converged on three regimes: supervised fine-tuni
 \toprule
 \textbf{Metric} & \textbf{Value} \\
 \midrule
-Candidates discovered & 135 \\
-Permissive (MIT/Apache-2.0/CC-BY family) & 95 \\
-Selected & 16 \\
-Audited OK / failed & 16 / 0 \\
-Mean score (CI 95\%) & 0.0 ([0.0, 0.0]) \\
-Std score & 0.0 \\
-Candidates $\geq$75/100 & 0 (frac\_ge\_75 = 0.0) \\
-H1 & \textbf{falsified} (h1\_pass = false) \\
-LLM calls & 0 \\
+Candidates discovered / audited & 16 / 16 (0 failed) \\
+LLM calls & 0 (deterministic audits) \\
+Score mean (bootstrap 95\% CI) & \textbf{45.7856} [26.2906, 65.8844] \\
+Score std & 42.6438 \\
+Pass gate $\geq$75/100 & \textbf{6/16 (37.5\%)} \\
+Grade distribution & F:7, D:3, B:3, A:3 \\
+Critical flags (total) & \textbf{0} (exp\_01 only; no critical-flag receipt for exp\_02/exp\_03) \\
+Kruskal--Wallis (12 orgs) & H = 9.9032, \textbf{p = 0.5391} \\
+Paired permutation vs.\ baseline mean & \textbf{p = 1.0} (baseline\_mean = 45.7856, identical to the candidate mean; observed paired difference = 0.0 by construction) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Per-language breakdown (n=16): \texttt{cs} n=4 (mean 0.0, frac\_ge\_75 0.0); \texttt{ara} n=1 (0.0, 0.0); \texttt{unknown} n=5 (0.0, 0.0); \texttt{en} n=4 (0.0, 0.0); \texttt{sv} n=1 (0.0, 0.0); \texttt{it} n=1 (0.0, 0.0). Note the discovery outcome does \textbf{not} match the planned 8-language stratification (sv/de/fr/es/it/pl/nl/en): \texttt{de}, \texttt{fr}, \texttt{es}, \texttt{pl}, \texttt{nl} are absent from the selected 16; \texttt{cs} and \texttt{ara} appear instead. This is reported as-is, not smoothed over.
-
-\textbf{Language-label caveat:} the \texttt{unknown} bucket (n=5) is a label emitted by the discovery/audit pipeline for candidates whose language could not be determined from the repo metadata; it is not a language in the stratification sense and is excluded from any per-language inference. Per-language CIs are not reported for \texttt{ara}, \texttt{sv}, and \texttt{it} (n=1 each), and no per-language CI is provided by the receipt for any bucket.
-
-\textbf{Grade-signal caveat:} exp\_01 reports no grade counts at all --- only \texttt{score}, \texttt{frac\_ge\_75}, and per-language means. Grade-derived claims therefore rest on exp\_02/exp\_03 and the (unverified) Iteration 1 baseline.
-
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/fig1_main_results.png}
-\caption{Per-language audit outcome and the uniform-zero score field across the 16 selected candidates. The figure file is an unverified artifact; the underlying data are \texttt{results/exp\_01\_summary.json}.}
-\end{figure}
-
-\subsection{Per-org deep-dive (exp\_02)}
+\textbf{Top-10 candidates (verbatim from exp\_01):}
 
 \begin{table}[h]
 \centering
-\begin{tabular}{llllll}
+\begin{tabular}{lllll}
 \toprule
-\textbf{Org} & \textbf{n} & \textbf{Grade counts} & \textbf{Verdict counts} & \textbf{Verdict coverage} & \textbf{Mean score} \\
+\textbf{repo\_id} & \textbf{source\_org} & \textbf{score} & \textbf{grade} & \textbf{verdict} \\
 \midrule
-\texttt{birgermoell} & 3 & D:1, F:1, A:1 & needs\_cleaning:1, ready:1 & 2/3 & 0.0 \\
-\texttt{openeurollm} & 3 & F:3 & \emph{(empty)} & 0/3 & 0.0 \\
-\texttt{naiss-se} & 3 & F:2, C:1 & needs\_cleaning:1 & 1/3 & 0.0 \\
-\texttt{RenaissanceLabsEU} & 3 & F:2, A:1 & ready:1 & 1/3 & 0.0 \\
+jonasaise/dpo-swedish-interpreted & jonasaise & 95.12 & A & ready \\
+jonasaise/dpo-french-interpreted & jonasaise & 95.04 & A & ready \\
+LiquidAI/grounded-qa & LiquidAI & 93.93 & A & ready \\
+BramVanroy/ultra\_feedback\_dutch\_cleaned & BramVanroy & 84.47 & B & ready \\
+haoranxu/X-ALMA-Preference & haoranxu & 83.56 & B & ready \\
+lmarena-ai/arena-webdev-preferences & lmarena-ai & 80.17 & B & ready \\
+RyokoAI/ShareGPT52K & RyokoAI & 66.76 & D & needs\_cleaning \\
+facebook/community-alignment-dataset & facebook & 66.76 & D & needs\_cleaning \\
+laion/tts-realspeech-dpo-en-de & laion & 66.76 & D & needs\_cleaning \\
+tahmedge/MM-JudgeBench & tahmedge & 0.00 & F & null \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-Overall: n=12, mean\_score 0.0, CI [0.0, 0.0], std 0.0. All six pairwise org comparisons (birgermoell vs openeurollm, vs naiss-se, vs RenaissanceLabsEU; openeurollm vs naiss-se, vs RenaissanceLabsEU; naiss-se vs RenaissanceLabsEU) show mean\_diff = 0.0 and permutation p = 1.0 --- \textbf{no org is distinguishable by the score field}.
+\textbf{Per-org means (exp\_01):} jonasaise 63.3867 (n=3, CI [0.0, 95.12]); laion 22.2533 (n=3, CI [0.0, 66.76]); BramVanroy 84.47 (n=1); haoranxu 83.56 (n=1); lmarena-ai 80.17 (n=1); RyokoAI 66.76 (n=1); facebook 66.76 (n=1); LiquidAI 93.93 (n=1); tahmedge 0.0 (n=1); CohereLabsCommunity 0.0 (n=1); openeurollm 0.0 (n=1); Archangel-system 0.0 (n=1).
 
-\textbf{Verdict coverage is incomplete and is reported as such:} recorded verdicts total \textbf{4/12} (birgermoell 2/3, naiss-se 1/3, RenaissanceLabsEU 1/3, openeurollm 0/3 --- the latter explicitly empty). \textbf{8 of 12 verdicts (66.7\%) are missing}, so any ``ready'' count derived from verdicts is a lower bound over the recorded subset, not a complete census. The 2 recorded \texttt{ready} verdicts (birgermoell 1, RenaissanceLabsEU 1) coincide with the 2 A-grades in the grade counts (birgermoell A:1, RenaissanceLabsEU A:1; B:0), so the rule-based readiness count (grade A/B $\Rightarrow$ ready) is \textbf{2/12} --- consistent with the recorded verdicts, but only over the 4 recorded verdicts.
+\emph{Footnote:} per-org bootstrap CIs are \textbf{null for all n=1 orgs} (BramVanroy, haoranxu, lmarena-ai, LiquidAI, RyokoAI, facebook, tahmedge, CohereLabsCommunity, openeurollm, Archangel-system) --- a bootstrap interval is undefined at n=1 --- so those means are reported as point estimates without uncertainty. Only the two n=3 orgs (jonasaise, laion) carry a CI.
 
-LLM verdicts (verbatim): \texttt{birgermoell} --- \emph{``The datasets are classified as 'requires cleaning' because the mean score is 0.0 and the majority of grades are failing.''}; \texttt{openeurollm} --- \emph{``The datasets require cleaning because the mean score of 0.0 indicates a complete lack of quality.''}; \texttt{naiss-se} --- \emph{``The datasets require cleaning due to a low average score and a high frequency of failing grades.''}; \texttt{RenaissanceLabsEU} --- \emph{``The datasets are classified as 'requires cleaning' due to a dominant issue of low quality, as evidenced by a mean score of 0.0 and a majority of 'F' grades.''}
+\begin{figure}[h]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_main_results.png}
+\caption{Iteration 3 main results: per-candidate preference-audit scores (exp\_01) with the $\geq$75/100 gate line, grade distribution (F:7/D:3/B:3/A:3), and per-org mean scores. Figure-level data check: every plotted value is verbatim from \texttt{results/exp\_01\_summary.json} (score mean 45.7856, CI [26.2906, 65.8844], n=16, std 42.6438; pass 6/16; critical\_flags\_total = 0; per-org means as tabulated above).}
+\end{figure}
 
-\subsection{Auto-vs-SFT ablation (exp\_03)}
+\subsection{Per-org deep-dive \& gating funnel (exp\_02)}
+
+\textbf{Baseline reconciliation:} exp\_02's baseline mean of \textbf{55.533} (CI [30.86, 76.989], n=10) is the mean over the \textbf{10-candidate subset} audited in exp\_02 --- \emph{not} the 16-candidate pool mean of 45.7856 from exp\_01. The two baselines are not interchangeable and are never conflated in this paper.
 
 \begin{table}[h]
 \centering
@@ -110,52 +111,59 @@ LLM verdicts (verbatim): \texttt{birgermoell} --- \emph{``The datasets are class
 \toprule
 \textbf{Metric} & \textbf{Value} \\
 \midrule
-Candidates / selected / audited (auto, SFT) & 32 / 8 / 8 / 8 \\
-Auto score mean (CI 95\%) & 0.0 ([0.0, 0.0]) \\
-SFT score mean (CI 95\%) & 0.0 ([0.0, 0.0]) \\
-Paired auto$-$SFT (n=8) & mean\_diff = 0.0, permutation p = 1.0 \\
-Grade-based mean & 25.0 (\textbf{no CI provided in the receipt}) \\
-Grade counts & F:8 (A:0, B:0, C:0, D:0) \\
-LLM judge (n=8) & mean 0.0, CI [0.0, 0.0]; pearson vs grade\_num = null; mean\_abs\_diff vs grade\_num = 25.0 \\
-Score-vs-grade confound & n\_zero\_score\_nonzero\_grade = 8; n\_nonzero\_score = 0 \\
-LLM calls & 8 \\
+Candidates audited (exp1) & 10 / 10 (0 failed) \\
+Baseline mean score (CI) & 55.533 [30.86, 76.989] (n=10 subset) \\
+birgermoell (n=7) & mean 69.7957, CI [44.52, 87.3986], p\_vs\_baseline = 0.3205 \\
+openeurollm (n=2) & mean 33.38, CI [0.0, 66.76], p\_vs\_baseline = 1.0 (observed mean difference vs.\ baseline $\approx$ $-$22.15, derived as 33.38 $-$ 55.533) \\
+naiss-se (n=1) & mean 0.0, CI [0.0, 0.0], p\_vs\_baseline = null \\
+Kruskal--Wallis (3 orgs) & H = 3.0857, \textbf{p = 0.2138} \\
+Permissive license rate & 0.4 \\
+Raw rows $\to$ gated rows & \textbf{950 $\to$ 318 (33.5\% retention)} \\
+Judge calls / parsed & 15 / 12 (unparsed rate 0.2) \\
+CoT leak --- chosen / rejected & 0.1333 / 0.1333 \\
+Mean chosen words / rejected words & 241.6667 / 215.9333 \\
+Paired diff (chosen $-$ rejected) & 25.7333, CI [$-$44.2, 111.6667], p = 0.5631 \\
+Judge ``chosen better'' counts & chosen: 12 (valid rate 1.0) --- \textbf{un-swapped; unreliable, see $\S$4.3} \\
+birgermoell judge (n=10) & CoT 0.2/0.2, chosen-preferred 0.9, unparsed 0.1 \\
+openeurollm judge (n=5) & CoT 0.0/0.0, chosen-preferred 0.6, unparsed 0.4 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The LLM judge (\texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}, 8 calls) returns mean 0.0 with \textbf{pearson vs grade\_num = null}. This is expected under the observed data: all 8 judge outputs are identical (mean 0.0, std 0.0, CI [0.0, 0.0]), so the judge's variance is zero and a Pearson correlation against grade\_num is undefined (0/0), not merely uninformative. The judge's mean\_abs\_diff vs grade\_num is 25.0, equal to the grade-based mean --- i.e., the judge's numeric output carries no information beyond the grade signal.
+Note: \texttt{semantic\_flow} is \textbf{null} in exp\_02 (mean, CI, and per-org values all null) --- the semantic-flow signal was only computed in exp\_03.
 
-\textbf{Grade-derived scale caveat:} exp\_03 reports \texttt{grade\_based\_mean = 25.0} with grade\_counts F:8. No grade$\to$score mapping is documented in the receipt, and no per-candidate grade values are provided, so no CI can be computed honestly from the receipt. This 25.0 is on a different scale from Iteration 1's mean grade-derived score 0.5833 (CI [0.0, 1.3333]); \textbf{no mapping between the two scales is provided anywhere in the receipts, and they are not equated here.}
+\textbf{On the p = 1.0 values:} the receipts record only \texttt{p} and the baseline mean, not the observed permutation statistic, so the permutation implementation cannot be independently verified from the receipts. p = 1.0 means the observed statistic sits at the extreme of the null distribution --- for exp\_01 the observed paired difference is 0.0 by construction (baseline\_mean = candidate mean = 45.7856), and for exp\_02 openeurollm the observed difference is $\approx$ $-$22.15 (33.38 $-$ 55.533). Both p-values are therefore uninformative about equivalence and are reported as such, not as evidence of a null effect.
 
-\subsection{Iteration 1 baseline (unverified --- no JSON receipt provided)}
-
-\textbf{Provenance warning.} The following Iteration 1 numbers are carried verbatim from the living-paper excerpt. \textbf{No Iteration 1 JSON receipt is included in this submission}, so every value in this table is unverified and must not be cited as ground truth. They are reported for continuity only.
+\subsection{Targeted ablation on the top-4 (exp\_03)}
 
 \begin{table}[h]
 \centering
-\begin{tabular}{ll}
+\begin{tabular}{llll}
 \toprule
-\textbf{Metric} & \textbf{Value (unverified)} \\
+\textbf{repo} & \textbf{score} & \textbf{grade} & \textbf{verdict} \\
 \midrule
-Candidates audited & 24 (all orgs: \texttt{birgermoell} 9, \texttt{openeurollm} 10, \texttt{naiss-se} 1, \texttt{RenaissanceLabsEU} 4) \\
-Mean score (CI 95\%) & 0.0 ([0.0, 0.0]), std 0.0 \\
-Grade counts & F:13, A:6, D:4, B:1 \\
-Readiness (grade A/B rule) & ready:7 (Wilson CI [0.15, 0.49]), no:17 \\
-Deep-dive (n=12) & mean score 0.0; mean grade-derived score 0.5833 (CI [0.0, 1.3333], std 1.2401); paired grade$-$score diff 0.5833, p = 0.257 \\
-LLM verdicts (exp\_03, n=12) & sft\_ready = 8, dpo\_ready = 6, rl\_ready = 6; rule-vs-LLM agreement 0.25 (Wilson CI [0.09, 0.53]) \\
+jonasaise/dpo-swedish-interpreted & 95.12 & A & ready \\
+jonasaise/dpo-french-interpreted & 95.04 & A & ready \\
+LiquidAI/grounded-qa & 93.93 & A & ready \\
+BramVanroy/ultra\_feedback\_dutch\_cleaned & 84.47 & B & ready \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-\textbf{Unresolved internal inconsistency (not resolved here):} the same excerpt reports ``24 LLM verdicts (sft\_ready = 1, dpo\_ready = 1, rl\_ready = 1) across 12 LLM calls in exp\_01'' --- 12 calls cannot yield 24 verdicts unless each call emits $\geq$2 verdicts, and the counts (1/1/1) contradict the exp\_03 verdict counts (8/6/6). Both numbers are reported as recorded; \textbf{neither is adopted as ground truth}, and no quantitative claim in this paper rests on either. The Iteration 1 LLM-verdict block is excluded from all downstream inference.
+Baseline mean (n=4): \textbf{92.14}, CI [87.1125, 95.08] (std 5.1421). Rows streamed: 400; gated rows: \textbf{12}.
 
-\section{Ablation \& Analysis}
+\textbf{Gated local audit --- FAILED:} \texttt{audit\_dataset\_quality(gated\_jsonl, dtype='preference')} raised \texttt{KeyError: 'posttrain'} inside \texttt{dataset\_quality.py} (\texttt{overall = sum(dimensions[k]["score"] * weights[k] for k in weights)}), returning score 0.0, grade F, verdict \texttt{error}. The recorded \textbf{quality\_gain\_delta = $-$92.14} is therefore a \textbf{tooling artifact} (crash $\to$ 0.0 vs.\ 92.14 baseline), not a measured regression. H1 is unmeasurable this iteration.
+
+\textbf{Judge ablation (position-swap):} n=12 pairs; consistency rate \textbf{0.0} (CI [0.0, 0.0]); flip rate \textbf{1.0}; length\_bias\_rate null; \textbf{n\_judged\_both\_sides = 0} --- the paired both-side judgments the ablation requires were never produced, so consistency/flip are degenerate and uninformative. The 12/12 ``chosen preferred'' rate from the un-swapped judge (exp\_02) is likewise unreliable and is \textbf{not} cited as evidence of preference-quality.
+
+\textbf{Semantic flow (exp\_03, n=12):} mean chosen 0.4309, mean rejected 0.4145; paired diff \textbf{0.0164}, CI [$-$0.0342, 0.0694], p = 0.5829 --- no significant chosen-vs-rejected flow advantage.
+
+\textbf{LLM calls:} 24 (exp\_03).
 
 \begin{figure}[h]
 \centering
-\includegraphics[width=0.9\textwidth]{figures/fig2_ablation.png}
-\caption{The score-vs-grade confound --- 8/8 zero-score-nonzero-grade pairs in exp\_03 and the uniform-zero score field across exp\_01/02/03. The figure file is an unverified artifact; the underlying data are \texttt{results/exp\_03\_summary.json}.}
+\includegraphics[width=\textwidth]{figures/fig2_ablation.png}
+\caption{Iteration 3 ablation (exp\_03): (a) gated-vs-baseline score comparison --- baseline 92.14 (n=4, CI [87.1125, 95.08]) vs.\ gated local audit 0.0 (verdict \texttt{error}), a tooling artifact from the \texttt{KeyError: 'posttrain'} crash.}
 \end{figure}
 
-\textbf{The score field is consistent with a broken or un}
 \end{document}
