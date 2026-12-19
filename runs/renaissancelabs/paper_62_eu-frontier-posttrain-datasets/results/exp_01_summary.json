@@ -1,67 +1,53 @@
 {
-  "experiment": "exp_01_dataset_quality_audit",
-  "n_candidates": 24,
-  "n_audited_ok": 24,
+  "experiment": "exp_01_discovery_audit",
+  "timestamp": 1797685350.183591,
+  "elapsed_s": 30.8,
+  "n_candidates_discovered": 135,
+  "n_permissive": 95,
+  "n_selected": 16,
+  "n_audited_ok": 16,
   "n_audit_failed": 0,
-  "overall_score": {
-    "n": 24,
-    "mean": 0.0,
-    "std": 0.0,
-    "ci_low": 0.0,
-    "ci_high": 0.0
-  },
-  "per_org": {
-    "openeurollm": {
-      "n": 10,
-      "mean": 0.0,
-      "ci_low": 0.0,
-      "ci_high": 0.0,
-      "std": 0.0
-    },
-    "RenaissanceLabsEU": {
+  "mean_score": 0.0,
+  "std_score": 0.0,
+  "ci95_low": 0.0,
+  "ci95_high": 0.0,
+  "n_scores": 16,
+  "n_ge_75": 0,
+  "frac_ge_75": 0.0,
+  "h1_hypothesis": ">=8 of 16 permissive candidates pass >=75/100 audit",
+  "h1_pass": false,
+  "per_language": {
+    "cs": {
       "n": 4,
       "mean": 0.0,
-      "ci_low": 0.0,
-      "ci_high": 0.0,
-      "std": 0.0
+      "frac_ge_75": 0.0
     },
-    "naiss-se": {
+    "ara": {
       "n": 1,
       "mean": 0.0,
-      "ci_low": 0.0,
-      "ci_high": 0.0,
-      "std": 0.0
+      "frac_ge_75": 0.0
     },
-    "birgermoell": {
-      "n": 9,
+    "unknown": {
+      "n": 5,
       "mean": 0.0,
-      "ci_low": 0.0,
-      "ci_high": 0.0,
-      "std": 0.0
+      "frac_ge_75": 0.0
+    },
+    "en": {
+      "n": 4,
+      "mean": 0.0,
+      "frac_ge_75": 0.0
+    },
+    "sv": {
+      "n": 1,
+      "mean": 0.0,
+      "frac_ge_75": 0.0
+    },
+    "it": {
+      "n": 1,
+      "mean": 0.0,
+      "frac_ge_75": 0.0
     }
   },
-  "grade_counts": {
-    "F": 13,
-    "A": 6,
-    "D": 4,
-    "B": 1
-  },
-  "readiness_class_counts": {
-    "no": 17,
-    "ready": 7
-  },
-  "paired_schema_minus_dedup": {
-    "n_pairs": 0,
-    "mean_diff": null,
-    "permutation_p": null
-  },
-  "llm_verdict_tally": {
-    "sft_ready": 1,
-    "dpo_ready": 1,
-    "rl_ready": 1,
-    "n_verdicts": 24
-  },
-  "llm_model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-  "llm_calls": 12,
-  "audit_tool": "lab_tools.audit_hf_dataset_sample"
+  "failed_repos": [],
+  "llm_calls": 0
 }
