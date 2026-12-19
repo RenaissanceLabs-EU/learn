@@ -1,44 +1,48 @@
 {
-  "experiment": "exp_02_clean_dedup_publish",
-  "model_used": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-  "n_discovered": 4,
-  "n_audited": 4,
-  "n_license_excluded": 3,
-  "n_survivors": 1,
-  "n_cleaned": 0,
+  "experiment": "exp_02_clean_reaudit_publish",
+  "n_selected": 7,
   "n_published": 0,
-  "publish_gate": 80.0,
-  "gate_precision": null,
-  "pre_score_mean": 0.0,
-  "post_score_mean": null,
-  "post_score_ci": null,
-  "delta_mean": null,
-  "delta_ci": null,
-  "paired_permutation_p_pre_vs_post": null,
-  "sv_vs_underrepresented_p": null,
-  "sv_post_mean": null,
-  "under_post_mean": null,
-  "lang_post_means": {
-    "sv": null
+  "h1_language_gap": {
+    "underrepresented_mean": 25.3129,
+    "underrepresented_ci": [
+      0.0,
+      51.3086
+    ],
+    "control_mean": 44.015,
+    "control_ci": [
+      0.0,
+      88.03
+    ],
+    "n_underrepresented": 7,
+    "n_control": 4,
+    "mean_gap": 18.7021
   },
-  "near_dup_rate_pre_mean": null,
-  "near_dup_rate_post_mean": null,
-  "readiness_calls": 0,
-  "excluded_repos": [
-    {
-      "repo_id": "allenai/c4",
-      "lang": "pl",
-      "reason": "license"
-    },
-    {
-      "repo_id": "ksolovev/fine-news",
-      "lang": "pl",
-      "reason": "no-score"
-    },
-    {
-      "repo_id": "naiss-se/swedish-decision-bench-v1",
-      "lang": "sv",
-      "reason": "license"
-    }
-  ]
+  "h2_cleaning_lift": {
+    "mean_delta": 0.0,
+    "delta_ci": [
+      0.0,
+      0.0
+    ],
+    "delta_std": 0.0,
+    "n": 5,
+    "paired_permutation_p": 1.0,
+    "supported": false
+  },
+  "h3_gate": {
+    "n_published": 0,
+    "all_published_ge_80_no_flags": null,
+    "published_reaudit_scores": []
+  },
+  "publish_decisions": {
+    "nvidia/Granary-v2": "hold",
+    "HYUKI5/nvidia__HelpSteer3": "hold",
+    "PleIAs/common_corpus": "hold",
+    "RodrigoFlorencio/duvidas-saude-ptbr": "hold",
+    "UE-CESE/decouvrez-ce-que-le-cese-fait-pour-vous-edition-2023": "hold",
+    "G4KMU/LEMUR": "hold",
+    "3dcodeverse/3dcodeverse-2m": "hold"
+  },
+  "mean_dedup_rate": 0.20666666666666664,
+  "judge_ready_count": 0,
+  "judge_total": 7
 }

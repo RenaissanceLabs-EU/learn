@@ -1,50 +1,158 @@
 {
-  "experiment": "exp_03_targeted_ablation_language_bias_and_license_judgment",
-  "model_used": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-  "n_candidates": 22,
-  "n_audited": 6,
-  "n_scored": 2,
-  "n_sv": 2,
-  "n_underrepresented": 0,
-  "model_score_mean": 67.5,
-  "model_score_ci": {
-    "n": 2,
-    "mean": 67.5,
-    "std": 45.9619,
-    "ci_low": 35.0,
-    "ci_high": 100.0
+  "experiment": "exp_03_zero_score_confound_ablation",
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_audit_calls": 24,
+  "n_llm_calls": 12,
+  "zero_score_repos": [
+    "nvidia/Granary-v2",
+    "G4KMU/LEMUR",
+    "RodrigoFlorencio/duvidas-saude-ptbr",
+    "3dcodeverse/3dcodeverse-2m"
+  ],
+  "good_repos": [
+    "HYUKI5/nvidia__HelpSteer3",
+    "HYUKI5/OpenAssistant__oasst1"
+  ],
+  "dtype_stats": {
+    "auto": {
+      "zero_score_repos_mean": 0.0,
+      "zero_score_repos_ci95": [
+        0.0,
+        0.0
+      ],
+      "zero_score_repos_n": 4,
+      "good_repos_mean": 91.27000000000001,
+      "good_repos_n": 2
+    },
+    "sft": {
+      "zero_score_repos_mean": 0.0,
+      "zero_score_repos_ci95": [
+        0.0,
+        0.0
+      ],
+      "zero_score_repos_n": 4,
+      "good_repos_mean": 64.65,
+      "good_repos_n": 2
+    },
+    "preference": {
+      "zero_score_repos_mean": 0.0,
+      "zero_score_repos_ci95": [
+        0.0,
+        0.0
+      ],
+      "zero_score_repos_n": 4,
+      "good_repos_mean": 66.76,
+      "good_repos_n": 2
+    },
+    "rl": {
+      "zero_score_repos_mean": 0.0,
+      "zero_score_repos_ci95": [
+        0.0,
+        0.0
+      ],
+      "zero_score_repos_n": 4,
+      "good_repos_mean": 0.0,
+      "good_repos_n": 2
+    }
   },
-  "audit_score_mean": 85.6,
-  "audit_score_ci": {
-    "n": 2,
-    "mean": 85.6,
-    "std": 20.3647,
-    "ci_low": 71.2,
-    "ci_high": 100.0
+  "dtype_paired_auto_vs": {
+    "auto_minus_sft": {
+      "mean_diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_permutation_p": 1.0,
+      "n": 4
+    },
+    "auto_minus_preference": {
+      "mean_diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_permutation_p": 1.0,
+      "n": 4
+    },
+    "auto_minus_rl": {
+      "mean_diff": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "paired_permutation_p": 1.0,
+      "n": 4
+    }
   },
-  "paired_diff_model_minus_audit_mean": -18.1,
-  "paired_diff_ci": {
-    "n": 2,
-    "mean": -18.1,
-    "std": 25.5973,
-    "ci_low": -36.2,
-    "ci_high": 0.0
+  "gate_lift_zero_score_repos": {
+    "nvidia/Granary-v2": {
+      "auto": 0.0,
+      "sft": 0.0,
+      "preference": 0.0,
+      "rl": 0.0
+    },
+    "G4KMU/LEMUR": {
+      "auto": 0.0,
+      "sft": 0.0,
+      "preference": 0.0,
+      "rl": 0.0
+    },
+    "RodrigoFlorencio/duvidas-saude-ptbr": {
+      "auto": 0.0,
+      "sft": 0.0,
+      "preference": 0.0,
+      "rl": 0.0
+    },
+    "3dcodeverse/3dcodeverse-2m": {
+      "auto": 0.0,
+      "sft": 0.0,
+      "preference": 0.0,
+      "rl": 0.0
+    }
   },
-  "paired_permutation_p_model_vs_audit": 1.0,
-  "sv_model_mean": 67.5,
-  "sv_model_ci": {
-    "n": 2,
-    "mean": 67.5,
-    "std": 45.9619,
-    "ci_low": 35.0,
-    "ci_high": 100.0
+  "judge_agreement": {
+    "n_compared": 6,
+    "n_agree": 4,
+    "agreement_rate": 0.6666666666666666,
+    "per_repo": [
+      {
+        "repo": "nvidia/Granary-v2",
+        "with_score": "HOLD",
+        "without_score": "HOLD"
+      },
+      {
+        "repo": "G4KMU/LEMUR",
+        "with_score": "HOLD",
+        "without_score": "HOLD"
+      },
+      {
+        "repo": "RodrigoFlorencio/duvidas-saude-ptbr",
+        "with_score": "HOLD",
+        "without_score": "HOLD"
+      },
+      {
+        "repo": "3dcodeverse/3dcodeverse-2m",
+        "with_score": "HOLD",
+        "without_score": "HOLD"
+      },
+      {
+        "repo": "HYUKI5/nvidia__HelpSteer3",
+        "with_score": "READY",
+        "without_score": "HOLD"
+      },
+      {
+        "repo": "HYUKI5/OpenAssistant__oasst1",
+        "with_score": "READY",
+        "without_score": "HOLD"
+      }
+    ]
   },
-  "under_model_mean": null,
-  "under_model_ci": null,
-  "sv_vs_under_permutation_p": null,
-  "license_agreement_fraction": 0.5,
-  "license_agreement_n": 2,
-  "dedup_concern_rate": 0.5,
-  "llm_calls": 2,
-  "notes": "Targeted ablation: model-rated quality/license vs audit tool, sv vs underrepresented language gap."
+  "judge_vs_audit_score": {
+    "ready_mean_score": 91.27000000000001,
+    "hold_mean_score": 0.0,
+    "n_ready": 2,
+    "n_hold": 4
+  },
+  "h1_dtype_artifact_supported": false,
+  "h1_note": "auto_mean=0.00 vs best_other_mean=0.00"
 }
