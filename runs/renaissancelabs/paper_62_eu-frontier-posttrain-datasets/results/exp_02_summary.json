@@ -1,35 +1,124 @@
 {
-  "experiment": "exp_02_clean_dedup_publish",
-  "n_candidates_audited": 7,
-  "n_selected": 7,
-  "n_published": 2,
-  "n_reaudited": 2,
-  "underrep_mean_pre": 25.944285714285716,
-  "control_mean_pre": 39.8875,
-  "control_n": 4,
-  "paired_p_underrep_vs_control": 0.74525,
-  "pre_mean": 25.9443,
-  "pre_ci": [
+  "n_datasets": 11,
+  "mean_pre_score": 20.827272727272728,
+  "mean_post_score": 20.827272727272728,
+  "mean_lift": 0.0,
+  "lift_ci": {
+    "n": 11,
+    "mean": 0.0,
+    "std": 0.0,
+    "ci_low": 0.0,
+    "ci_high": 0.0
+  },
+  "paired_perm_p_lift": 1.0,
+  "gate_pass_rate": 0.0,
+  "gate_pass_wilson_ci": [
     0.0,
-    52.5014
+    0.5586576175961252
   ],
-  "post_mean": 0.0,
-  "post_ci": [
-    0.0,
-    0.0
-  ],
-  "mean_lift": -90.805,
-  "lift_ci": [
-    -92.95,
-    -88.66
-  ],
-  "lift_p_paired": null,
-  "frac_lift_ge_5": 0.0,
-  "mean_dedup_removed": 0.009528571428571428,
-  "reaudit_mean": 98.525,
-  "reaudit_frac_ge_80": 1.0,
-  "h1_pass": false,
-  "h2_pass": false,
-  "h3_pass": false,
-  "elapsed_s": 105.8
+  "license_purity_pass_rate": 1.0,
+  "mean_dedup_rate": 0.02457912457912458,
+  "mean_format_compliance": 0.36363636363636365,
+  "spearman_post_vs_compliance": 0.4727272727272727,
+  "per_dataset": [
+    {
+      "repo_id": "allenai/c4",
+      "lang": "pl",
+      "pre": 0.0,
+      "post": 0.0,
+      "dedup": 0.0,
+      "gate_published": false,
+      "compliant": 0
+    },
+    {
+      "repo_id": "wikimedia/wikipedia",
+      "lang": "pl",
+      "pre": 0.0,
+      "post": 0.0,
+      "dedup": 0.0,
+      "gate_published": false,
+      "compliant": 0
+    },
+    {
+      "repo_id": "PleIAs/common_corpus",
+      "lang": "pl",
+      "pre": 87.4,
+      "post": 87.4,
+      "dedup": 0.06666666666666665,
+      "gate_published": false,
+      "compliant": 0
+    },
+    {
+      "repo_id": "manu/project_gutenberg",
+      "lang": "pl",
+      "pre": 0.0,
+      "post": 0.0,
+      "dedup": 0.0,
+      "gate_published": false,
+      "compliant": 0
+    },
+    {
+      "repo_id": "aoiandroid/android-times-articles",
+      "lang": "es",
+      "pre": 76.35,
+      "post": 76.35,
+      "dedup": 0.20370370370370372,
+      "gate_published": false,
+      "compliant": 0
+    },
+    {
+      "repo_id": "HPLT/HPLT2.0_cleaned",
+      "lang": "cs",
+      "pre": 0.0,
+      "post": 0.0,
+      "dedup": 0.0,
+      "gate_published": false,
+      "compliant": 0
+    },
+    {
+      "repo_id": "openfoodfacts/product-database",
+      "lang": "cs",
+      "pre": 0.0,
+      "post": 0.0,
+      "dedup": 0.0,
+      "gate_published": false,
+      "compliant": 0
+    },
+    {
+      "repo_id": "allenai/objaverse",
+      "lang": "en",
+      "pre": 0.0,
+      "post": 0.0,
+      "dedup": 0.0,
+      "gate_published": false,
+      "compliant": 1
+    },
+    {
+      "repo_id": "Salesforce/wikitext",
+      "lang": "en",
+      "pre": 0.0,
+      "post": 0.0,
+      "dedup": 0.0,
+      "gate_published": false,
+      "compliant": 1
+    },
+    {
+      "repo_id": "agibot-world/AgiBotWorld2026",
+      "lang": "en",
+      "pre": 65.35,
+      "post": 65.35,
+      "dedup": 0.0,
+      "gate_published": false,
+      "compliant": 1
+    },
+    {
+      "repo_id": "3dcodeverse/3dcodeverse-2m",
+      "lang": "en",
+      "pre": 0.0,
+      "post": 0.0,
+      "dedup": 0.0,
+      "gate_published": false,
+      "compliant": 1
+    }
+  ]
 }
