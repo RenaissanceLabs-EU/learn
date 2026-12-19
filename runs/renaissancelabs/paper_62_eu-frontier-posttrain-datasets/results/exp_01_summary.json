@@ -1,184 +1,464 @@
 {
-  "experiment": "exp_01_discovery_audit_preference_datasets",
-  "n_candidates": 16,
-  "n_audited_ok": 16,
-  "n_failed": 0,
-  "failed_repos": [],
-  "llm_calls": 0,
-  "score_mean": 45.7856,
-  "score_ci95": {
-    "low": 26.2906,
-    "high": 65.8844
-  },
-  "score_std": 42.6438,
-  "score_n": 16,
-  "pass_gate_75": 6,
-  "pass_rate_75": 0.375,
-  "grade_distribution": {
-    "F": 7,
-    "D": 3,
-    "B": 3,
-    "A": 3
-  },
-  "critical_flags_total": 0,
-  "per_org": {
-    "tahmedge": {
-      "n": 1,
-      "mean": 0.0,
-      "ci": null
-    },
-    "RyokoAI": {
-      "n": 1,
-      "mean": 66.76,
-      "ci": null
-    },
-    "laion": {
-      "n": 3,
-      "mean": 22.253333333333334,
-      "ci": {
-        "n": 3,
-        "mean": 22.2533,
-        "std": 38.5439,
-        "ci_low": 0.0,
-        "ci_high": 66.76
-      }
-    },
-    "CohereLabsCommunity": {
-      "n": 1,
-      "mean": 0.0,
-      "ci": null
-    },
-    "lmarena-ai": {
-      "n": 1,
-      "mean": 80.17,
-      "ci": null
-    },
-    "BramVanroy": {
-      "n": 1,
-      "mean": 84.47,
-      "ci": null
-    },
-    "facebook": {
-      "n": 1,
-      "mean": 66.76,
-      "ci": null
-    },
-    "haoranxu": {
-      "n": 1,
-      "mean": 83.56,
-      "ci": null
-    },
-    "jonasaise": {
-      "n": 3,
-      "mean": 63.38666666666668,
-      "ci": {
-        "n": 3,
-        "mean": 63.3867,
-        "std": 54.8945,
-        "ci_low": 0.0,
-        "ci_high": 95.12
-      }
-    },
-    "openeurollm": {
-      "n": 1,
-      "mean": 0.0,
-      "ci": null
-    },
-    "Archangel-system": {
-      "n": 1,
-      "mean": 0.0,
-      "ci": null
-    },
-    "LiquidAI": {
-      "n": 1,
-      "mean": 93.93,
-      "ci": null
-    }
-  },
-  "kruskal_wallis": {
-    "H": 9.903225806451607,
-    "p": 0.5391125612477057,
-    "n_orgs": 12
-  },
-  "paired_permutation_vs_baseline_mean": {
-    "p": 1.0,
-    "baseline_mean": 45.785625
-  },
-  "top_datasets": [
-    {
-      "repo_id": "jonasaise/dpo-swedish-interpreted",
-      "source_org": "jonasaise",
-      "score": 95.12,
-      "grade": "A",
-      "verdict": "ready"
-    },
-    {
-      "repo_id": "jonasaise/dpo-french-interpreted",
-      "source_org": "jonasaise",
-      "score": 95.04,
-      "grade": "A",
-      "verdict": "ready"
-    },
-    {
-      "repo_id": "LiquidAI/grounded-qa",
-      "source_org": "LiquidAI",
-      "score": 93.93,
-      "grade": "A",
-      "verdict": "ready"
-    },
-    {
-      "repo_id": "BramVanroy/ultra_feedback_dutch_cleaned",
-      "source_org": "BramVanroy",
-      "score": 84.47,
-      "grade": "B",
-      "verdict": "ready"
-    },
-    {
-      "repo_id": "haoranxu/X-ALMA-Preference",
-      "source_org": "haoranxu",
-      "score": 83.56,
-      "grade": "B",
-      "verdict": "ready"
-    },
-    {
-      "repo_id": "lmarena-ai/arena-webdev-preferences",
-      "source_org": "lmarena-ai",
-      "score": 80.17,
-      "grade": "B",
-      "verdict": "ready"
-    },
-    {
-      "repo_id": "RyokoAI/ShareGPT52K",
-      "source_org": "RyokoAI",
-      "score": 66.76,
-      "grade": "D",
-      "verdict": "needs_cleaning"
-    },
-    {
-      "repo_id": "facebook/community-alignment-dataset",
-      "source_org": "facebook",
-      "score": 66.76,
-      "grade": "D",
-      "verdict": "needs_cleaning"
-    },
-    {
-      "repo_id": "laion/tts-realspeech-dpo-en-de",
-      "source_org": "laion",
-      "score": 66.76,
-      "grade": "D",
-      "verdict": "needs_cleaning"
-    },
-    {
-      "repo_id": "tahmedge/MM-JudgeBench",
-      "source_org": "tahmedge",
-      "score": 0.0,
-      "grade": "F",
-      "verdict": null
-    }
+  "experiment": "exp_01",
+  "description": "Verifiable RL/RLVR task survey & oracle audit",
+  "n_tasks": 16,
+  "categories": [
+    "code",
+    "cultural_facts",
+    "legal_regulatory",
+    "math",
+    "open_statistics",
+    "structured_extraction"
   ],
-  "notes": [
-    "Audits are deterministic (dataset_quality.py eval); no LLM calls used.",
-    "Idiom/CoT spot-checks require row-level text not returned by audit_hf_dataset_sample; deferred to Exp 2 with local JSONL.",
-    "Kruskal-Wallis p uses scipy if available, else Wilson-Hilferty chi2 approximation."
-  ]
+  "models": [
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+    "hemma-inkling-2-mini-v0.7"
+  ],
+  "per_model": {
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow": {
+      "n": 16,
+      "accuracy": 0.9375,
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "unparsed_rate": 0.0,
+      "error_count": 0,
+      "per_category": {
+        "math": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "open_statistics": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "code": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "legal_regulatory": {
+          "n": 2,
+          "accuracy": 1.0
+        },
+        "structured_extraction": {
+          "n": 2,
+          "accuracy": 1.0
+        },
+        "cultural_facts": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        }
+      },
+      "mean_metrics": {
+        "words": 2.3125,
+        "sentences": 0.125,
+        "lix": 19.38,
+        "ttr": 0.984375,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 3.125,
+        "kanslisvenska_count": 0.0,
+        "kanslisvenska_per_100w": 0.0
+      }
+    },
+    "hemma-inkling-2-mini-v0.7": {
+      "n": 16,
+      "accuracy": 0.9375,
+      "ci95": [
+        0.8125,
+        1.0
+      ],
+      "unparsed_rate": 0.0,
+      "error_count": 0,
+      "per_category": {
+        "math": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "open_statistics": {
+          "n": 3,
+          "accuracy": 1.0
+        },
+        "code": {
+          "n": 3,
+          "accuracy": 0.6666666666666666
+        },
+        "legal_regulatory": {
+          "n": 2,
+          "accuracy": 1.0
+        },
+        "structured_extraction": {
+          "n": 2,
+          "accuracy": 1.0
+        },
+        "cultural_facts": {
+          "n": 3,
+          "accuracy": 1.0
+        }
+      },
+      "mean_metrics": {
+        "words": 1.5625,
+        "sentences": 0.125,
+        "lix": 17.1875,
+        "ttr": 0.98214375,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 3.125,
+        "kanslisvenska_count": 0.0,
+        "kanslisvenska_per_100w": 0.0
+      }
+    }
+  },
+  "paired_comparison": {
+    "model_a": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+    "model_b": "hemma-inkling-2-mini-v0.7",
+    "n_paired": 16,
+    "mean_diff_a_minus_b": 0.0,
+    "ci95": [
+      -0.1875,
+      0.1875
+    ],
+    "permutation_p": 1.0
+  },
+  "discovery": {
+    "birgermoell": [
+      {
+        "id": "birgermoell/Italian_Parkinsons_Voice_and_Speech",
+        "license": "cc-by-4.0",
+        "downloads": 2612,
+        "likes": 7
+      },
+      {
+        "id": "birgermoell/oellm-longctx-tokenized-streamed-all-v2",
+        "license": "other",
+        "downloads": 2163,
+        "likes": 0
+      },
+      {
+        "id": "birgermoell/ravdess",
+        "license": "cc-by-nc-sa-4.0",
+        "downloads": 2050,
+        "likes": 0
+      },
+      {
+        "id": "birgermoell/openeurollm-model-identity",
+        "license": "cc-by-4.0",
+        "downloads": 1739,
+        "likes": 0
+      },
+      {
+        "id": "birgermoell/medqa-reasoning-traces",
+        "license": "other",
+        "downloads": 457,
+        "likes": 0
+      },
+      {
+        "id": "birgermoell/openeurollm-tool-use-v1",
+        "license": "other",
+        "downloads": 410,
+        "likes": 0
+      },
+      {
+        "id": "birgermoell/terminal-agent-sft-mix",
+        "license": "other",
+        "downloads": 393,
+        "likes": 0
+      },
+      {
+        "id": "birgermoell/dysarthria",
+        "license": "unknown",
+        "downloads": 320,
+        "likes": 1
+      },
+      {
+        "id": "birgermoell/swedish-runestone-inscriptions",
+        "license": "cc-by-sa-4.0",
+        "downloads": 281,
+        "likes": 2
+      },
+      {
+        "id": "birgermoell/openeurollm-reasoning-instruct-v1",
+        "license": "other",
+        "downloads": 246,
+        "likes": 0
+      }
+    ],
+    "openeurollm": [
+      {
+        "id": "openeurollm/Dolci-Instruct-SFT-translated-decontaminated",
+        "license": "apache-2.0",
+        "downloads": 9176,
+        "likes": 0
+      },
+      {
+        "id": "openeurollm/propella-annotations",
+        "license": "cc-by-4.0",
+        "downloads": 8732,
+        "likes": 22
+      },
+      {
+        "id": "openeurollm/Dolci-Think-SFT-translated",
+        "license": "apache-2.0",
+        "downloads": 8508,
+        "likes": 0
+      },
+      {
+        "id": "openeurollm/Propella-Excellent-SFT",
+        "license": "other",
+        "downloads": 5989,
+        "likes": 3
+      },
+      {
+        "id": "openeurollm/Dolci-Instruct-SFT-translated-decontaminated-v0.1",
+        "license": "apache-2.0",
+        "downloads": 4936,
+        "likes": 0
+      },
+      {
+        "id": "openeurollm/Dolci-Think-SFT-translated-decontaminated-v0.1",
+        "license": "apache-2.0",
+        "downloads": 4077,
+        "likes": 0
+      },
+      {
+        "id": "openeurollm/Dolci-Instruct-SFT-translated",
+        "license": "apache-2.0",
+        "downloads": 3860,
+        "likes": 3
+      },
+      {
+        "id": "openeurollm/Dolci-Think-SFT-translated-decontaminated",
+        "license": "apache-2.0",
+        "downloads": 3308,
+        "likes": 1
+      },
+      {
+        "id": "openeurollm/function-calling-sft-oellm-64k",
+        "license": "unknown",
+        "downloads": 2011,
+        "likes": 0
+      },
+      {
+        "id": "openeurollm/Nemotron-Post-Training-Dataset-v2-decontaminated",
+        "license": "cc-by-4.0",
+        "downloads": 1913,
+        "likes": 1
+      }
+    ],
+    "naiss-se": [
+      {
+        "id": "naiss-se/svenska-rl",
+        "license": "apache-2.0",
+        "downloads": 3649,
+        "likes": 0
+      },
+      {
+        "id": "naiss-se/swedish-decision-bench-v1",
+        "license": "apache-2.0",
+        "downloads": 225,
+        "likes": 0
+      },
+      {
+        "id": "naiss-se/reward-sh",
+        "license": "mit",
+        "downloads": 215,
+        "likes": 0
+      },
+      {
+        "id": "naiss-se/sverige-medborgar-index",
+        "license": "unknown",
+        "downloads": 165,
+        "likes": 0
+      },
+      {
+        "id": "naiss-se/swedish-personas-v3",
+        "license": "cc-by-4.0",
+        "downloads": 139,
+        "likes": 0
+      },
+      {
+        "id": "naiss-se/sv-open-data-rl",
+        "license": "cc0-1.0",
+        "downloads": 120,
+        "likes": 0
+      },
+      {
+        "id": "naiss-se/swe-riksdag-qa-retrieval",
+        "license": "cc0-1.0",
+        "downloads": 98,
+        "likes": 0
+      },
+      {
+        "id": "naiss-se/swe-academic-clustering-s2s",
+        "license": "cc-by-sa-4.0",
+        "downloads": 92,
+        "likes": 0
+      },
+      {
+        "id": "naiss-se/swedish-personas-v2",
+        "license": "cc-by-4.0",
+        "downloads": 88,
+        "likes": 0
+      },
+      {
+        "id": "naiss-se/riksdagen-summ-sv",
+        "license": "cc0-1.0",
+        "downloads": 79,
+        "likes": 0
+      }
+    ],
+    "RenaissanceLabsEU": [
+      {
+        "id": "RenaissanceLabsEU/practice",
+        "license": "mit",
+        "downloads": 5857,
+        "likes": 0
+      },
+      {
+        "id": "RenaissanceLabsEU/math",
+        "license": "cc-by-4.0",
+        "downloads": 4117,
+        "likes": 0
+      },
+      {
+        "id": "RenaissanceLabsEU/hf-models-metadataset",
+        "license": "cc0-1.0",
+        "downloads": 325,
+        "likes": 0
+      },
+      {
+        "id": "RenaissanceLabsEU/global-decisions-v1",
+        "license": "cc-by-sa-4.0",
+        "downloads": 300,
+        "likes": 0
+      },
+      {
+        "id": "RenaissanceLabsEU/danish-personas-6m",
+        "license": "cc-by-4.0",
+        "downloads": 281,
+        "likes": 0
+      },
+      {
+        "id": "RenaissanceLabsEU/swedish-public-decisions-v1",
+        "license": "cc-by-4.0",
+        "downloads": 232,
+        "likes": 0
+      },
+      {
+        "id": "RenaissanceLabsEU/hf-metadataset",
+        "license": "cc0-1.0",
+        "downloads": 226,
+        "likes": 0
+      },
+      {
+        "id": "RenaissanceLabsEU/svenska-agency-rl-v1",
+        "license": "apache-2.0",
+        "downloads": 125,
+        "likes": 0
+      },
+      {
+        "id": "RenaissanceLabsEU/hemma-sv-sft-v0.3",
+        "license": "cc-by-4.0",
+        "downloads": 102,
+        "likes": 0
+      },
+      {
+        "id": "RenaissanceLabsEU/hemma-sv-sft-v0.4",
+        "license": "cc-by-4.0",
+        "downloads": 98,
+        "likes": 0
+      }
+    ]
+  },
+  "searches": {
+    "rlvr": [
+      {
+        "id": "ritwika96/arc-agi2-hybrid-hard355-rl-sft",
+        "license": "apache-2.0",
+        "downloads": 8876,
+        "likes": 0
+      },
+      {
+        "id": "xlangai/CUA-Gym",
+        "license": "cc-by-4.0",
+        "downloads": 8850,
+        "likes": 32
+      },
+      {
+        "id": "DarthZhu/VideoRLVR-Data",
+        "license": "cc-by-nc-4.0",
+        "downloads": 6629,
+        "likes": 1
+      },
+      {
+        "id": "open-athena/snowball-step38-science-rlvr-sft-2026-09",
+        "license": "other",
+        "downloads": 6608,
+        "likes": 0
+      },
+      {
+        "id": "allenai/olmOCR-synthmix-1025",
+        "license": "odc-by",
+        "downloads": 5593,
+        "likes": 3
+      }
+    ],
+    "verifiable": [
+      {
+        "id": "camel-ai/SETA-Env",
+        "license": "apache-2.0",
+        "downloads": 263850,
+        "likes": 17
+      },
+      {
+        "id": "google/IFEval",
+        "license": "apache-2.0",
+        "downloads": 201094,
+        "likes": 190
+      },
+      {
+        "id": "KodCode/KodCode-V1-SFT-R1",
+        "license": "cc-by-nc-4.0",
+        "downloads": 67731,
+        "likes": 40
+      },
+      {
+        "id": "zwhe99/DeepMath-103K",
+        "license": "mit",
+        "downloads": 57819,
+        "likes": 394
+      },
+      {
+        "id": "Qwen/RecreationBench",
+        "license": "other",
+        "downloads": 45863,
+        "likes": 20
+      }
+    ]
+  },
+  "audits": {
+    "birgermoell/Italian_Parkinsons_Voice_and_Speech": {
+      "repo_id": "birgermoell/Italian_Parkinsons_Voice_and_Speech",
+      "split": "train",
+      "config": "default",
+      "n_rows": 5,
+      "columns": "['audio']",
+      "score": 76.35,
+      "quality_score": 76.35,
+      "grade": "C"
+    },
+    "openeurollm/Dolci-Instruct-SFT-translated-decontaminated": {
+      "repo_id": "openeurollm/Dolci-Instruct-SFT-translated-decontaminated",
+      "error": "Failed to stream sample: Config name is missing.\nPlease pick one among the available configs: ['cs', 'de', 'es', 'el', 'fi', 'fr', 'it', 'pl', 'ro', 'sv', 'uk', 'nl']\nExample of usage:\n\t`load_dataset('openeurollm/Dolci-Instruct-SFT-translated-decontaminated', 'cs')`",
+      "n_rows": 0,
+      "score": 0.0,
+      "grade": "F"
+    },
+    "naiss-se/svenska-rl": {
+      "repo_id": "naiss-se/svenska-rl",
+      "error": "Failed to stream sample: Config name is missing.\nPlease pick one among the available configs: ['environments', 'affarsjurist_avtalsgranskning_klausul', 'aklagarmyndigheten_atalsprovning_straffforelaggande', 'aldreomsorg_enhetschef_vikarie', 'ambulans_triage_sjukhus_styrning', 'anestesi_sjukskoterska_fasta_asa', 'anlaggning_schakt_massor', 'anlaggningsmaskin_tidrapport', 'apotek_dosering_interaktion', 'arbetsformedlingen_aktivitetsrapport_sanktion', 'arbetsledare_skiftbyte_takt', 'arbetsmiljoverket_inspektion_skyddsstopp_vite', 'arbetsterapeut_barthel_adl', 'arkitekt_dagsljus_bbr', 'audionom_horselkurva_pta4', 'bank_bolan_amorteringskrav', 'bank_foretagskredit_kreditprovning', 'barnmorska_apgar_nyfodd', 'barnsjukskoterska_pews_triage', 'bartender_alkohollag_svinn', 'behandlingsassistent_drogtest_logg', 'betongarbetare_armering_vikt', 'bibliotek_inkop_gallring', 'bilverkstad_reservdel_offert', 'bistandsbedomare_hemtjanst_avgift', 'bma_labb_referensintervall', 'boendestod_insats_plan', 'bolagsverket_nyregistrering_foretag', 'boverket_energideklaration_tillsyn', 'brandingenjor_tillsyn_forelaggande', 'brandman_utrustning_kontroll', 'brf_styrelse_andrahandsuthyrning', 'bud_rutt_lastkapacitet', 'butik_kampanj_prissattning', 'butikschef_bemanning_timbudget', 'bygg_arbetsledare_ata', 'bygg_betong_volym_kostnad', 'bygglov_detaljplan', 'civilingenjor_bygg_snolast', 'civilingenjor_el_effektfaktor', 'civilingenjor_maskin_skjuvspanning', 'controller_ebitda_nyckeltal', 'crm_saljassistent_kredit_offert', 'csn_studiemedel_studieresultat', 'dagligvaru_svinn_bestallning', 'diarium_arende_triage', 'dietist_kostordination_allergi', 'digg_tillganglighet_dos_tillsyn', 'distriktsskoterska_bmi_blodtryck', 'do_diskriminering_tillsyn_utredning', 'document_redaction', 'doktorand_statistik_grupp', 'domstolsverket_forvaltningsratt_overklagande', 'driftchef_bygg_kma_avvikelse', 'drifttekniker_vattenverk_scada', 'ekobrottsmyndigheten_bokforingsbrott_insolvens', 'ekonomi_inkorg_faktura_avvikelse_kontradiktion', 'ekonomi_leverantorsfaktura_attest', 'ekonomi_vd_bedrageri_och_iban_forsvar', 'ekonomiavdelning_bokslut_periodisering', 'ekonomichef_likviditet_kassalikviditet', 'ekonomiskt_bistand', 'elektriker_kabeldimensionering', 'elektronikmontor_esd_batch', 'elevassistent_narvaro_stod', 'elkonstruktor_ohm_effekt', 'elsakerhetsverket_elinstallationsforetag_tillsyn', 'energimyndigheten_elcertifikat_ursprungsgaranti', 'enhetschef_socialt_bemanning_lex_sarah', 'fackforbund_forhandling_mbl_tvist', 'fastighet_energi_matarbyte', 'fastighet_felanmalan_prio', 'fastighetsforvaltning_hyresavi_storning_arende', 'finansinspektionen_penningtvatt_aml_tillsyn', 'folkhalsomyndigheten_smittskydd_utbrott_tillsyn', 'foretagssalj_offert_marginal', 'foretagsskoterska_arbetsmiljo_halsokontroll', 'forsakring_skadereglering', 'forsakring_underwriting_risk', 'forsakringsbolag_skadereglering_hemforsakring', 'forsakringskassan_bostadsbidrag_handlaggning', 'forskola_narvaro_allergi_tavla', 'forskola_narvaro_bemanning', 'forsvarsmakten_sakerhetsprovning_registerkontroll', 'forvaltning_beslut_kvalitetsgranskning_fix', 'forvaltning_fl32_beslut_motivering', 'forvaltningsjurist_offentlighet_sekretess', 'fritidsledare_anmalan_ko', 'fritidspedagog_mellanmal_budget', 'fysioterapeut_rehab_belastning', 'geriatrik_fallrisk_downton', 'gymnasium_meritvarde', 'handlaggare_forvaltningsfrist', 'hav_vattenmyndigheten_fiske_kvot_tillsyn', 'hemtjanst_journal_triage', 'hotell_bokning_rum_uppgradering', 'hr_lonekartlaggning_diskriminering', 'hr_rekrytering_las_foretradesratt', 'hr_semester_saldo', 'idrottstranare_lok_stod', 'imy_gdpr_incident_tillsyn', 'inkop_ramavtal_lou_avrop', 'inkopschef_avtal_budget_order', 'inventory_reorder', 'invoice_amount_due', 'it_arkitekt_incident_behorighet', 'it_behorighet_revision', 'it_chef_driftstorning_sla_eskalering', 'it_servicedesk_behorighet_offboarding', 'iva_sjukskoterska_infusion_ml_h', 'ivo_vardklagomal_lex_maria', 'jordbruksverket_eu_stod_kontroll_avdrag', 'journalist_pressetik_faktakoll', 'juridik_gdpr_registerutdrag_radering', 'kassa_biljett_kultur', 'kemikalieinspektionen_reach_svhc_tillsyn', 'klarsprak_redigering', 'kock_portion_kostnad', 'kolada_kommun_jamforelse_analys', 'kommun_byggnadsnamnd_strand_och_olovligt_byggande', 'kommun_hemtjanst_rutt_och_kontinuitet', 'kommun_skolskjuts_handlaggning', 'kommun_socialtjanst_ekonomiskt_bistand_riktsnorm', 'kommunekonom_kolada_nyckeltal_verktyg', 'konkurrensverket_foretagskoncentration_kartell', 'konsumentombudsmannen_arn_tvist_rekommendation', 'konsumentverket_marknadsforing_avtalsvillkor', 'kontorsreception_besokare_passerkort', 'kriminalvard_villkorlig_frigivning', 'kriminalvarden_villkorlig_frigivning_permission', 'kronofogden_loneutmatning_forbehall', 'kundservice_reklamation_konsumentkoplagen', 'kundservice_reklamation_sla', 'kurator_orosanmalan_sol', 'kustbevakningen_oljeutslapp_sjofylleri_kontroll', 'labbingenjor_spadning_konc', 'lager_forflyttning_wms', 'lakare_epikris_utskrivning', 'lakare_recept_interaktion_njure', 'lakare_remiss_prioritering', 'lakemedelsverket_biverkning_indragning', 'lansstyrelsen_strandskydd_dispens', 'lantbruk_foder_budget', 'lantmateriet_fastighetsbildning_avstyckning', 'lastbil_kor_och_vilotid', 'livsmedelsverket_rasff_aterkallelse_larm', 'logistik_spedition_incoterms_reklamation', 'lon_och_hr_semesterarsavslut_utbetalning', 'loneadmin_sjuklon_karens', 'marknad_kampanj_roas', 'marknadschef_budget_avvikelse', 'maskiningenjor_skruvforband', 'medicinsk_sekreterare_drg_kod', 'medicinteknik_service_besiktning', 'meeting_reschedule', 'meeting_slot', 'metall_cnc_materialutbyte', 'migrationsverket_arbetstillstand_provning', 'mjukvara_semver_beroenden', 'montor_takt_oee', 'msb_nis2_cybersakerhet_incident', 'murare_tegel_bruk_behov', 'myndighet_inkorg_motsagelse_handlaggning', 'myndighet_klarsprak_svar_brev', 'myndighet_osl_social_engineering_forsvar', 'naturvardsverket_utslappshandel_klimatklivet', 'nursing_news2_triage', 'open_data_kolada_budget_allokering', 'open_data_scb_demografi_skolplanering', 'operationssjukskoterska_instrument_rakning', 'optiker_glasogon_remiss_order', 'ordersamordnare_leveransdatum', 'osl_dokument_maskning_verktyg', 'payment_matching', 'payment_registration', 'pensionsmyndigheten_bostadstillagg_provning', 'personlig_assistans_tid', 'planerare_remiss_sammanstallning', 'polis_boter_hastighet', 'polismyndigheten_allman_sammankomst_tillstand', 'process_flaskhals_kapacitet', 'produktionskvalitet_tolerans', 'produktionstekniker_oee_flaskhals', 'projektkontor_forandringsbegaran_budget', 'prv_varumarke_patent_granskning', 'psykolog_madrs_bedomning', 'pts_telekom_nummerportabilitet_incident', 'receptarie_utbyte_generika', 'redovisning_bas_kontering', 'regional_planering_scb_kapacitet_verktyg', 'rektor_skolpeng_budget', 'restaurang_kassa_moms', 'restaurangchef_haccp_leverans_meny', 'riksarkivet_offentlighet_gallring_utlamnande', 'riksgalden_insattningsgaranti_utbetalning', 'riksrevisionen_arsredovisning_revisionsberattelse', 'rontgen_remiss_kontrast_bokning', 'samverkan_skatteverket_kfm_ebm_routing', 'samverkan_socialtjanst_polis_bup_osl', 'scb_befolkning_demografi_prognos', 'servicechef_sla_avtalsvite', 'sjofartsverket_lotsplikt_farled_tillsyn', 'sjukhus_schema_arbetstidslagen_optimering', 'skatt_momsdeklaration', 'skattehandlaggare_avdrag_granskning', 'skatteverket_deklaration_fraga_medborgare', 'skatteverket_fskatt_moms_revision', 'skogsbruk_virkesvolym', 'skogsstyrelsen_avverkningsanmalan_nyckelbiotop', 'skola_betygsbedomning', 'skola_schema_bokning', 'skolinspektionen_skoltillsyn_vite_aterkallelse', 'skolskoterska_vaccination_samtycke', 'skolverket_lararlegitimation_behorighet', 'skotare_suicid_tillsyn_intervall', 'smhi_vadervarning_hydrologi_beredskap', 'snickare_rot_avdrag', 'socialforsakring_sgi_vab', 'socialsekreterare_domstol_yttrande', 'socialstyrelsen_legitimation_vardyrke_provning', 'specialpedagog_skolplikt_franvaro', 'spelinspektionen_spellicens_spelpaus_tillsyn', 'st_lakare_cha2ds2_vasc', 'stad_tid_material_rapport', 'statens_fastighetsverk_kulturmiljo_hyresavtal', 'statens_medierad_aldersgrans_filmgranskning', 'stralsakerhetsmyndigheten_stralskydd_tillstand', 'supplier_quotes', 'svensk_kod_personnummer_och_skatt_buggjakt', 'svensk_kod_sie4_och_ocr_granskning', 'svenska_esf_radet_projektredovisning_stod', 'svenska_kraftnat_balansansvar_natanslutning', 'svetsare_tillsatsmaterial', 'syv_hogskolebehorighet', 'tandhygienist_karies_risk', 'tandlakare_remiss_akut_bokning', 'tandskoterska_steril_autoklav', 'tandtekniker_krona_material_tid', 'tandvard_hogkostnadsskydd', 'telekom_natverk_felavhjalpning', 'tillvaxtverket_foretagsstod_utbetalning', 'tlv_lakemedelsforman_subvention_provning', 'tradgard_rut_avdrag', 'trafikverket_banarbete_spartilldelning', 'transportledare_co2_utslapp', 'transportstyrelsen_korkortsingripande', 'truckforare_pallvikt_hylla', 'tull_export_terminal_samordning', 'tullverket_import_tullvarde_kontroll', 'uhr_utlandsk_utbildning_bedomning', 'underhall_mtbf_reservdel', 'underskoterska_mottagning_ekg_triage', 'universitet_hp_examination', 'upphandling_anbudsutvardering', 'upphandlingsmyndigheten_statsstod_radgivning', 'vaktare_rond_avvikelse', 'valmyndigheten_partiregistrering_valsedel', 'vardavdelning_vatskebalans', 'vardbitrade_hygien_tvatt_schema', 'vardchef_dygnsvila_schema', 'vardguiden_1177_fraga_och_triagera', 'vaxtodlare_eu_gardsstod', 'vd_utlagg_attest', 'vetenskapsradet_forskningsbidrag_etik_jav', 'veterinar_klinik_recept_prov', 'vvs_ror_material_behov', 'yrkeslarare_apl_timmar']\nExample of usage:\n\t`load_dataset('naiss-se/svenska-rl', 'environments')`",
+      "n_rows": 0,
+      "score": 0.0,
+      "grade": "F"
+    }
+  }
 }
