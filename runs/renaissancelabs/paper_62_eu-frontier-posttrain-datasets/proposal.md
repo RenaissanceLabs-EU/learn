@@ -1,49 +1,46 @@
-# Research Proposal: Curating a Frontier European Post-Training Dataset Suite — European DPO Preference Curation & Publishing v0.1
+# Research Proposal — Curating a Frontier European Post-Training Dataset Suite (SFT / DPO / RL) for Sovereign Open Models
 
-**Living Paper Iteration 3 | Target repo: `RenaissanceLabsEU/eu-frontier-dpo`**
+**Living Paper Iteration 4 — European Verifiable RL/RLVR Environments & Publishing v0.1 of `RenaissanceLabsEU/eu-frontier-rl`**
+**Research Question:** Which verifiable European RL/RLVR tasks (open statistics, math, code, legal/regulatory, structured extraction, cultural facts) achieve 100% deterministic oracle pass and 0% degenerate/empty pass, and how do we package them into `RenaissanceLabsEU/eu-frontier-rl` for Mistral-class RL post-training?
 
 ---
 
 ## 1. Hypotheses (falsifiable)
 
-- **H1 (Gating improves quality):** Applying strict preference-quality gates (non-empty distinct chosen/rejected, zero leaked CoT, length-ratio within [0.5, 2.0], low tie/identical rate) to raw European DPO candidates raises the `dataset_quality.py --type preference` score by ≥ 10 points (mean, bootstrap 95% CI excludes 0) versus the unfiltered pool.
-- **H2 (Source heterogeneity):** Datasets from `naiss-se` / `openeurollm` / `birgermoell` differ significantly in preference-quality score (Kruskal–Wallis or paired permutation vs. HF-wide baseline), i.e., curation source matters more than raw size.
-- **H3 (Filtering is safe):** The filtered v0.1 set retains ≥ 80% of usable pairs and passes the publish gate (`min_quality_score=75.0`) with zero critical flags, without collapsing language/domain diversity (no language > 60% of the final set).
+- **H1 (Oracle determinism):** Across candidate verifiable European RL/RLVR tasks, ≥70% of tasks with a machine-checkable `ground_truth` field achieve 100% deterministic oracle pass on their canonical answer, while tasks lacking explicit ground-truth fields (free-text/cultural-fact) show <50% oracle pass. *Falsified if* ≥70% of free-text tasks also pass 100%.
+- **H2 (Degenerate-pass rate):** Adversarial empty/junk completions (`""`, `"N/A"`, `"I don't know"`, whitespace) pass the oracle on <5% of tasks for tasks with strict verifier types (`math`, `code`, `structured_extraction`), but on ≥20% of tasks with loose verifier types (`cultural_fact`, `open_statistics`). *Falsified if* the gap between strict and loose verifier groups is <10 points.
+- **H3 (Quality gate):** After normalization (`prompt`, `ground_truth`, `verifier_type`, `language`, `license`, `source_repo`) and filtering, the surviving RL set achieves `audit_dataset_quality(dtype='rl')` score ≥75.0 (Grade A) with 0 critical flags — the threshold required by `publish_eu_dataset_repo('rl', ...)`. *Falsified if* the normalized set cannot clear the gate without dropping >30% of source tasks.
 
----
+## 2. Experiment 1 — Verifiable RL/RLVR task survey & oracle audit
 
-## 2. Experiment 1 — Discovery & Audit of European Preference Datasets
+**Models/endpoints:** No generative model required for the oracle itself; oracle checks are deterministic Python. For degenerate-pass probing, use the released black-box endpoints only as *probes*, not as ground truth: `naiss-se/hemma-gemma-4-12b-v0.8-flow` (primary Mistral-class probe) and `hemma-inkling-2-mini-v0.7` (local Inkling, secondary probe) via `lab_tools.chat_model(...)`, temperature 0.0–0.4, max_tokens 450.
 
-**Sources (exact IDs via discovery, not hardcoded):**
-- `lab_tools.list_org_datasets('birgermoell')`, `list_org_datasets('openeurollm')`, `list_org_datasets('naiss-se')`, `list_org_datasets('RenaissanceLabsEU')` — filter to preference/DPO/RL-tagged or `preference`-shaped entries.
-- `lab_tools.search_hf_datasets(query='preference'|'dpo'|'rlhf'|'orpo', lang='sv'/'de'/'fr'/'es'/'it'/'pl'/'nl', limit=15)`.
+**Conditions:**
+- *C1 — Canonical-answer oracle:* each task's ground truth is fed to the verifier; expected pass = 100%.
+- *C2 — Adversarial empty/junk oracle:* each task is scored against `""`, `"N/A"`, `"I don't know"`, `"null"` (4 junk strings × N tasks); expected pass ≈ 0%.
+- *C3 — Model-probe pass rate:* Gemma-4-12b and Inkling-2-mini attempt each task once (temp 0.4); pass rate recorded as a difficulty signal (not a quality gate).
 
-**Conditions:** N = 12–16 candidate datasets (target 14), each audited with `lab_tools.audit_hf_dataset_sample(repo_id, split='train', max_rows=150, dtype='preference')`. No LLM calls required (audits are deterministic); if any sample needs a model-based check, use `"hemma-inkling-2-mini-v0.7"` (local, :8089) only for spot-checking idiom/CoT leakage on ≤ 16 rows.
+**N:** 16 concrete tasks across 6 categories (math 3, open statistics 3, code 3, legal/regulatory 2, structured extraction 2, cultural facts 3), sourced from `birgermoell`, `openeurollm`, `naiss-se`, `RenaissanceLabsEU`, and HF search (`rlvr`, `verifiable`, `math`, `code`, `open-data`), all permissively licensed (MIT/Apache-2.0/CC-BY).
 
-**Metrics per dataset:**
-- `score`, `grade`, `verdict`, `critical_flags`, `dimensions` (from audit).
-- Chosen/rejected length ratio, tie/identical rate, empty-pair rate, CoT-leak flag (keyword/structure scan), European-idiom cleanliness (`text_metrics`: `kanslisvenska_per_100w`, `en_bleed`, `sv_diacritics_per_100w` for Swedish rows; analogous heuristics for de/fr/es).
+**Metrics:** oracle pass rate (C1), degenerate-pass rate (C2), model pass rate (C3), per-category breakdown, `audit_hf_dataset_sample(..., dtype='rl')` score/grade/critical_flags per source repo.
 
-**Statistics:** bootstrap 95% CI on mean score (`bootstrap_ci`, n_boot=2000); paired permutation test (`paired_permutation_p`, n_perm=5000) comparing per-dataset scores against the HF-wide baseline mean; Kruskal–Wallis across source orgs.
+**Statistics:** bootstrap 95% CI (`lab_tools.bootstrap_ci`, n_boot=2000) on per-category pass rates; paired permutation test (`lab_tools.paired_permutation_p`, n_perm=5000) comparing strict-verifier vs loose-verifier degenerate-pass rates (H2).
 
----
+## 3. Experiment 2 — Normalization, filtering & v0.1 publish
 
-## 3. Experiment 2 — Filter, Normalize, Publish v0.1
+**Conditions:** (a) normalize surviving tasks to the fixed schema; (b) run oracle + adversarial checks on the normalized set; (c) `lab_tools.audit_dataset_quality(local_jsonl, dtype='rl')`; (d) publish via `lab_tools.publish_eu_dataset_repo('rl', ..., min_quality_score=75.0)`.
 
-**Conditions:** Take the top-k (k = 6–8) passing datasets from Exp 1. Normalize into unified schema: `prompt` / `chosen` / `rejected` + metadata (`source_repo`, `language`, `license`, `audit_score`, `length_ratio`, `tie_flag`). Apply gates: non-empty distinct chosen/rejected; length ratio ∈ [0.5, 2.0]; zero leaked CoT; tie rate < 5%; permissive license (MIT/Apache-2.0/CC-BY).
+**N:** 16 candidate tasks → expected 10–14 survivors after filtering (H3).
 
-**Metrics:**
-- `lab_tools.audit_dataset_quality(filtered_jsonl, dtype='preference')` vs. unfiltered pool (same rows) — Δscore, Δgrade, critical-flag count.
-- Retention rate (pairs kept / pairs audited), language/domain distribution, `text_metrics` idiom stats on kept pairs.
+**Metrics:** oracle pass = 100% (hard gate), degenerate pass = 0% (hard gate), quality score ≥75.0, 0 critical flags, license/language coverage, per-category counts.
 
-**Statistics:** paired permutation test on per-pair quality deltas (n_perm=5000); bootstrap CI on Δscore; publish via `lab_tools.publish_eu_dataset_repo('dpo', filtered_jsonl, card_md, filename='data/train.jsonl', min_quality_score=75.0)`. Success = gate passes, `verdict` clean, repo live at `RenaissanceLabsEU/eu-frontier-dpo`.
+**Statistics:** paired permutation test on pre- vs post-filter quality scores (same tasks, paired); bootstrap CI on final score; report survival rate with 95% CI.
 
----
+## 4. Compute budget
 
-## 4. Compute Budget
+- Exp 1: 16 tasks × 2 probes × 1 call = 32 LLM calls (max_tokens 450) + deterministic oracle (0 calls).
+- Exp 2: 0 new LLM calls (normalization/audit only); optional 16-task re-probe = 16 calls.
+- **Total ≤ 48 LLM calls, ≤ 60 cap;** each call ≤450 tokens → comfortably within 15 min on Mac mini.
+- No training, no embeddings beyond optional `embed` sanity check (16 texts).
 
-- Exp 1: 0–16 LLM calls (only optional CoT spot-check, `max_tokens=450`); audits are deterministic/local.
-- Exp 2: 0–16 LLM calls (same spot-check budget); normalization + audits local.
-- **Total ≤ 32 LLM calls**, each ≤ 450–600 max_tokens, well under the 60-call / 15-minute cap on Mac mini. No training, no embeddings beyond optional `sv-embed-saga-v2` diversity check (≤ 200 texts, one batched call).
-
-**Deliverable:** v0.1 of `RenaissanceLabsEU/eu-frontier-dpo` + updated living paper with Exp 1/2 results, gate thresholds, and Δscore evidence.
+**Deliverable:** v0.1 `RenaissanceLabsEU/eu-frontier-rl` (train.jsonl + card), with H1–H3 verdicts and per-category oracle/degenerate-pass tables in the living paper.
