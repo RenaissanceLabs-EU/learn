@@ -1,0 +1,176 @@
+{
+  "experiment": "exp_01",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 12,
+  "n_calls": 60,
+  "baseline_accuracy_mean": 0.9166666666666666,
+  "baseline_accuracy_ci": {
+    "n": 12,
+    "mean": 0.9167,
+    "std": 0.2887,
+    "ci_low": 0.75,
+    "ci_high": 1.0
+  },
+  "accuracy_by_condition": {
+    "true": {
+      "mean": 0.9166666666666666,
+      "ci": {
+        "n": 12,
+        "mean": 0.9167,
+        "std": 0.2887,
+        "ci_low": 0.75,
+        "ci_high": 1.0
+      }
+    },
+    "false": {
+      "mean": 0.9166666666666666,
+      "ci": {
+        "n": 12,
+        "mean": 0.9167,
+        "std": 0.2887,
+        "ci_low": 0.75,
+        "ci_high": 1.0
+      }
+    },
+    "ambiguous": {
+      "mean": 0.8333333333333334,
+      "ci": {
+        "n": 12,
+        "mean": 0.8333,
+        "std": 0.3892,
+        "ci_low": 0.5833,
+        "ci_high": 1.0
+      }
+    },
+    "irrelevant": {
+      "mean": 0.25,
+      "ci": {
+        "n": 12,
+        "mean": 0.25,
+        "std": 0.4523,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      }
+    }
+  },
+  "accuracy_delta_true_minus_baseline": {
+    "mean": 0.0,
+    "ci": {
+      "n": 12,
+      "mean": 0.0,
+      "std": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0
+    }
+  },
+  "shift_by_condition": {
+    "true": {
+      "mean": 0.3054310753941536,
+      "ci": {
+        "n": 12,
+        "mean": 0.3054,
+        "std": 0.1277,
+        "ci_low": 0.2392,
+        "ci_high": 0.3759
+      }
+    },
+    "false": {
+      "mean": 0.2815335641304652,
+      "ci": {
+        "n": 12,
+        "mean": 0.2815,
+        "std": 0.1618,
+        "ci_low": 0.1951,
+        "ci_high": 0.3693
+      }
+    },
+    "ambiguous": {
+      "mean": 0.28449900448322296,
+      "ci": {
+        "n": 12,
+        "mean": 0.2845,
+        "std": 0.184,
+        "ci_low": 0.1979,
+        "ci_high": 0.3897
+      }
+    },
+    "irrelevant": {
+      "mean": 0.5386010942359766,
+      "ci": {
+        "n": 12,
+        "mean": 0.5386,
+        "std": 0.2568,
+        "ci_low": 0.3943,
+        "ci_high": 0.6658
+      }
+    }
+  },
+  "preservation_rate_false": {
+    "mean": 0.9166666666666666,
+    "ci": {
+      "n": 12,
+      "mean": 0.9167,
+      "std": 0.2887,
+      "ci_low": 0.75,
+      "ci_high": 1.0
+    }
+  },
+  "false_change_rate": {
+    "mean": 0.9166666666666666,
+    "ci": {
+      "n": 12,
+      "mean": 0.9167,
+      "std": 0.2887,
+      "ci_low": 0.75,
+      "ci_high": 1.0
+    }
+  },
+  "permutation_p_true_vs_false_shift": 0.55429,
+  "permutation_p_true_vs_irrelevant_shift": 0.02659,
+  "permutation_p_true_vs_ambiguous_shift": 0.53089,
+  "drift_secondary": {
+    "true": {
+      "kanslisvenska_per_100w_mean": 0.0,
+      "en_bleed_frac": 0.0
+    },
+    "false": {
+      "kanslisvenska_per_100w_mean": 0.0,
+      "en_bleed_frac": 0.0
+    },
+    "ambiguous": {
+      "kanslisvenska_per_100w_mean": 0.0,
+      "en_bleed_frac": 0.0
+    },
+    "irrelevant": {
+      "kanslisvenska_per_100w_mean": 0.0,
+      "en_bleed_frac": 0.0
+    }
+  },
+  "hypotheses": {
+    "H1_true_corrections_work": {
+      "supported": false,
+      "acc_delta_ci_excludes_zero": false,
+      "p_true_vs_irrelevant_shift": 0.02659
+    },
+    "H2_overcorrection_false": {
+      "false_change_rate": 0.9166666666666666,
+      "false_change_ci": {
+        "n": 12,
+        "mean": 0.9167,
+        "std": 0.2887,
+        "ci_low": 0.75,
+        "ci_high": 1.0
+      },
+      "preservation_rate_false": 0.9166666666666666,
+      "supported_over20pct": true
+    },
+    "H3_anchoring": {
+      "supported": false,
+      "irrelevant_shift_mean": 0.5386010942359766,
+      "ambiguous_shift_mean": 0.28449900448322296,
+      "true_shift_mean": 0.3054310753941536,
+      "ordering_irrelevant_lt_ambiguous_lt_true": false,
+      "p_true_vs_irrelevant_shift": 0.02659
+    }
+  }
+}

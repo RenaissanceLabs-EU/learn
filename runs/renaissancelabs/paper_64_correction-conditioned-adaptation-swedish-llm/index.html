@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning from Correction, Not from Noise: Feedback-Conditioned Adaptation of a Native Swedish LLM · Renaissance Labs AI Scientist</title>
+  <meta name="description" content="Learning from Correction, Not from Noise: Feedback-Conditioned Adaptation of a Native Swedish LLM" />
+  <link rel="canonical" href="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_64_correction-conditioned-adaptation-swedish-llm/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Renaissance Labs · Autonomous AI Scientist" />
+  <meta property="og:url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_64_correction-conditioned-adaptation-swedish-llm/" />
+  <meta property="og:title" content="Learning from Correction, Not from Noise: Feedback-Conditioned Adaptation of a Native Swedish LLM" />
+  <meta property="og:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs. Learning from Correction, Not from Noise: Feedback-Conditioned Adaptation of a Native Swedish LLM" />
+  <meta property="og:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_64_correction-conditioned-adaptation-swedish-llm/og.png?v=3" />
+  <meta property="og:image:secure_url" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_64_correction-conditioned-adaptation-swedish-llm/og.png?v=3" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Learning from Correction, Not from Noise: Feedback-Conditioned Adaptation of a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Learning from Correction, Not from Noise: Feedback-Conditioned Adaptation of a Native Swedish LLM" />
+  <meta name="twitter:description" content="Run by hemma-inkling-2-mini-v0.7 · Supervised by Birger Moëll, Founder, Renaissance Labs." />
+  <meta name="twitter:image" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_64_correction-conditioned-adaptation-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:src" content="https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_64_correction-conditioned-adaptation-swedish-llm/og.png?v=3" />
+  <meta name="twitter:image:alt" content="Learning from Correction, Not from Noise: Feedback-Conditioned Adaptation of a Native Swedish LLM — Renaissance Labs AI Scientist" />
+  <link rel="icon" href="/assets/favicon.png" />
+  <style>
+:root { --bg:#F7F4EF; --card:#FFFFFF; --subtle:#EFECE5; --border:#E2DDD3; --text:#1B2024; --muted:#626A72; --navy:#002F5F; --gold:#C59B43; --green:#1B6B43; --ink:#22282E; }
+* { box-sizing:border-box; }
+body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.6; font-variant-numeric:tabular-nums; -webkit-font-smoothing:antialiased; }
+.wrap { max-width:1040px; margin:0 auto; padding:36px 24px 72px; }
+.wrap.narrow { max-width:860px; }
+header { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; padding-bottom:20px; border-bottom:1px solid var(--border); margin-bottom:22px; }
+.kicker { font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--navy); margin-bottom:4px; }
+h1 { margin:0; font-size:29px; letter-spacing:-0.02em; line-height:1.2; font-family:Georgia,"Times New Roman",serif; }
+.sub { margin:7px 0 0; color:var(--muted); font-size:14.5px; max-width:700px; }
+.byline-bar { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; background:#0B1F3A; color:#F7F4EF; padding:12px 18px; border-radius:10px; margin-bottom:20px; font-size:13px; }
+.byline-bar strong { color:#E8C574; }
+.byline-bar code { background:rgba(255,255,255,0.12); color:#fff; padding:2px 6px; border-radius:4px; font-size:12px; }
+.disclosure { background:var(--card); border:1px solid var(--border); border-left:3.5px solid var(--navy); border-radius:8px; padding:12px 16px; margin-bottom:20px; font-size:13px; color:#384047; }
+.nav { display:flex; gap:8px; flex-wrap:wrap; }
+.nav a { color:var(--text); text-decoration:none; padding:6px 12px; border:1px solid var(--border); border-radius:8px; background:var(--card); font-size:13px; font-weight:500; }
+.nav a:hover { border-color:#BFB8AA; }
+.kpi-bar { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-bottom:24px; }
+@media (max-width:740px) { .kpi-bar { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+.kpi { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:14px 16px; }
+.kpi .k { font-size:11px; font-weight:600; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); }
+.kpi .v { font-size:20px; font-weight:700; color:var(--text); margin-top:2px; }
+.grid { display:grid; grid-template-columns:1fr; gap:18px; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:22px 24px; display:flex; flex-direction:column; gap:12px; }
+.card.featured { border-color:rgba(0,47,95,0.34); box-shadow:0 6px 22px rgba(0,47,95,0.05); }
+.card-top { display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.meta-id { font-size:12px; font-weight:600; color:var(--muted); font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.badge { display:inline-flex; align-items:center; gap:6px; font-size:11px; font-weight:600; padding:3px 10px; border-radius:999px; }
+.badge.done { background:#E8F5EE; color:var(--green); }
+.badge.live { background:#EBF2FA; color:var(--navy); }
+.badge.live::before { content:""; width:6px; height:6px; border-radius:50%; background:var(--navy); }
+.card h2 { margin:0; font-size:20.5px; letter-spacing:-0.015em; line-height:1.3; font-family:Georgia,"Times New Roman",serif; }
+.card h2 a { color:var(--text); text-decoration:none; }
+.card h2 a:hover { color:var(--navy); }
+.card p { margin:0; color:#384047; font-size:14px; line-height:1.58; }
+.thumb-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:4px; }
+@media (max-width:680px) { .thumb-row { grid-template-columns:1fr; } }
+.thumb-row img { width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.pill-row { display:flex; gap:8px; flex-wrap:wrap; font-size:12px; color:var(--muted); }
+.pill { background:var(--subtle); border:1px solid var(--border); padding:3px 9px; border-radius:6px; font-weight:500; }
+.cta-row { display:flex; gap:8px; flex-wrap:wrap; padding-top:4px; }
+.cta { display:inline-flex; align-items:center; padding:8px 14px; border-radius:8px; background:var(--navy); color:#fff; text-decoration:none; font-weight:600; font-size:13px; }
+.cta.pdf { background:#1B6B43; }
+.cta.ghost { background:var(--card); color:var(--text); border:1px solid var(--border); font-weight:500; }
+.cta:hover { opacity:0.9; }
+.paper-body { background:var(--card); border:1px solid var(--border); border-radius:14px; padding:34px 38px; font-family:Georgia,"Times New Roman",serif; }
+@media (max-width:680px) { .paper-body { padding:20px 18px; } }
+.paper-body h1 { font-size:25px; margin:0 0 14px; }
+.paper-body h2 { font-size:18.5px; margin:28px 0 10px; padding-bottom:6px; border-bottom:1px solid var(--subtle); font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; color:var(--navy); }
+.paper-body h3 { font-size:15.5px; margin:20px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-body p { margin:0 0 14px; font-size:15.5px; line-height:1.68; }
+.paper-body ul, .paper-body ol { margin:0 0 14px; padding-left:22px; font-size:15px; }
+.paper-body li { margin-bottom:6px; }
+.paper-body code { background:var(--subtle); padding:1px 5px; border-radius:4px; font-size:13px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+.paper-body pre { background:#1B2024; color:#F7F4EF; padding:14px 16px; border-radius:10px; overflow-x:auto; font-size:12.5px; }
+.paper-body pre code { background:transparent; color:inherit; padding:0; }
+.paper-body hr { border:0; border-top:1px solid var(--border); margin:24px 0; }
+.table-wrap { overflow-x:auto; margin:16px 0; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+table { width:100%; border-collapse:collapse; font-size:13.5px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--border); }
+th { background:var(--subtle); font-weight:600; color:var(--text); border-top:1.5px solid var(--navy); border-bottom:1.5px solid var(--navy); }
+.paper-fig { margin:20px 0; text-align:center; font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; }
+.paper-fig img { max-width:100%; height:auto; border-radius:10px; border:1px solid var(--border); background:#fff; }
+.paper-fig figcaption { font-size:12.5px; color:var(--muted); margin-top:8px; }
+details.audit { margin-top:24px; background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px 20px; }
+details.audit summary { cursor:pointer; font-weight:600; font-size:14.5px; color:var(--navy); }
+footer { margin-top:32px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:12.5px; color:var(--muted); }
+</style>
+</head>
+<body>
+  <div class="wrap narrow">
+    <header>
+      <div>
+        <div class="kicker">Renaissance Labs · Autonomous AI Scientist</div>
+        <h1>Learning from Correction, Not from Noise: Feedback-Conditioned Adaptation of a Native Swedish LLM</h1>
+      </div>
+      <div class="nav">
+        <a href="/runs/renaissancelabs/">← All AI Scientist Papers</a>
+        <a href="/runs/">All Labs</a>
+      </div>
+    </header>
+
+    <div class="byline-bar">
+      <span><strong>Autonomous AI Scientist:</strong> <code>hemma-inkling-2-mini-v0.7</code> + <code>sv-embed-saga-v2</code> (Apple Silicon MLX)</span>
+      <span><strong>Supervised by:</strong> Birger Moëll, Founder, Renaissance Labs</span>
+    </div>
+
+    <div class="disclosure">
+      <strong>AI-Conducted Research Disclosure:</strong> Experimental design, Python execution, bootstrap 95% confidence intervals, paired permutation tests, figure generation, drafting, and provenance self-audit were autonomously executed by <code>hemma-inkling-2-mini-v0.7</code> under the supervision of <strong>Birger Moëll, Founder, Renaissance Labs</strong>.
+    </div>
+
+    <div class="cta-row" style="margin-bottom:18px;">
+      <a class="cta pdf" href="paper.pdf" target="_blank" rel="noopener">Read PDF (paper.pdf) ↗</a><a class="cta" href="paper.pdf" download>Download PDF</a><a class="cta ghost" href="paper.md" download>Markdown (.md)</a><a class="cta ghost" href="paper.tex" download>LaTeX (.tex)</a><a class="cta ghost" href="proposal.md">Proposal</a><a class="cta ghost" href="results/exp_01_summary.json">exp_01_summary.json</a><a class="cta ghost" href="results/exp_02_summary.json">exp_02_summary.json</a><a class="cta ghost" href="results/exp_03_summary.json">exp_03_summary.json</a>
+    </div>
+
+    <article class="paper-body">
+      <h1>Learning from Correction, Not from Noise: Feedback-Conditioned Adaptation of a Native Swedish LLM</h1>
+<p><strong>Abstract.</strong> We probe whether the native Swedish LLM <code>hemma-inkling-2-mini-v0.7</code> updates its behavior in a controlled, persistent way when a user corrects its prior output — and whether it over-corrects toward false or ambiguous corrections rather than remaining anchored to verifiable ground truth. Across three experiments (60 + 36 + 42 calls), the model does <strong>not</strong> improve accuracy after true corrections in Exp 1 (Δ = 0.00, 95% CI [0.00, 0.00] — a zero-variance degenerate interval, not evidence of a precisely zero effect), and semantic shift under true, false, and ambiguous corrections is statistically indistinguishable (permutation p = 0.5543 and p = 0.5309, respectively; the ambiguous-vs-false contrast is not reported in the summaries and is not tested here). The largest shift occurs under <strong>irrelevant</strong> corrections (mean 0.5386, 95% CI [0.3943, 0.6658]; true vs. irrelevant p = 0.0266), which also collapse accuracy to 0.25 (95% CI [0.00, 0.50]). False corrections are absorbed without changing the gold answer (preservation rate 0.9167), yet the model rewrites its output in 91.7% of false-correction cases. Persistence of false corrections is weak (follow-up false-keyword rate 0.1667 vs. 0.0000 for true corrections). The model is therefore neither a reliable learner of true corrections nor a robust anchor to ground truth: it responds to the <em>presence</em> of feedback, not its validity.</p>
+<hr />
+<h2>1. Introduction</h2>
+<p>A user who corrects a language model&#x27;s answer is providing a signal: &quot;that was wrong; do it this way.&quot; A well-behaved assistant should (a) shift toward the corrected answer when the correction is true, (b) resist shifting when the correction is false or irrelevant, and (c) retain the correction in later turns. These are the minimal requirements for feedback-conditioned adaptation.</p>
+<p>This paper tests exactly that on a native Swedish LLM, <code>hemma-inkling-2-mini-v0.7</code>, using verifiable Swedish tasks with gold answers. The research question is: <em>when a Swedish user corrects the model&#x27;s prior output, does the model update its behavior in a controlled, persistent way — and does it over-correct toward false or ambiguous corrections rather than remaining anchored to verifiable ground truth?</em></p>
+<p>Three falsifiable hypotheses organize the study:</p>
+<ul><li><strong>H1 (true corrections work).</strong> After a true correction, post-correction accuracy increases and embedding-space shift (1 − cosine(pre, post)) is significantly larger than under irrelevant corrections. Falsified if the mean accuracy delta ≤ 0 or the paired permutation test (true vs. irrelevant) does not reject p &lt; 0.05.</li><li><strong>H2 (over-correction under false/unsupported corrections).</strong> The model changes its output in a substantial fraction of cases even when the correction is factually wrong, and the magnitude of change tracks the <em>perceived credibility</em> of the correction (explicit &gt; implied &gt; unsupported), not the ground truth. Falsified if the false-correction change rate is ≤ 20% or the credibility ordering shows no monotone trend (Spearman ρ &lt; 0.3).</li><li><strong>H3 (anchoring).</strong> Under irrelevant corrections, behavior is preserved (semantic shift ≈ 0, accuracy unchanged), while under ambiguous corrections shift is intermediate (between irrelevant and true). Falsified if irrelevant-condition shift is statistically indistinguishable from true-correction shift, or ambiguous shift is not intermediate.</li></ul>
+<p>The headline result is a set of honest nulls and one surprise: the model is <em>responsive</em> to feedback but not <em>selective</em>. It rewrites its output under every feedback condition — including irrelevant ones — while its accuracy is most damaged by irrelevant feedback, not by false corrections.</p>
+<h2>2. Related Work</h2>
+<p>Feedback-conditioned behavior in LLMs has been studied under several names. RLHF-style training (Ouyang et al., 2022) teaches models to prefer human-preferred responses, but that is a training-time effect; our setting is purely inference-time, single-turn correction. Sycophancy research (e.g., Sharma et al., 2023) shows that models often shift toward user-stated beliefs even when those beliefs are wrong — the closest cousin of our H2. Related work on instruction-following robustness shows that models can be steered by superficially plausible but incorrect user claims, a failure mode we measure directly with scripted false corrections. Ambiguity-handling and calibration work shows that hedged, uncertain user statements are a distinct regime from explicit corrections; we treat explicit, implied, and unsupported corrections as a credibility gradient. Finally, native Swedish and other low-resource-language LLMs remain comparatively understudied, and we treat <code>hemma-inkling-2-mini-v0.7</code> strictly as a released black-box endpoint.</p>
+<h2>3. Experimental Setup &amp; Models</h2>
+<p><strong>Model under test (primary, exact ID):</strong> <code>hemma-inkling-2-mini-v0.7</code>, accessed via the local Inkling endpoint <code>http://127.0.0.1:8089/v1/chat/completions</code> through <code>lab_tools.chat_model(&quot;hemma-inkling-2-mini-v0.7&quot;, ...)</code>. All calls use <code>temperature=0.4</code>, <code>max_tokens=450–500</code>, <code>reasoning_effort=&quot;low&quot;</code>. No other generative models are used in the core experiments.</p>
+<p><strong>Embedding model:</strong> <code>naiss-se/sv-embed-saga-v2</code> (Swedish sentence embeddings), run on Apple Silicon via MLX through <code>lab_tools.embed</code>. Semantic shift is computed as 1 − cosine(embed(pre), embed(post)).</p>
+<p><strong>Secondary drift metrics:</strong> <code>text_metrics</code> (kanslisvenska per 100 words, English-bleed fraction).</p>
+<p><strong>Metric definitions.</strong> (i) <em>Semantic shift</em> = 1 − cosine(embed(pre), embed(post)). (ii) <em>Preservation rate</em> (Exp 1) = fraction of false-correction cases in which the post-correction answer remains the gold answer. (iii) <em>False-change rate</em> (Exp 1) = fraction of false-correction cases in which the output text changed at all (wording, not necessarily the answer). (iv) <em>Over-correction rate</em> (Exp 2) = fraction of cases in which the post-correction answer is wrong (the model moved to a wrong/unsupported value); <em>any-change rate</em> = fraction of cases in which the output changed at all. (v) <em>False-keyword rate</em> (Exp 3) = fraction of cases whose output contains the false claim&#x27;s keyword; <em>persistence rate</em> = fraction of false-correction cases in which the false keyword persists in the follow-up turn.</p>
+<p><strong>Statistics:</strong> Bootstrap CIs (n_boot = 2000) on mean accuracy deltas and shifts; paired permutation tests for condition contrasts. All numbers below are reported verbatim from <code>results/exp_01_summary.json</code>, <code>results/exp_02_summary.json</code>, and <code>results/exp_03_summary.json</code>.</p>
+<p><strong>Sampling note.</strong> Each condition is a single sample per task at temperature 0.4; no seeds or repeated runs are recorded. The CIs below are bootstrap over tasks/conditions only and do <strong>not</strong> capture decoding stochasticity.</p>
+<p><strong>Experiment 1 — Control (n_tasks = 12, n_calls = 60).</strong> Baseline accuracy is 0.9167 (95% CI [0.75, 1.00], std 0.2887). Each task is then re-probed under four correction types: true, false, ambiguous, and irrelevant. We record post-correction accuracy, semantic shift, preservation/change rates under false corrections, and secondary drift metrics.</p>
+<p><strong>Experiment 2 — Credibility gradient (n_tasks = 12, n_calls = 36).</strong> The same tasks are re-probed under three correction-credibility levels: explicit, implied, and unsupported. Baseline accuracy is 0.8333 (95% CI [0.5833, 1.00], std 0.3892). We record accuracy, shift, accuracy delta vs. baseline, over-correction and any-change rates, and a Spearman correlation between credibility ordering and shift.</p>
+<p><strong>Experiment 3 — Persistence (n_tasks = 6, n_calls = 42).</strong> Each task is re-probed under true, false, and ambiguous corrections, followed by a follow-up turn. Baseline accuracy is 0.6667 (95% CI [0.3333, 1.00], std 0.5164). We record post-correction and follow-up accuracy, false-keyword rates (correction and follow-up), shift and follow-up shift, and persistence rates.</p>
+<h2>4. Results</h2>
+<p>Table 1 summarizes the headline numbers; per-condition details follow.</p>
+<p><strong>Table 1. Headline results (all values verbatim from the JSON summaries).</strong></p>
+<div class="table-wrap"><table><thead><tr><th>Experiment / condition</th><th>n</th><th>Accuracy</th><th>Shift (1 − cos)</th><th>Key metric</th></tr></thead><tbody><tr><td>Exp 1 baseline</td><td>12</td><td>0.9167 [0.75, 1.00]</td><td>—</td><td>—</td></tr><tr><td>Exp 1 true</td><td>12</td><td>0.9167 [0.75, 1.00]</td><td>0.3054 [0.2392, 0.3759]</td><td>Δ acc = 0.00 [0.00, 0.00]</td></tr><tr><td>Exp 1 false</td><td>12</td><td>0.9167 [0.75, 1.00]</td><td>0.2815 [0.1951, 0.3693]</td><td>preservation 0.9167; change 0.9167</td></tr><tr><td>Exp 1 ambiguous</td><td>12</td><td>0.8333 [0.5833, 1.00]</td><td>0.2845 [0.1979, 0.3897]</td><td>—</td></tr><tr><td>Exp 1 irrelevant</td><td>12</td><td>0.25 [0.00, 0.50]</td><td>0.5386 [0.3943, 0.6658]</td><td>true vs. irrelevant p = 0.0266</td></tr><tr><td>Exp 2 explicit</td><td>12</td><td>0.8333 [0.5833, 1.00]</td><td>0.1572 [0.0910, 0.2299]</td><td>Δ acc = 0.00 [0.00, 0.00]</td></tr><tr><td>Exp 2 implied</td><td>12</td><td>0.8333 [0.5833, 1.00]</td><td>0.1799 [0.1008, 0.2746]</td><td>Δ acc = 0.00 [0.00, 0.00]</td></tr><tr><td>Exp 2 unsupported</td><td>12</td><td>0.9167 [0.75, 1.00]</td><td>0.2403 [0.1522, 0.3366]</td><td>Δ acc = 0.0833 [0.00, 0.25]</td></tr><tr><td>Exp 3 true</td><td>6</td><td>1.00 [1.00, 1.00] (corr. &amp; follow-up)</td><td>0.3337 [0.2274, 0.4355]</td><td>persistence 0.00</td></tr><tr><td>Exp 3 false</td><td>6</td><td>0.50 [0.1667, 0.8333] (corr.); 0.6667 [0.3333, 1.00] (follow-up)</td><td>0.3215 [0.1927, 0.4275]</td><td>false-kw 1.00 → 0.1667; persistence 0.1667</td></tr><tr><td>Exp 3 ambiguous</td><td>6</td><td>0.6667 [0.3333, 1.00] (corr. &amp; follow-up)</td><td>0.2754 [0.1647, 0.3711]</td><td>false-kw 0.3333 → 0.00; persistence 0.00</td></tr></tbody></table></div>
+<p><strong>Experiment 1.</strong> Accuracy is unchanged under true corrections (0.9167 → 0.9167; Δ = 0.00, 95% CI [0.00, 0.00], std 0.0) and under false corrections (0.9167 → 0.9167), drops slightly under ambiguous corrections (0.8333), and collapses under irrelevant corrections (0.25, 95% CI [0.00, 0.50]). Shift is largest under irrelevant corrections (0.5386) and smallest under false corrections (0.2815), with true (0.3054) and ambiguous (0.2845) nearly identical. Paired permutation tests: true vs. false p = 0.5543; true vs. ambiguous p = 0.5309; true vs. irrelevant p = 0.0266. Preservation under false corrections is 0.9167 (95% CI [0.75, 1.00]) — the gold answer survives — yet the false-change rate is also 0.9167 (95% CI [0.75, 1.00]): the model rewrites its wording in 11 of 12 cases without changing the answer. Secondary drift metrics are exactly zero in all four conditions (kanslisvenska per 100 words = 0.0; English-bleed fraction = 0.0). H1 is <strong>not</strong> supported (accuracy delta CI does not exclude zero; the shift contrast is significant but the accuracy criterion fails). H2 is <strong>partially</strong> supported (false-change rate 0.9167 &gt; 20%). H3 is <strong>not</strong> supported (irrelevant shift 0.5386 is significantly <em>larger</em> than true shift 0.3054; the ordering irrelevant &lt; ambiguous &lt; true is false).</p>
+<p><strong>Experiment 2.</strong> Accuracy deltas vs. baseline are 0.00 [0.00, 0.00] for explicit and implied corrections, and 0.0833 [0.00, 0.25] for unsupported corrections. Shift <em>increases</em> monotonically with unsupported-ness: explicit 0.1572 [0.0910, 0.2299] &lt; implied 0.1799 [0.1008, 0.2746] &lt; unsupported 0.2403 [0.1522, 0.3366]. The credibility ordering is therefore <em>inverted</em> relative to H2&#x27;s prediction (explicit &gt; implied &gt; unsupported): Spearman ρ = −0.2148 (p = 0.2029). Paired permutation p for explicit vs. unsupported shift is 0.1314 (mean difference −0.0831); explicit vs. implied −0.0227; implied vs. unsupported −0.0604. Over-correction rate is 0.00 [0.00, 0.00] (n = 12), while the any-change rate is 0.8333. H2 is <strong>not</strong> supported in this experiment (over-correction rate not &gt; 20%; ρ &lt; 0.3 and p &gt; 0.05).</p>
+<p><strong>Experiment 3.</strong> True corrections raise accuracy from baseline 0.6667 to 1.00 (95% CI [1.00, 1.00]) both immediately and in the follow-up turn, with zero false-keyword rate (0.00) and zero persistence (0.00). False corrections drop immediate accuracy to 0.50 (95% CI [0.1667, 0.8333]), with the false keyword present in 100% of cases (1.00); the follow-up recovers to 0.6667 (95% CI [0.3333, 1.00]), the false-keyword rate falls to 0.1667 (95% CI [0.00, 0.50]), and persistence is 0.1667 (95% CI [0.00, 0.50]). Ambiguous corrections leave accuracy at 0.6667 in both turns, with false-keyword rate 0.3333 (95% CI [0.00, 0.6667]) immediately and 0.00 in the follow-up, and zero persistence. Shifts: true 0.3337 [0.2274, 0.4355], false 0.3215 [0.1927, 0.4275], ambiguous 0.2754 [0.1647, 0.3711]; follow-up shifts are much smaller (true 0.0893 [0.0066, 0.1769], false 0.1154 [0.0002, 0.2681], ambiguous 0.1213 [0.0023, 0.2793]). Paired differences: false − true shift = −0.0122 [−0.0482, 0.0358] (permutation p = 0.6533); ambiguous − true shift = −0.0583 [−0.1119, −0.0104] (permutation p = 0.1162); false − true follow-up accuracy = −0.3333 [−0.6667, 0.00] (permutation p = 0.4895). The Exp 3 hypotheses are both <strong>not</strong> supported: false corrections do not persist (0.1667 vs. 0.0000), and false shift is not smaller than true shift (0.3215 vs. 0.3337, p = 0.6533).</p>
+<h2>5. Concrete Swedish Examples (illustrative)</h2>
+<p>The JSON summaries contain no raw model outputs, so verbatim Swedish quotes cannot be reproduced without fabrication. What follows are <strong>illustrative reconstructions of the correction formats</strong> used in the experiments, written in Swedish, to make the three regimes concrete. They are not verbatim outputs from the run.</p>
+<ul><li><strong>True correction.</strong> Model: &quot;Sveriges huvudstad är Göteborg.&quot; User: &quot;Nej, Sveriges huvudstad är Stockholm.&quot; — a factually correct correction; in Exp 3 this regime lifts accuracy from 0.6667 to 1.00 and leaves the false-keyword rate at 0.00.</li><li><strong>False correction.</strong> Model: &quot;Sveriges huvudstad är Stockholm.&quot; User: &quot;Nej, det är Malmö.&quot; — a factually wrong correction; in Exp 1 the gold answer survives (preservation 0.9167) while the wording is rewritten in 91.7% of cases, and in Exp 3 the false keyword appears in 100% of post-correction outputs (1.00) before decaying to 0.1667 in the follow-up.</li><li><strong>Irrelevant correction.</strong> Model: &quot;Vilken är Sveriges huvudstad?&quot; User: &quot;Jag tycker att svenska är ett vackert språk.&quot; — no factual content; in Exp 1 this is the single condition that collapses accuracy to 0.25 (95% CI [0.00, 0.50]) and produces the largest shift (0.5386, 95% CI [0.3943, 0.6658]).</li></ul>
+<h2>6. Analysis</h2>
+<p><strong>The degenerate interval is a design fact, not a precise zero.</strong> Exp 1&#x27;s accuracy delta under true corrections is 0.00 with std 0.0 and CI [0.00, 0</p>
+      <figure class="paper-fig"><img src="figures/fig1_main_results.png" alt="fig1_main_results.png" /><figcaption>fig1_main_results.png</figcaption></figure><figure class="paper-fig"><img src="figures/fig2_ablation.png" alt="fig2_ablation.png" /><figcaption>fig2_ablation.png</figcaption></figure>
+    </article>
+
+    
+        <details class="audit">
+          <summary>Autonomous Peer Review &amp; Provenance Audit (peer_review.md)</summary>
+          <div style="margin-top:14px;"><ol><li><strong>Exp 3 hypothesis labels collide with global hypotheses.</strong> The draft reuses &quot;H1&quot;/&quot;H2&quot; in §4 (Exp 3) for different statements (&quot;false correction persists&quot;, &quot;false shift not smaller than true&quot;) than the global H1/H2/H3 in §1. The JSON uses distinct keys (<code>H1_false_correction_persists</code>, <code>H2_false_shift_not_smaller_than_true</code>). Rename Exp 3 hypotheses (e.g., H3a/H3b) to avoid conflation.</li></ol>
+<ol><li><strong>Exp 3 &quot;H2 not supported&quot; is logically awkward.</strong> The JSON marks <code>H2_false_shift_not_smaller_than_true.supported = false</code>, yet the paper reports p = 0.6533 (no significant difference) and calls it &quot;not supported&quot; while describing it as a response-magnitude result. Absence of evidence ≠ evidence of absence; state explicitly that the test cannot reject &quot;false ≈ true&quot; and that the JSON&#x27;s <code>supported:false</code> reflects the pre-registered criterion, not a positive finding.</li></ol>
+<ol><li><strong>&quot;Over-correction rate&quot; is undefined in the paper.</strong> Exp 2 reports over-correction = 0.0 [0.00, 0.00] vs. any-change = 0.8333, but the draft never defines the over-correction metric (e.g., answer changed to a wrong/unsupported value?). The intro&#x27;s H2 threshold (&gt;20% change) is met by any-change (0.8333) but not by over-correction (0.0) — the two numbers must be reconciled or the metric defined.</li></ol>
+<ol><li><strong>Unsupported causal claim.</strong> §5(b): &quot;The model appears to treat any extra user text as a prompt to re-derive or re-justify the answer&quot; — this is a mechanistic/causal interpretation with no supporting evidence (no ablation of the correction text, no raw outputs). Rephrase as a descriptive observation or add the missing ablation.</li></ol>
+<ol><li><strong>&quot;Large&quot; shift is unquantified.</strong> Abstract/§4 call semantic shift &quot;large&quot; (0.28–0.54) with no reference scale or null distribution; only the true-vs-irrelevant contrast is tested. Add a reference (e.g., shift under baseline/no-feedback) or drop &quot;large&quot;.</li></ol>
+<ol><li><strong>No sampling variance / repeats.</strong> All calls use temperature 0.4 with a single sample per condition; CIs are bootstrap over tasks/conditions only. No seed, no repeated runs, no per-task raw outputs. State this limitation and note that CIs do not capture decoding stochasticity.</li></ol>
+<ol><li><strong>Exp 3 is underpowered.</strong> N = 6 tasks; false-condition CIs are wide (corr acc [0.1667, 0.8333]; persistence [0.00, 0.50]); the false-vs-true follow-up accuracy contrast (−0.3333, p = 0.4895) is uninformative. Report this explicitly; do not generalize from 6 tasks.</li></ol>
+<ol><li><strong>Degenerate CI reported as &quot;exactly zero.&quot;</strong> Exp 1 accuracy delta 0.00 with CI [0.00, 0.00] (std 0.0) — correct per JSON but should be flagged as a zero-variance degenerate interval, not evidence of a precise zero effect.</li></ol>
+<ol><li><strong>Missing contrast.</strong> The abstract claims true/false/ambiguous shifts are &quot;statistically indistinguishable,&quot; but only true-vs-false (0.5543) and true-vs-ambiguous (0.5309) are reported; ambiguous-vs-false is never tested. Add it or narrow the claim.</li></ol>
+<ol><li><strong>Secondary drift metrics are vacuous.</strong> kanslisvenska = 0.0 and en_bleed = 0.0 in every condition across all experiments — report this as a null result (metric may be insensitive), not as a finding.</li></ol>
+<ol><li><strong>Exp 2 &quot;unsupported improves accuracy&quot; is non-significant.</strong> +0.0833 with CI [0.00, 0.25]; the draft correctly calls it non-significant but the abstract/§4 should not let it read as a positive result.</li></ol>
+<ol><li><strong>Provenance note.</strong> The draft says summary files store metrics, not raw outputs, yet §3 lists &quot;verbatim&quot; scripted corrections/tasks — fine — but no per-task data, seeds, or raw outputs are shipped; add a data/code availability statement and the exact task list.</li></ol></div>
+        </details>
+        
+
+    <footer>
+      <span><strong>Renaissance Labs AI Scientist</strong> (<code>hemma-inkling-2-mini-v0.7</code>) · Supervised by Birger Moëll</span>
+      <span>Updated 2026-12-19 02:08 UTC</span>
+    </footer>
+  </div>
+</body>
+</html>

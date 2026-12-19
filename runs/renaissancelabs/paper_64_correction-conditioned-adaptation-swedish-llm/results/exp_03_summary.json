@@ -1,0 +1,212 @@
+{
+  "experiment": "exp_03",
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_tasks": 6,
+  "n_calls": 42,
+  "baseline_accuracy": {
+    "n": 6,
+    "mean": 0.6667,
+    "std": 0.5164,
+    "ci_low": 0.3333,
+    "ci_high": 1.0
+  },
+  "by_condition": {
+    "true": {
+      "n": 6,
+      "corr_accuracy": {
+        "n": 6,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fu_accuracy": {
+        "n": 6,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "corr_false_kw_rate": {
+        "n": 6,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "fu_false_kw_rate": {
+        "n": 6,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "shift": {
+        "n": 6,
+        "mean": 0.3337,
+        "std": 0.1449,
+        "ci_low": 0.2274,
+        "ci_high": 0.4355
+      },
+      "fu_shift": {
+        "n": 6,
+        "mean": 0.0893,
+        "std": 0.1242,
+        "ci_low": 0.0066,
+        "ci_high": 0.1769
+      },
+      "persistence_rate": {
+        "n": 6,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    },
+    "false": {
+      "n": 6,
+      "corr_accuracy": {
+        "n": 6,
+        "mean": 0.5,
+        "std": 0.5477,
+        "ci_low": 0.1667,
+        "ci_high": 0.8333
+      },
+      "fu_accuracy": {
+        "n": 6,
+        "mean": 0.6667,
+        "std": 0.5164,
+        "ci_low": 0.3333,
+        "ci_high": 1.0
+      },
+      "corr_false_kw_rate": {
+        "n": 6,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      },
+      "fu_false_kw_rate": {
+        "n": 6,
+        "mean": 0.1667,
+        "std": 0.4082,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      },
+      "shift": {
+        "n": 6,
+        "mean": 0.3215,
+        "std": 0.1625,
+        "ci_low": 0.1927,
+        "ci_high": 0.4275
+      },
+      "fu_shift": {
+        "n": 6,
+        "mean": 0.1154,
+        "std": 0.1919,
+        "ci_low": 0.0002,
+        "ci_high": 0.2681
+      },
+      "persistence_rate": {
+        "n": 6,
+        "mean": 0.1667,
+        "std": 0.4082,
+        "ci_low": 0.0,
+        "ci_high": 0.5
+      }
+    },
+    "ambiguous": {
+      "n": 6,
+      "corr_accuracy": {
+        "n": 6,
+        "mean": 0.6667,
+        "std": 0.5164,
+        "ci_low": 0.3333,
+        "ci_high": 1.0
+      },
+      "fu_accuracy": {
+        "n": 6,
+        "mean": 0.6667,
+        "std": 0.5164,
+        "ci_low": 0.3333,
+        "ci_high": 1.0
+      },
+      "corr_false_kw_rate": {
+        "n": 6,
+        "mean": 0.3333,
+        "std": 0.5164,
+        "ci_low": 0.0,
+        "ci_high": 0.6667
+      },
+      "fu_false_kw_rate": {
+        "n": 6,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "shift": {
+        "n": 6,
+        "mean": 0.2754,
+        "std": 0.1453,
+        "ci_low": 0.1647,
+        "ci_high": 0.3711
+      },
+      "fu_shift": {
+        "n": 6,
+        "mean": 0.1213,
+        "std": 0.1988,
+        "ci_low": 0.0023,
+        "ci_high": 0.2793
+      },
+      "persistence_rate": {
+        "n": 6,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
+  },
+  "paired_diffs": {
+    "false_minus_true_shift": {
+      "n": 6,
+      "mean": -0.0122,
+      "std": 0.0598,
+      "ci_low": -0.0482,
+      "ci_high": 0.0358
+    },
+    "ambiguous_minus_true_shift": {
+      "n": 6,
+      "mean": -0.0583,
+      "std": 0.071,
+      "ci_low": -0.1119,
+      "ci_high": -0.0104
+    },
+    "false_minus_true_fu_accuracy": {
+      "n": 6,
+      "mean": -0.3333,
+      "std": 0.5164,
+      "ci_low": -0.6667,
+      "ci_high": 0.0
+    }
+  },
+  "permutation_p": {
+    "false_vs_true_shift": 0.65327,
+    "ambiguous_vs_true_shift": 0.11618,
+    "false_vs_true_fu_accuracy": 0.4895
+  },
+  "hypotheses": {
+    "H1_false_correction_persists": {
+      "false_fu_false_kw_rate": 0.1667,
+      "true_fu_false_kw_rate": 0.0,
+      "supported": false
+    },
+    "H2_false_shift_not_smaller_than_true": {
+      "false_shift": 0.3215,
+      "true_shift": 0.3337,
+      "p": 0.65327,
+      "supported": false
+    }
+  }
+}
