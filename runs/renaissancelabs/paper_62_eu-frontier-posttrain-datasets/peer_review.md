@@ -1,17 +1,19 @@
-1. **Wrong zero-score count (Abstract/§3):** JSON Exp 1 shows 9 of 12 datasets at score 0.0 (pl, it, es, pt, ro, hr, sv, fr, en), not 8. Fix to "9 of 12 (75.0%)".
+1. **Lift arithmetic inconsistent (Exp 2).** Pre-clean mean 25.9443 → post-clean mean 0.0 implies a lift of ≈ −25.94, not the reported −90.805 (CI [−92.95, −88.66]). Either the lift is computed on a different quantity or the number is wrong; recompute and report the definition.
 
-2. **Exp 2 selection inconsistency:** Paper says "The 8 underrepresented + 2 worst controls ... were processed" (=10), but JSON `n_selected=7`, `publish_decisions` lists 7 repos, and `h1_language_gap` reports n_underrepresented=7 / n_control=4 (sums to 11, not 7). Reconcile the selection rule and the n's; report the actual 7 repos.
+2. **Abstract gap mislabeled.** Abstract reports "−10.55 mean gap" (unpaired 33.535 vs 44.0875) while §4.1 reports paired mean diff −21.64 (paired n = 4, p = 0.4923). State which gap is meant; do not present both as the same quantity.
 
-3. **Exp 2 headline gap omitted/mislabeled:** JSON h1 reports underrepresented 25.3129 (CI [0.0, 51.3086]) vs control 44.015 (CI [0.0, 88.03]), gap +18.7021 — the paper never reports this (it only cites Exp 1's +6.48). Either report it or state it is not a headline result; note the sign flips vs Exp 1 and has no paired-permutation p in the JSON.
+3. **Unsupported causal claim.** "Cleaning destroyed format conformance" / "cleaning actively harms the audited score" is a causal mechanism not established by the data (only pre/post means). Rephrase as descriptive ("post-clean score collapsed") and note the mechanism is unverified.
 
-4. **Cleaning-lift claim overstated:** "lifted the re-audited score by 0.0 points" is accurate but the abstract frames cleaning as a pipeline step with a "0.0 lift" — fine — but no CI/p for the 20.67% dedup removal itself is given; add the dedup-rate CI or mark it descriptive.
+4. **Overstated license-screen claim.** §5 says the license screen is "the only reliable filter," but license-clean `nvidia/Granary-v2` (pl/nl/fr) and `efederici/smol-software-harbor` scored 0.0. License purity is necessary-ish but not sufficient; revise.
 
-5. **Judge-vs-audit agreement (4/6, 0.6667):** supported by Exp 3, but the two "READY" repos (HelpSteer3, oasst1) disagree with the audit (READY vs HOLD) — the paper should state this explicitly rather than presenting agreement as a clean validation; also note Exp 1 judge_ready_n=2 vs Exp 2 judge_ready_count=0 (7 judged) — explain the discrepancy.
+5. **Exp 3 mislabel.** "both 0.0 for all 5 target datasets" — the 5 per-dataset rows include 2 Swedish controls (`svenska-rl`, `reward-sh`); only 3 are underrepresented targets. Clarify the denominator.
 
-6. **dtype ablation claim needs precision:** "good repos collapse from 91.27 (auto) to 0.0 under rl" is supported (good_repos_mean auto 91.27 → rl 0.0), but the paired auto-vs-rl test (mean_diff 0.0, p=1.0, n=4) is computed on the 4 zero-score repos, not the good repos — do not attribute that p-value to the good-repo collapse. Also report sft/preference means (64.65/66.76).
+6. **H3 denominator mixing.** "2/7 published, below the 3/8 target" mixes n=7 (selected) with an 8-dataset target; state the actual H3 criterion and denominator.
 
-7. **Missing limitations:** No limitations section; no CI for the Exp 1/2 group means beyond the bootstrap CIs given; no statement that the 12-dataset sample is small/non-random, that Exp 2's h1 gap lacks a permutation p, or that the single black-box endpoint limits generality. Add these.
+7. **Missing/degenerate uncertainty.** Post-clean CI [0.0, 0.0] and dedup fraction 0.95% are descriptive with no CI; paired n = 4 (Exp 1) and n = 7 (Exp 2) are small — add CIs/permutation tests or explicitly mark as descriptive. `lift_p_paired` is null in JSON; report that.
 
-8. **Carried prior-iteration numbers:** The long carried block (135-candidate sweep, Iteration 5 deltas, etc.) is explicitly marked unverified — good — but it should be moved to an appendix and excluded from any headline/abstract framing; the abstract currently reads as if all numbers are freshly verified.
+8. **Judge-verdict asymmetry.** HelpSteer3 (×2) is `partially_valid` yet counted as "ready"/published-eligible; state how partially_valid rows are treated in the publish gate.
 
-9. **Publish-gate claim:** "Zero of 7 selected datasets were published (all decisions 'hold')" matches JSON (n_published=0, all hold), but `h3_gate.all_published_ge_80_no_flags=null` and `published_reaudit_scores=[]` should be reported as "gate never triggered," not as evidence the gate works.
+9. **Figures unverifiable.** `figures/fig1_main_results.png` and `fig2_ablation.png` are referenced but not checked against the JSON; confirm they match the reported means/CIs.
+
+10. **Provenance.** Appendix A prior-iteration numbers are explicitly not re-verified — keep that caveat prominent and do not let them be cited as current results.
