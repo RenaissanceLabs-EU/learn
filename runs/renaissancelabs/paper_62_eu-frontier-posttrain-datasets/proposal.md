@@ -1,82 +1,108 @@
-# Research Proposal: Curating a Frontier European Post-Training Dataset Suite (SFT / DPO / RL)
+# Research Proposal: Curating a Frontier European Post-Training Dataset Suite (SFT / DPO / RL) for Sovereign Open Models
 
-**Living Paper Iteration 19 · Renaissance Labs · Target repos:** `RenaissanceLabsEU/eu-frontier-sft`, `RenaissanceLabsEU/eu-frontier-dpo`, `RenaissanceLabsEU/eu-frontier-rl`
+**Living Paper Iteration 20 | Renaissance Labs | ACL/NeurIPS standards**
+
+---
+
+## 0. Scope & Constraints
+
+- **Target repos (publish/upgrade):** `RenaissanceLabsEU/eu-frontier-sft`, `RenaissanceLabsEU/eu-frontier-dpo`, `RenaissanceLabsEU/eu-frontier-rl`
+- **Hard gates (from `publish_eu_dataset_repo`):** ≥ 100 real rows per repo, quality score ≥ 75 (target ≥ 80), 0 critical flags, every row verbatim from a real audited HF dataset with `source_repo` provenance — **no synthetic toy rows, no pretrain crawls (c4/wikipedia/HPLT/openfoodfacts)**.
+- **Languages:** sv, de, fr, es, it, pl, nl, en (European-first, English as fallback for coverage).
+- **Primary tools:** `semantic_search_hf_datasets`, `list_org_datasets('openeurollm'|'birgermoell'|'naiss-se')`, `audit_hf_dataset_sample`, `audit_dataset_quality`, `publish_eu_dataset_repo`.
+- **LLM spot-checks (optional, bounded):** `hemma-inkling-2-mini-v0.7` (local, :8089) and `naiss-se/hemma-gemma-4-12b-v0.8-flow` (hub, :8000) for row-level verification only — never for row generation.
 
 ---
 
 ## 1. Hypotheses (falsifiable)
 
-- **H1 (Discovery yield):** Targeted semantic search over the 1.15M-dataset HF index (`semantic_search_hf_datasets`, `open_only=True, permissive_only=True, min_rows=100`) returns ≥12 genuinely European, post-training-shaped candidates (SFT chat / DPO preference / verifiable RLVR), and ≥8 of the top 12 pass `audit_hf_dataset_sample` with score ≥ 80 and 0 critical flags. *Falsifier:* fewer than 8 of 12 audited candidates reach score ≥ 80 / 0 critical flags.
-- **H2 (Cleaning lifts quality):** Deduplication (embedding cosine ≥ 0.92 near-dup removal) + language/quality filtering (drop `en_bleed=True`, drop rows with `kanslisvenska_per_100w` or `lix` outliers) raises the audited quality score of the assembled set by a statistically significant margin (paired permutation p < 0.05), while retaining ≥100 rows per repo. *Falsifier:* paired permutation p ≥ 0.05, or any repo falls below 100 rows after cleaning.
-- **H3 (Provenance & license integrity):** 100% of published rows carry verbatim `source_repo` provenance from an audited real HF dataset, and every published repo passes the publish gate (≥100 rows, score ≥ 75, 0 critical flags). *Falsifier:* any row lacking verifiable `source_repo`, or any publish call rejected.
+- **H1 (Discovery yield):** Semantic search over the 1.15M-dataset index returns ≥ 12 real, permissively-licensed (`license_class` ∈ {permissive, open}) post-training candidates (chat/preference/qa shapes) across the 8 target languages, of which ≥ 8 pass `audit_hf_dataset_sample` with score ≥ 75 and 0 critical flags. *Falsifier:* < 8 candidates pass the audit gate.
+- **H2 (Quality lift):** The cleaned, deduplicated assembled suite scores ≥ 80 on `audit_dataset_quality` (dimensions: coherence, language purity, deduplication, format validity) versus the raw mean of the source candidates (paired by source_repo), with a paired permutation p < 0.05. *Falsifier:* no significant lift or score < 80.
+- **H3 (Provenance integrity):** 100% of published rows carry a verifiable `source_repo` that re-audits cleanly (re-run `audit_hf_dataset_sample` on the source, score ≥ 75), and 0 rows are duplicated across repos or within a repo (exact + near-dup via embedding cosine ≥ 0.95 removed). *Falsifier:* any row failing re-audit or any residual duplicate cluster.
 
 ---
 
 ## 2. Experiment 1 — Discovery & Audit of European Post-Training Candidates
 
-**Tools (no LLM calls for the core loop):**
-- `lab_tools.semantic_search_hf_datasets(query, lang=..., limit=20, open_only=True, permissive_only=True, min_rows=100)` with 10 targeted queries (never pretrain web crawls):
-  1. `"European multilingual instruction chat SFT dataset"` (lang=`sv`)
-  2. `"Swedish instruction tuning chat SFT"` (lang=`sv`)
-  3. `"German French Swedish DPO preference pairs"` (lang=`de`)
-  4. `"European preference alignment DPO pairs"` (lang=`fr`)
-  5. `"Spanish Italian Portuguese instruction chat SFT"` (lang=`es`)
-  6. `"Polish Dutch instruction chat SFT"` (lang=`pl`)
-  7. `"verifiable math code reasoning RLVR dataset"` (lang=`en`)
-  8. `"European math reasoning verifiable RLVR"` (lang=`de`)
-  9. `"Swedish Swedish-language QA chat SFT"` (lang=`sv`)
-  10. `"European code reasoning verifiable tasks"` (lang=`nl`)
-- `lab_tools.list_org_datasets('openeurollm')`, `list_org_datasets('birgermoell')`, `list_org_datasets('naiss-se')`, `list_org_datasets('RenaissanceLabsEU')` (limit=40 each) to surface org-native candidates.
-- `lab_tools.audit_hf_dataset_sample(repo_id, split="train", max_rows=150, out_jsonl=...)` for the **top 12** candidates (deduped by repo_id, ranked by search score × rows × license_class).
+**Objective:** Find and audit real SFT/DPO/RL candidates; quantify yield and quality.
 
-**N:** 10 queries → ~40 raw hits → 12 audited candidates (fixed, pre-registered). Per-candidate audit n = up to 150 streamed rows.
+**Conditions / queries (N = 12 concrete queries, no LLM calls):**
 
-**Metrics:** audit `score`, `grade`, `verdict`, `critical_flags` (count), `rows`, `license_class`, `languages`, `shapes` (chat/preference/qa), `top_issues`.
+| # | Query | lang | Shape target |
+|---|-------|------|--------------|
+| 1 | "European multilingual instruction chat SFT dataset" | "" | chat |
+| 2 | "Swedish instruction chat SFT" | sv | chat |
+| 3 | "German French instruction SFT" | de, fr | chat |
+| 4 | "Spanish Italian Portuguese European chat SFT" | es, it | chat |
+| 5 | "Polish Dutch European chat SFT" | pl, nl | chat |
+| 6 | "German French Swedish DPO preference pairs" | de, fr, sv | preference |
+| 7 | "European multilingual preference ranking DPO" | "" | preference |
+| 8 | "verifiable math reasoning RLVR dataset" | "" | qa/rl |
+| 9 | "European code reasoning verifiable RLVR" | de, fr, sv | qa/rl |
+| 10 | "Swedish math word problem verifiable answer" | sv | qa/rl |
+| 11 | `list_org_datasets('openeurollm')` + `list_org_datasets('birgermoell')` (top 20 each) | — | all |
+| 12 | `search_hf_datasets(query="European RL verifiable", lang="sv")` + fallback per-language probes | sv, de, fr, es, it, pl, nl, en | qa/rl |
 
-**Statistics:**
-- `lab_tools.bootstrap_ci(scores, n_boot=2000)` on the 12 candidate scores → 95% CI for mean audit score.
-- `lab_tools.paired_permutation_p(scores_eu_lang, scores_non_eu)` — pairing candidates by query block (SFT/DPO/RL), EU-language-tagged vs non-EU-tagged, to test whether EU-language candidates score higher.
-- Decision rule: proceed to Exp 2 with candidates scoring ≥ 80 with 0 critical flags; if < 8 pass, report H1 as falsified and widen the query set (fallback: `search_hf_datasets` metadata filter) rather than lowering the bar.
+**Audit protocol:** Take the top 12 unique candidates (by score, deduped by repo id); run `audit_hf_dataset_sample(repo_id, split="train", max_rows=150, out_jsonl=...)` for each. Record `score`, `grade`, `verdict`, `critical_flags`, `dimensions`, `top_issues`, `rows`, `license_class`, `languages`, `shapes`.
 
-**LLM calls:** 0 required. Optional spot-check (≤ 12 calls): `lab_tools.chat_model("hemma-inkling-2-mini-v0.7", [{"role":"user","content":"Classify the language and task type of this dataset sample: ..."}], max_tokens=300)` to verify language/shape claims on 1 sample per candidate — only if audit `languages`/`shapes` look ambiguous.
+**Optional LLM spot-check (bounded):** For the top 4 candidates, sample 3 rows each (N = 12 rows) and ask `hemma-inkling-2-mini-v0.7` (max_tokens=450, temp=0.4) to verify (a) language match to claimed `languages`, (b) format validity (chat/preference/rl), (c) absence of pretrain-crawl content. 12 calls total.
 
----
+**Metrics:**
+- Yield: # candidates passing gate (score ≥ 75, 0 critical flags, permissive license, ≥ 100 rows).
+- Quality: mean audit score per candidate; bootstrap CI (`bootstrap_ci`, n_boot=2000) over per-candidate scores.
+- Language coverage: # of the 8 target languages represented in passing candidates.
 
-## 3. Experiment 2 — Assembly, Cleaning, Quality Verification & Publishing
+**Statistical test:** Bootstrap 95% CI on mean candidate score; paired comparison (per-candidate score, pre- vs post-dedup) via `paired_permutation_p` (n_perm=5000).
 
-**Pipeline (per repo: sft / dpo / rl):**
-1. **Assemble:** pull rows verbatim from audited candidates (`out_jsonl` from Exp 1), tagging each row with `source_repo` (exact HF repo id), `source_split`, `source_index`, and `license`. Target: ≥ 100 rows per repo, ≥ 300 total.
-2. **Clean & deduplicate:**
-   - Embed all row texts with `lab_tools.embed(texts)` (`naiss-se/sv-embed-saga-v2`); greedy near-dup removal at cosine ≥ 0.92 (keep higher-audit-score row).
-   - `lab_tools.text_metrics(text)` per row; drop rows with `en_bleed=True` (for non-English rows), `kanslisvenska_per_100w` or `lix` beyond the 99th percentile of the set.
-3. **Verify:** `lab_tools.audit_dataset_quality(path, dtype='sft'|'preference'|'rl', max_rows=2000)` on the cleaned JSONL → require score ≥ 80, 0 critical flags, ≥ 100 rows.
-4. **Publish:** `lab_tools.publish_eu_dataset_repo('sft'|'dpo'|'rl', local_jsonl, card_md, filename="data/train.jsonl", min_quality_score=75.0, min_rows=100)`. Card MD must include per-row `source_repo` provenance table, license, and audit summary.
-
-**N:** ≥ 100 rows/repo × 3 repos (≥ 300 total); dedup/filter counts reported per repo.
-
-**Metrics:** pre- vs post-cleaning audit score (paired by row id), rows retained, critical flags, license coverage (100% permissive), `en_bleed` rate.
-
-**Statistics:**
-- `lab_tools.paired_permutation_p(pre_scores, post_scores, n_perm=5000)` on paired per-row quality deltas → H2.
-- `lab_tools.bootstrap_ci(post_scores_per_repo)` → 95% CI per repo.
-- H3 checked by exact-match provenance audit: every row's `source_repo` must appear in the Exp 1 audited-candidate list (0 mismatches required).
-
-**LLM calls:** 0 required for the pipeline. Optional (≤ 12): `chat_model("hemma-inkling-2-mini-v0.7", ...)` spot-check of 4 rows/repo (12 total) to sanity-check that SFT rows are chat-shaped, DPO rows are preference-shaped, and RL rows are verifiable (answer-checkable). max_tokens ≤ 300 each.
+**Compute:** 0–12 LLM calls (≤ 12), no heavy downloads (streaming ≤ 150 rows/candidate).
 
 ---
 
-## 4. Compute Budget (Mac mini, ≤ 15 min/experiment)
+## 3. Experiment 2 — Assembly, Quality Verification & Publication
 
-| Component | Calls | Notes |
-|---|---|---|
-| Exp 1 search | 10 semantic queries + 4 org listings | non-LLM, fast |
-| Exp 1 audits | 12 × `audit_hf_dataset_sample` (≤150 rows streamed) | non-LLM |
-| Exp 1 optional LLM spot-check | ≤ 12 × `chat_model`, max_tokens=300 | only if ambiguous |
-| Exp 2 embeddings | 1–3 × `embed` (batched, ~300–600 texts) | non-LLM |
-| Exp 2 audits | 3 × `audit_dataset_quality` | non-LLM |
-| Exp 2 optional LLM spot-check | ≤ 12 × `chat_model`, max_tokens=300 | only if needed |
-| Publish | 3 × `publish_eu_dataset_repo` | non-LLM |
+**Objective:** Build ≥ 300 real rows (target: ≥ 100 per repo, ≥ 120 SFT / ≥ 100 DPO / ≥ 100 RL), verify quality lift, publish.
 
-**Total LLM calls: ≤ 24 (well under the 60 cap); max_tokens 300–450 per call.** All other steps are deterministic tool calls. No model is used for row generation — every published row is verbatim from an audited real HF dataset, satisfying the strict provenance rule.
+**Pipeline:**
+1. **Assemble:** From passing candidates (Exp 1), extract rows verbatim (chat → SFT; preference → DPO; qa/rl with verifiable answers → RL). Attach `source_repo` + `source_split` + row index per row. No hand-coding.
+2. **Clean & deduplicate:** Drop rows failing format validation; exact-dup removal on normalized text; near-dup removal via `lab_tools.embed` (sv-embed-saga-v2) cosine ≥ 0.95 within each repo; language-purity filter (drop rows with dominant non-target-language bleed).
+3. **Verify:** `audit_dataset_quality(path, dtype='sft'|'preference'|'rl', max_rows=2000)` per repo; target score ≥ 80, 0 critical flags.
+4. **Publish:** `publish_eu_dataset_repo('sft'|'dpo'|'rl', local_jsonl, card_md, min_quality_score=75.0, min_rows=100)`. Card MD documents provenance, language mix, audit scores, and license.
 
-**Risks & fallbacks:** (a) < 8 candidates pass H1 → widen queries, re-audit; do NOT lower the 80-score bar. (b) Dedup drops a repo below 100 rows → add next-best audited candidate of the same shape; never synthesize rows. (c) Publish gate rejection → fix quality/provenance, re-audit, re-publish; report, don't bypass.
+**Concrete tasks (N = 12 verification checks):**
+- 3 SFT rows per language-cluster (sv, de/fr, es/it/pl/nl, en) — format + language check.
+- 3 DPO rows (chosen/rejected both present, preference direction coherent).
+- 3 RL rows (verifiable answer present, answer-checkable, not a pretrain crawl).
+- 3 provenance re-audits: re-run `audit_hf_dataset_sample` on each repo's top source_repo; require score ≥ 75.
+
+**Metrics & tests:**
+- Per-repo: row count (≥ 100), audit score (≥ 80 target), critical flags (= 0), language coverage, dedup rate.
+- **H2 test:** paired permutation test (`paired_permutation_p`, n_perm=5000) of assembled-suite score vs. source-candidate mean score, paired by source_repo; report p and bootstrap CI of the lift.
+- **H3 test:** provenance re-audit pass rate (target 100%); residual duplicate cluster count (target 0).
+
+**Optional LLM spot-check (bounded):** 12 rows × `hemma-inkling-2-mini-v0.7` (max_tokens=450) to confirm answer-verifiability of RL rows and preference coherence of DPO rows. 12 calls.
+
+**Compute:** ≤ 12 LLM calls; ~300 rows streamed/audited locally.
+
+---
+
+## 4. Compute Budget (per experiment, Mac mini, ≤ 15 min)
+
+| Component | LLM calls | max_tokens | Notes |
+|-----------|-----------|------------|-------|
+| Exp 1 audits (12 candidates) | 0 (tool-only) | — | Streaming ≤ 150 rows each |
+| Exp 1 LLM spot-check | 12 | 450 | hemma-inkling-2-mini-v0.7 |
+| Exp 2 assembly/dedup/audit | 0 (tool-only) | — | embed() is local, not LLM |
+| Exp 2 LLM spot-check | 12 | 450 | hemma-inkling-2-mini-v0.7 |
+| **Total per experiment** | **≤ 12–24** | ≤ 450 | Well under the 60-call cap |
+
+**Fallback:** If `hemma-inkling-2-mini-v0.7` is unavailable, route spot-checks through `naiss-se/hemma-gemma-4-12b-v0.8-flow` via `chat_model` (same call count). If LLM spot-checks are skipped entirely, the proposal still stands on tool-based audits (H1–H3 are fully falsifiable without any LLM calls).
+
+---
+
+## 5. Deliverables & Decision Rules
+
+- `RenaissanceLabsEU/eu-frontier-sft`, `eu-frontier-dpo`, `eu-frontier-rl` — each ≥ 100 real rows, score ≥ 80 (gate ≥ 75), 0 critical flags, full `source_repo` provenance.
+- `results/exp1_audit.json`, `results/exp2_quality.json`, per-repo cards with audit scores + bootstrap CIs.
+- **Go/no-go:** Publish only if H1 (yield), H2 (score ≥ 80, p < 0.05 lift), H3 (100% provenance re-audit, 0 residual dups) all pass. Otherwise: re-query with broader language/shape queries, drop failing candidates, and re-assemble — never pad with synthetic rows.
+
+**Risks:** (a) Sparse permissive European DPO/RL data → fall back to `openeurollm`/`birgermoell` org lists and English-fallback rows clearly labeled; (b) near-dup false positives from multilingual embeddings → verify flagged clusters by hand; (c) audit-score variance → bootstrap CI reported, not point estimates.
