@@ -1,305 +1,90 @@
 {
-  "h1_discovery": {
-    "queries": 10,
-    "raw_hits": 200,
-    "unique_candidates": 154,
-    "after_dedup": 147,
-    "selected": 12,
-    "dedup_method": "embedding",
-    "dedup_rate": 0.045454545454545414,
-    "org_hit_counts": {
-      "ashtok897": 1,
-      "NCube": 1,
-      "AI-Sweden-Models": 1,
-      "sinceaihq": 1,
-      "community-datasets": 1,
-      "Merlin-Research": 1,
-      "StephanAkkerman": 1,
-      "openeurollm": 8,
-      "coastalcph": 1,
-      "SMH-DEV-AI": 1,
-      "avantium-app": 1,
-      "gold-vs-trans": 1,
-      "NeuroBench": 1,
-      "gustawdaniel": 1,
-      "liu-nlp": 1,
-      "flammenai": 1,
-      "RogerFerrod": 1,
-      "unimelb-nlp": 1,
-      "felixmr1": 1,
-      "jhu-clsp": 1,
-      "Riksarkivet": 2,
-      "agentlans": 2,
-      "DebasishDhal99": 3,
-      "klintan": 1,
-      "jumonsen": 1,
-      "ethicalabs": 1,
-      "Svngoku": 1,
-      "entelai2017": 1,
-      "Svenni551": 1,
-      "AmanPriyanshu": 1,
-      "lightonai": 1,
-      "RinKana": 1,
-      "0xRavenBlack": 1,
-      "Ugiat": 1,
-      "UTokyo-Yokoya-Lab": 1,
-      "Freiren": 1,
-      "trokhymovych": 1,
-      "birgermoell": 3,
-      "MauroPello": 2,
-      "sungyub": 5,
-      "Schtumpfnagel": 1,
-      "BSC-LT": 2,
-      "Deysi": 1,
-      "renhuimin": 1,
-      "mlx-community": 1,
-      "borekboissy": 1,
-      "gaotang": 1,
-      "wflying": 1,
-      "OysterCoreAI": 1,
-      "freococo": 1,
-      "Raviteja546": 1,
-      "DecDEPO": 1,
-      "Kenshiii": 1,
-      "jepetolee": 1,
-      "AlphaExaAI": 1,
-      "caro-holt": 1,
-      "SeanSha30": 1,
-      "JuDDGES": 1,
-      "Ringo1110": 1,
-      "bruce360568": 1,
-      "pavan0202": 1,
-      "yazanalkhalili": 1,
-      "avemio": 1,
-      "AYI-NEDJIMI": 1,
-      "proxectonos": 1,
-      "comoZ": 1,
-      "jaival17": 1,
-      "HasuerYu": 1,
-      "dglover1": 1,
-      "MultiSynt": 2,
-      "SUSTech-NLP": 2,
-      "roboterradar": 1,
-      "oliat": 1,
-      "CUI03": 1,
-      "tum-nlp": 1,
-      "DGurgurov": 1,
-      "ZurichNLP": 1,
-      "stindardlogic": 1,
-      "EC-DGT-AI": 1,
-      "SKOPION-Intelligence": 1,
-      "jonasaise": 1,
-      "Sacredceltic": 1,
-      "JohnTdi": 1,
-      "Miaow-Lab": 1,
-      "PinkPixel": 1,
-      "joelniklaus": 1,
-      "sunorme": 1,
-      "swelaw": 1,
-      "LokaalHub": 1,
-      "EHTB": 1,
-      "alexandrainst": 1,
-      "ray0rf1re": 1,
-      "Tarnyd": 1,
-      "zbeeb": 1,
-      "danish-foundation-models": 1,
-      "THU-SPMI": 1,
-      "MJay2005": 1,
-      "migonsa": 1,
-      "merterm": 1,
-      "PiotrSty": 1,
-      "nkamiy": 1,
-      "nvidia": 1,
-      "racineai": 1,
-      "ptaszynski": 1,
-      "deepset": 1,
-      "shrugging-shoulders": 2,
-      "ifmain": 1,
-      "Amani27": 1,
-      "codesue": 1,
-      "FrancophonIA": 1,
-      "Pinkstack": 1,
-      "Orion-zhen": 1,
-      "jpacifico": 1,
-      "whatyoudoing": 1,
-      "tuomaslundberg": 1,
-      "ianncity": 1,
-      "syntaxsynth": 1,
-      "AIffl": 2,
-      "blancsw": 1,
-      "Gabriel": 1,
-      "Muennighoff": 1,
-      "FreedomIntelligence": 1,
-      "brjezierski": 1,
-      "Sakalti": 1
-    }
+  "model": "hemma-inkling-2-mini-v0.7",
+  "n_candidates_discovered": 60,
+  "n_candidates_used": 5,
+  "n_generations": 10,
+  "n_scored_conditioned": 5,
+  "n_scored_generic": 5,
+  "semantic_flow": {
+    "conditioned": {
+      "mean": 1.55853,
+      "ci95": [
+        1.4194200000000001,
+        1.705675
+      ],
+      "n": 5
+    },
+    "generic": {
+      "mean": 1.591775,
+      "ci95": [
+        1.591775,
+        1.591775
+      ],
+      "n": 5
+    },
+    "paired_diff_mean": -0.03324499999999997,
+    "paired_diff_ci95": [
+      -0.17235499999999995,
+      0.11389999999999997
+    ],
+    "permutation_p": 0.9386061393860614,
+    "n_pairs": 5
   },
-  "h2_flow_comparison": {
-    "model": "hemma-gemma-4-12b-v0.8-flow",
-    "n_items": 12,
-    "n_paired": 0,
-    "model_flow": {
-      "mean": null,
-      "ci_low": null,
-      "ci_high": null,
-      "n": 0
+  "text_metrics": {
+    "conditioned": {
+      "mean": 21.43094,
+      "ci95": [
+        19.5922325,
+        23.177595000000004
+      ],
+      "n": 5
     },
-    "native_flow": {
-      "mean": null,
-      "ci_low": null,
-      "ci_high": null,
-      "n": 0
+    "generic": {
+      "mean": 19.2112375,
+      "ci95": [
+        19.2112375,
+        19.2112375
+      ],
+      "n": 5
     },
-    "paired_diff_model_minus_native": {
-      "mean": null,
-      "ci_low": null,
-      "ci_high": null,
-      "n": 0
-    },
-    "paired_permutation_p": null,
-    "per_language": {},
-    "org_counts": {
-      "ashtok897": 1,
-      "NCube": 1,
-      "AI-Sweden-Models": 1,
-      "sinceaihq": 1,
-      "community-datasets": 1,
-      "Merlin-Research": 1,
-      "StephanAkkerman": 1,
-      "openeurollm": 2,
-      "coastalcph": 1,
-      "SMH-DEV-AI": 1,
-      "avantium-app": 1
-    },
-    "text_metrics": {
-      "burstiness": {
-        "native": {
-          "mean": 6.7862,
-          "ci_low": 4.1652,
-          "ci_high": 9.3887,
-          "n": 12
-        },
-        "model": {
-          "mean": 1.9167,
-          "ci_low": 1.3333,
-          "ci_high": 2.5,
-          "n": 12
-        }
-      },
-      "en_bleed": {
-        "native": {
-          "mean": 0.9167,
-          "ci_low": 0.75,
-          "ci_high": 1.0,
-          "n": 12
-        },
-        "model": {
-          "mean": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 0.0,
-          "n": 12
-        }
-      },
-      "kanslisvenska_count": {
-        "native": {
-          "mean": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 0.0,
-          "n": 12
-        },
-        "model": {
-          "mean": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 0.0,
-          "n": 12
-        }
-      },
-      "kanslisvenska_per_100w": {
-        "native": {
-          "mean": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 0.0,
-          "n": 12
-        },
-        "model": {
-          "mean": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 0.0,
-          "n": 12
-        }
-      },
-      "lix": {
-        "native": {
-          "mean": 81.2308,
-          "ci_low": 64.925,
-          "ci_high": 102.2025,
-          "n": 12
-        },
-        "model": {
-          "mean": 57.5358,
-          "ci_low": 54.9417,
-          "ci_high": 60.6317,
-          "n": 12
-        }
-      },
-      "sentences": {
-        "native": {
-          "mean": 2.75,
-          "ci_low": 2.0,
-          "ci_high": 3.4167,
-          "n": 12
-        },
-        "model": {
-          "mean": 2.0,
-          "ci_low": 2.0,
-          "ci_high": 2.0,
-          "n": 12
-        }
-      },
-      "sv_diacritics_per_100w": {
-        "native": {
-          "mean": 0.0,
-          "ci_low": 0.0,
-          "ci_high": 0.0,
-          "n": 12
-        },
-        "model": {
-          "mean": 32.7408,
-          "ci_low": 28.5883,
-          "ci_high": 36.9325,
-          "n": 12
-        }
-      },
-      "ttr": {
-        "native": {
-          "mean": 0.7802,
-          "ci_low": 0.7522,
-          "ci_high": 0.8076,
-          "n": 12
-        },
-        "model": {
-          "mean": 0.8906,
-          "ci_low": 0.8636,
-          "ci_high": 0.916,
-          "n": 12
-        }
-      },
-      "words": {
-        "native": {
-          "mean": 82.25,
-          "ci_low": 73.0833,
-          "ci_high": 94.0833,
-          "n": 12
-        },
-        "model": {
-          "mean": 34.0,
-          "ci_low": 31.9167,
-          "ci_high": 36.0,
-          "n": 12
-        }
-      }
-    }
+    "paired_diff_mean": 2.2197025000000012,
+    "paired_diff_ci95": [
+      0.38099500000000075,
+      3.966357500000001
+    ],
+    "permutation_p": 0.12688731126887312,
+    "n_pairs": 5
   },
-  "errors": [],
-  "n_errors": 0
+  "errors": {
+    "search_errors": 0,
+    "generation_errors": 0,
+    "metric_errors": 0
+  },
+  "per_candidate": [
+    {
+      "id": "Raviteja546/reasoning-rlvr-samples",
+      "sf_diff": -0.0008249999999998536,
+      "tm_diff": 4.214475
+    },
+    {
+      "id": "sungyub/big-math-rl-verl",
+      "sf_diff": -0.22214999999999985,
+      "tm_diff": 1.2256250000000009
+    },
+    {
+      "id": "jaival17/MATH",
+      "sf_diff": 0.256375,
+      "tm_diff": 2.2707375000000027
+    },
+    {
+      "id": "Yxanul/yxanul-instruct-small",
+      "sf_diff": -0.2083250000000001,
+      "tm_diff": -1.178374999999999
+    },
+    {
+      "id": "BSC-LT/ALIA-2606-SFT",
+      "sf_diff": 0.00869999999999993,
+      "tm_diff": 4.566050000000001
+    }
+  ]
 }
