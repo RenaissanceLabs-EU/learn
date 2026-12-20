@@ -93,7 +93,8 @@ def build(page, lessons):
     files = ['style.css', 'learn.css', 'lessons.js', 'evidence.js', 'app.js', 'learn.js']
     version = hashlib.sha256(payload+b''.join((OUT / f).read_bytes() for f in files)).hexdigest()[:10]
     extra = f'<link rel="stylesheet" href="/research/style.css?v={version}">\n'
-    for name, data in [('stages', STAGES), ('course-links', links), ('evidence-index', sources)]:
+    for name, data in [('stages', STAGES), ('course-links', links), ('evidence-index', sources),
+                       ('related-only', [k for k,v in studies.items() if all(r.get('related') for r in v)])]:
         extra += f'<script type="application/json" id="{name}">{json.dumps(data)}</script>\n'
     extra += f'<link rel="stylesheet" href="/research/learn.css?v={version}">\n'
     for f in files[2:]:

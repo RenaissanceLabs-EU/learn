@@ -1,0 +1,185 @@
+{
+  "revision": "a19eecb807ec2c79a39ebf18108816e6ffffc1d5",
+  "points": [
+    {
+      "step": 3000,
+      "file": "pythia-160m/five-shot/160m-5shot_step3000.json",
+      "piqa": 0.5903155603917302,
+      "arc_easy": 0.3792087542087542
+    },
+    {
+      "step": 13000,
+      "file": "pythia-160m/five-shot/160m-5shot_step13000.json",
+      "piqa": 0.6164309031556039,
+      "arc_easy": 0.41792929292929293
+    },
+    {
+      "step": 23000,
+      "file": "pythia-160m/five-shot/160m-5shot_step23000.json",
+      "piqa": 0.6218715995647442,
+      "arc_easy": 0.44486531986531985
+    },
+    {
+      "step": 33000,
+      "file": "pythia-160m/five-shot/160m-5shot_step33000.json",
+      "piqa": 0.6365614798694232,
+      "arc_easy": 0.4393939393939394
+    },
+    {
+      "step": 43000,
+      "file": "pythia-160m/five-shot/160m-5shot_step43000.json",
+      "piqa": 0.6305767138193689,
+      "arc_easy": 0.45496632996632996
+    },
+    {
+      "step": 53000,
+      "file": "pythia-160m/five-shot/160m-5shot_step53000.json",
+      "piqa": 0.6294885745375408,
+      "arc_easy": 0.44823232323232326
+    },
+    {
+      "step": 63000,
+      "file": "pythia-160m/five-shot/160m-5shot_step63000.json",
+      "piqa": 0.6289445048966268,
+      "arc_easy": 0.4473905723905724
+    },
+    {
+      "step": 73000,
+      "file": "pythia-160m/five-shot/160m-5shot_step73000.json",
+      "piqa": 0.6430903155603918,
+      "arc_easy": 0.4583333333333333
+    },
+    {
+      "step": 83000,
+      "file": "pythia-160m/five-shot/160m-5shot_step83000.json",
+      "piqa": 0.6311207834602829,
+      "arc_easy": 0.46380471380471383
+    },
+    {
+      "step": 93000,
+      "file": "pythia-160m/five-shot/160m-5shot_step93000.json",
+      "piqa": 0.6273122959738846,
+      "arc_easy": 0.4612794612794613
+    },
+    {
+      "step": 103000,
+      "file": "pythia-160m/five-shot/160m-5shot_step103000.json",
+      "piqa": 0.6218715995647442,
+      "arc_easy": 0.45791245791245794
+    },
+    {
+      "step": 113000,
+      "file": "pythia-160m/five-shot/160m-5shot_step113000.json",
+      "piqa": 0.6115342763873776,
+      "arc_easy": 0.4436026936026936
+    },
+    {
+      "step": 123000,
+      "file": "pythia-160m/five-shot/160m-5shot_step123000.json",
+      "piqa": 0.6213275299238302,
+      "arc_easy": 0.44823232323232326
+    },
+    {
+      "step": 133000,
+      "file": "pythia-160m/five-shot/160m-5shot_step133000.json",
+      "piqa": 0.6142546245919478,
+      "arc_easy": 0.4377104377104377
+    },
+    {
+      "step": 143000,
+      "file": "pythia-160m/five-shot/160m-5shot_step143000.json",
+      "piqa": 0.6213275299238302,
+      "arc_easy": 0.4494949494949495
+    },
+    {
+      "step": 12000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step12000.json",
+      "piqa": 0.5990206746463548,
+      "arc_easy": 0.39814814814814814
+    },
+    {
+      "step": 52000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step52000.json",
+      "piqa": 0.6099020674646355,
+      "arc_easy": 0.4196127946127946
+    },
+    {
+      "step": 92000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step92000.json",
+      "piqa": 0.6207834602829162,
+      "arc_easy": 0.4457070707070707
+    },
+    {
+      "step": 132000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step132000.json",
+      "piqa": 0.6289445048966268,
+      "arc_easy": 0.4377104377104377
+    },
+    {
+      "step": 172000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step172000.json",
+      "piqa": 0.6186071817192601,
+      "arc_easy": 0.43265993265993263
+    },
+    {
+      "step": 212000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step212000.json",
+      "piqa": 0.6273122959738846,
+      "arc_easy": 0.44402356902356904
+    },
+    {
+      "step": 252000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step252000.json",
+      "piqa": 0.6338411316648531,
+      "arc_easy": 0.4478114478114478
+    },
+    {
+      "step": 292000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step292000.json",
+      "piqa": 0.6267682263329706,
+      "arc_easy": 0.4617003367003367
+    },
+    {
+      "step": 332000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step332000.json",
+      "piqa": 0.6284004352557128,
+      "arc_easy": 0.44696969696969696
+    },
+    {
+      "step": 372000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step372000.json",
+      "piqa": 0.6267682263329706,
+      "arc_easy": 0.468013468013468
+    },
+    {
+      "step": 412000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step412000.json",
+      "piqa": 0.6213275299238302,
+      "arc_easy": 0.4654882154882155
+    },
+    {
+      "step": 452000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step452000.json",
+      "piqa": 0.6322089227421109,
+      "arc_easy": 0.46464646464646464
+    },
+    {
+      "step": 492000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step492000.json",
+      "piqa": 0.6403699673558215,
+      "arc_easy": 0.4654882154882155
+    },
+    {
+      "step": 532000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step532000.json",
+      "piqa": 0.6311207834602829,
+      "arc_easy": 0.48063973063973064
+    },
+    {
+      "step": 572000,
+      "file": "pythia-160m-0.5MtokBS/160m-0.5MtokBS_step572000.json",
+      "piqa": 0.6327529923830251,
+      "arc_easy": 0.46380471380471383
+    }
+  ]
+}

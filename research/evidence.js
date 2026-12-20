@@ -56,6 +56,7 @@ function showResults(parent,q,batch){
 
 function renderStudy(parent,study){
   parent.replaceChildren()
+  if(study.related)html(parent,'strong','scopeNote','Related evidence · covers part of this question')
   html(parent,'p','method',study.design)
   const select=html(parent,'select','metricPick')
   select.setAttribute('aria-label','Measure or condition')
@@ -72,8 +73,8 @@ function renderStudy(parent,study){
     chart.replaceChildren()
     if(item.steps)plotSteps(chart,item)
     else plotBars(chart,item)
-    const rows=[['Source','URL','Measure','Condition','Value','Unit','Reported CI low','Reported CI high','Standard error','Setup','Limitations'],...item.labels.map((x,i)=>
-      [study.source,new URL(study.url,location.origin).href,item.metric,x,item.values[i],item.unit,...(item.intervals?.[i]||['','']),item.se?.[i]??'',study.design,study.limit])]
+    const rows=[['Source','URL','Measure','Condition','Value','Unit','Reported CI low','Reported CI high','Standard error','Setup','Limitations','Scope'],...item.labels.map((x,i)=>
+      [study.source,new URL(item.files?.[i]||study.url,location.origin).href,item.metric,x,item.values[i],item.unit,...(item.intervals?.[i]||['','']),item.se?.[i]??'',study.design,study.limit,study.related?'Related evidence':'Reported results'])]
     csv.href='data:text/csv;charset=utf-8,'+encodeURIComponent(rows.map(row=>row.map(v=>'"'+String(v).replaceAll('"','""')+'"').join(',')).join('\r\n'))
     csv.download=selected+'-'+study.source.toLowerCase().replace(/[^a-z0-9]+/g,'-')+'-'+select.value+'.csv'
   }
@@ -81,7 +82,7 @@ function renderStudy(parent,study){
 }
 
 function plotBars(parent,{labels,values,unit,intervals,se}){
-  const max=unit==='%'?100:Math.max(...values,1)
+  const max=unit==='%'?100:(Math.max(...values)||1)
   const buttons=labels.map((name,i)=>{
     const row=html(parent,'button','dataBar')
     html(row,'span','',name)
@@ -103,7 +104,7 @@ function plotBars(parent,{labels,values,unit,intervals,se}){
   compare(values.length-1)
 }
 
-function plotSteps(parent,{labels,values,unit}){
+function plotSteps(parent,{labels,values,unit,files}){
   const svg=draw(parent,'svg',{viewBox:'0 0 480 148',role:'img','aria-label':'Recorded values by training step. Use the slider to inspect each observation.'})
   const min=Math.min(...values),max=Math.max(...values)
   const x=i=>58+396*(labels[i]-labels[0])/(labels.at(-1)-labels[0])
@@ -121,8 +122,10 @@ function plotSteps(parent,{labels,values,unit}){
   const slider=html(label,'input','')
   Object.assign(slider,{type:'range',min:0,max:values.length-1,value:values.length-1})
   slider.setAttribute('aria-label','Recorded training step')
+  const log=files&&html(html(parent,'div','studyLinks'),'a','','View checkpoint log ↗')
   slider.oninput=()=>{
     const i=+slider.value
+    if(log)log.href=files[i]
     marker.setAttribute('cx',x(i));marker.setAttribute('cy',y(values[i]))
     output.textContent='Step '+labels[i]+'  ·  '+values[i]+unit+'   ('+(i+1)+' of '+values.length+' observations)'
     slider.setAttribute('aria-valuetext',output.textContent)

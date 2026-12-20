@@ -38,3 +38,7 @@ PYTHONPATH=tools python3 -c 'import build; build.research.build(build.page, buil
 The mappings read public Learn run records, recipe checks and experiment summaries. External values are transcribed from the cited paper pages. Keep the table, units, experiment conditions and limitations together. Check the original source again before revising a chart. Do not treat a similar task or a simulated exercise as a measured result for a proposed experiment. Public NAISS runs and Renaissance Labs studies are separately attributed.
 
 The Learn reader in `research/app.js` owns filtering and the exercise switch. Importing a fresh snapshot keeps that reader and refreshes the content, exercise definitions and base styles. Commit the generated `research/index.html` and `research/briefs/evidence-*.json` alongside changes to the mappings.
+
+Paper comparisons in `tools/field_results.py` include the PDF page and the measured conditions. Use `related=True` when a comparison only informs part of a decision. A question with exclusively related studies appears in the related evidence filter. Questions with no matched observations keep the practice exercise alone.
+
+To reproduce the EleutherAI subset, run `python3 tools/pythia_results.py` with internet access and inspect the diff in `data/research-pythia.json` before rebuilding. The extractor reads five-shot PIQA and ARC-Easy accuracy from 30 checkpoint logs pinned to one Pythia revision. The coarser series subsamples the same observations. The two batch sizes are compared at a 1:4 update ratio for equal nominal token counts.

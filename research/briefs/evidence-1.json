@@ -1,4 +1,173 @@
 {
+  "packing": [
+    {
+      "source": "Document Packing · Table 4",
+      "url": "https://arxiv.org/pdf/2512.14427#page=8",
+      "design": "Multi-hop questions · Compare refreshing document groups each epoch with reusing the same groups or only reshuffling their order.",
+      "limit": "Fixed packing raised the reported hallucination rate in these tasks. The design did not separately change the attention mask.",
+      "charts": [
+        {
+          "metric": "HotpotQA · hallucination rate",
+          "labels": [
+            "Unpacked",
+            "Repack each epoch",
+            "Fixed groups",
+            "Shuffle within groups"
+          ],
+          "values": [
+            15.52,
+            11.09,
+            32.91,
+            14.88
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "HotpotQA · accuracy",
+          "labels": [
+            "Unpacked",
+            "Repack each epoch",
+            "Fixed groups",
+            "Shuffle within groups"
+          ],
+          "values": [
+            58.64,
+            63.74,
+            56.95,
+            61.18
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "2Wiki · hallucination rate",
+          "labels": [
+            "Unpacked",
+            "Repack each epoch",
+            "Fixed groups",
+            "Shuffle within groups"
+          ],
+          "values": [
+            9.15,
+            2.03,
+            12.6,
+            3.76
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "2Wiki · accuracy",
+          "labels": [
+            "Unpacked",
+            "Repack each epoch",
+            "Fixed groups",
+            "Shuffle within groups"
+          ],
+          "values": [
+            69.84,
+            75.06,
+            69.61,
+            73.24
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "batch-shift": [
+    {
+      "source": "EleutherAI · Pythia 160M",
+      "url": "https://github.com/EleutherAI/pythia/tree/a19eecb807ec2c79a39ebf18108816e6ffffc1d5/evals/pythia-v1/",
+      "design": "Five-shot evaluation at matched nominal token budgets. The smaller batch takes four updates for each standard update.",
+      "limit": "Both series use the same number of prompt examples. These runs vary batch size and update count. A data mixture sweep would be needed to find an optimal mix.",
+      "charts": [
+        {
+          "metric": "PIQA · 3k vs 12k steps",
+          "labels": [
+            "Standard batch · 2M",
+            "Small batch · 0.5M"
+          ],
+          "values": [
+            59.03,
+            59.9
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "PIQA · 73k vs 292k steps",
+          "labels": [
+            "Standard batch · 2M",
+            "Small batch · 0.5M"
+          ],
+          "values": [
+            64.31,
+            62.68
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "PIQA · 143k vs 572k steps",
+          "labels": [
+            "Standard batch · 2M",
+            "Small batch · 0.5M"
+          ],
+          "values": [
+            62.13,
+            63.28
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "ARC-Easy · 3k vs 12k steps",
+          "labels": [
+            "Standard batch · 2M",
+            "Small batch · 0.5M"
+          ],
+          "values": [
+            37.92,
+            39.81
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "ARC-Easy · 73k vs 292k steps",
+          "labels": [
+            "Standard batch · 2M",
+            "Small batch · 0.5M"
+          ],
+          "values": [
+            45.83,
+            46.17
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "ARC-Easy · 143k vs 572k steps",
+          "labels": [
+            "Standard batch · 2M",
+            "Small batch · 0.5M"
+          ],
+          "values": [
+            44.95,
+            46.38
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/data/research-pythia.json",
+      "related": true
+    }
+  ],
   "context-ramp": [
     {
       "source": "DeepSeek · Engram · Table 2",
@@ -72,6 +241,127 @@
             97
           ],
           "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "anneal-mix": [
+    {
+      "source": "Data and learning-rate schedules · Table 4",
+      "url": "https://arxiv.org/pdf/2610.29348#page=25",
+      "design": "630M dense model · Two-stage switch to FineMath. Compare constant learning rate with decay during mid-training. Both finish at 100% math data.",
+      "limit": "Each view fixes the math token budget and final mix. Lower math loss is better. Check general-domain loss separately.",
+      "charts": [
+        {
+          "metric": "10% math budget · loss",
+          "labels": [
+            "Constant rate",
+            "Matched decay"
+          ],
+          "values": [
+            1.542,
+            1.5394
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "25% math budget · loss",
+          "labels": [
+            "Constant rate",
+            "Matched decay"
+          ],
+          "values": [
+            1.4717,
+            1.4475
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "47.75% math budget · loss",
+          "labels": [
+            "Constant rate",
+            "Matched decay"
+          ],
+          "values": [
+            1.4217,
+            1.3826
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "domain-replay": [
+    {
+      "source": "Continual pre-training · Table 3",
+      "url": "https://arxiv.org/pdf/2403.08763#page=16",
+      "design": "405M parameters · Start with 300B Pile tokens and continue on a German stream. Compare English retention with German adaptation.",
+      "limit": "Replay recovered much of the English performance, with a small difference on German HellaSwag. Two replay fractions cannot establish an optimum.",
+      "charts": [
+        {
+          "metric": "English evaluation accuracy",
+          "labels": [
+            "Before continuation",
+            "No replay",
+            "25% replay"
+          ],
+          "values": [
+            33.95,
+            29.2,
+            32.48
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "German HellaSwag",
+          "labels": [
+            "Before continuation",
+            "No replay",
+            "25% replay"
+          ],
+          "values": [
+            27.09,
+            31.23,
+            31.04
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Pile loss",
+          "labels": [
+            "Before continuation",
+            "No replay",
+            "25% replay"
+          ],
+          "values": [
+            2.17,
+            3.56,
+            2.33
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "German loss",
+          "labels": [
+            "Before continuation",
+            "No replay",
+            "25% replay"
+          ],
+          "values": [
+            2.7,
+            1.11,
+            1.16
+          ],
+          "unit": "",
           "steps": false
         }
       ],
@@ -155,6 +445,204 @@
         }
       ],
       "raw": null
+    }
+  ],
+  "cooldown": [
+    {
+      "source": "Continual pre-training · Table 3",
+      "url": "https://arxiv.org/pdf/2403.08763#page=16",
+      "design": "405M models · Resume from 300B Pile tokens for 300B more on SlimPajama using a learning-rate rewarm, or train jointly on both corpora.",
+      "limit": "With 5% replay, mean loss approached joint training. This comparison combines replay and schedule choices. It does not isolate the effect of the rewarm.",
+      "charts": [
+        {
+          "metric": "Average validation loss",
+          "labels": [
+            "Resume",
+            "Resume + 5% replay",
+            "Joint training"
+          ],
+          "values": [
+            2.47,
+            2.37,
+            2.35
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Pile loss",
+          "labels": [
+            "Resume",
+            "Resume + 5% replay",
+            "Joint training"
+          ],
+          "values": [
+            2.44,
+            2.23,
+            2.17
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "SlimPajama loss",
+          "labels": [
+            "Resume",
+            "Resume + 5% replay",
+            "Joint training"
+          ],
+          "values": [
+            2.5,
+            2.51,
+            2.53
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "fact-update": [
+    {
+      "source": "TiC-LM · Table 3",
+      "url": "https://arxiv.org/pdf/2504.02107#page=8",
+      "design": "3B models · 440B tokens. Log perplexity relative to the July 2024 oracle on changed versus unchanged Wikipedia content, in distribution.",
+      "limit": "Lower is better. This measures adaptation to changes in text. Verify individual updated facts and nearby unchanged facts in a separate recall test.",
+      "charts": [
+        {
+          "metric": "Changed text",
+          "labels": [
+            "Cyclic cosine",
+            "Cyclic inverse root",
+            "ScheduleFree",
+            "Half replay"
+          ],
+          "values": [
+            0.026,
+            0.024,
+            0.025,
+            0.029
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Unchanged text",
+          "labels": [
+            "Cyclic cosine",
+            "Cyclic inverse root",
+            "ScheduleFree",
+            "Half replay"
+          ],
+          "values": [
+            0.031,
+            0.024,
+            0.025,
+            0.027
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "math-bridge": [
+    {
+      "source": "Ai2 · Olmo 3 · Table 10",
+      "url": "https://arxiv.org/pdf/2512.13961#page=29",
+      "design": "OlmoBaseEval · Round 3 mid-training mix with and without thinking traces and instruction examples.",
+      "limit": "The full mixture raised math scores. Removing both data types together prevents attributing the difference to worked solutions alone.",
+      "charts": [
+        {
+          "metric": "Math",
+          "labels": [
+            "Neither data type",
+            "Full mix"
+          ],
+          "values": [
+            43.1,
+            48.7
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Code",
+          "labels": [
+            "Neither data type",
+            "Full mix"
+          ],
+          "values": [
+            23.3,
+            24.4
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Average",
+          "labels": [
+            "Neither data type",
+            "Full mix"
+          ],
+          "values": [
+            48.8,
+            50.7
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "merge-branches": [
+    {
+      "source": "MergeBench · Table 8",
+      "url": "https://arxiv.org/pdf/2505.10833#page=20",
+      "design": "Average normalized performance across five categories including code and math. Compare selected merging methods on two Llama 3.1 8B starting points.",
+      "limit": "Scores are normalized against specialist performance. This comparison varies the starting checkpoint and does not test a shared final tuning phase.",
+      "charts": [
+        {
+          "metric": "Base · normalized score",
+          "labels": [
+            "Model soup",
+            "TIES",
+            "Task arithmetic",
+            "Consensus TA"
+          ],
+          "values": [
+            81.1,
+            81.4,
+            84.8,
+            83.5
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Instruct · normalized score",
+          "labels": [
+            "Model soup",
+            "TIES",
+            "Task arithmetic",
+            "Consensus TA"
+          ],
+          "values": [
+            88.6,
+            93.7,
+            90,
+            91.1
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
     }
   ],
   "promote": [
@@ -303,6 +791,204 @@
         }
       ],
       "raw": "/data/runs.json"
+    }
+  ],
+  "diversity": [
+    {
+      "source": "Only-IF · Table 3",
+      "url": "https://arxiv.org/pdf/2410.04717#page=11",
+      "design": "Start with 20k UltraInteract examples. Add 20k examples from one source or split the addition equally across two.",
+      "limit": "Source, difficulty and style vary together. Compare these mixtures at fixed example count before treating diversity as the explanation.",
+      "charts": [
+        {
+          "metric": "Reported average score",
+          "labels": [
+            "UltraInteract",
+            "OpenOrca",
+            "Alpaca",
+            "UltraInteract + OpenOrca",
+            "UltraInteract + Alpaca"
+          ],
+          "values": [
+            41.01,
+            46.87,
+            44.41,
+            47.59,
+            43.47
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "distill-length": [
+    {
+      "source": "Distilling the Essence · Table 4",
+      "url": "https://arxiv.org/pdf/2512.21002#page=7",
+      "design": "32B teacher to 4B student · Keep the first half of each training example. Scores are relative to the full-length training result.",
+      "limit": "The retained fraction varies by dataset and test year. These percentages are performance retention, not absolute accuracy.",
+      "charts": [
+        {
+          "metric": "AIME 2024 · retained",
+          "labels": [
+            "OpenThoughts",
+            "Bespoke",
+            "Synthetic-1",
+            "Nemotron",
+            "SkyT1"
+          ],
+          "values": [
+            96.21,
+            97.98,
+            79.28,
+            96.56,
+            87.41
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "AIME 2025 · retained",
+          "labels": [
+            "OpenThoughts",
+            "Bespoke",
+            "Synthetic-1",
+            "Nemotron",
+            "SkyT1"
+          ],
+          "values": [
+            97.4,
+            93.28,
+            91.77,
+            90.71,
+            89.65
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "self-repair": [
+    {
+      "source": "Fission-GRPO · Table 2",
+      "url": "https://arxiv.org/pdf/2601.15625#page=8",
+      "design": "Qwen3 8B · Multi-turn tool use on BFCL v4 after ordinary GRPO, generic error feedback or dynamically simulated failures.",
+      "limit": "This is recovery training with RL. It motivates testing failed tool calls as supervised demonstrations separately.",
+      "charts": [
+        {
+          "metric": "Overall accuracy",
+          "labels": [
+            "GRPO",
+            "Static feedback",
+            "Dynamic feedback"
+          ],
+          "values": [
+            42.75,
+            44,
+            46.75
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "mode-choice": [
+    {
+      "source": "Qwen · Qwen3 · Table 26",
+      "url": "https://arxiv.org/pdf/2505.09388#page=25",
+      "design": "Qwen3 8B · Compare thinking and direct response modes on Portuguese benchmarks.",
+      "limit": "Reasoning gains vary by task. The study does not measure a learned routing rule or compare latency at equal cost.",
+      "charts": [
+        {
+          "metric": "MT-AIME24",
+          "labels": [
+            "Direct",
+            "Thinking"
+          ],
+          "values": [
+            20,
+            56.7
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "MMMLU",
+          "labels": [
+            "Direct",
+            "Thinking"
+          ],
+          "values": [
+            72.9,
+            78.6
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Multi-IF",
+          "labels": [
+            "Direct",
+            "Thinking"
+          ],
+          "values": [
+            71.9,
+            73.9
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "tools-docs": [
+    {
+      "source": "Context compression for tool use · Table 2",
+      "url": "https://arxiv.org/pdf/2407.02043#page=7",
+      "design": "Compress the whole tool context or selectively compress portions of it at a 16× ratio. Compare with the original context.",
+      "limit": "Compression strategy mattered. Evaluating a compressed prompt is different from training on a short API signature.",
+      "charts": [
+        {
+          "metric": "API-Bank · accuracy",
+          "labels": [
+            "Original",
+            "Overall compression",
+            "Selective compression"
+          ],
+          "values": [
+            71.47,
+            61.7,
+            72.49
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "APIBench · accuracy",
+          "labels": [
+            "Original",
+            "Overall compression",
+            "Selective compression"
+          ],
+          "values": [
+            88.24,
+            85.71,
+            89.13
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
     }
   ],
   "refusal-repair": [
@@ -558,6 +1244,51 @@
       "raw": "/data/recipes/prelude-9b-sv-hemma-v0.2.json"
     }
   ],
+  "pair-distance": [
+    {
+      "source": "Meta · Llama 2 · Table 8",
+      "url": "https://arxiv.org/pdf/2307.09288#page=12",
+      "design": "Human preference strength, from clear decisions to nearly tied pairs. Each reward model is evaluated on its own test domain.",
+      "limit": "Lower agreement on close pairs does not establish that training should discard them.",
+      "charts": [
+        {
+          "metric": "Helpfulness accuracy",
+          "labels": [
+            "Significantly better",
+            "Better",
+            "Slightly better",
+            "Negligible or unsure"
+          ],
+          "values": [
+            80.7,
+            67.5,
+            60.9,
+            54.7
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Safety accuracy",
+          "labels": [
+            "Significantly better",
+            "Better",
+            "Slightly better",
+            "Negligible or unsure"
+          ],
+          "values": [
+            94.3,
+            76.3,
+            65.7,
+            55.3
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
   "length-bias": [
     {
       "source": "Renaissance Labs · Paper 51 · Exp. 2",
@@ -584,6 +1315,118 @@
         }
       ],
       "raw": "/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/results/exp_02_summary.json"
+    }
+  ],
+  "ties": [
+    {
+      "source": "DPO with ties · Table 2",
+      "url": "https://arxiv.org/pdf/2409.17431#page=8",
+      "design": "Qwen2.5 3B Instruct · One epoch of preference tuning. Compare standard DPO on clear pairs with two tie-aware losses trained on clear and tied pairs.",
+      "limit": "The ordering changes with the regularization parameter β. Both the loss and the training pairs differ.",
+      "charts": [
+        {
+          "metric": "GSM8K exact match · β 0.1",
+          "labels": [
+            "DPO",
+            "DPO-RK",
+            "DPO-D"
+          ],
+          "values": [
+            76.4,
+            83.5,
+            81.7
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "GSM8K · β 0.3",
+          "labels": [
+            "DPO",
+            "DPO-RK",
+            "DPO-D"
+          ],
+          "values": [
+            83.7,
+            84.4,
+            83.2
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "GSM8K · β 0.5",
+          "labels": [
+            "DPO",
+            "DPO-RK",
+            "DPO-D"
+          ],
+          "values": [
+            83.6,
+            83.8,
+            84.5
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "GSM8K · β 1",
+          "labels": [
+            "DPO",
+            "DPO-RK",
+            "DPO-D"
+          ],
+          "values": [
+            83.5,
+            84.1,
+            83.7
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "reference-age": [
+    {
+      "source": "Liu et al. · Reference Policies · Table 5",
+      "url": "https://arxiv.org/pdf/2407.13709#page=8",
+      "design": "Best length-controlled AlpacaEval 2 scores over β for two starting policies. Self uses the supervised checkpoint as reference.",
+      "limit": "The best reference differed by starting model. This compares reference identity rather than checkpoint age alone.",
+      "charts": [
+        {
+          "metric": "Mistral 7B",
+          "labels": [
+            "Self",
+            "Mistral Instruct v0.2",
+            "Llama 3 70B Instruct"
+          ],
+          "values": [
+            16.25,
+            20.25,
+            15.37
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Tulu 2 7B",
+          "labels": [
+            "Self",
+            "Mistral Instruct v0.2",
+            "Llama 3 70B Instruct"
+          ],
+          "values": [
+            10.46,
+            7.85,
+            11.17
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
     }
   ],
   "judge-order": [
@@ -706,6 +1549,52 @@
       "raw": null
     }
   ],
+  "reward-drift": [
+    {
+      "source": "Meta · Llama 2 · Table 26",
+      "url": "https://arxiv.org/pdf/2307.09288#page=52",
+      "design": "Selected batches of human preference data, combining safety and helpfulness. Inspect how response length and dialogue depth changed.",
+      "limit": "The data distribution shifted. To decide when to refresh the scorer, test a frozen reward model on fresh human judgments.",
+      "charts": [
+        {
+          "metric": "Average response tokens",
+          "labels": [
+            "Batch 1",
+            "Batch 5",
+            "Batch 10",
+            "Batch 14"
+          ],
+          "values": [
+            159.3,
+            163.1,
+            230.2,
+            258.9
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Average turns per dialogue",
+          "labels": [
+            "Batch 1",
+            "Batch 5",
+            "Batch 10",
+            "Batch 14"
+          ],
+          "values": [
+            4.4,
+            3.7,
+            3.7,
+            4.3
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
   "rl-density": [
     {
       "source": "Lightman et al. · Figure 3",
@@ -726,6 +1615,290 @@
             69.6
           ],
           "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "rollout-mix": [
+    {
+      "source": "Depth-Breadth Synergy in RLVR · Table 11",
+      "url": "https://arxiv.org/pdf/2508.13755#page=27",
+      "design": "Qwen2.5-Math-1.5B with DARS-HW. Both runs cap samples per prompt at 64 for 200 steps. One then lowers the cap linearly to 16.",
+      "limit": "Check both metrics. A higher average single-attempt score came with fewer problems solved at least once in 128 tries. This preliminary comparison tests a schedule across prompts.",
+      "charts": [
+        {
+          "metric": "Pass@1 · average of 128",
+          "labels": [
+            "Fixed at 64",
+            "64 → 16"
+          ],
+          "values": [
+            50,
+            50.9
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Pass@128",
+          "labels": [
+            "Fixed at 64",
+            "64 → 16"
+          ],
+          "values": [
+            82.1,
+            80.6
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "sim-transfer": [
+    {
+      "source": "ToolBench-X · Table 2",
+      "url": "https://arxiv.org/pdf/2606.25819#page=5",
+      "design": "Controlled tool failures · Compare final task success by exception type. Original fractions are converted to percentages.",
+      "limit": "These tests expose uneven robustness across simulated failure modes. Production transfer needs a separate live evaluation.",
+      "charts": [
+        {
+          "metric": "GPT-4o",
+          "labels": [
+            "Execution",
+            "Invocation",
+            "Output",
+            "Specification"
+          ],
+          "values": [
+            29.1,
+            24.9,
+            52.7,
+            41.8
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Claude Sonnet 4.6",
+          "labels": [
+            "Execution",
+            "Invocation",
+            "Output",
+            "Specification"
+          ],
+          "values": [
+            33.2,
+            27.2,
+            65.5,
+            45.4
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "visual-reward": [
+    {
+      "source": "KAWHI · Table 2",
+      "url": "https://arxiv.org/pdf/2603.27375#page=7",
+      "design": "Qwen2.5-VL 7B Instruct · Compare the starting model, GRPO and GRPO with an additional visual signal.",
+      "limit": "Chart scores rose, but the benchmark alone cannot rule out shortcut learning. Repeat with swapped labels and values.",
+      "charts": [
+        {
+          "metric": "ChartQA",
+          "labels": [
+            "Starting model",
+            "GRPO",
+            "GRPO + KAWHI"
+          ],
+          "values": [
+            87.4,
+            88.3,
+            89.1
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "CharXiv reasoning",
+          "labels": [
+            "Starting model",
+            "GRPO",
+            "GRPO + KAWHI"
+          ],
+          "values": [
+            42.1,
+            44.3,
+            46.4
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "ChartQAPro",
+          "labels": [
+            "Starting model",
+            "GRPO",
+            "GRPO + KAWHI"
+          ],
+          "values": [
+            41.9,
+            43.7,
+            45.3
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "checker-gap": [
+    {
+      "source": "TinyV · Table 1",
+      "url": "https://arxiv.org/pdf/2505.14625#page=9",
+      "design": "Qwen2.5 7B · Final math accuracy after training with three different answer checkers.",
+      "limit": "TinyV led on HardVerify-Math but trailed Prime on AMC. Benchmark-specific differences can be hidden by a mean.",
+      "charts": [
+        {
+          "metric": "HardVerify-Math",
+          "labels": [
+            "Prime Verifier",
+            "DeepScaleR",
+            "TinyV"
+          ],
+          "values": [
+            58.64,
+            53.01,
+            68.68
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "AMC",
+          "labels": [
+            "Prime Verifier",
+            "DeepScaleR",
+            "TinyV"
+          ],
+          "values": [
+            44.58,
+            38.55,
+            43.37
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Average",
+          "labels": [
+            "Prime Verifier",
+            "DeepScaleR",
+            "TinyV"
+          ],
+          "values": [
+            51.82,
+            49.18,
+            54.46
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "monitor-shift": [
+    {
+      "source": "Haskins et al. · Table 2",
+      "url": "https://arxiv.org/pdf/2605.15257#page=17",
+      "design": "GPT-OSS-120B at epoch five in two branches of a synthetic document experiment. One branch learned about the monitor. Each evaluation used 100 trials.",
+      "limit": "Detection is conditional on deception. Undetected deception uses all trials. This training intervention changes information about monitoring, leaving reward changes untested.",
+      "charts": [
+        {
+          "metric": "Detection among deceptive trials",
+          "labels": [
+            "Behavior only",
+            "Monitor aware"
+          ],
+          "values": [
+            82.6,
+            43.5
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Undetected deception across trials",
+          "labels": [
+            "Behavior only",
+            "Monitor aware"
+          ],
+          "values": [
+            12,
+            35
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Deception across trials",
+          "labels": [
+            "Behavior only",
+            "Monitor aware"
+          ],
+          "values": [
+            69,
+            62
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "delegation": [
+    {
+      "source": "Moonshot AI · Kimi K2.5 · Table 6",
+      "url": "https://arxiv.org/pdf/2602.02276#page=14",
+      "design": "Agentic search · Compare Kimi K2.5 alone with its Agent Swarm configuration.",
+      "limit": "The systems may spend different amounts of compute. The results do not isolate which requests should be delegated.",
+      "charts": [
+        {
+          "metric": "BrowseComp",
+          "labels": [
+            "Single agent",
+            "Agent Swarm"
+          ],
+          "values": [
+            60.6,
+            78.4
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "WideSearch",
+          "labels": [
+            "Single agent",
+            "Agent Swarm"
+          ],
+          "values": [
+            72.7,
+            79
+          ],
+          "unit": "",
           "steps": false
         }
       ],

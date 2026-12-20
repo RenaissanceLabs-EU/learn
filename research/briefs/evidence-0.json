@@ -72,6 +72,397 @@
       "raw": null
     }
   ],
+  "synthetic-data": [
+    {
+      "source": "Gerstgrasser et al. · Table 2",
+      "url": "https://arxiv.org/pdf/2404.01413#page=21",
+      "design": "Fourth training generation. Compare retaining the growing pool with replacing it by synthetic data. Lower cross-entropy is better.",
+      "limit": "Growing the replacement set controls for size in the 9M experiment. Neither setup identifies an optimal percentage of human text.",
+      "charts": [
+        {
+          "metric": "GPT-2 9M · loss",
+          "labels": [
+            "Accumulate",
+            "Replace"
+          ],
+          "values": [
+            1.74,
+            2.39
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Llama 2 126M · loss",
+          "labels": [
+            "Accumulate",
+            "Replace"
+          ],
+          "values": [
+            1.59,
+            2.23
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "filter-dialects": [
+    {
+      "source": "Dodge et al. · C4 · §5",
+      "url": "https://arxiv.org/pdf/2104.08758#page=7",
+      "design": "Estimated exclusion rates under the C4 blocklist. Categories are document-level dialect classifier assignments.",
+      "limit": "The disparity warrants a manual audit. Classifier labels cannot identify the writer or tell us how much useful content was lost.",
+      "charts": [
+        {
+          "metric": "Documents excluded",
+          "labels": [
+            "White-aligned English",
+            "Other English",
+            "Hispanic-aligned English",
+            "African American English"
+          ],
+          "values": [
+            6.2,
+            7.2,
+            32,
+            42
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "dup-local": [
+    {
+      "source": "DataComp-LM · Table 17",
+      "url": "https://arxiv.org/pdf/2406.11794#page=61",
+      "design": "1B scale · Four separate deduplication choices on a 76B-token crawl. Inspect removal and benchmark scores together.",
+      "limit": "The aggregate CORE score cannot show which regional exceptions were lost. Audit a regional holdout before adopting a filter.",
+      "charts": [
+        {
+          "metric": "Tokens removed",
+          "labels": [
+            "No deduplication",
+            "Exact",
+            "MinHash",
+            "Suffix array",
+            "Bloom filter"
+          ],
+          "values": [
+            0,
+            13,
+            18,
+            33,
+            26
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "CORE score",
+          "labels": [
+            "No deduplication",
+            "Exact",
+            "MinHash",
+            "Suffix array",
+            "Bloom filter"
+          ],
+          "values": [
+            24.7,
+            26,
+            25.6,
+            26.6,
+            26.8
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "audio-sync": [
+    {
+      "source": "AV-SyncBench · Table 2",
+      "url": "https://arxiv.org/pdf/2607.00726#page=3",
+      "design": "Global audio offsets · 15,000 samples across 1,500 videos. Values are percentages converted from the reported fractions.",
+      "limit": "Larger offsets were easier for Synchformer to detect. This measures synchronization detection, not downstream visual grounding.",
+      "charts": [
+        {
+          "metric": "Synchformer · accuracy",
+          "labels": [
+            "50 ms",
+            "100 ms",
+            "200 ms",
+            "300 ms",
+            "500 ms"
+          ],
+          "values": [
+            51,
+            54.1,
+            58.2,
+            62.2,
+            66.2
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "SparseSync · accuracy",
+          "labels": [
+            "50 ms",
+            "100 ms",
+            "200 ms",
+            "300 ms",
+            "500 ms"
+          ],
+          "values": [
+            51.8,
+            51.4,
+            56.1,
+            60.2,
+            64.8
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "paired-ratio": [
+    {
+      "source": "EleutherAI · Mallen & Belrose · Table 1",
+      "url": "https://arxiv.org/pdf/2410.13215#page=7",
+      "design": "Sequential supervised fine-tuning with weak labels priced at $0.10. At each budget, inspect the label mix with the best average accuracy across datasets and three seeds.",
+      "limit": "These are best observed mixes at the paper’s prices. The authors compare buying weak and strong labels, leaving targeted relabeling open.",
+      "charts": [
+        {
+          "metric": "Weak labels in best mix",
+          "labels": [
+            "$17",
+            "$65",
+            "$257",
+            "$1,025",
+            "$4,097"
+          ],
+          "values": [
+            100,
+            100,
+            90,
+            30,
+            0
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Mean accuracy",
+          "labels": [
+            "$17",
+            "$65",
+            "$257",
+            "$1,025",
+            "$4,097"
+          ],
+          "values": [
+            60,
+            70,
+            77,
+            82,
+            87
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "tool-variety": [
+    {
+      "source": "GenTool · Table 2",
+      "url": "https://arxiv.org/pdf/2502.18990#page=7",
+      "design": "Compare fine-tuning with and without the extra task of ranking tools. The evaluation asks the model to select a tool and supply arguments.",
+      "limit": "The ablation changes the training task. It does not isolate goal diversity from interface diversity.",
+      "charts": [
+        {
+          "metric": "Llama 3.1 8B · tool selection",
+          "labels": [
+            "Without ranking",
+            "With ranking"
+          ],
+          "values": [
+            83.68,
+            90.15
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Mistral 7B · tool selection",
+          "labels": [
+            "Without ranking",
+            "With ranking"
+          ],
+          "values": [
+            69.39,
+            80.28
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "replay-errors": [
+    {
+      "source": "Aligning Language Models from User Interactions · Table 3",
+      "url": "https://arxiv.org/pdf/2603.12273#page=7",
+      "design": "Qwen3-8B before and after SDPO on two sources of user feedback. The WildChat run used 14,000 randomly sampled conversations.",
+      "limit": "The training sets differ in content and selection. These averages cannot identify which individual corrections to keep.",
+      "charts": [
+        {
+          "metric": "IFEval · prompt accuracy",
+          "labels": [
+            "Original",
+            "WildFeedback",
+            "WildChat"
+          ],
+          "values": [
+            83.9,
+            85,
+            84.5
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "ArenaHard-v2 · hard prompts",
+          "labels": [
+            "Original",
+            "WildFeedback",
+            "WildChat"
+          ],
+          "values": [
+            14,
+            15.5,
+            13.4
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "AlpacaEval 2.0 · length-controlled win rate",
+          "labels": [
+            "Original",
+            "WildFeedback",
+            "WildChat"
+          ],
+          "values": [
+            49.3,
+            51.9,
+            50.7
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "ArenaHard-v2 · creative writing",
+          "labels": [
+            "Original",
+            "WildFeedback",
+            "WildChat"
+          ],
+          "values": [
+            13.7,
+            16.2,
+            14
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "MMLU-Pro · chain of thought",
+          "labels": [
+            "Original",
+            "WildFeedback",
+            "WildChat"
+          ],
+          "values": [
+            62.5,
+            63.3,
+            62.4
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "filter-proxy": [
+    {
+      "source": "DataComp-LM · Figure 3",
+      "url": "https://arxiv.org/pdf/2406.11794#page=5",
+      "design": "Ten curation methods. Compare performance at each smaller scale with a 7B run, using the paper’s 1× compute settings.",
+      "limit": "Pearson correlation measures association across methods. A high correlation can still hide a swap between the top two corpora.",
+      "charts": [
+        {
+          "metric": "Pearson correlation with 7B",
+          "labels": [
+            "400M",
+            "1B",
+            "3B"
+          ],
+          "values": [
+            0.838,
+            0.956,
+            0.982
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "tags": [
+    {
+      "source": "Renaissance Labs · Router paper · Limitations",
+      "url": "https://huggingface.co/RenaissanceLabsEU/one-model-router-v1/blob/main/paper/main.tex",
+      "design": "The authors counted 3,278,257 models in a Hugging Face Hub snapshot.",
+      "limit": "These are metadata counts at collection time. Validate inferred labels against manually checked examples before indexing them.",
+      "charts": [
+        {
+          "metric": "Models by pipeline tag",
+          "labels": [
+            "Tagged",
+            "Untagged"
+          ],
+          "values": [
+            1151935,
+            2126322
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
   "mixture": [
     {
       "source": "Learn recipe · OpenEuroLLM 9B",
@@ -590,6 +981,158 @@
       "raw": "/runs/renaissancelabs/paper_46_tokenization-burden-swedish/results/exp_01_summary.json"
     }
   ],
+  "byte-names": [
+    {
+      "source": "Meta · Byte Latent Transformer · Table 3",
+      "url": "https://arxiv.org/pdf/2412.09871#page=13",
+      "design": "Two 8B models trained on 1T tokens. CUTE tests operations on characters and words.",
+      "limit": "Spelling and character substitution test component skills. Neither measures exact copying of unfamiliar names across scripts.",
+      "charts": [
+        {
+          "metric": "Spelling",
+          "labels": [
+            "Llama 3 BPE",
+            "BLT"
+          ],
+          "values": [
+            1.1,
+            99.9
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Character substitution",
+          "labels": [
+            "Llama 3 BPE",
+            "BLT"
+          ],
+          "values": [
+            0.4,
+            48.7
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Word substitution",
+          "labels": [
+            "Llama 3 BPE",
+            "BLT"
+          ],
+          "values": [
+            16.4,
+            72.8
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "entropy-noise": [
+    {
+      "source": "Meta · Byte Latent Transformer · Table 3",
+      "url": "https://arxiv.org/pdf/2412.09871#page=13",
+      "design": "HellaSwag · 8B models trained on 1T tokens. Select an input perturbation to compare the reported scores.",
+      "limit": "Noise lowered scores for both models. The experiment does not measure how many compute cycles went to the noisy spans.",
+      "charts": [
+        {
+          "metric": "Original",
+          "labels": [
+            "Llama 3 BPE",
+            "BLT"
+          ],
+          "values": [
+            79.1,
+            80.6
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Average under noise",
+          "labels": [
+            "Llama 3 BPE",
+            "BLT"
+          ],
+          "values": [
+            56.9,
+            64.3
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Random case",
+          "labels": [
+            "Llama 3 BPE",
+            "BLT"
+          ],
+          "values": [
+            55.3,
+            65.7
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Repeated characters",
+          "labels": [
+            "Llama 3 BPE",
+            "BLT"
+          ],
+          "values": [
+            57,
+            66.6
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "numeric-chunks": [
+    {
+      "source": "Tokenization Counts · Figure 4 discussion",
+      "url": "https://arxiv.org/pdf/2402.14903#page=3",
+      "design": "GPT-3.5 Turbo 0301 · Addition with standard left-to-right chunks or comma-separated groups aligned from the right.",
+      "limit": "Commas change the input format too. Test the same operands with a controlled tokenizer before choosing a vocabulary.",
+      "charts": [
+        {
+          "metric": "One example · accuracy",
+          "labels": [
+            "Left to right",
+            "Right to left"
+          ],
+          "values": [
+            68.5,
+            95.6
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Eight examples · accuracy",
+          "labels": [
+            "Left to right",
+            "Right to left"
+          ],
+          "values": [
+            75.6,
+            97.8
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
   "code-switch": [
     {
       "source": "Renaissance Labs · Paper 50 · Exp. 1",
@@ -635,6 +1178,95 @@
       "raw": "/runs/renaissancelabs/paper_50_code-switching-robustness-swedish-llm/results/exp_01_summary.json"
     }
   ],
+  "patch-stream": [
+    {
+      "source": "Dalirrooyfard & Ye · Table 3",
+      "url": "https://arxiv.org/pdf/2610.19139#page=46",
+      "design": "Median time to emit the first token over 30 runs with the same r50k encoding. Lower is faster.",
+      "limit": "This measures the tokenizer alone. The wait for a safe boundary depends on the input and encoding.",
+      "charts": [
+        {
+          "metric": "English · ms",
+          "labels": [
+            "tiktoken",
+            "gigatoken",
+            "Online BPE"
+          ],
+          "values": [
+            10.95,
+            10.86,
+            0.61
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Chinese · ms",
+          "labels": [
+            "tiktoken",
+            "gigatoken",
+            "Online BPE"
+          ],
+          "values": [
+            11.04,
+            50.24,
+            0.77
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "GitHub · ms",
+          "labels": [
+            "tiktoken",
+            "gigatoken",
+            "Online BPE"
+          ],
+          "values": [
+            10.91,
+            10.7,
+            0.49
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "vocab-update": [
+    {
+      "source": "Teaching Old Tokenizers New Words · Table 1",
+      "url": "https://arxiv.org/pdf/2512.03989#page=6",
+      "design": "Llama 2 · Average relative gain in bytes per token over a separately trained extension across 70 languages.",
+      "limit": "This compares extension methods at each size. Compression alone cannot determine when retraining the embeddings pays for itself.",
+      "charts": [
+        {
+          "metric": "Compression gain",
+          "labels": [
+            "+1k",
+            "+2k",
+            "+4k",
+            "+8k",
+            "+16k",
+            "+32k"
+          ],
+          "values": [
+            4.6,
+            5.2,
+            6.1,
+            6.9,
+            7.4,
+            7.7
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
   "memory-budget": [
     {
       "source": "DeepSeek · Engram · Table 1",
@@ -674,6 +1306,243 @@
             1.61
           ],
           "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "hybrid-layers": [
+    {
+      "source": "NLL-guided layer selection · Table 1",
+      "url": "https://arxiv.org/pdf/2606.27791#page=5",
+      "design": "Qwen3 4B Thinking · LongMemEval 24k, 500 samples. Keep full attention in nine of 36 layers and vary their placement.",
+      "limit": "The selected layers matter even at the same budget. The paper estimates roughly four percentage points of uncertainty either side of each score.",
+      "charts": [
+        {
+          "metric": "Accuracy · nine full layers",
+          "labels": [
+            "Periodic",
+            "LightTransfer",
+            "NLL-guided"
+          ],
+          "values": [
+            54.2,
+            38.2,
+            64.6
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "expert-language": [
+    {
+      "source": "Understanding Multilingualism in MoEs · Table 3",
+      "url": "https://arxiv.org/pdf/2601.14050#page=7",
+      "design": "Qwen3 30B-A3B · Mask language-specific experts at different depths and measure output language consistency on FLORES-200.",
+      "limit": "Late masking affected languages differently. Script and language were not independently varied.",
+      "charts": [
+        {
+          "metric": "Eight-language average",
+          "labels": [
+            "No mask",
+            "Early",
+            "Middle",
+            "Late"
+          ],
+          "values": [
+            90.9,
+            92,
+            90.6,
+            56.9
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "French",
+          "labels": [
+            "No mask",
+            "Early",
+            "Middle",
+            "Late"
+          ],
+          "values": [
+            88,
+            89.6,
+            88.4,
+            3.6
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "English",
+          "labels": [
+            "No mask",
+            "Early",
+            "Middle",
+            "Late"
+          ],
+          "values": [
+            98.8,
+            99.2,
+            99.6,
+            98.8
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "expert-bursts": [
+    {
+      "source": "Data and learning-rate schedules · Table 13",
+      "url": "https://arxiv.org/pdf/2610.29348#page=52",
+      "design": "MoE continuation · Average imbalance across 12 layers on two validation domains, before and after the switch to FineMath. One indicates balance.",
+      "limit": "Domain-specific imbalance changes with the checkpoint. Short-lived queue spikes require per-step telemetry that these validation averages cannot supply.",
+      "charts": [
+        {
+          "metric": "FineMath · imbalance",
+          "labels": [
+            "Before switch",
+            "462 steps later",
+            "Final check"
+          ],
+          "values": [
+            1.216,
+            1.006,
+            1.015
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "DCLM · imbalance",
+          "labels": [
+            "Before switch",
+            "462 steps later",
+            "Final check"
+          ],
+          "values": [
+            1.005,
+            1.029,
+            1.043
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "raw-resolution": [
+    {
+      "source": "Google DeepMind · Gemma 4 · Tables 6 and 12",
+      "url": "https://arxiv.org/pdf/2607.02770#page=6",
+      "design": "Gemma 4 12B in thinking mode. Compare the same benchmark at two visual token budgets. The lower-budget table is on page 17.",
+      "limit": "InfographicVQA benefited more than MMMU Pro. Resolution changes cannot isolate encoder design or identify which regions should get more tokens.",
+      "charts": [
+        {
+          "metric": "InfographicVQA",
+          "labels": [
+            "280 vision tokens",
+            "1,120 vision tokens"
+          ],
+          "values": [
+            58.7,
+            88.4
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "MATH-Vision",
+          "labels": [
+            "280 vision tokens",
+            "1,120 vision tokens"
+          ],
+          "values": [
+            76.7,
+            79.7
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "MMMU Pro",
+          "labels": [
+            "280 vision tokens",
+            "1,120 vision tokens"
+          ],
+          "values": [
+            67.7,
+            69.1
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "residual-width": [
+    {
+      "source": "DeepSeek · mHC · Table 4",
+      "url": "https://arxiv.org/pdf/2512.24880#page=13",
+      "design": "27B models · Compare a standard residual path with hyper-connections and their manifold-constrained variant. Both wider designs use expansion factor four.",
+      "limit": "The two widened variants differ in their mixing constraints. These runs cannot establish the optimal width or memory budget.",
+      "charts": [
+        {
+          "metric": "GSM8K · exact match",
+          "labels": [
+            "Baseline",
+            "HC",
+            "mHC"
+          ],
+          "values": [
+            46.7,
+            53.2,
+            53.8
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "MATH · exact match",
+          "labels": [
+            "Baseline",
+            "HC",
+            "mHC"
+          ],
+          "values": [
+            22,
+            26.4,
+            26
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "MMLU · accuracy",
+          "labels": [
+            "Baseline",
+            "HC",
+            "mHC"
+          ],
+          "values": [
+            59,
+            63,
+            63.4
+          ],
+          "unit": "%",
           "steps": false
         }
       ],
@@ -783,6 +1652,130 @@
       "raw": null
     }
   ],
+  "checkpoint-health": [
+    {
+      "source": "Silent Data Corruption · Table I",
+      "url": "https://arxiv.org/pdf/2604.00726#page=9",
+      "design": "Controlled training faults in matrix multiplication. Compare mean evaluation loss across baseline, injected faults and recomputation. Lower is better.",
+      "limit": "A degraded training state can still yield finite loss. This study injected compute faults, so it cannot diagnose a damaged checkpoint file.",
+      "charts": [
+        {
+          "metric": "60M · 12 seeds",
+          "labels": [
+            "Baseline",
+            "Injected faults",
+            "Recomputation"
+          ],
+          "values": [
+            3.5,
+            3.61,
+            3.5
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "350M · 6 seeds",
+          "labels": [
+            "Baseline",
+            "Injected faults",
+            "Recomputation"
+          ],
+          "values": [
+            3.25,
+            3.37,
+            3.25
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "1.3B · 3 seeds",
+          "labels": [
+            "Baseline",
+            "Injected faults",
+            "Recomputation"
+          ],
+          "values": [
+            3.26,
+            3.34,
+            3.26
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "save-frequency": [
+    {
+      "source": "DataStates-LLM · Figures 11–12 and discussion",
+      "url": "https://arxiv.org/pdf/2406.10707#page=12",
+      "design": "The authors varied checkpoint frequency over 50 training iterations. Compare the reported lower bounds on checkpoint throughput speedup for DataStates-LLM over the alternatives.",
+      "limit": "These are bounds across comparisons. To choose a save interval, measure blocking time on your own storage and estimate lost work between failures.",
+      "charts": [
+        {
+          "metric": "Minimum reported throughput speedup · ×",
+          "labels": [
+            "7B model",
+            "13B model"
+          ],
+          "values": [
+            3,
+            4.2
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "loss-spike": [
+    {
+      "source": "ZClip · Table 2",
+      "url": "https://arxiv.org/pdf/2504.02507#page=8",
+      "design": "1B LLaMA pre-training · Inspect training loss at three learning rates under fixed or adaptive gradient clipping.",
+      "limit": "Both methods diverged at the highest rate. The table shows final losses, not a batch replay. It cannot identify the cause of an individual spike.",
+      "charts": [
+        {
+          "metric": "Fixed threshold · training loss",
+          "labels": [
+            "0.001",
+            "0.003",
+            "0.005"
+          ],
+          "values": [
+            2.34,
+            5.14,
+            7.28
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "ZClip · training loss",
+          "labels": [
+            "0.001",
+            "0.003",
+            "0.005"
+          ],
+          "values": [
+            2.18,
+            2.14,
+            5.91
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
   "repetition": [
     {
       "source": "Muennighoff et al. · Table 4",
@@ -882,6 +1875,168 @@
             67.6
           ],
           "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "clip-trigger": [
+    {
+      "source": "AWS · HLAT 70B · Figure 2",
+      "url": "https://arxiv.org/pdf/2404.10630#page=5",
+      "design": "Gradient spike events by duration. The team compared the norm against a running average over 20 steps.",
+      "limit": "797 of 922 events resolved in one step. These counts describe persistence, without establishing how well a threshold predicts divergence.",
+      "charts": [
+        {
+          "metric": "Spike count",
+          "labels": [
+            "1 step",
+            "2 steps",
+            "3 steps",
+            "4 steps",
+            "5 steps",
+            "6 steps",
+            "7 steps"
+          ],
+          "values": [
+            797,
+            89,
+            25,
+            7,
+            2,
+            1,
+            1
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "clipping-cost": [
+    {
+      "source": "Moonshot AI · Kimi K2 · Appendix D",
+      "url": "https://arxiv.org/pdf/2507.20534#page=30",
+      "design": "QK-Clip at an attention logit threshold of 100. Count heads that triggered clipping at least once in the first 70,000 steps.",
+      "limit": "The authors describe clipping becoming inactive later. The second share is the complement. This measures how many heads were affected, not the fraction of steps clipped or the time cost.",
+      "charts": [
+        {
+          "metric": "Share of attention heads",
+          "labels": [
+            "Triggered",
+            "Never triggered"
+          ],
+          "values": [
+            12.7,
+            87.3
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "forget-window": [
+    {
+      "source": "Continual Memorization of Factoids · Table 1",
+      "url": "https://arxiv.org/pdf/2411.07175#page=5",
+      "design": "Each first-stage dataset was learned to 100% accuracy. Measure retained accuracy after a second stage on another dataset.",
+      "limit": "The second dataset changed retention. This does not measure a safe interval between revisits.",
+      "charts": [
+        {
+          "metric": "PopQA retained",
+          "labels": [
+            "Before",
+            "After LAMA",
+            "After WebQA",
+            "After MATH"
+          ],
+          "values": [
+            100,
+            7.7,
+            72.5,
+            92.4
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "TriviaQA retained",
+          "labels": [
+            "Before",
+            "After LAMA",
+            "After WebQA",
+            "After MATH"
+          ],
+          "values": [
+            100,
+            4.3,
+            68.6,
+            87.6
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
+  "multimodal-order": [
+    {
+      "source": "Moonshot AI · Kimi K2.5 · Table 1",
+      "url": "https://arxiv.org/pdf/2602.02276#page=3",
+      "design": "Vision begins at 0%, 50% or 80% of training. Vision shares during joint training rise from 10% to 20% to 50% to match total token budgets.",
+      "limit": "The schedule and mix change together. Early fusion led on OCR, while text reasoning barely moved.",
+      "charts": [
+        {
+          "metric": "OCR",
+          "labels": [
+            "Early",
+            "Middle",
+            "Late"
+          ],
+          "values": [
+            65.7,
+            64.1,
+            61.5
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Vision reasoning",
+          "labels": [
+            "Early",
+            "Middle",
+            "Late"
+          ],
+          "values": [
+            43.8,
+            40.7,
+            39
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Text reasoning",
+          "labels": [
+            "Early",
+            "Middle",
+            "Late"
+          ],
+          "values": [
+            58.5,
+            58.6,
+            57.8
+          ],
+          "unit": "",
           "steps": false
         }
       ],

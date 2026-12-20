@@ -1,6 +1,10 @@
 """Reviewed mappings from public Learn artifacts and cited paper tables to research questions."""
 import json
 import math
+if __package__:
+    from . import field_results, pythia_results
+else:
+    import field_results, pythia_results
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,10 +21,10 @@ def series(metric, labels, values, unit='%', steps=False):
 def collect():
     results = {}
 
-    def add(ids, source, url, design, limit, *charts, raw=None):
+    def add(ids, source, url, design, limit, *charts, raw=None, related=False):
         for key in ids.split():
             results.setdefault(key, []).append(dict(source=source, url=url, design=design,
-                limit=limit, charts=charts, raw=raw))
+                limit=limit, charts=charts, raw=raw, **({"related":True} if related else {})))
 
     data = read('data/runs.json')
     runs = {r['run_id']: r for r in data['runs']}
@@ -260,6 +264,8 @@ def collect():
             chart['intervals']=[[round(100*d[g][field][bound],2) for bound in ['ci_low','ci_high']] for g in groups]
     for chart, error in zip(results['repetition'][0]['charts'],[[.3,.2,.1,0,.3,.1,.2,.4],[.5,.4,.7,.4,.5,.9,.2,.7]]):
         chart['se']=error
+    field_results.extend(add,series)
+    pythia_results.attach(add,series)
     return results
 
 
@@ -277,7 +283,7 @@ def generate():
                 x,y = chart['labels'], chart['values']
                 assert len(x)==len(y)>=2 and len(x)==len(set(x))
                 assert all(math.isfinite(v) and v>=0 and (chart['unit']!='%' or v<=100) for v in y)
-                for field in ('intervals','se'):
+                for field in ('intervals','se','files'):
                     if field in chart:
                         assert len(chart[field]) == len(y)
                 if chart['steps']:
