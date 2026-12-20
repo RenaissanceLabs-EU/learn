@@ -1,69 +1,356 @@
 {
-  "model": "hemma-gemma-4-12b-v0.8-flow",
-  "seed": 17,
-  "llm_calls": {
-    "audits": 8,
-    "generations": 5
-  },
-  "n_candidates": 200,
-  "n_audited": 8,
-  "audit_ids": [
-    "AmanPriyanshu/rlvr-guru-raw-data-extended",
-    "BSC-LT/ALIA-2606-SFT",
-    "RV-CodeBase/dataset",
-    "Raviteja546/reasoning-rlvr-samples",
-    "Yxanul/yxanul-instruct-small",
-    "jaival17/MATH",
-    "sungyub/big-math-rl-verl",
-    "wflying/code-rlvr-15k"
+  "experiment": "exp_02",
+  "model_used": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "llm_calls": 4,
+  "orgs_checked": [
+    "birgermoell",
+    "openeurollm",
+    "naiss-se",
+    "RenaissanceLabsEU"
   ],
-  "suites": {
+  "categories": {
     "sft": {
-      "n": 5,
-      "n_parsed": 5,
-      "semantic_flow_mean": 0.45424,
-      "semantic_flow_ci95": [
-        0.40014000000000005,
-        0.5077200000000001
-      ],
-      "text_metric_means": {
-        "burstiness": 6.792,
-        "en_bleed": 0.2,
-        "kanslisvenska_count": 0.0,
-        "kanslisvenska_per_100w": 0.0,
-        "lix": 45.542,
-        "sentences": 15.0,
-        "sv_diacritics_per_100w": 20.802,
-        "ttr": 0.6296999999999999,
-        "words": 224.2
-      },
-      "sources": [
+      "n_candidates_audited": 3,
+      "candidate_repos": [
+        "Yxanul/yxanul-instruct-small",
         "BSC-LT/ALIA-2606-SFT",
-        "Yxanul/yxanul-instruct-small"
-      ]
+        "nassimjp/Bilingual-SFT-Dataset"
+      ],
+      "audit_scores": [
+        99.69,
+        94.63,
+        99.85
+      ],
+      "audit_mean": 98.05666666666666,
+      "audit_ci": {
+        "n": 3,
+        "mean": 98.0567,
+        "std": 2.9687,
+        "ci_low": 94.63,
+        "ci_high": 99.85
+      },
+      "critical_flags_total": 0,
+      "n_rows_clean": 300,
+      "model_ratings": [
+        0.0,
+        4.0
+      ],
+      "model_mean": 2.0,
+      "model_ci": {
+        "n": 2,
+        "mean": 2.0,
+        "std": 2.8284,
+        "ci_low": 0.0,
+        "ci_high": 4.0
+      },
+      "text_stats": {
+        "lix_mean": 46.808,
+        "sem_velocity_mean": 0.33256,
+        "n_text_samples": 5
+      },
+      "publish": {
+        "pushed": true,
+        "repo_id": "RenaissanceLabsEU/eu-frontier-sft",
+        "url": "https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-sft",
+        "filename": "data/train.jsonl",
+        "score": 96.98,
+        "grade": "A",
+        "verdict": "ready"
+      }
     },
     "dpo": {
-      "n": 0,
-      "n_parsed": 0,
-      "semantic_flow_mean": null,
-      "semantic_flow_ci95": [
-        null,
-        null
+      "n_candidates_audited": 3,
+      "candidate_repos": [
+        "DebasishDhal99/German_Names_Central_And_Eastern_Europe",
+        "FrancophonIA/Swedish_Social_Insurance_Agency",
+        "gustawdaniel/ngram-google-2012"
       ],
-      "text_metric_means": {},
-      "sources": []
+      "audit_scores": [
+        93.0,
+        0.0,
+        81.8
+      ],
+      "audit_mean": 58.26666666666667,
+      "audit_ci": {
+        "n": 3,
+        "mean": 58.2667,
+        "std": 50.7702,
+        "ci_low": 0.0,
+        "ci_high": 93.0
+      },
+      "critical_flags_total": 0,
+      "n_rows_clean": 250,
+      "model_ratings": [
+        0.0,
+        0.0
+      ],
+      "model_mean": 0.0,
+      "model_ci": {
+        "n": 2,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "text_stats": {
+        "lix_mean": 61.0,
+        "sem_velocity_mean": 0.0,
+        "n_text_samples": 5
+      },
+      "publish": {
+        "pushed": false,
+        "repo_id": "RenaissanceLabsEU/eu-frontier-dpo",
+        "reason": "Quality gate blocked upload: score=66.8 (< 80.0) or critical_flags=0",
+        "receipt": {
+          "schema_version": 1,
+          "generated_at": "2026-12-20T05:11:48+00:00",
+          "source": {
+            "path": "/Users/birger/inkling-scientist/papers/paper_62_eu-frontier-posttrain-datasets/results/exp_02_dpo_clean.jsonl",
+            "files": [
+              "exp_02_dpo_clean.jsonl"
+            ],
+            "file_count": 1,
+            "total_rows_seen": 250,
+            "rows_evaluated": 250,
+            "sampled": false,
+            "seed": 42,
+            "eval_path": null
+          },
+          "dataset_type": "preference",
+          "domain": "general",
+          "quality_score": 66.76,
+          "grade": "D",
+          "verdict": "needs_cleaning",
+          "critical_flags": 0,
+          "weights": {
+            "schema": 0.15,
+            "dedup": 0.16,
+            "heuristics": 0.15,
+            "diversity": 0.14,
+            "safety": 0.12,
+            "posttrain": 0.28
+          },
+          "dimensions": {
+            "schema": {
+              "score": 55.0,
+              "metrics": {
+                "parse_error_rate": 0.0,
+                "invalid_row_rate": 1.0,
+                "mojibake_rate": 0.0,
+                "control_char_rate": 0.0,
+                "identical_chosen_rejected_rate": 0.0,
+                "prefix_mismatch_rate": 0.0
+              },
+              "penalties": [
+                {
+                  "reason": "invalid_or_empty_fields",
+                  "deduction": 45.0,
+                  "detail": "250/250 rows missing required content (100.0%)"
+                }
+              ]
+            },
+            "dedup": {
+              "score": 55.0,
+              "metrics": {
+                "exact_duplicate_rate": 0.996,
+                "near_duplicate_rate": 0.0,
+                "near_duplicate_pairs": 0,
+                "intra_doc_repetition_rate": 0.0,
+                "prompt_duplicate_rate": 0.996
+              },
+              "penalties": [
+                {
+                  "reason": "exact_duplicates",
+                  "deduction": 45.0,
+                  "detail": "249/250 exact duplicate rows (99.6%)"
+                }
+              ]
+            },
+            "heuristics": {
+              "score": 75.0,
+              "metrics": {
+                "short_row_rate": 1.0,
+                "abnormal_word_length_rate": 0.0,
+                "high_symbol_rate": 0.0,
+                "boilerplate_rate": 0.0,
+                "raw_html_rate": 0.0,
+                "low_stopword_rate": 0.0,
+                "mean_compression_ratio": null,
+                "low_compression_rate": 0.0,
+                "high_compression_rate": 0.0
+              },
+              "penalties": [
+                {
+                  "reason": "very_short_examples",
+                  "deduction": 25.0,
+                  "detail": "250/250 rows below 4 words (100.0%)"
+                }
+              ]
+            },
+            "diversity": {
+              "score": 45.0,
+              "metrics": {
+                "tokens_p10": 0.0,
+                "tokens_p50": 0.0,
+                "tokens_p90": 0.0,
+                "tokens_p99": 0.0,
+                "mattr_50": 0.0,
+                "distinct_2": 0.0,
+                "distinct_3": 0.0,
+                "script_distribution": {
+                  "None": 1.0
+                },
+                "top_prompt_prefix_share": 0.0
+              },
+              "penalties": [
+                {
+                  "reason": "low_lexical_diversity",
+                  "deduction": 30.0,
+                  "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+                },
+                {
+                  "reason": "low_bigram_diversity",
+                  "deduction": 25.0,
+                  "detail": "distinct-2 ratio is 0.000 (<0.25 indicates templated text)"
+                }
+              ]
+            },
+            "safety": {
+              "score": 100.0,
+              "metrics": {
+                "any_pii_rate": 0.0,
+                "email_rate": 0.0,
+                "phone_rate": 0.0,
+                "ssn_rate": 0.0,
+                "credit_card_rate": 0.0,
+                "ipv4_rate": 0.0,
+                "secret_key_rate": 0.0,
+                "placeholder_rate": 0.0
+              },
+              "penalties": []
+            },
+            "posttrain": {
+              "score": 72.0,
+              "metrics": {
+                "chosen_longer_rate": 0.0,
+                "median_chosen_to_rejected_len_ratio": 1.0,
+                "mean_token_jaccard": 0.0,
+                "near_identical_pair_rate": 0.0,
+                "chosen_refusal_rate": 0.0,
+                "chosen_truncated_rate": 0.0
+              },
+              "penalties": [
+                {
+                  "reason": "preference_length_bias",
+                  "deduction": 28.0,
+                  "detail": "chosen is longer than rejected in 0.0% of pairs (median len ratio 1.00x — risks verbosity hacking)"
+                }
+              ]
+            }
+          },
+          "top_issues": [
+            {
+              "dimension": "posttrain",
+              "reason": "preference_length_bias",
+              "dimension_deduction": 28.0,
+              "weighted_impact": 7.84,
+              "detail": "chosen is longer than rejected in 0.0% of pairs (median len ratio 1.00x — risks verbosity hacking)"
+            },
+            {
+              "dimension": "dedup",
+              "reason": "exact_duplicates",
+              "dimension_deduction": 45.0,
+              "weighted_impact": 7.2,
+              "detail": "249/250 exact duplicate rows (99.6%)"
+            },
+            {
+              "dimension": "schema",
+              "reason": "invalid_or_empty_fields",
+              "dimension_deduction": 45.0,
+              "weighted_impact": 6.75,
+              "detail": "250/250 rows missing required content (100.0%)"
+            },
+            {
+              "dimension": "diversity",
+              "reason": "low_lexical_diversity",
+              "dimension_deduction": 30.0,
+              "weighted_impact": 4.2,
+              "detail": "MATTR-50 is 0.000 (<0.55 indicates repetitive vocabulary)"
+            },
+            {
+              "dimension": "heuristics",
+              "reason": "very_short_examples",
+              "dimension_deduction": 25.0,
+              "weighted_impact": 3.75,
+              "detail": "250/250 rows below 4 words (100.0%)"
+            },
+            {
+              "dimension": "diversity",
+              "reason": "low_bigram_diversity",
+              "dimension_deduction": 25.0,
+              "weighted_impact": 3.5,
+              "detail": "distinct-2 ratio is 0.000 (<0.25 indicates templated text)"
+            }
+          ]
+        }
+      }
     },
     "rl": {
-      "n": 0,
-      "n_parsed": 0,
-      "semantic_flow_mean": null,
-      "semantic_flow_ci95": [
-        null,
-        null
+      "n_candidates_audited": 3,
+      "candidate_repos": [
+        "RV-CodeBase/dataset",
+        "Raviteja546/reasoning-rlvr-samples",
+        "sungyub/big-math-rl-verl"
       ],
-      "text_metric_means": {},
-      "sources": []
+      "audit_scores": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "audit_mean": 0.0,
+      "audit_ci": {
+        "n": 3,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      },
+      "critical_flags_total": 0,
+      "n_rows_clean": 0,
+      "model_ratings": [],
+      "model_mean": null,
+      "model_ci": null,
+      "text_stats": {
+        "lix_mean": null,
+        "sem_velocity_mean": null,
+        "n_text_samples": 0
+      },
+      "publish": {
+        "pushed": false,
+        "repo_id": "RenaissanceLabsEU/eu-frontier-rl",
+        "reason": "Row-count gate blocked upload: 0 rows (< min_rows=100). Curate real HF dataset rows, never toy stubs."
+      }
     }
   },
-  "pairwise_diffs": []
+  "paired_comparison": {
+    "description": "model rating x10 vs audit mean, per category",
+    "diffs": [
+      -78.05666666666666,
+      -58.26666666666667
+    ],
+    "mean_diff": -68.16166666666666,
+    "permutation_p": 0.4909,
+    "n_pairs": 2
+  },
+  "counts": {
+    "discovery_queries": 3,
+    "org_list_calls": 4,
+    "audits": 9,
+    "llm_calls": 4,
+    "rows_clean": {
+      "sft": 300,
+      "dpo": 250,
+      "rl": 0
+    }
+  }
 }

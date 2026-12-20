@@ -1,97 +1,146 @@
 {
-  "experiment": "exp_03_rl_format_ablation",
-  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-  "seed": 17,
-  "llm_calls": 0,
-  "n_prompts": 0,
-  "n_candidates_found": 0,
-  "audits": {
-    "AmanPriyanshu/rlvr-guru-raw-data-extended": {
+  "experiment": "exp_03",
+  "model_used": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "llm_calls": 16,
+  "discovery": {
+    "queries": [
+      "verifiable math code reasoning RLVR dataset",
+      "European math word problems verifiable answer RLVR"
+    ],
+    "candidates": [
+      "RV-CodeBase/dataset",
+      "Raviteja546/reasoning-rlvr-samples",
+      "sungyub/big-math-rl-verl",
+      "AmanPriyanshu/rlvr-guru-raw-data-extended"
+    ]
+  },
+  "rl_audits": [
+    {
+      "repo": "RV-CodeBase/dataset",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "critical_flags": [],
+      "n_rows_raw": 0,
+      "license": "cc-by-4.0",
+      "shapes": []
+    },
+    {
+      "repo": "Raviteja546/reasoning-rlvr-samples",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "critical_flags": [],
+      "n_rows_raw": 0,
+      "license": "apache-2.0",
+      "shapes": []
+    },
+    {
+      "repo": "sungyub/big-math-rl-verl",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": null,
+      "critical_flags": [],
+      "n_rows_raw": 0,
+      "license": "apache-2.0",
+      "shapes": []
+    },
+    {
+      "repo": "AmanPriyanshu/rlvr-guru-raw-data-extended",
       "score": 0.0,
       "grade": "F",
       "verdict": "error",
       "critical_flags": 0,
-      "n_rows_seen": 100
-    },
-    "sungyub/big-math-rl-verl": {
-      "score": 0.0,
-      "grade": "F",
-      "verdict": null,
-      "critical_flags": null,
-      "n_rows_seen": 0
-    },
-    "wflying/code-rlvr-15k": {
-      "score": 65.35,
-      "grade": "D",
-      "verdict": "needs_cleaning",
-      "critical_flags": 0,
-      "n_rows_seen": 150
-    },
-    "Raviteja546/reasoning-rlvr-samples": {
-      "score": 0.0,
-      "grade": "F",
-      "verdict": null,
-      "critical_flags": null,
-      "n_rows_seen": 0
+      "n_rows_raw": 100,
+      "license": "odc-by",
+      "shapes": []
     }
+  ],
+  "rl_rows_clean": 100,
+  "sft_reference": {
+    "audit_score": 96.98,
+    "n_rows_clean": 150
   },
-  "dpo_side_note": {
-    "search_hits": [
-      {
-        "id": "gr-zayd/gemini-small-dpo-pairs",
-        "score": 0.481,
-        "shapes": []
-      },
-      {
-        "id": "eternis/1en-dpo-preference-pairs",
-        "score": 0.464,
-        "shapes": []
-      },
-      {
-        "id": "stindardlogic/multilang-refusal-dpo-3k",
-        "score": 0.451,
-        "shapes": [
-          "preference"
-        ]
-      },
-      {
-        "id": "electricsheepeurope/europe-owid-progress-towards-polio-eradication",
-        "score": 0.448,
-        "shapes": []
-      },
-      {
-        "id": "electricsheepeurope/europe-owid-number-of-european-overseas-colonies",
-        "score": 0.44,
-        "shapes": []
+  "judge": {
+    "sft": {
+      "ratings": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ci": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
       }
-    ],
-    "audited": "gr-zayd/gemini-small-dpo-pairs",
-    "score": 0.0,
-    "grade": "F",
-    "critical_flags": null
-  },
-  "conditions": {
-    "plain": {
-      "n": 0,
-      "accuracy": null,
-      "accuracy_ci95": null,
-      "semantic_flow_mean": null,
-      "text_metric_means": {}
     },
-    "boxed": {
-      "n": 0,
-      "accuracy": null,
-      "accuracy_ci95": null,
-      "semantic_flow_mean": null,
-      "text_metric_means": {}
+    "rl": {
+      "ratings": [
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "ci": {
+        "n": 8,
+        "mean": 1.0,
+        "std": 0.0,
+        "ci_low": 1.0,
+        "ci_high": 1.0
+      }
     }
   },
-  "paired_diff_boxed_minus_plain": {
-    "n_pairs": 0,
-    "mean_diff": null,
-    "ci95": null,
-    "permutation_p": null,
-    "test": "paired two-sided permutation (n_perm=5000)"
+  "text_stats": {
+    "sft": {
+      "lix_mean": 46.808,
+      "sem_velocity_mean": 0.33256,
+      "n_text_samples": 5
+    },
+    "rl": {
+      "lix_mean": 38.624,
+      "sem_velocity_mean": 0.4327,
+      "n_text_samples": 5
+    }
   },
-  "finding": "Exp 2 parsed 0 RL/DPO rows; Exp 3 audits the RL-shaped sources and tests, on the target model, whether an explicit \\\\boxed{} answer-format instruction improves verifiable exact-match accuracy."
+  "paired_comparison": {
+    "description": "model rating x10 vs audit score, per category",
+    "diffs": [
+      -86.98,
+      10.0
+    ],
+    "mean_diff": -38.49,
+    "permutation_p": 1.0,
+    "n_pairs": 2
+  },
+  "publish_rl": {
+    "pushed": false,
+    "repo_id": "RenaissanceLabsEU/eu-frontier-rl",
+    "reason": "Quality gate blocked upload: score=0.0 (< 80.0) or critical_flags=0",
+    "receipt": {
+      "error": "uate_dataset(\n              ^^^^^^^^^^^^^^^^^\n  File \"/Users/birger/.renaissance-skills/dataset-quality/scripts/dataset_quality.py\", line 1442, in evaluate_dataset\n    d_post = eval_posttrain(items, resolved_type)\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/Users/birger/.renaissance-skills/dataset-quality/scripts/dataset_quality.py\", line 1391, in eval_posttrain\n    top_a = answers.most_common(1)[0][0][:40]\n            ~~~~~~~~~~~~~~~~~~~~~~^^^\nIndexError: list index out of range\n",
+      "score": 0.0,
+      "grade": "F",
+      "verdict": "error"
+    }
+  },
+  "counts": {
+    "discovery_queries": 2,
+    "audits": 5,
+    "llm_calls": 16,
+    "rows_clean": {
+      "sft": 150,
+      "rl": 100
+    }
+  }
 }
