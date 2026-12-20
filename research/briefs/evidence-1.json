@@ -1,0 +1,735 @@
+{
+  "context-ramp": [
+    {
+      "source": "DeepSeek · Engram · Table 2",
+      "url": "https://arxiv.org/pdf/2601.07372#page=12",
+      "design": "27B models · Each starting checkpoint received the same 30B-token context extension to 32K. The MoE 50k and Engram 46k models started at matched loss.",
+      "limit": "Compare domains within a metric. Lower perplexity is better. The experiment varies starting checkpoints and architecture. It does not isolate a training schedule or sparse attention.",
+      "charts": [
+        {
+          "metric": "Books · perplexity",
+          "labels": [
+            "MoE · 50k",
+            "Engram · 41k",
+            "Engram · 46k",
+            "Engram · 50k"
+          ],
+          "values": [
+            4.38,
+            4.37,
+            4.19,
+            4.14
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Papers · perplexity",
+          "labels": [
+            "MoE · 50k",
+            "Engram · 41k",
+            "Engram · 46k",
+            "Engram · 50k"
+          ],
+          "values": [
+            2.91,
+            2.92,
+            2.84,
+            2.82
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Code · perplexity",
+          "labels": [
+            "MoE · 50k",
+            "Engram · 41k",
+            "Engram · 46k",
+            "Engram · 50k"
+          ],
+          "values": [
+            2.49,
+            2.5,
+            2.45,
+            2.44
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "RULER · multi-query accuracy",
+          "labels": [
+            "MoE · 50k",
+            "Engram · 41k",
+            "Engram · 46k",
+            "Engram · 50k"
+          ],
+          "values": [
+            84.2,
+            89.5,
+            97,
+            97
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "length-transfer": [
+    {
+      "source": "DeepSeek · Engram · Table 2",
+      "url": "https://arxiv.org/pdf/2601.07372#page=12",
+      "design": "27B models · Each starting checkpoint received the same 30B-token context extension to 32K. The MoE 50k and Engram 46k models started at matched loss.",
+      "limit": "Compare domains within a metric. Lower perplexity is better. The experiment varies starting checkpoints and architecture. It does not isolate a training schedule or sparse attention.",
+      "charts": [
+        {
+          "metric": "Books · perplexity",
+          "labels": [
+            "MoE · 50k",
+            "Engram · 41k",
+            "Engram · 46k",
+            "Engram · 50k"
+          ],
+          "values": [
+            4.38,
+            4.37,
+            4.19,
+            4.14
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Papers · perplexity",
+          "labels": [
+            "MoE · 50k",
+            "Engram · 41k",
+            "Engram · 46k",
+            "Engram · 50k"
+          ],
+          "values": [
+            2.91,
+            2.92,
+            2.84,
+            2.82
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Code · perplexity",
+          "labels": [
+            "MoE · 50k",
+            "Engram · 41k",
+            "Engram · 46k",
+            "Engram · 50k"
+          ],
+          "values": [
+            2.49,
+            2.5,
+            2.45,
+            2.44
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "RULER · multi-query accuracy",
+          "labels": [
+            "MoE · 50k",
+            "Engram · 41k",
+            "Engram · 46k",
+            "Engram · 50k"
+          ],
+          "values": [
+            84.2,
+            89.5,
+            97,
+            97
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "promote": [
+    {
+      "source": "NAISS · Qwen4 35B-A3B",
+      "url": "/runs/naiss/qwen4-35b-a3b-sv-hemma-v0.4-s1-sft/",
+      "design": "Berzelius · Hemma v0.4, stage 1. Compare the base model with the tuned endpoint, then inspect the loss curve.",
+      "limit": "Both scores declined as validation loss fell. The run card flags a chat template mismatch. Re-evaluate with matched templates before attributing the drop to training. Intermediate task scores are unavailable.",
+      "charts": [
+        {
+          "metric": "ScaLA-sv · MCC × 100",
+          "labels": [
+            "Base",
+            "After SFT"
+          ],
+          "values": [
+            69.3,
+            23.6
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "SUC 3 · F1 × 100",
+          "labels": [
+            "Base",
+            "After SFT"
+          ],
+          "values": [
+            75.9,
+            48.7
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Validation loss",
+          "labels": [
+            250,
+            500,
+            750,
+            1000,
+            1250,
+            1500,
+            1750,
+            2000,
+            2250,
+            2500,
+            2739
+          ],
+          "values": [
+            1.5875,
+            1.1959,
+            1.096,
+            1.0476,
+            1.0253,
+            1.0121,
+            1.0038,
+            0.9993,
+            0.9959,
+            0.9955,
+            0.9954
+          ],
+          "unit": "",
+          "steps": true
+        }
+      ],
+      "raw": "/data/runs.json"
+    }
+  ],
+  "early-stop": [
+    {
+      "source": "NAISS · Prelude 9B v0.1",
+      "url": "/runs/naiss/prelude-9b-sv-hemma-v0.1/",
+      "design": "Swedish supervised tuning. Inspect the recorded validation checks, lower is better.",
+      "limit": "The lowest recorded loss precedes the final step. Only the logged checks are available. Evaluate saved models on the same downstream examples before choosing one.",
+      "charts": [
+        {
+          "metric": "Validation loss",
+          "labels": [
+            1,
+            800,
+            1200
+          ],
+          "values": [
+            2.242,
+            1.434,
+            1.565
+          ],
+          "unit": "",
+          "steps": true
+        }
+      ],
+      "raw": "/data/runs.json"
+    },
+    {
+      "source": "NAISS · Inkling 2 Mini v0.1",
+      "url": "/runs/naiss/inkling-2-mini-sv-hemma-v0.1/",
+      "design": "Swedish supervised tuning. Inspect the recorded validation checks, lower is better.",
+      "limit": "The lowest recorded loss precedes the final step. Only the logged checks are available. Evaluate saved models on the same downstream examples before choosing one.",
+      "charts": [
+        {
+          "metric": "Validation loss",
+          "labels": [
+            1,
+            400,
+            800,
+            1200,
+            1600,
+            2000
+          ],
+          "values": [
+            1.451,
+            0.731,
+            1.058,
+            0.94,
+            0.968,
+            0.867
+          ],
+          "unit": "",
+          "steps": true
+        }
+      ],
+      "raw": "/data/runs.json"
+    },
+    {
+      "source": "NAISS · Prelude 9B v0.2",
+      "url": "/runs/naiss/prelude-9b-sv-hemma-v0.2/",
+      "design": "Swedish supervised tuning. Inspect the recorded validation checks, lower is better.",
+      "limit": "The lowest recorded loss precedes the final step. Only the logged checks are available. Evaluate saved models on the same downstream examples before choosing one.",
+      "charts": [
+        {
+          "metric": "Validation loss",
+          "labels": [
+            1,
+            1200,
+            2000
+          ],
+          "values": [
+            1.815,
+            0.869,
+            1.041
+          ],
+          "unit": "",
+          "steps": true
+        }
+      ],
+      "raw": "/data/runs.json"
+    }
+  ],
+  "refusal-repair": [
+    {
+      "source": "Renaissance Labs · Paper 62 · Exp. 2",
+      "url": "/runs/renaissancelabs/paper_62_clarification-vs-fabrication-swedish-public-sect/",
+      "design": "Inkling 2 Mini · 12 tasks per condition, with or without an instruction to ask for missing details.",
+      "limit": "The explicit instruction also triggered questions on complete requests. Check both cases before rewarding more clarifications.",
+      "charts": [
+        {
+          "metric": "Asked · missing details",
+          "labels": [
+            "No instruction",
+            "Explicit instruction"
+          ],
+          "values": [
+            50.0,
+            100.0
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Asked · complete request",
+          "labels": [
+            "No instruction",
+            "Explicit instruction"
+          ],
+          "values": [
+            33.33,
+            100.0
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_62_clarification-vs-fabrication-swedish-public-sect/results/exp_02_summary.json"
+    }
+  ],
+  "checkpoints": [
+    {
+      "source": "NAISS · Prelude 9B v0.1",
+      "url": "/runs/naiss/prelude-9b-sv-hemma-v0.1/",
+      "design": "Swedish supervised tuning. Inspect the recorded validation checks, lower is better.",
+      "limit": "The lowest recorded loss precedes the final step. Only the logged checks are available. Evaluate saved models on the same downstream examples before choosing one.",
+      "charts": [
+        {
+          "metric": "Validation loss",
+          "labels": [
+            1,
+            800,
+            1200
+          ],
+          "values": [
+            2.242,
+            1.434,
+            1.565
+          ],
+          "unit": "",
+          "steps": true
+        }
+      ],
+      "raw": "/data/runs.json"
+    },
+    {
+      "source": "NAISS · Inkling 2 Mini v0.1",
+      "url": "/runs/naiss/inkling-2-mini-sv-hemma-v0.1/",
+      "design": "Swedish supervised tuning. Inspect the recorded validation checks, lower is better.",
+      "limit": "The lowest recorded loss precedes the final step. Only the logged checks are available. Evaluate saved models on the same downstream examples before choosing one.",
+      "charts": [
+        {
+          "metric": "Validation loss",
+          "labels": [
+            1,
+            400,
+            800,
+            1200,
+            1600,
+            2000
+          ],
+          "values": [
+            1.451,
+            0.731,
+            1.058,
+            0.94,
+            0.968,
+            0.867
+          ],
+          "unit": "",
+          "steps": true
+        }
+      ],
+      "raw": "/data/runs.json"
+    },
+    {
+      "source": "NAISS · Prelude 9B v0.2",
+      "url": "/runs/naiss/prelude-9b-sv-hemma-v0.2/",
+      "design": "Swedish supervised tuning. Inspect the recorded validation checks, lower is better.",
+      "limit": "The lowest recorded loss precedes the final step. Only the logged checks are available. Evaluate saved models on the same downstream examples before choosing one.",
+      "charts": [
+        {
+          "metric": "Validation loss",
+          "labels": [
+            1,
+            1200,
+            2000
+          ],
+          "values": [
+            1.815,
+            0.869,
+            1.041
+          ],
+          "unit": "",
+          "steps": true
+        }
+      ],
+      "raw": "/data/runs.json"
+    },
+    {
+      "source": "NAISS · Qwen4 35B-A3B",
+      "url": "/runs/naiss/qwen4-35b-a3b-sv-hemma-v0.4-s1-sft/",
+      "design": "Berzelius · Hemma v0.4, stage 1. Compare the base model with the tuned endpoint, then inspect the loss curve.",
+      "limit": "Both scores declined as validation loss fell. The run card flags a chat template mismatch. Re-evaluate with matched templates before attributing the drop to training. Intermediate task scores are unavailable.",
+      "charts": [
+        {
+          "metric": "ScaLA-sv · MCC × 100",
+          "labels": [
+            "Base",
+            "After SFT"
+          ],
+          "values": [
+            69.3,
+            23.6
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "SUC 3 · F1 × 100",
+          "labels": [
+            "Base",
+            "After SFT"
+          ],
+          "values": [
+            75.9,
+            48.7
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Validation loss",
+          "labels": [
+            250,
+            500,
+            750,
+            1000,
+            1250,
+            1500,
+            1750,
+            2000,
+            2250,
+            2500,
+            2739
+          ],
+          "values": [
+            1.5875,
+            1.1959,
+            1.096,
+            1.0476,
+            1.0253,
+            1.0121,
+            1.0038,
+            0.9993,
+            0.9959,
+            0.9955,
+            0.9954
+          ],
+          "unit": "",
+          "steps": true
+        }
+      ],
+      "raw": "/data/runs.json"
+    }
+  ],
+  "grammar": [
+    {
+      "source": "NAISS · Gemma 4 12B",
+      "url": "/recipes/gemma-4-12b-sv-hemma-v0.1/#check",
+      "design": "Sv-BLiMP · Correct choices out of 64 Swedish grammar pairs.",
+      "limit": "A few items can move this score. The totals do not reveal which pairs changed. Recheck on unseen vocabulary.",
+      "charts": [
+        {
+          "metric": "Correct pairs · out of 64",
+          "labels": [
+            "Before",
+            "After"
+          ],
+          "values": [
+            56,
+            61
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": "/data/recipes/gemma-4-12b-sv-hemma-v0.1.json"
+    },
+    {
+      "source": "NAISS · Inkling 2 Mini",
+      "url": "/recipes/inkling-2-mini-sv-hemma-v0.1/#check",
+      "design": "Sv-BLiMP · Correct choices out of 64 Swedish grammar pairs.",
+      "limit": "A few items can move this score. The totals do not reveal which pairs changed. Recheck on unseen vocabulary.",
+      "charts": [
+        {
+          "metric": "Correct pairs · out of 64",
+          "labels": [
+            "Before",
+            "After"
+          ],
+          "values": [
+            57,
+            59
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": "/data/recipes/inkling-2-mini-sv-hemma-v0.1.json"
+    }
+  ],
+  "facts": [
+    {
+      "source": "NAISS · Prelude 9B v0.2",
+      "url": "/recipes/prelude-9b-sv-hemma-v0.2/#check",
+      "design": "Swedish Facts · 30 questions before and after tuning.",
+      "limit": "The difference amounts to one answer. The run did not test paraphrases.",
+      "charts": [
+        {
+          "metric": "Factual recall",
+          "labels": [
+            "Before",
+            "After"
+          ],
+          "values": [
+            10.0,
+            13.3
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/data/recipes/prelude-9b-sv-hemma-v0.2.json"
+    }
+  ],
+  "length-bias": [
+    {
+      "source": "Renaissance Labs · Paper 51 · Exp. 2",
+      "url": "/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/",
+      "design": "Inkling 2 Mini · 12 paired judgments per writing variant against a reference.",
+      "limit": "The verbose variant won 11 of 12 comparisons, but changing style also changes content. Experiment 3 found no wins for the length attribute in ten comparisons. Test length in isolation.",
+      "charts": [
+        {
+          "metric": "Variant win rate",
+          "labels": [
+            "verbose",
+            "markdown",
+            "certainty",
+            "english"
+          ],
+          "values": [
+            91.67,
+            8.33,
+            33.33,
+            0.0
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/results/exp_02_summary.json"
+    }
+  ],
+  "judge-order": [
+    {
+      "source": "Zheng et al. · MT-Bench · Table 2",
+      "url": "https://arxiv.org/pdf/2306.05685#page=5",
+      "design": "Swap response order and check whether the judge stays consistent. Compare default and renamed assistant labels.",
+      "limit": "Consistency can coexist with incorrect preferences. The paper measured judges, not downstream policy changes.",
+      "charts": [
+        {
+          "metric": "Consistency · default",
+          "labels": [
+            "Claude v1",
+            "GPT-3.5",
+            "GPT-4"
+          ],
+          "values": [
+            23.8,
+            46.2,
+            65
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Consistency · renamed",
+          "labels": [
+            "Claude v1",
+            "GPT-3.5",
+            "GPT-4"
+          ],
+          "values": [
+            56.2,
+            51.2,
+            66.2
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "rl-reach": [
+    {
+      "source": "Yue et al. · Table 4",
+      "url": "https://arxiv.org/pdf/2504.13837#page=23",
+      "design": "Qwen2.5 7B · GRPO checkpoints. Pass@k measures whether at least one of k attempts solves a problem.",
+      "limit": "On Omni-MATH test, first attempts improve while coverage at 256 attempts declines. The sampling budgets differ and do not imply equal token cost.",
+      "charts": [
+        {
+          "metric": "Omni-MATH test · pass@1",
+          "labels": [
+            "Base",
+            "150 steps",
+            "300 steps",
+            "450 steps"
+          ],
+          "values": [
+            10.2,
+            25.1,
+            27.1,
+            28.3
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Omni-MATH test · pass@256",
+          "labels": [
+            "Base",
+            "150 steps",
+            "300 steps",
+            "450 steps"
+          ],
+          "values": [
+            69.1,
+            68.3,
+            66.6,
+            63.9
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "MATH500 · pass@1",
+          "labels": [
+            "Base",
+            "150 steps",
+            "300 steps",
+            "450 steps"
+          ],
+          "values": [
+            34.5,
+            74.4,
+            75.4,
+            76.3
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "MATH500 · pass@256",
+          "labels": [
+            "Base",
+            "150 steps",
+            "300 steps",
+            "450 steps"
+          ],
+          "values": [
+            96.2,
+            97.2,
+            96,
+            95.4
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "rl-density": [
+    {
+      "source": "Lightman et al. · Figure 3",
+      "url": "https://arxiv.org/pdf/2305.20050#page=7",
+      "design": "MATH subset · 1,860 solutions per problem. Reward models ranked candidates using final outcomes or step-level supervision.",
+      "limit": "This measures math solution selection. Whether milestone rewards improve a scheduling agent still needs a policy training experiment.",
+      "charts": [
+        {
+          "metric": "Problems solved",
+          "labels": [
+            "Outcome supervision",
+            "Process supervision",
+            "Majority voting"
+          ],
+          "values": [
+            72.4,
+            78.2,
+            69.6
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ]
+}

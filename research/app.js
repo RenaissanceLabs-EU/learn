@@ -234,7 +234,7 @@ function refresh(id,push){
   updateAreas(area.value)
   stageButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===0?!route.length:route.includes(keys[i-1])))
   const words=search.value.toLowerCase().trim().split(/\s+/)
-  results=rows.filter(q=>inStage(q)&&(!area.value||area.value===q.areaSlug)&&(!source.value||q.collection===source.value)&&words.every(w=>q.text.includes(w)))
+  results=rows.filter(q=>inStage(q)&&(!area.value||area.value===q.areaSlug)&&(!source.value||q.collection===source.value||(source.value==='results'&&q.measured))&&words.every(w=>q.text.includes(w)))
   const idx=Math.max(0,results.findIndex(q=>q.id===id))
   page=Math.floor(idx/pageSize)
   $('[role=status]').textContent=results.length+' question'+(results.length===1?'':'s')
@@ -259,7 +259,7 @@ function list(){
     const b=html(box,'button','row')
     b.dataset.id=q.id
     b.setAttribute('aria-current',q.id===selected)
-    html(b,'small','',q.area)
+    html(b,'small','',q.area+(q.measured?' · Results':''))
     html(b,'span','',q.question)
     b.onclick=()=>{
       selected=q.id
@@ -440,7 +440,8 @@ async function read(q){
     const data=(await cache.get(q.batch))[q.id]
     if(rev!==revision)return
     if(data.summary)html(reader,'p','summary',data.summary)
-    experiment(reader,data)
+    if(q.measured)showResults(reader,data,q.batch)
+    else experiment(reader,data)
     const links=html(reader,'div','related')
     html(links,'span','','Explore stages')
     for(const k of data.stages)html(links,'button','',stages[k][0]+' ↗').onclick=()=>{go(keys.indexOf(k));$('#catalog').scrollIntoView()}
@@ -461,9 +462,20 @@ async function start(){
   rows=await fetch('catalog.json').then(r=>r.json())
   for(const q of rows){
     q.areaSlug=slug(q.area)
-    q.text=[q.id.replaceAll('-',' '),q.question,q.topic,q.area,q.papers,...q.stages.map(k=>stages[k][0])].join(' ').toLowerCase()
+    q.measured=measurements[q.id]
+    q.text=[...(q.measured||[]),q.id.replaceAll('-',' '),q.question,q.topic,q.area,q.papers,...q.stages.map(k=>stages[k][0])].join(' ').toLowerCase()
   }
   $('#stats').textContent=rows.length.toLocaleString()+' questions · '+new Set(rows.map(q=>q.area)).size+' research areas'
+  const measured=rows.filter(q=>q.measured).length
+  source.add(new Option('With results ('+measured+')','results'),1)
+  const filter=html($('#stats'),'button','measuredLink',measured+' with results')
+  filter.onclick=()=>{
+    route=[]
+    search.value=area.value=''
+    source.value='results'
+    refresh('',true)
+    browse(true)
+  }
   restore()
   window.addEventListener('popstate',restore)
 }

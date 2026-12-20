@@ -12,3 +12,32 @@
   .research #toggle{flex:none;white-space:nowrap}
   .research .intro h1{font-size:clamp(22px,6.8vw,25px)}
 }
+.research .measuredLink{margin-left:14px}
+.research .measuredLink,.studyLinks a{color:#805c27;text-decoration:underline;text-underline-offset:4px}
+.studyTabs,.studyLinks{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:14px}
+.studyTabs{margin-top:16px;border-bottom:1px solid var(--rule)}
+.studyTabs button{color:var(--ink-soft);padding:6px 0;border-bottom:2px solid transparent}
+.studyTabs [aria-pressed=true]{border-color:#987238;color:var(--ink);font-weight:550}
+.study .observed{margin:12px 0 16px;padding:16px 20px;background:#f7f3e9}
+.observed .pick{font-size:15px;color:#213e55}
+.observed p.method{font-size:14px;line-height:1.45;margin:6px 0 14px}
+.observed .measureName{font-weight:500;font-size:14px}
+.observed select{padding:7px 10px}
+.reportedChart{margin:8px 0 12px}
+.reportedChart .dataBar{display:grid;grid-template-columns:30% 1fr 65px;gap:12px;align-items:center;padding:6px 0;font-size:14px;line-height:1.2;text-align:left;width:100%}
+.dataBar strong{text-align:right;font-weight:550;font-variant-numeric:tabular-nums}
+.trackBar{display:block;background:#e8e1d3;border-radius:2px;overflow:hidden}
+.trackBar i{display:block;background:#375f7d;height:13px}
+.dataBar[aria-pressed=true] i{background:#ac7426}
+.dataBar[aria-pressed=true] strong,.dataBar:hover{color:#825119}
+.compare,.stepControl{font-size:13px;color:#23455f;margin-top:8px}
+.reportedChart svg{max-height:190px;width:100%;fill:#534739;font-size:12px}
+.reportedChart .stepControl{display:grid;gap:4px}
+.observed figcaption{border-top:1px solid #dfd6c6;padding-top:10px;color:#41392e}
+.studyLinks{margin-top:10px;font-size:13px}
+@media(max-width:800px){
+ .study .observed{padding:12px}
+ .reportedChart .dataBar{grid-template-columns:36% 1fr 50px;gap:5px;font-size:12px}
+ .studyLinks{gap:6px 12px}
+ .observed select{font-size:14px}
+}

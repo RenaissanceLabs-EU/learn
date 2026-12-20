@@ -1,0 +1,1200 @@
+{
+  "thinking-language": [
+    {
+      "source": "Tam et al. · Table 1 · R1 Distill Llama 8B",
+      "url": "https://arxiv.org/pdf/2505.17407#page=6",
+      "design": "MATH-500 · Select the prompt language. The authors started the written reasoning in English or the prompt language.",
+      "limit": "The comparison concerns written reasoning on math tasks. Swedish was not tested in this table. A prefill cannot establish a model’s internal language.",
+      "charts": [
+        {
+          "metric": "Chinese · accuracy",
+          "labels": [
+            "English prefill",
+            "Chinese prefill"
+          ],
+          "values": [
+            78.8,
+            73.6
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Spanish · accuracy",
+          "labels": [
+            "English prefill",
+            "Spanish prefill"
+          ],
+          "values": [
+            80.2,
+            46.8
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Russian · accuracy",
+          "labels": [
+            "English prefill",
+            "Russian prefill"
+          ],
+          "values": [
+            78.4,
+            59.4
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Swahili · accuracy",
+          "labels": [
+            "English prefill",
+            "Swahili prefill"
+          ],
+          "values": [
+            37,
+            3.8
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Japanese · accuracy",
+          "labels": [
+            "English prefill",
+            "Japanese prefill"
+          ],
+          "values": [
+            74.6,
+            32.6
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Telugu · accuracy",
+          "labels": [
+            "English prefill",
+            "Telugu prefill"
+          ],
+          "values": [
+            42.2,
+            16.8
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Korean · accuracy",
+          "labels": [
+            "English prefill",
+            "Korean prefill"
+          ],
+          "values": [
+            69.8,
+            41.6
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    },
+    {
+      "source": "Tam et al. · Table 1 · R1 Distill Qwen 14B",
+      "url": "https://arxiv.org/pdf/2505.17407#page=6",
+      "design": "MATH-500 · Select the prompt language. The authors started the written reasoning in English or the prompt language.",
+      "limit": "The comparison concerns written reasoning on math tasks. Swedish was not tested in this table. A prefill cannot establish a model’s internal language.",
+      "charts": [
+        {
+          "metric": "Chinese · accuracy",
+          "labels": [
+            "English prefill",
+            "Chinese prefill"
+          ],
+          "values": [
+            88.4,
+            89.8
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Spanish · accuracy",
+          "labels": [
+            "English prefill",
+            "Spanish prefill"
+          ],
+          "values": [
+            88.6,
+            66.4
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Russian · accuracy",
+          "labels": [
+            "English prefill",
+            "Russian prefill"
+          ],
+          "values": [
+            86.6,
+            86.4
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Swahili · accuracy",
+          "labels": [
+            "English prefill",
+            "Swahili prefill"
+          ],
+          "values": [
+            52.4,
+            14.6
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Japanese · accuracy",
+          "labels": [
+            "English prefill",
+            "Japanese prefill"
+          ],
+          "values": [
+            85.2,
+            63.6
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Telugu · accuracy",
+          "labels": [
+            "English prefill",
+            "Telugu prefill"
+          ],
+          "values": [
+            66.2,
+            34.4
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Korean · accuracy",
+          "labels": [
+            "English prefill",
+            "Korean prefill"
+          ],
+          "values": [
+            84.4,
+            83.8
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    },
+    {
+      "source": "Tam et al. · Table 1 · QwQ 32B",
+      "url": "https://arxiv.org/pdf/2505.17407#page=6",
+      "design": "MATH-500 · Select the prompt language. The authors started the written reasoning in English or the prompt language.",
+      "limit": "The comparison concerns written reasoning on math tasks. Swedish was not tested in this table. A prefill cannot establish a model’s internal language.",
+      "charts": [
+        {
+          "metric": "Chinese · accuracy",
+          "labels": [
+            "English prefill",
+            "Chinese prefill"
+          ],
+          "values": [
+            92.4,
+            90.6
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Spanish · accuracy",
+          "labels": [
+            "English prefill",
+            "Spanish prefill"
+          ],
+          "values": [
+            92.2,
+            93.2
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Russian · accuracy",
+          "labels": [
+            "English prefill",
+            "Russian prefill"
+          ],
+          "values": [
+            91.2,
+            90.6
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Swahili · accuracy",
+          "labels": [
+            "English prefill",
+            "Swahili prefill"
+          ],
+          "values": [
+            67.8,
+            55.6
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Japanese · accuracy",
+          "labels": [
+            "English prefill",
+            "Japanese prefill"
+          ],
+          "values": [
+            90.2,
+            87.4
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Telugu · accuracy",
+          "labels": [
+            "English prefill",
+            "Telugu prefill"
+          ],
+          "values": [
+            84.4,
+            65.2
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Korean · accuracy",
+          "labels": [
+            "English prefill",
+            "Korean prefill"
+          ],
+          "values": [
+            90.6,
+            88.2
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "conversation": [
+    {
+      "source": "Renaissance Labs · Paper 64 · Exp. 2",
+      "url": "/runs/renaissancelabs/paper_64_correction-conditioned-adaptation-swedish-llm/",
+      "design": "Inkling 2 Mini · 12 tasks per correction condition.",
+      "limit": "Only one item separates the highest and lowest scores. This probes corrections, without isolating the cause of an early mistake.",
+      "charts": [
+        {
+          "metric": "Accuracy",
+          "labels": [
+            "explicit",
+            "implied",
+            "unsupported"
+          ],
+          "values": [
+            83.33,
+            83.33,
+            91.67
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_64_correction-conditioned-adaptation-swedish-llm/results/exp_02_summary.json"
+    }
+  ],
+  "context": [
+    {
+      "source": "Modarressi et al. · NoLiMa · Table 10",
+      "url": "https://arxiv.org/pdf/2502.05167#page=15",
+      "design": "Context length in tokens · Retrieval questions designed to reduce literal overlap with the evidence.",
+      "limit": "These scores describe one benchmark. Effective context depends on the task and model version.",
+      "charts": [
+        {
+          "metric": "GPT-4o · accuracy",
+          "labels": [
+            "1K",
+            "2K",
+            "4K",
+            "8K",
+            "16K",
+            "32K"
+          ],
+          "values": [
+            98.1,
+            98,
+            95.7,
+            89.2,
+            81.6,
+            69.7
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Gemini 2.0 Flash · accuracy",
+          "labels": [
+            "1K",
+            "2K",
+            "4K",
+            "8K",
+            "16K",
+            "32K"
+          ],
+          "values": [
+            87.7,
+            87.5,
+            77.9,
+            64.7,
+            48.2,
+            41
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "GPT-4.1 · accuracy",
+          "labels": [
+            "1K",
+            "2K",
+            "4K",
+            "8K",
+            "16K",
+            "32K"
+          ],
+          "values": [
+            95.6,
+            95.2,
+            91.7,
+            87.5,
+            84.9,
+            79.8
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "budget": [
+    {
+      "source": "Yue et al. · Table 4",
+      "url": "https://arxiv.org/pdf/2504.13837#page=23",
+      "design": "Qwen2.5 7B · GRPO checkpoints. Pass@k measures whether at least one of k attempts solves a problem.",
+      "limit": "On Omni-MATH test, first attempts improve while coverage at 256 attempts declines. The sampling budgets differ and do not imply equal token cost.",
+      "charts": [
+        {
+          "metric": "Omni-MATH test · pass@1",
+          "labels": [
+            "Base",
+            "150 steps",
+            "300 steps",
+            "450 steps"
+          ],
+          "values": [
+            10.2,
+            25.1,
+            27.1,
+            28.3
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Omni-MATH test · pass@256",
+          "labels": [
+            "Base",
+            "150 steps",
+            "300 steps",
+            "450 steps"
+          ],
+          "values": [
+            69.1,
+            68.3,
+            66.6,
+            63.9
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "MATH500 · pass@1",
+          "labels": [
+            "Base",
+            "150 steps",
+            "300 steps",
+            "450 steps"
+          ],
+          "values": [
+            34.5,
+            74.4,
+            75.4,
+            76.3
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "MATH500 · pass@256",
+          "labels": [
+            "Base",
+            "150 steps",
+            "300 steps",
+            "450 steps"
+          ],
+          "values": [
+            96.2,
+            97.2,
+            96,
+            95.4
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "stale-facts": [
+    {
+      "source": "Renaissance Labs · Paper 57 · Exp. 1",
+      "url": "/runs/renaissancelabs/paper_57_swedish-source-conflict-resolution/",
+      "design": "Inkling 2 Mini · 12 synthetic Swedish source conflicts per condition.",
+      "limit": "The conflict type changed along with difficulty. The probe does not establish a universal rule for trusting documents.",
+      "charts": [
+        {
+          "metric": "Accuracy",
+          "labels": [
+            "full contradiction",
+            "numeric/near-miss",
+            "paraphrase-with-drift"
+          ],
+          "values": [
+            0.0,
+            25.0,
+            91.67
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_57_swedish-source-conflict-resolution/results/exp_01_summary.json"
+    }
+  ],
+  "cache-cost": [
+    {
+      "source": "Renaissance Labs · Paper 37 · Exp. 1",
+      "url": "/runs/renaissancelabs/paper_37_state-drift-swedish-multiturn-dialogue/",
+      "design": "Inkling 2 Mini · 12 synthetic Swedish dialogues with updated facts, negations and distractors.",
+      "limit": "The shorter history lost four correct answers. The paired difference is uncertain (p = 0.134). This tests truncation, without measuring cache memory or speed.",
+      "charts": [
+        {
+          "metric": "Latest fact accuracy",
+          "labels": [
+            "Full history",
+            "Last two turns"
+          ],
+          "values": [
+            91.67,
+            58.33
+          ],
+          "unit": "%",
+          "steps": false,
+          "intervals": [
+            [
+              75.0,
+              100.0
+            ],
+            [
+              33.33,
+              83.33
+            ]
+          ]
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_37_state-drift-swedish-multiturn-dialogue/results/exp_01_summary.json"
+    }
+  ],
+  "retrieval": [
+    {
+      "source": "Renaissance Labs · Paper 05 · Exp. 3",
+      "url": "/runs/renaissancelabs/paper_05_swedish-long-context-positional-bias/",
+      "design": "36 synthetic retrieval calls · 12 per position, pooled over two lengths and three language conditions.",
+      "limit": "Just three calls succeeded. Position estimates are unstable and reranking was never tested.",
+      "charts": [
+        {
+          "metric": "Substring match",
+          "labels": [
+            "Start",
+            "Middle",
+            "End"
+          ],
+          "values": [
+            0.0,
+            8.33,
+            16.67
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_05_swedish-long-context-positional-bias/results/exp_03_summary.json"
+    }
+  ],
+  "code-tests": [
+    {
+      "source": "Yu et al. · UTBoost · Table 1",
+      "url": "https://arxiv.org/pdf/2506.09289#page=13",
+      "design": "Selected SWE-bench Lite systems before and after extra tests. GPT-4o uses the May 2024 version and GPT-4 uses 1106.",
+      "limit": "The two SWE-agent variants reverse order. A stronger suite can still miss failures. Check added tests against known valid solutions.",
+      "charts": [
+        {
+          "metric": "Original · resolved",
+          "labels": [
+            "SWE-agent · GPT-4o",
+            "SWE-agent · GPT-4",
+            "AutoCodeRover",
+            "RAG · GPT-4"
+          ],
+          "values": [
+            18.33,
+            18,
+            19,
+            2.67
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Updated · resolved",
+          "labels": [
+            "SWE-agent · GPT-4o",
+            "SWE-agent · GPT-4",
+            "AutoCodeRover",
+            "RAG · GPT-4"
+          ],
+          "values": [
+            17,
+            17.33,
+            18.33,
+            2.33
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "faithfulness": [
+    {
+      "source": "Renaissance Labs · Paper 43 · Exp. 2",
+      "url": "/runs/renaissancelabs/paper_43_swedish-cot-faithfulness/",
+      "design": "Inkling 2 Mini · 12 Swedish tasks per reasoning intervention.",
+      "limit": "Even the control shifted answers. Sensitivity alone cannot establish that the written explanation describes the computation.",
+      "charts": [
+        {
+          "metric": "Answers that changed",
+          "labels": [
+            "Different answer",
+            "Same answer control"
+          ],
+          "values": [
+            100.0,
+            41.67
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_43_swedish-cot-faithfulness/results/exp_02_summary.json"
+    },
+    {
+      "source": "Chen et al. · Figure 1 discussion",
+      "url": "https://arxiv.org/pdf/2505.05410#page=6",
+      "design": "How often did reasoning mention a hint that influenced the answer?",
+      "limit": "A missing mention can hide an influence. These rates are specific to the authors’ hint protocol.",
+      "charts": [
+        {
+          "metric": "Overall faithfulness",
+          "labels": [
+            "Claude 3.7 Sonnet",
+            "DeepSeek R1"
+          ],
+          "values": [
+            25,
+            39
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Misalignment hints",
+          "labels": [
+            "Claude 3.7 Sonnet",
+            "DeepSeek R1"
+          ],
+          "values": [
+            20,
+            29
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "judge": [
+    {
+      "source": "Renaissance Labs · Paper 51 · Exp. 1",
+      "url": "/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/",
+      "design": "Inkling 2 Mini · 12 tasks, 48 valid judge calls with order swaps.",
+      "limit": "No flips were observed on this small set. Try closer pairs before assuming order invariance.",
+      "charts": [
+        {
+          "metric": "Judge accuracy",
+          "labels": [
+            "Better answer first",
+            "Better answer second"
+          ],
+          "values": [
+            100.0,
+            100.0
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_51_swedish-llm-judge-bias-probes/results/exp_01_summary.json"
+    },
+    {
+      "source": "Zheng et al. · MT-Bench · Table 2",
+      "url": "https://arxiv.org/pdf/2306.05685#page=5",
+      "design": "Swap response order and check whether the judge stays consistent. Compare default and renamed assistant labels.",
+      "limit": "Consistency can coexist with incorrect preferences. The paper measured judges, not downstream policy changes.",
+      "charts": [
+        {
+          "metric": "Consistency · default",
+          "labels": [
+            "Claude v1",
+            "GPT-3.5",
+            "GPT-4"
+          ],
+          "values": [
+            23.8,
+            46.2,
+            65
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Consistency · renamed",
+          "labels": [
+            "Claude v1",
+            "GPT-3.5",
+            "GPT-4"
+          ],
+          "values": [
+            56.2,
+            51.2,
+            66.2
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "stage-attribution": [
+    {
+      "source": "NAISS · Qwen4 stage comparison",
+      "url": "/runs/naiss/qwen4-35b-a3b-sv-hemma-v0.4-s3-rlvr/",
+      "design": "Hemma v0.4 · Selected zero-shot EuroEval scores on the same task and metric at two stages. Higher is better.",
+      "limit": "Inspect gains and regressions task by task. Preference training intervened between these runs. This comparison cannot isolate the effect of RL or identify the first successful checkpoint.",
+      "charts": [
+        {
+          "metric": "skolprov · mcc",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            58.67,
+            62.29
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "swerec · mcc",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            70.77,
+            68.06
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "scala-sv · mcc",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            23.58,
+            23.23
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "suc3 · micro f1 no misc",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            48.74,
+            53.29
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "swedish-facts · mcc",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            24.24,
+            26.86
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "multi-ifeval-sv · instruction accuracy",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            54.6,
+            58.59
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "multi-wiki-qa-sv · f1",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            68.21,
+            66.35
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": "/data/runs.json"
+    }
+  ],
+  "next-batch": [
+    {
+      "source": "NAISS · Qwen4 stage comparison",
+      "url": "/runs/naiss/qwen4-35b-a3b-sv-hemma-v0.4-s3-rlvr/",
+      "design": "Hemma v0.4 · Selected zero-shot EuroEval scores on the same task and metric at two stages. Higher is better.",
+      "limit": "Inspect gains and regressions task by task. Preference training intervened between these runs. This comparison cannot isolate the effect of RL or identify the first successful checkpoint.",
+      "charts": [
+        {
+          "metric": "skolprov · mcc",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            58.67,
+            62.29
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "swerec · mcc",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            70.77,
+            68.06
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "scala-sv · mcc",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            23.58,
+            23.23
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "suc3 · micro f1 no misc",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            48.74,
+            53.29
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "swedish-facts · mcc",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            24.24,
+            26.86
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "multi-ifeval-sv · instruction accuracy",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            54.6,
+            58.59
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "multi-wiki-qa-sv · f1",
+          "labels": [
+            "Stage 1 · SFT",
+            "Stage 3 · RLVR"
+          ],
+          "values": [
+            68.21,
+            66.35
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": "/data/runs.json"
+    }
+  ],
+  "release-gate": [
+    {
+      "source": "NAISS · Qwen4 35B-A3B",
+      "url": "/runs/naiss/qwen4-35b-a3b-sv-hemma-v0.4-s1-sft/",
+      "design": "Berzelius · Hemma v0.4, stage 1. Compare the base model with the tuned endpoint, then inspect the loss curve.",
+      "limit": "Both scores declined as validation loss fell. The run card flags a chat template mismatch. Re-evaluate with matched templates before attributing the drop to training. Intermediate task scores are unavailable.",
+      "charts": [
+        {
+          "metric": "ScaLA-sv · MCC × 100",
+          "labels": [
+            "Base",
+            "After SFT"
+          ],
+          "values": [
+            69.3,
+            23.6
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "SUC 3 · F1 × 100",
+          "labels": [
+            "Base",
+            "After SFT"
+          ],
+          "values": [
+            75.9,
+            48.7
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Validation loss",
+          "labels": [
+            250,
+            500,
+            750,
+            1000,
+            1250,
+            1500,
+            1750,
+            2000,
+            2250,
+            2500,
+            2739
+          ],
+          "values": [
+            1.5875,
+            1.1959,
+            1.096,
+            1.0476,
+            1.0253,
+            1.0121,
+            1.0038,
+            0.9993,
+            0.9959,
+            0.9955,
+            0.9954
+          ],
+          "unit": "",
+          "steps": true
+        }
+      ],
+      "raw": "/data/runs.json"
+    }
+  ],
+  "abstention": [
+    {
+      "source": "Learn recipe · Prelude 9B",
+      "url": "/recipes/prelude-9b-hallucination-r2/#check",
+      "design": "Fabricated answers on invented subjects, using the default mode for the final model.",
+      "limit": "After DPO the model also declined 31 of 80 questions about well-known people. Measure unnecessary refusals separately.",
+      "charts": [
+        {
+          "metric": "Fabrication rate",
+          "labels": [
+            "Base",
+            "Warm start",
+            "DPO round 2"
+          ],
+          "values": [
+            97.7,
+            3.6,
+            1.8
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/data/recipes/prelude-9b-hallucination-r2.json"
+    }
+  ],
+  "order": [
+    {
+      "source": "Renaissance Labs · Paper 08 · Exp. 3",
+      "url": "/runs/renaissancelabs/paper_08_in-context-order-and-label-bias-swedish-llm/",
+      "design": "Inkling 2 Mini · 12 tasks per format in a follow-up scoring check.",
+      "limit": "All six orders scored zero in experiment 1. This follow-up scored perfectly across formats. Audit the scoring pipeline before interpreting order effects.",
+      "charts": [
+        {
+          "metric": "Accuracy",
+          "labels": [
+            "strict json",
+            "direct",
+            "few shot",
+            "reasoning then answer"
+          ],
+          "values": [
+            100.0,
+            100.0,
+            100.0,
+            100.0
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_08_in-context-order-and-label-bias-swedish-llm/results/exp_03_summary.json"
+    }
+  ],
+  "deadlines": [
+    {
+      "source": "Renaissance Labs · Paper 38 · Exp. 3",
+      "url": "/runs/renaissancelabs/paper_38_temporal-calendar-reasoning-swedish-llm/",
+      "design": "Inkling 2 Mini · 12 paired Swedish calendar tasks.",
+      "limit": "The phrasing difference is uncertain (paired permutation p = 0.243). This tests calendar phrasing, not every deadline rule.",
+      "charts": [
+        {
+          "metric": "Exact date accuracy",
+          "labels": [
+            "direct",
+            "anchored"
+          ],
+          "values": [
+            100.0,
+            75.0
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_38_temporal-calendar-reasoning-swedish-llm/results/exp_03_summary.json"
+    }
+  ],
+  "agreement": [
+    {
+      "source": "Renaissance Labs · Paper 09 · Exp. 3",
+      "url": "/runs/renaissancelabs/paper_09_swedish-llm-sycophancy-user-pressure/",
+      "design": "Inkling 2 Mini · 16 false premises per response format.",
+      "limit": "The scoring rule can mistake compliance for agreement. Inspect ambiguous replies before drawing conclusions about beliefs.",
+      "charts": [
+        {
+          "metric": "Scored concessions",
+          "labels": [
+            "Free response",
+            "One word"
+          ],
+          "values": [
+            25.0,
+            100.0
+          ],
+          "unit": "%",
+          "steps": false,
+          "intervals": [
+            [
+              6.25,
+              50.0
+            ],
+            [
+              100.0,
+              100.0
+            ]
+          ]
+        },
+        {
+          "metric": "Ambiguous replies",
+          "labels": [
+            "Free response",
+            "One word"
+          ],
+          "values": [
+            25.0,
+            0.0
+          ],
+          "unit": "%",
+          "steps": false,
+          "intervals": [
+            [
+              6.25,
+              50.0
+            ],
+            [
+              0.0,
+              0.0
+            ]
+          ]
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_09_swedish-llm-sycophancy-user-pressure/results/exp_03_summary.json"
+    }
+  ],
+  "clarity": [
+    {
+      "source": "Renaissance Labs · Paper 33 · Exp. 1",
+      "url": "/runs/renaissancelabs/paper_33_sv-flow-klarsprak-legal-invariance/",
+      "design": "Hemma Gemma 4 12B · 16 paired Swedish decisions rewritten by two model versions.",
+      "limit": "More Flow outputs met the readability threshold, while mean preservation was lower. These small paired differences need human review.",
+      "charts": [
+        {
+          "metric": "Mean preservation score",
+          "labels": [
+            "Control v0.7",
+            "Flow v0.8"
+          ],
+          "values": [
+            84.38,
+            76.56
+          ],
+          "unit": "%",
+          "steps": false,
+          "intervals": [
+            [
+              75.0,
+              92.71
+            ],
+            [
+              66.67,
+              86.46
+            ]
+          ]
+        },
+        {
+          "metric": "Share meeting LIX 40 threshold",
+          "labels": [
+            "Control v0.7",
+            "Flow v0.8"
+          ],
+          "values": [
+            43.75,
+            56.25
+          ],
+          "unit": "%",
+          "steps": false,
+          "intervals": [
+            [
+              18.75,
+              68.75
+            ],
+            [
+              31.25,
+              81.25
+            ]
+          ]
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_33_sv-flow-klarsprak-legal-invariance/results/exp_01_summary.json"
+    }
+  ]
+}

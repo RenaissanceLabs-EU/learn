@@ -25,4 +25,16 @@ Videos are not stored in this repository (about 2 GB). The player reads `<media_
 
 The interactive training loop lives at `/research/`. Learn builds the page with its own navigation and indexes each question for site search. The checked-in reader and data work without a second checkout.
 
-To refresh from a built [Open Research export](https://github.com/RenaissanceLabs-EU/open-research), run `python3 tools/research.py ../open-problems` from the Learn root, then rebuild Learn. The importer refreshes the reader, briefs and template. Keep Learn-specific links and styles in `tools/research.py`, `research/learn.js` and `research/learn.css`. Check the generated diff before committing, since the full site builder recreates directories including notes.
+To refresh from a built [Open Research export](https://github.com/RenaissanceLabs-EU/open-research), run `python3 tools/research.py ../open-problems` from the Learn root, then rebuild Learn. The importer refreshes the briefs, exercises and template. Keep Learn-specific links and styles in `tools/research.py`, `research/learn.js` and `research/learn.css`. Check the generated diff before committing, since the full site builder recreates directories including notes.
+
+### Reported results
+
+Run `python3 tools/evidence.py` to validate the curated question mappings. Run the following to rebuild only the research page and its evidence batches.
+
+```sh
+PYTHONPATH=tools python3 -c 'import build; build.research.build(build.page, build.load_lessons()[0])'
+```
+
+The mappings read public Learn run records, recipe checks and experiment summaries. External values are transcribed from the cited paper pages. Keep the table, units, experiment conditions and limitations together. Check the original source again before revising a chart. Do not treat a similar task or a simulated exercise as a measured result for a proposed experiment. Public NAISS runs and Renaissance Labs studies are separately attributed.
+
+The Learn reader in `research/app.js` owns filtering and the exercise switch. Importing a fresh snapshot keeps that reader and refreshes the content, exercise definitions and base styles. Commit the generated `research/index.html` and `research/briefs/evidence-*.json` alongside changes to the mappings.

@@ -24,16 +24,30 @@ def sync(source):
     html = (source / 'index.html').read_text()
     content = html.split('<main>')[1].split('</main>')[0]
     TEMPLATE.write_text(content.strip() + '\n')
-    for name in ['catalog.json', 'questions.json', 'app.js', 'lessons.js']:
+    for name in ['catalog.json', 'questions.json', 'lessons.js']:
         shutil.copyfile(source / name, OUT / name)
     for name in {str(q['batch']) + '.json' for q in catalog()}:
         shutil.copyfile(source / 'briefs' / name, OUT / 'briefs' / name)
+    update_briefs()
     css = (source / 'style.css').read_text()
     # Keep the site's fonts and header. Scope the reader's generic button and layout rules.
     css = css[css.index(':root{--bronze:'):]
     css = css.replace(':root{', ':scope{').replace('main,nav,footer{', ':scope{')
     css = css.replace('body:not(.indexMode)', ':scope:not(.indexMode)')
     (OUT / 'style.css').write_text('@scope (#main) {\n' + css + '\n}\n')
+
+
+def update_briefs():
+    # Keep the exported text consistent with the newer NoLiMa evaluation table.
+    text = ('On NoLiMa, GPT-4o scored 99.3% at baseline and 69.7% at 32K tokens. '
+            'Test whether paraphrasing makes it harder to locate evidence or to use it.')
+    files = [OUT / 'questions.json', OUT / 'briefs' / (str(next(q['batch'] for q in catalog() if q['id']=='context'))+'.json')]
+    for path in files:
+        original = path.read_text()
+        data = json.loads(original)
+        question = next(q for q in data['questions'] if q['id']=='context') if 'questions' in data else data['context']
+        if question['evidence'].startswith('In NoLiMa, 10 of 12'):
+            path.write_text(original.replace(question['evidence'], text))
 
 
 def catalog():
@@ -66,10 +80,20 @@ else:
 
 def build(page, lessons):
     links = {k: [slug, lessons[slug]['title']] for k, slug in LESSONS.items()}
-    files = ['style.css', 'learn.css', 'lessons.js', 'app.js', 'learn.js']
-    version = hashlib.sha256(b''.join((OUT / f).read_bytes() for f in files)).hexdigest()[:10]
+    from evidence import generate
+    studies = generate()
+    batches = {}
+    for q in catalog():
+        if q['id'] in studies:
+            batches.setdefault(q['batch'], {})[q['id']] = studies[q['id']]
+    payload = json.dumps(studies, ensure_ascii=False).encode()
+    for batch, records in batches.items():
+        (OUT / 'briefs' / f'evidence-{batch}.json').write_text(json.dumps(records, ensure_ascii=False, indent=2)+'\n')
+    sources = {k: list(dict.fromkeys(r['source'] for r in v)) for k,v in studies.items()}
+    files = ['style.css', 'learn.css', 'lessons.js', 'evidence.js', 'app.js', 'learn.js']
+    version = hashlib.sha256(payload+b''.join((OUT / f).read_bytes() for f in files)).hexdigest()[:10]
     extra = f'<link rel="stylesheet" href="/research/style.css?v={version}">\n'
-    for name, data in [('stages', STAGES), ('course-links', links)]:
+    for name, data in [('stages', STAGES), ('course-links', links), ('evidence-index', sources)]:
         extra += f'<script type="application/json" id="{name}">{json.dumps(data)}</script>\n'
     extra += f'<link rel="stylesheet" href="/research/learn.css?v={version}">\n'
     for f in files[2:]:

@@ -2910,7 +2910,7 @@
         "inference",
         "eval"
       ],
-      "evidence": "In NoLiMa, 10 of 12 models fell below half of their short-context performance at 32,000 tokens. Which part breaks first in your documents: locating the evidence or drawing the connection?",
+      "evidence": "On NoLiMa, GPT-4o scored 99.3% at baseline and 69.7% at 32K tokens. Test whether paraphrasing makes it harder to locate evidence or to use it.",
       "experiment": "Build direct and indirect questions about the same passage. Verify both are solvable with the passage alone. Place it at three positions in increasingly long documents. Repeat with the correct paragraph supplied separately and with a distractor that echoes the question.",
       "measurement": "Score evidence selection and answer correctness independently. Plot both against length. If supplying the paragraph restores accuracy, prioritize retrieval before changing the reasoning model.",
       "requirements": "A long-context model and documents with known supporting passages",

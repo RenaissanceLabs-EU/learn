@@ -1,0 +1,891 @@
+{
+  "quality-audit": [
+    {
+      "source": "Hugging Face · FineWeb · Fig. 6 discussion",
+      "url": "https://arxiv.org/pdf/2406.17557#page=6",
+      "design": "2019-18 Common Crawl snapshot after base filtering and deduplication. Each bar is a separate filtering choice.",
+      "limit": "The combined rules without terminal punctuation outperformed that rule alone on HellaSwag while discarding fewer tokens. Removal rates are approximate and do not measure precision or recall.",
+      "charts": [
+        {
+          "metric": "Approximate share of tokens removed",
+          "labels": [
+            "All except terminal punctuation",
+            "Curly brackets",
+            "Word lengths",
+            "Terminal punctuation alone"
+          ],
+          "values": [
+            7,
+            2.8,
+            4.3,
+            30
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "leak-check": [
+    {
+      "source": "Meta · Llama 3 · Table 15",
+      "url": "https://arxiv.org/pdf/2407.21783#page=34",
+      "design": "Llama 3 405B · Selected benchmarks. Compare estimated score inflation with the fraction flagged by 8-gram overlap.",
+      "limit": "Meta chose thresholds per dataset to maximize significant estimated gains. Overlap is a warning signal. This comparison cannot establish memorization.",
+      "charts": [
+        {
+          "metric": "Estimated gain · points",
+          "labels": [
+            "GSM8K",
+            "BoolQ",
+            "HellaSwag",
+            "AGIEval"
+          ],
+          "values": [
+            1.3,
+            3.9,
+            14.3,
+            16.3
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Examples flagged",
+          "labels": [
+            "GSM8K",
+            "BoolQ",
+            "HellaSwag",
+            "AGIEval"
+          ],
+          "values": [
+            41,
+            96,
+            85,
+            98
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "mixture": [
+    {
+      "source": "Learn recipe · OpenEuroLLM 9B",
+      "url": "/recipes/oellm-9b-threeway-dpo/#check",
+      "design": "Three-way DPO · Training averages over ten logged batches per point.",
+      "limit": "Use these as reference traces when rebuilding the mixture. Similar loss cannot prove identical data. The recipe documents missing revisions.",
+      "charts": [
+        {
+          "metric": "Training loss",
+          "labels": [
+            100,
+            200,
+            300,
+            400,
+            500,
+            600,
+            700,
+            800,
+            900,
+            1000,
+            1100,
+            1200,
+            1300,
+            1400,
+            1500,
+            1600,
+            1700,
+            1800,
+            1900,
+            2000,
+            2100,
+            2200,
+            2300,
+            2400,
+            2500,
+            2600,
+            2700,
+            2800,
+            2900,
+            3000,
+            3100,
+            3200,
+            3300,
+            3400,
+            3500,
+            3600,
+            3700,
+            3800,
+            3900,
+            4000,
+            4100,
+            4200,
+            4300,
+            4400,
+            4500,
+            4600,
+            4700,
+            4800,
+            4900,
+            5000,
+            5100,
+            5200,
+            5300,
+            5400,
+            5500,
+            5600,
+            5700,
+            5800,
+            5900,
+            6000,
+            6100,
+            6200,
+            6300,
+            6400,
+            6500,
+            6600,
+            6700,
+            6800,
+            6900,
+            7000,
+            7100,
+            7200,
+            7300,
+            7400,
+            7500,
+            7600,
+            7700,
+            7800,
+            7900,
+            8000,
+            8100,
+            8200,
+            8300,
+            8400,
+            8500,
+            8600,
+            8700,
+            8800,
+            8900,
+            9000,
+            9100,
+            9200,
+            9300,
+            9400,
+            9500,
+            9600,
+            9700,
+            9800,
+            9900,
+            10000,
+            10100,
+            10200,
+            10300,
+            10400,
+            10500,
+            10600,
+            10700,
+            10800,
+            10900,
+            11000,
+            11100,
+            11200,
+            11260
+          ],
+          "values": [
+            0.695,
+            0.6461,
+            0.5746,
+            0.5291,
+            0.4932,
+            0.4655,
+            0.446,
+            0.4384,
+            0.4181,
+            0.4106,
+            0.405,
+            0.3992,
+            0.3838,
+            0.3868,
+            0.3785,
+            0.3736,
+            0.3594,
+            0.3695,
+            0.3695,
+            0.3622,
+            0.3541,
+            0.3543,
+            0.3473,
+            0.3341,
+            0.3418,
+            0.34,
+            0.3265,
+            0.3341,
+            0.3233,
+            0.3203,
+            0.316,
+            0.3162,
+            0.3187,
+            0.3133,
+            0.3067,
+            0.3027,
+            0.3054,
+            0.306,
+            0.3059,
+            0.3118,
+            0.2962,
+            0.2999,
+            0.3023,
+            0.2936,
+            0.2897,
+            0.2967,
+            0.2851,
+            0.2844,
+            0.2816,
+            0.2866,
+            0.2848,
+            0.2892,
+            0.279,
+            0.2896,
+            0.2731,
+            0.2822,
+            0.2739,
+            0.2782,
+            0.272,
+            0.2646,
+            0.268,
+            0.2705,
+            0.2693,
+            0.2691,
+            0.2735,
+            0.2674,
+            0.2708,
+            0.2679,
+            0.2668,
+            0.2669,
+            0.2685,
+            0.2622,
+            0.2668,
+            0.2585,
+            0.2703,
+            0.2601,
+            0.257,
+            0.2584,
+            0.2611,
+            0.2587,
+            0.2634,
+            0.2566,
+            0.2617,
+            0.2492,
+            0.2547,
+            0.2606,
+            0.2528,
+            0.2608,
+            0.2632,
+            0.2658,
+            0.2553,
+            0.2483,
+            0.2503,
+            0.2583,
+            0.2578,
+            0.2525,
+            0.2591,
+            0.2581,
+            0.2564,
+            0.2566,
+            0.2555,
+            0.2609,
+            0.2545,
+            0.253,
+            0.2534,
+            0.2618,
+            0.2561,
+            0.2623,
+            0.2554,
+            0.2539,
+            0.2529,
+            0.2585,
+            0.252
+          ],
+          "unit": "",
+          "steps": true
+        },
+        {
+          "metric": "Batch accuracy",
+          "labels": [
+            100,
+            200,
+            300,
+            400,
+            500,
+            600,
+            700,
+            800,
+            900,
+            1000,
+            1100,
+            1200,
+            1300,
+            1400,
+            1500,
+            1600,
+            1700,
+            1800,
+            1900,
+            2000,
+            2100,
+            2200,
+            2300,
+            2400,
+            2500,
+            2600,
+            2700,
+            2800,
+            2900,
+            3000,
+            3100,
+            3200,
+            3300,
+            3400,
+            3500,
+            3600,
+            3700,
+            3800,
+            3900,
+            4000,
+            4100,
+            4200,
+            4300,
+            4400,
+            4500,
+            4600,
+            4700,
+            4800,
+            4900,
+            5000,
+            5100,
+            5200,
+            5300,
+            5400,
+            5500,
+            5600,
+            5700,
+            5800,
+            5900,
+            6000,
+            6100,
+            6200,
+            6300,
+            6400,
+            6500,
+            6600,
+            6700,
+            6800,
+            6900,
+            7000,
+            7100,
+            7200,
+            7300,
+            7400,
+            7500,
+            7600,
+            7700,
+            7800,
+            7900,
+            8000,
+            8100,
+            8200,
+            8300,
+            8400,
+            8500,
+            8600,
+            8700,
+            8800,
+            8900,
+            9000,
+            9100,
+            9200,
+            9300,
+            9400,
+            9500,
+            9600,
+            9700,
+            9800,
+            9900,
+            10000,
+            10100,
+            10200,
+            10300,
+            10400,
+            10500,
+            10600,
+            10700,
+            10800,
+            10900,
+            11000,
+            11100,
+            11200,
+            11260
+          ],
+          "values": [
+            51.23,
+            64.82,
+            72.38,
+            75.51,
+            77.38,
+            78.9,
+            79.63,
+            80.52,
+            81.68,
+            81.76,
+            81.92,
+            82.14,
+            83.05,
+            82.7,
+            83.14,
+            83.7,
+            84.26,
+            83.8,
+            83.53,
+            83.99,
+            84.42,
+            84.62,
+            84.66,
+            85.08,
+            84.77,
+            84.92,
+            85.76,
+            85.32,
+            85.5,
+            85.89,
+            86.24,
+            86.06,
+            85.7,
+            86.59,
+            86.3,
+            86.75,
+            86.47,
+            86.8,
+            86.49,
+            86.23,
+            86.75,
+            86.9,
+            86.84,
+            86.98,
+            87.42,
+            86.87,
+            87.98,
+            87.47,
+            87.66,
+            87.48,
+            87.66,
+            87.52,
+            88.09,
+            87.16,
+            88.13,
+            87.84,
+            88.09,
+            87.99,
+            88.48,
+            88.51,
+            88.55,
+            88.3,
+            88.31,
+            88.2,
+            88.25,
+            88.37,
+            87.96,
+            88.59,
+            88.52,
+            88.36,
+            88.02,
+            88.45,
+            88.66,
+            89.04,
+            88.51,
+            88.72,
+            88.8,
+            88.8,
+            88.86,
+            88.82,
+            88.15,
+            88.81,
+            88.73,
+            89.5,
+            88.95,
+            88.55,
+            89.18,
+            88.66,
+            88.46,
+            88.59,
+            89.23,
+            89.45,
+            89.12,
+            88.3,
+            88.9,
+            89.19,
+            88.91,
+            88.71,
+            88.91,
+            88.83,
+            88.93,
+            88.44,
+            88.99,
+            89.23,
+            89.33,
+            88.53,
+            88.91,
+            88.34,
+            88.89,
+            88.66,
+            88.87,
+            88.95,
+            89.14
+          ],
+          "unit": "%",
+          "steps": true
+        }
+      ],
+      "raw": "/data/recipes/oellm-9b-threeway-dpo.json"
+    }
+  ],
+  "tokens": [
+    {
+      "source": "Renaissance Labs · Paper 46 · Exp. 1",
+      "url": "/runs/renaissancelabs/paper_46_tokenization-burden-swedish/",
+      "design": "Hemma Gemma 4 12B Flow · 16 Swedish and English text pairs.",
+      "limit": "The Swedish samples used more tokens per word. Words differ in information content across languages. Measure truncation on your own documents.",
+      "charts": [
+        {
+          "metric": "Mean tokens per word",
+          "labels": [
+            "Swedish",
+            "English"
+          ],
+          "values": [
+            2.0575,
+            1.1237
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Mean characters per token",
+          "labels": [
+            "Swedish",
+            "English"
+          ],
+          "values": [
+            3.6667,
+            5.7822
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_46_tokenization-burden-swedish/results/exp_01_summary.json"
+    }
+  ],
+  "code-switch": [
+    {
+      "source": "Renaissance Labs · Paper 50 · Exp. 1",
+      "url": "/runs/renaissancelabs/paper_50_code-switching-robustness-swedish-llm/",
+      "design": "Inkling 2 Mini · 12 items at each level of language mixing.",
+      "limit": "Accuracy stayed flat while confidence moved. This probe measures answers, not token cost. Count tokens on matched translations separately.",
+      "charts": [
+        {
+          "metric": "Accuracy",
+          "labels": [
+            "0% mixed",
+            "10% mixed",
+            "25% mixed",
+            "50% mixed"
+          ],
+          "values": [
+            50.0,
+            50.0,
+            50.0,
+            50.0
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Mean confidence",
+          "labels": [
+            "0% mixed",
+            "10% mixed",
+            "25% mixed",
+            "50% mixed"
+          ],
+          "values": [
+            96.17,
+            95.17,
+            94.17,
+            92.92
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/runs/renaissancelabs/paper_50_code-switching-robustness-swedish-llm/results/exp_01_summary.json"
+    }
+  ],
+  "memory-budget": [
+    {
+      "source": "DeepSeek · Engram · Table 1",
+      "url": "https://arxiv.org/pdf/2601.07372#page=9",
+      "design": "262B tokens and 3.8B activated parameters. Compare the two 27B models to hold total parameters fixed.",
+      "limit": "Engram 27B shifts capacity from routed experts to lookup memory. The 40B variant also increases total capacity.",
+      "charts": [
+        {
+          "metric": "MMLU · five-shot accuracy",
+          "labels": [
+            "Dense 4B",
+            "MoE 27B",
+            "Engram 27B",
+            "Engram 40B"
+          ],
+          "values": [
+            48.6,
+            57.4,
+            60.4,
+            60.6
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Validation loss",
+          "labels": [
+            "Dense 4B",
+            "MoE 27B",
+            "Engram 27B",
+            "Engram 40B"
+          ],
+          "values": [
+            1.768,
+            1.634,
+            1.622,
+            1.61
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "long-routing": [
+    {
+      "source": "DeepSeek · Engram · Table 2",
+      "url": "https://arxiv.org/pdf/2601.07372#page=12",
+      "design": "27B models · Each starting checkpoint received the same 30B-token context extension to 32K. The MoE 50k and Engram 46k models started at matched loss.",
+      "limit": "Compare domains within a metric. Lower perplexity is better. The experiment varies starting checkpoints and architecture. It does not isolate a training schedule or sparse attention.",
+      "charts": [
+        {
+          "metric": "Books · perplexity",
+          "labels": [
+            "MoE · 50k",
+            "Engram · 41k",
+            "Engram · 46k",
+            "Engram · 50k"
+          ],
+          "values": [
+            4.38,
+            4.37,
+            4.19,
+            4.14
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Papers · perplexity",
+          "labels": [
+            "MoE · 50k",
+            "Engram · 41k",
+            "Engram · 46k",
+            "Engram · 50k"
+          ],
+          "values": [
+            2.91,
+            2.92,
+            2.84,
+            2.82
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Code · perplexity",
+          "labels": [
+            "MoE · 50k",
+            "Engram · 41k",
+            "Engram · 46k",
+            "Engram · 50k"
+          ],
+          "values": [
+            2.49,
+            2.5,
+            2.45,
+            2.44
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "RULER · multi-query accuracy",
+          "labels": [
+            "MoE · 50k",
+            "Engram · 41k",
+            "Engram · 46k",
+            "Engram · 50k"
+          ],
+          "values": [
+            84.2,
+            89.5,
+            97,
+            97
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "restart": [
+    {
+      "source": "Meta · Llama 3 · §3.3.4",
+      "url": "https://arxiv.org/pdf/2407.21783#page=13",
+      "design": "Llama 3 405B · 466 job interruptions over 54 days of pre-training.",
+      "limit": "An interruption count says nothing about checkpoint integrity. Verify state and replay before deciding how far to roll back.",
+      "charts": [
+        {
+          "metric": "Job interruptions",
+          "labels": [
+            "Unexpected",
+            "Planned"
+          ],
+          "values": [
+            419,
+            47
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "repetition": [
+    {
+      "source": "Muennighoff et al. · Table 4",
+      "url": "https://arxiv.org/pdf/2305.16264#page=33",
+      "design": "C4 · 2.8B parameters, 55B tokens seen per run. Each score averages five seeds with fewer unique tokens at higher epoch counts.",
+      "limit": "These are normalized scores averaged over zero to five shots. The paper reports standard errors. Small differences between early epochs may be noise.",
+      "charts": [
+        {
+          "metric": "HellaSwag · normalized score",
+          "labels": [
+            "1 epoch",
+            "2 epochs",
+            "3 epochs",
+            "4 epochs",
+            "5 epochs",
+            "7 epochs",
+            "14 epochs",
+            "44 epochs"
+          ],
+          "values": [
+            24.7,
+            24.6,
+            24.3,
+            24.3,
+            24.3,
+            24.1,
+            22.8,
+            16.7
+          ],
+          "unit": "%",
+          "steps": false,
+          "se": [
+            0.3,
+            0.2,
+            0.1,
+            0,
+            0.3,
+            0.1,
+            0.2,
+            0.4
+          ]
+        },
+        {
+          "metric": "ARC-Easy · normalized score",
+          "labels": [
+            "1 epoch",
+            "2 epochs",
+            "3 epochs",
+            "4 epochs",
+            "5 epochs",
+            "7 epochs",
+            "14 epochs",
+            "44 epochs"
+          ],
+          "values": [
+            44.5,
+            44.9,
+            44.7,
+            44.3,
+            44,
+            44.2,
+            41.4,
+            28.9
+          ],
+          "unit": "%",
+          "steps": false,
+          "se": [
+            0.5,
+            0.4,
+            0.7,
+            0.4,
+            0.5,
+            0.9,
+            0.2,
+            0.7
+          ]
+        }
+      ],
+      "raw": null
+    }
+  ],
+  "compute": [
+    {
+      "source": "DeepMind · Chinchilla · Table 6",
+      "url": "https://arxiv.org/pdf/2203.15556#page=11",
+      "design": "Similar training compute, different allocations. Five-shot MMLU averaged over 57 tasks.",
+      "limit": "The smaller model trained on more tokens. This comparison does not fix every training choice or estimate inference costs.",
+      "charts": [
+        {
+          "metric": "MMLU accuracy",
+          "labels": [
+            "Gopher · 280B",
+            "Chinchilla · 70B"
+          ],
+          "values": [
+            60,
+            67.6
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    }
+  ]
+}
