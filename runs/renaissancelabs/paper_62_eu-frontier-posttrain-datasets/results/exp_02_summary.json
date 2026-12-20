@@ -1,133 +1,69 @@
 {
-  "n_search_queries": 12,
-  "n_unique_candidates": 70,
-  "n_audited": 12,
-  "audit_scores": {
-    "mean": 54.5225,
-    "ci": {
-      "n": 12,
-      "mean": 54.5225,
-      "std": 48.2133,
-      "ci_low": 30.3592,
-      "ci_high": 79.2242
-    },
-    "n": 12
+  "model": "hemma-gemma-4-12b-v0.8-flow",
+  "seed": 17,
+  "llm_calls": {
+    "audits": 8,
+    "generations": 5
   },
-  "org_crosscheck": {
-    "openeurollm": 10,
-    "birgermoell": 10,
-    "naiss-se": 10,
-    "RenaissanceLabsEU": 10
-  },
-  "repos": {
+  "n_candidates": 200,
+  "n_audited": 8,
+  "audit_ids": [
+    "AmanPriyanshu/rlvr-guru-raw-data-extended",
+    "BSC-LT/ALIA-2606-SFT",
+    "RV-CodeBase/dataset",
+    "Raviteja546/reasoning-rlvr-samples",
+    "Yxanul/yxanul-instruct-small",
+    "jaival17/MATH",
+    "sungyub/big-math-rl-verl",
+    "wflying/code-rlvr-15k"
+  ],
+  "suites": {
     "sft": {
-      "raw_rows": 200,
-      "after_exact_dedup": 200,
-      "after_near_dedup": 200,
-      "pre_score": null,
-      "post_score": null,
-      "pre_grade": "A",
-      "post_grade": "A",
-      "post_critical_flags": 0,
-      "paired_n": 200,
-      "mean_lift": 0.0,
-      "lift_ci": {
-        "n": 200,
-        "mean": 0.0,
-        "std": 0.0,
-        "ci_low": 0.0,
-        "ci_high": 0.0
+      "n": 5,
+      "n_parsed": 5,
+      "semantic_flow_mean": 0.45424,
+      "semantic_flow_ci95": [
+        0.40014000000000005,
+        0.5077200000000001
+      ],
+      "text_metric_means": {
+        "burstiness": 6.792,
+        "en_bleed": 0.2,
+        "kanslisvenska_count": 0.0,
+        "kanslisvenska_per_100w": 0.0,
+        "lix": 45.542,
+        "sentences": 15.0,
+        "sv_diacritics_per_100w": 20.802,
+        "ttr": 0.6296999999999999,
+        "words": 224.2
       },
-      "paired_p": 1.0,
-      "publish": {
-        "pushed": true,
-        "repo_id": "RenaissanceLabsEU/eu-frontier-sft",
-        "url": "https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-sft",
-        "filename": "data/train.jsonl",
-        "score": 94.92,
-        "grade": "A",
-        "verdict": "ready"
-      },
-      "spot_check": {
-        "model": "hemma-inkling-2-mini-v0.7",
-        "content": "Rating: **5/10**\n\nIt has a clear, realistic business-translation task and useful context (logistics, Bulgarian sender, foreign partner), but the row is truncated/incomplete: the requested translation/output is cut off (“Ето предложение за превод, ко…”), so quality and verifiability are limited. Good"
-      }
+      "sources": [
+        "BSC-LT/ALIA-2606-SFT",
+        "Yxanul/yxanul-instruct-small"
+      ]
     },
     "dpo": {
-      "raw_rows": 200,
-      "after_exact_dedup": 200,
-      "after_near_dedup": 199,
-      "pre_score": null,
-      "post_score": null,
-      "pre_grade": "B",
-      "post_grade": "B",
-      "post_critical_flags": 0,
-      "paired_n": 199,
-      "mean_lift": 0.0,
-      "lift_ci": {
-        "n": 199,
-        "mean": 0.0,
-        "std": 0.0,
-        "ci_low": 0.0,
-        "ci_high": 0.0
-      },
-      "paired_p": 1.0,
-      "publish": {
-        "pushed": true,
-        "repo_id": "RenaissanceLabsEU/eu-frontier-dpo",
-        "url": "https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-dpo",
-        "filename": "data/train.jsonl",
-        "score": 81.65,
-        "grade": "B",
-        "verdict": "ready"
-      },
-      "spot_check": {
-        "model": "hemma-inkling-2-mini-v0.7",
-        "content": "Quality: **6/10**.\n\nThe prompt is clear and the answer is on-topic (/f/ as a labiodental consonant and practice ideas), but the chosen response is truncated mid-sentence (“es pot pra…”) and includes English practice phrases that may not fit a Catalan learner well. Needs completion and a Catalan-nati"
-      }
+      "n": 0,
+      "n_parsed": 0,
+      "semantic_flow_mean": null,
+      "semantic_flow_ci95": [
+        null,
+        null
+      ],
+      "text_metric_means": {},
+      "sources": []
     },
     "rl": {
-      "raw_rows": 200,
-      "after_exact_dedup": 102,
-      "after_near_dedup": 102,
-      "pre_score": null,
-      "post_score": null,
-      "pre_grade": "D",
-      "post_grade": "A",
-      "post_critical_flags": 0,
-      "paired_n": 102,
-      "mean_lift": 0.12708823529411717,
-      "lift_ci": {
-        "n": 102,
-        "mean": 0.1271,
-        "std": 1.2835,
-        "ci_low": 0.0,
-        "ci_high": 0.3813
-      },
-      "paired_p": 1.0,
-      "publish": {
-        "pushed": true,
-        "repo_id": "RenaissanceLabsEU/eu-frontier-rl",
-        "url": "https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-rl",
-        "filename": "data/train.jsonl",
-        "score": 94.94,
-        "grade": "A",
-        "verdict": "ready"
-      },
-      "spot_check": {
-        "model": "hemma-inkling-2-mini-v0.7",
-        "content": "6/10 — the geometry problem is well-posed and the answer is plausible, but the stated difficulty (0/8) and band (0) appear mismatched for a multi-point circle/intersection configuration."
-      }
+      "n": 0,
+      "n_parsed": 0,
+      "semantic_flow_mean": null,
+      "semantic_flow_ci95": [
+        null,
+        null
+      ],
+      "text_metric_means": {},
+      "sources": []
     }
   },
-  "h1": {
-    "candidates_ge_100_rows": 70,
-    "audited": 12,
-    "top_audit_score": 98.5
-  },
-  "h3": {
-    "sft": false,
-    "dpo": false,
-    "rl": false
-  }
+  "pairwise_diffs": []
 }
