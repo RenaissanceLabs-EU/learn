@@ -1,43 +1,119 @@
 {
-  "experiment": "exp_01_discovery_audit",
-  "n_queries": 12,
-  "n_candidates_unique": 245,
-  "n_audited": 8,
-  "n_audit_failures": 0,
-  "n_passed": 2,
-  "pass_rate": 0.25,
-  "score_mean": 32.458749999999995,
-  "score_ci": {
-    "n": 8,
-    "mean": 32.4587,
-    "std": 45.8803,
-    "ci_low": 8.1687,
-    "ci_high": 64.285
+  "categories": {
+    "sft": {
+      "n_candidates": 2,
+      "n_rows_deduped": 200,
+      "sources": [
+        "Yxanul/yxanul-instruct-small",
+        "BSC-LT/ALIA-2606-SFT"
+      ],
+      "audit_score_mean": 97.16,
+      "audit_score_ci": {
+        "n": 2,
+        "mean": 97.16,
+        "std": 3.578,
+        "ci_low": 94.63,
+        "ci_high": 99.69
+      },
+      "row_words_ci": {
+        "n": 150,
+        "mean": 298.5,
+        "std": 190.5488,
+        "ci_low": 271.9067,
+        "ci_high": 333.0867
+      },
+      "row_lix_ci": {
+        "n": 150,
+        "mean": 47.0984,
+        "std": 10.3384,
+        "ci_low": 45.4442,
+        "ci_high": 48.7468
+      },
+      "row_ttr_ci": {
+        "n": 150,
+        "mean": 0.4861,
+        "std": 0.1014,
+        "ci_low": 0.4699,
+        "ci_high": 0.5024
+      }
+    },
+    "dpo": {
+      "n_candidates": 2,
+      "n_rows_deduped": 170,
+      "sources": [
+        "eternis/1en-dpo-preference-pairs",
+        "pyamy/dpo-pairrm-preferences-llama3"
+      ],
+      "audit_score_mean": 84.85499999999999,
+      "audit_score_ci": {
+        "n": 2,
+        "mean": 84.855,
+        "std": 7.7428,
+        "ci_low": 79.38,
+        "ci_high": 90.33
+      },
+      "row_words_ci": {
+        "n": 150,
+        "mean": 26.4267,
+        "std": 10.4992,
+        "ci_low": 24.7,
+        "ci_high": 28.1333
+      },
+      "row_lix_ci": {
+        "n": 150,
+        "mean": 46.9681,
+        "std": 14.2023,
+        "ci_low": 44.6181,
+        "ci_high": 49.3171
+      },
+      "row_ttr_ci": {
+        "n": 150,
+        "mean": 0.9109,
+        "std": 0.0974,
+        "ci_low": 0.8955,
+        "ci_high": 0.9255
+      }
+    },
+    "rl": {
+      "n_candidates": 2,
+      "n_rows_deduped": 0,
+      "sources": [
+        "RV-CodeBase/dataset",
+        "Raviteja546/reasoning-rlvr-samples"
+      ],
+      "audit_score_mean": 0.0,
+      "audit_score_ci": {
+        "n": 2,
+        "mean": 0.0,
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
+      }
+    }
   },
-  "license_class_distribution": {
-    "permissive": 8
+  "publish": {
+    "sft": {
+      "pushed": true,
+      "repo_id": "RenaissanceLabsEU/eu-frontier-sft",
+      "url": "https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-sft",
+      "filename": "data/train.jsonl",
+      "score": 95.73,
+      "grade": "A",
+      "verdict": "ready"
+    },
+    "dpo": {
+      "pushed": true,
+      "repo_id": "RenaissanceLabsEU/eu-frontier-dpo",
+      "url": "https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-dpo",
+      "filename": "data/train.jsonl",
+      "score": 81.75,
+      "grade": "B",
+      "verdict": "ready"
+    },
+    "rl": {
+      "published": false,
+      "reason": "no cleaned rows"
+    }
   },
-  "language_coverage": {
-    "en": 5,
-    "ca": 1,
-    "es": 1,
-    "eu": 1,
-    "gl": 1
-  },
-  "h3_eu_vs_en": {
-    "n_eu": 1,
-    "n_en_only": 4,
-    "eu_mean": 94.63,
-    "en_only_mean": 16.3375,
-    "mean_diff": 78.29249999999999,
-    "permutation_p": 0.20255948810237953,
-    "test": "unpaired two-sample permutation (n_perm=5000, seed=0)"
-  },
-  "h1": {
-    "candidates_found": 245,
-    "audited": 8,
-    "passed": 2,
-    "pass_rate": 0.25,
-    "verdict": "H1_not_supported"
-  }
+  "card_model": "naiss-se/hemma-gemma-4-12b-v0.8-flow"
 }

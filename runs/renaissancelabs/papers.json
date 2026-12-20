@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 05:00 UTC",
+  "updated_at": "2026-12-20 05:11 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -899,11 +899,11 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "98.5",
-      "updated_at": "2026-12-20 03:32 UTC",
+      "elapsed_min": "88.2",
+      "updated_at": "2026-12-20 05:00 UTC",
       "quality_score": 60.0,
       "is_living": true,
-      "iterations": 16,
+      "iterations": 17,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/paper.pdf"
     },
