@@ -1,19 +1,15 @@
-1. **Discovery vs. assembly candidate count mismatch:** exp_01 reports `n_candidates_unique=245`, but exp_02 reports `n_candidates=200` (and `n_audited=8`). The paper never reconciles why assembly considered 200 of 245; state the filtering step or report both numbers explicitly.
+1. **DPO publish-state contradiction is unresolved, not just noted.** Exp 1 records `dpo.pushed=true, score=81.75, grade=B, verdict=ready`, while Exp 2 records `pushed=false, score=66.76, grade=D, verdict=needs_cleaning` (gate blocked, 250/250 rows invalid, 99.6% duplicates). The draft asserts DPO is "blocked" and "not published" while citing exp_01's "pushed" record as a conflict — it must state which record governs and reconcile/delete the stale pushed record before any reader trusts the claim.
 
-2. **H3 split not reconciled with coverage dict:** language_coverage shows 4 non-English tags (ca, es, eu, gl), yet the H3 test uses n_eu=1 vs n_en_only=4. The paper flags this but does not explain how the 4 non-English tags map to the test's EU/non-EU split (e.g., is `es`/`ca`/`gl` counted as "en_only"?). Report the exact classification rule.
+2. **RL row counts are inconsistent across files.** Exp 1: `rl.n_rows_deduped=0`; Exp 2: `n_rows_clean=0` (gate blocked, 0 rows < min_rows=100); Exp 3: `rl_rows_clean=100` with `publish_rl.pushed=false` (score 0.0, IndexError). The draft says RL is "not published (0.0 score)" but never reconciles the 100 cleaned rows in exp_03 with the 0-row gates in exp_01/02. Fix: report per-experiment counts explicitly.
 
-3. **DPO side-note double-counting:** `gr-zayd/gemini-small-dpo-pairs` appears with search-hit score 0.481 (shapes []) and audited score 0.0 (grade F, critical_flags null). The paper presents both but never explains the discrepancy (search-hit score vs. audit score); clarify which is authoritative and why.
+3. **Figure 1 is unsupported.** The embedded figure has no underlying data file or caption ("No underlying data file or caption for this"). Any numbers in the figure are unverifiable; either supply the data/caption or remove the figure.
 
-4. **No confidence interval for the 25.0% pass rate** (2/8). Report a Wilson/Clopper-Pearson interval; the wide score CI [8.1687, 64.285] is reported but the pass-rate uncertainty is not.
+4. **Missing confidence intervals / uncertainty.** The draft reports point scores (95.73, 96.98, 66.76, 0.0) without the CIs present in the JSONs (e.g., exp_01 SFT audit CI 94.63–99.69; exp_02 SFT audit CI 94.63–99.85, model ratings CI [0.0, 4.0]; exp_03 judge ratings CI [1.0, 1.0]). Report CIs or state why they are omitted.
 
-5. **Unsupported causal framing:** the abstract/§5 describe the boxed-vs-plain ablation as testing whether an explicit `\boxed{}` instruction improves exact-match accuracy, but n_prompts=0, llm_calls=0, and both conditions are null — the claim is untestable. The paper does acknowledge this; ensure no sentence elsewhere implies a positive or negative result for the ablation.
+5. **Unsupported/unverified claims.** The draft says "Every number below is reported verbatim" but omits material results: exp_02 SFT model_mean=2.0 (ratings [0.0, 4.0]), DPO model_mean=0.0, paired_comparison diffs (-78.06, -58.27; p=0.4909), exp_03 judge ratings (1.0/1.0), paired diffs (-86.98, +10.0; p=1.0), and exp_03 text stats (RL LIX 38.624 vs SFT 46.808). Either report these or scope the "verbatim" claim.
 
-6. **"Only candidate above the 80 gate alongside one other"** — 2 passed, but the paper does not name the two passing candidates or their scores; report them (one is the 94.63 EU-tagged candidate; the other is unidentified).
+6. **No limitations section.** Missing: small n (2–3 candidates per category), single judge model (`naiss-se/hemma-gemma-4-12b-v0.8-flow`), no human evaluation, DPO/RL suites effectively unusable (0 valid rows / gate crash), and the RL-format ablation explicitly not re-verified. Add a limitations paragraph and a "not evaluated" list.
 
-7. **Missing provenance/reproducibility details:** no exact query list, no seed for discovery, no code/config hashes for the three JSONs; the "verbatim" claim is unverifiable beyond the JSON summaries. Add a reproducibility appendix.
+7. **Causal/quality claims overreach.** "SFT suite is the only suite that clears the publish gate" is contradicted by exp_01's DPO `pushed=true` record; and exp_03's RL receipt shows the gate crashed (`IndexError` in `eval_posttrain`), so "score 0.0" reflects a crash, not a measured quality failure — do not present it as a measured low score. Rephrase as "gate error / no valid rows."
 
-8. **Figures unverifiable:** Figure 1 and Figure 2 are referenced but no underlying data/captions are provided; either supply the figure data or remove the references.
-
-9. **Minor:** H1 falsifier wording ("fewer than 12 candidates") is technically satisfied (245 ≥ 12) while the pass-rate prong fails; the verdict is correct but the falsifier is mis-specified — restate it as "<12 audited or >40% failing audit."
-
-10. **No publish-gate evidence:** the paper correctly states the gate was not run; keep this prominent — do not let the abstract's "not supported" framing be read as a publishable-suite result. No `eu-frontier-*` repo should be claimed as created or re-published.
+8. **Model identity is consistent but unverified.** All experiments use `naiss-se/hemma-gemma-4-12b-v0.8-flow`; the draft never states this, so readers cannot assess judge bias. State the judge model and that all ratings derive from a single model.
