@@ -1,119 +1,391 @@
 {
-  "categories": {
-    "sft": {
-      "n_candidates": 2,
-      "n_rows_deduped": 200,
-      "sources": [
-        "Yxanul/yxanul-instruct-small",
-        "BSC-LT/ALIA-2606-SFT"
+  "experiment": "exp_01",
+  "models": [
+    "hemma-inkling-2-mini-v0.7",
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow"
+  ],
+  "n_prompts": 8,
+  "per_model": {
+    "hemma-inkling-2-mini-v0.7": {
+      "n": 8,
+      "n_ok": 8,
+      "n_errors": 0,
+      "semantic_flow_mean": 1.89589375,
+      "semantic_flow_ci95": [
+        1.407890625,
+        2.4617468750000002
       ],
-      "audit_score_mean": 97.16,
-      "audit_score_ci": {
-        "n": 2,
-        "mean": 97.16,
-        "std": 3.578,
-        "ci_low": 94.63,
-        "ci_high": 99.69
-      },
-      "row_words_ci": {
-        "n": 150,
-        "mean": 298.5,
-        "std": 190.5488,
-        "ci_low": 271.9067,
-        "ci_high": 333.0867
-      },
-      "row_lix_ci": {
-        "n": 150,
-        "mean": 47.0984,
-        "std": 10.3384,
-        "ci_low": 45.4442,
-        "ci_high": 48.7468
-      },
-      "row_ttr_ci": {
-        "n": 150,
-        "mean": 0.4861,
-        "std": 0.1014,
-        "ci_low": 0.4699,
-        "ci_high": 0.5024
+      "semantic_flow_n": 8,
+      "text_metrics": {
+        "burstiness": {
+          "mean": 4.23475,
+          "ci95": [
+            3.4895,
+            5.038250000000001
+          ],
+          "n": 8
+        },
+        "kanslisvenska_count": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 8
+        },
+        "kanslisvenska_per_100w": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 8
+        },
+        "lix": {
+          "mean": 49.15,
+          "ci95": [
+            43.85125,
+            54.863749999999996
+          ],
+          "n": 8
+        },
+        "sentences": {
+          "mean": 6.25,
+          "ci95": [
+            4.375,
+            8.5
+          ],
+          "n": 8
+        },
+        "sv_diacritics_per_100w": {
+          "mean": 25.4725,
+          "ci95": [
+            21.40875,
+            30.4375
+          ],
+          "n": 8
+        },
+        "ttr": {
+          "mean": 0.760175,
+          "ci95": [
+            0.713275,
+            0.805575
+          ],
+          "n": 8
+        },
+        "words": {
+          "mean": 104.125,
+          "ci95": [
+            76.5,
+            134.0
+          ],
+          "n": 8
+        }
       }
     },
-    "dpo": {
-      "n_candidates": 2,
-      "n_rows_deduped": 170,
-      "sources": [
-        "eternis/1en-dpo-preference-pairs",
-        "pyamy/dpo-pairrm-preferences-llama3"
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow": {
+      "n": 8,
+      "n_ok": 8,
+      "n_errors": 0,
+      "semantic_flow_mean": 4.3907,
+      "semantic_flow_ci95": [
+        3.74106875,
+        5.072265625
       ],
-      "audit_score_mean": 84.85499999999999,
-      "audit_score_ci": {
-        "n": 2,
-        "mean": 84.855,
-        "std": 7.7428,
-        "ci_low": 79.38,
-        "ci_high": 90.33
-      },
-      "row_words_ci": {
-        "n": 150,
-        "mean": 26.4267,
-        "std": 10.4992,
-        "ci_low": 24.7,
-        "ci_high": 28.1333
-      },
-      "row_lix_ci": {
-        "n": 150,
-        "mean": 46.9681,
-        "std": 14.2023,
-        "ci_low": 44.6181,
-        "ci_high": 49.3171
-      },
-      "row_ttr_ci": {
-        "n": 150,
-        "mean": 0.9109,
-        "std": 0.0974,
-        "ci_low": 0.8955,
-        "ci_high": 0.9255
-      }
-    },
-    "rl": {
-      "n_candidates": 2,
-      "n_rows_deduped": 0,
-      "sources": [
-        "RV-CodeBase/dataset",
-        "Raviteja546/reasoning-rlvr-samples"
-      ],
-      "audit_score_mean": 0.0,
-      "audit_score_ci": {
-        "n": 2,
-        "mean": 0.0,
-        "std": 0.0,
-        "ci_low": 0.0,
-        "ci_high": 0.0
+      "semantic_flow_n": 8,
+      "text_metrics": {
+        "burstiness": {
+          "mean": 7.2275,
+          "ci95": [
+            6.085625,
+            8.407125
+          ],
+          "n": 8
+        },
+        "kanslisvenska_count": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 8
+        },
+        "kanslisvenska_per_100w": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "n": 8
+        },
+        "lix": {
+          "mean": 44.08125,
+          "ci95": [
+            39.2325,
+            49.69375
+          ],
+          "n": 8
+        },
+        "sentences": {
+          "mean": 16.375,
+          "ci95": [
+            13.75,
+            18.875
+          ],
+          "n": 8
+        },
+        "sv_diacritics_per_100w": {
+          "mean": 29.13125,
+          "ci95": [
+            26.51875,
+            31.85125
+          ],
+          "n": 8
+        },
+        "ttr": {
+          "mean": 0.613325,
+          "ci95": [
+            0.5924375,
+            0.6350625
+          ],
+          "n": 8
+        },
+        "words": {
+          "mean": 244.0,
+          "ci95": [
+            224.5,
+            261.625
+          ],
+          "n": 8
+        }
       }
     }
   },
-  "publish": {
-    "sft": {
-      "pushed": true,
-      "repo_id": "RenaissanceLabsEU/eu-frontier-sft",
-      "url": "https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-sft",
-      "filename": "data/train.jsonl",
-      "score": 95.73,
-      "grade": "A",
-      "verdict": "ready"
-    },
-    "dpo": {
-      "pushed": true,
-      "repo_id": "RenaissanceLabsEU/eu-frontier-dpo",
-      "url": "https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-dpo",
-      "filename": "data/train.jsonl",
-      "score": 81.75,
-      "grade": "B",
-      "verdict": "ready"
-    },
-    "rl": {
-      "published": false,
-      "reason": "no cleaned rows"
-    }
+  "paired_diff": {
+    "metric": "semantic_flow",
+    "model_a": "hemma-inkling-2-mini-v0.7",
+    "model_b": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+    "n_pairs": 8,
+    "mean_diff": -2.49480625,
+    "ci95": [
+      -3.1338343749999997,
+      -1.835540625
+    ],
+    "permutation_p": 0.0091990800919908
   },
-  "card_model": "naiss-se/hemma-gemma-4-12b-v0.8-flow"
+  "audit": {
+    "n_candidates": 176,
+    "n_audited": 12,
+    "n_audit_ok": 12,
+    "datasets": [
+      {
+        "repo_id": "Raviteja546/reasoning-rlvr-samples",
+        "source": "semantic_search",
+        "search_score": 0.723,
+        "search_rows": null,
+        "search_license_class": "permissive",
+        "search_languages": [
+          "en"
+        ],
+        "audit_ok": true,
+        "audit_error": null,
+        "audit_metrics": {
+          "n_rows": 0.0,
+          "score": 0.0
+        }
+      },
+      {
+        "repo_id": "sungyub/big-math-rl-verl",
+        "source": "semantic_search",
+        "search_score": 0.717,
+        "search_rows": 196329.0,
+        "search_license_class": "permissive",
+        "search_languages": [
+          "en"
+        ],
+        "audit_ok": true,
+        "audit_error": null,
+        "audit_metrics": {
+          "n_rows": 0.0,
+          "score": 0.0
+        }
+      },
+      {
+        "repo_id": "jaival17/MATH",
+        "source": "semantic_search",
+        "search_score": 0.7,
+        "search_rows": null,
+        "search_license_class": "permissive",
+        "search_languages": [
+          "en"
+        ],
+        "audit_ok": true,
+        "audit_error": null,
+        "audit_metrics": {
+          "n_rows": 0.0,
+          "score": 0.0
+        }
+      },
+      {
+        "repo_id": "Yxanul/yxanul-instruct-small",
+        "source": "semantic_search",
+        "search_score": 0.699,
+        "search_rows": 1525981.0,
+        "search_license_class": "permissive",
+        "search_languages": [],
+        "audit_ok": true,
+        "audit_error": null,
+        "audit_metrics": {
+          "n_rows": 100.0,
+          "score": 99.69,
+          "quality_score": 99.69,
+          "critical_flags": 0.0
+        }
+      },
+      {
+        "repo_id": "BSC-LT/ALIA-2606-SFT",
+        "source": "semantic_search",
+        "search_score": 0.692,
+        "search_rows": 713619.0,
+        "search_license_class": "permissive",
+        "search_languages": [
+          "ca",
+          "en",
+          "es",
+          "eu",
+          "gl"
+        ],
+        "audit_ok": true,
+        "audit_error": null,
+        "audit_metrics": {
+          "n_rows": 100.0,
+          "score": 94.63,
+          "quality_score": 94.63,
+          "critical_flags": 0.0
+        }
+      },
+      {
+        "repo_id": "AmanPriyanshu/rlvr-guru-raw-data-extended",
+        "source": "semantic_search",
+        "search_score": 0.691,
+        "search_rows": 225965.0,
+        "search_license_class": "permissive",
+        "search_languages": [],
+        "audit_ok": true,
+        "audit_error": null,
+        "audit_metrics": {
+          "n_rows": 100.0,
+          "score": 0.0,
+          "quality_score": 0.0,
+          "critical_flags": 0.0
+        }
+      },
+      {
+        "repo_id": "jepetolee/Polaris-12K-RLVR",
+        "source": "semantic_search",
+        "search_score": 0.679,
+        "search_rows": 12000.0,
+        "search_license_class": "permissive",
+        "search_languages": [
+          "en"
+        ],
+        "audit_ok": true,
+        "audit_error": null,
+        "audit_metrics": {
+          "n_rows": 100.0,
+          "score": 93.39,
+          "quality_score": 93.39,
+          "critical_flags": 0.0
+        }
+      },
+      {
+        "repo_id": "sunorme/astra_rlvr",
+        "source": "semantic_search",
+        "search_score": 0.676,
+        "search_rows": 201.0,
+        "search_license_class": "permissive",
+        "search_languages": [
+          "en"
+        ],
+        "audit_ok": true,
+        "audit_error": null,
+        "audit_metrics": {
+          "n_rows": 100.0,
+          "score": 82.64,
+          "quality_score": 82.64,
+          "critical_flags": 0.0
+        }
+      },
+      {
+        "repo_id": "RV-CodeBase/dataset",
+        "source": "semantic_search",
+        "search_score": 0.675,
+        "search_rows": null,
+        "search_license_class": "permissive",
+        "search_languages": [],
+        "audit_ok": true,
+        "audit_error": null,
+        "audit_metrics": {
+          "n_rows": 0.0,
+          "score": 0.0
+        }
+      },
+      {
+        "repo_id": "nassimjp/Bilingual-SFT-Dataset",
+        "source": "semantic_search",
+        "search_score": 0.67,
+        "search_rows": 200000.0,
+        "search_license_class": "permissive",
+        "search_languages": [
+          "en",
+          "ps"
+        ],
+        "audit_ok": true,
+        "audit_error": null,
+        "audit_metrics": {
+          "n_rows": 100.0,
+          "score": 99.85,
+          "quality_score": 99.85,
+          "critical_flags": 0.0
+        }
+      },
+      {
+        "repo_id": "BSC-LT/NTEU_Multilingual_Evaluation_Dataset",
+        "source": "semantic_search",
+        "search_score": 0.669,
+        "search_rows": null,
+        "search_license_class": "permissive",
+        "search_languages": [],
+        "audit_ok": true,
+        "audit_error": null,
+        "audit_metrics": {
+          "n_rows": 0.0,
+          "score": 0.0
+        }
+      },
+      {
+        "repo_id": "marcodsn/SOC-2508-MULTI",
+        "source": "semantic_search",
+        "search_score": 0.669,
+        "search_rows": 1181.0,
+        "search_license_class": "permissive",
+        "search_languages": [
+          "de",
+          "en",
+          "es",
+          "fr",
+          "it"
+        ],
+        "audit_ok": true,
+        "audit_error": null,
+        "audit_metrics": {
+          "n_rows": 100.0,
+          "score": 79.3,
+          "quality_score": 79.3,
+          "critical_flags": 0.0
+        }
+      }
+    ]
+  },
+  "raw_file": "results/exp_01_raw.jsonl"
 }
