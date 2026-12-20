@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 08:50 UTC",
+  "updated_at": "2026-12-20 08:54 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -909,19 +909,22 @@
     },
     {
       "paper_id": "paper_63_sv-childrens-book-hemma-ensemble",
-      "title": "Paper 63 Sv Childrens Book Hemma Ensemble",
-      "abstract": "",
-      "status": "running",
-      "exps_ok": 0,
-      "figures": [],
-      "has_pdf": false,
-      "elapsed_min": "—",
-      "updated_at": "2026-12-20 08:48 UTC",
-      "quality_score": null,
+      "title": "Vilda och Norrskenslyktan — En svensk barnbok skriven av NAISS Hemma-modeller",
+      "abstract": "This open experiment tests our strongest locally trained NAISS Swedish models (`naiss-se/hemma-gemma-4-12b-v0.8-flow`, `naiss-se/hemma-gemma-4-12b-v0.7`, and `naiss-se/hemma-prelude-9b-v0.4`) on collaborative long-form Swedish creative writing: authoring a complete 6-chapter Nordic children's book (*Vilda och Norrskenslyktan*, **1496 words**, mean **LIX 24.7**, **0** English-bleed chapters, **0** bureaucratic *kanslisvenska* slips) on a single 32 GB Apple Silicon Mac mini. Every chapter is explicitly attributed to the model that wrote it and paired with deterministic Swedish readability metrics and `naiss-se/sv-embed-saga-v2` semantic flow scores for transparent human auditing.",
+      "status": "published",
+      "exps_ok": 1,
+      "figures": [
+        "fig1_main_results.png",
+        "fig2_ablation.png"
+      ],
+      "has_pdf": true,
+      "elapsed_min": "2.6",
+      "updated_at": "2026-12-20 08:54 UTC",
+      "quality_score": 92.0,
       "is_living": false,
       "iterations": 1,
-      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/",
-      "pdf_url": ""
+      "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_63_sv-childrens-book-hemma-ensemble/",
+      "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_63_sv-childrens-book-hemma-ensemble/paper.pdf"
     },
     {
       "paper_id": "paper_63_swedish-machine-authorship-fingerprints",
