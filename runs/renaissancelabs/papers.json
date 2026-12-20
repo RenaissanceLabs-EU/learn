@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 00:39 UTC",
+  "updated_at": "2026-12-20 00:44 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -891,7 +891,7 @@
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
       "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
-      "abstract": "This iteration re-runs the discovery → audit → clean → re-audit → publish-gate pipeline for real, permissively licensed European post-training datasets (SFT chat, DPO preference, verifiable RLVR). Discovery used `lab_tools.semantic_search_hf_datasets` (open-only, permissive-only, min_rows=100) plus `list_org_datasets` over `openeurollm`, `birgermoell`, `naiss-se`, and `RenaissanceLabsEU`. The deduplicated pool is reported as **253 candidates in a prior iteration** (not present in the provided JSONs); the provided `exp_02_summary.json` reports discovery counts of **sft: 19, dpo: 13, rl: 15 (= 47)** — the two figures are not reconciled and the 253 figure is retained only as a prior-iteration attribution, not as a verified count. Only **12** candidates were audited (`audit_hf_dataset_sample`, max_rows=150, dtype=auto), all permissively licensed. The arithmetic mean of the 12 audited scores is **75.30** (derived; C1 71.0183, C2 79.5767). In the C1/C2 paired design, C1 mean is **71.0183** (CI [42.0167, 91.6267], n=6) vs. C2 **79.5767** (CI [47.1767, 97.6283], n=6); the paired difference (C1 − C2) is **−7.87** (n=5 pairs, permutation p=0.2386; derived 95% CI ≈ [−22.95, +7.21], see §4) — not significant. **H1 is not met**: 3/6 C1 candidates score ≥80 with 0 critical flags (0.50, below both the ≥0.60 and the ≥0.80 thresholds). Suite assembly produced **400 SFT / 210 DPO / 248 RL rows**, but the publish gate blocked all three: SFT score **68.51** (grade D), DPO **66.76** (grade D), RL **0.0** (grade F — a pipeline error, not a measurement). **0 rows published.** H2 and H3 are not met. All evaluated models are treated strictly as released black-box endpoints; the audit is rule/embedding-based, and the only model-judged component is the exp_03 ablation judge (`naiss-se/hemma-gemma-4-12b-v0.8-flow`), which scored **12 judged rows** (n_raw=6 + n_clean=6).",
+      "abstract": "This iteration re-runs the discovery → audit → clean → re-audit → publish-gate pipeline for real, permissively licensed European post-training datasets (SFT chat, DPO preference pairs, verifiable RLVR tasks). Discovery via `lab_tools.semantic_search_hf_datasets` plus org listings over `openeurollm`, `birgermoell`, `naiss-se`, and `RenaissanceLabsEU` returned **283 candidates** (exp_01). **12 candidates were audited** in exp_01 (`audit_hf_dataset_sample`, max_rows=150, dtype=auto); all 12 are permissively licensed. **6/12 candidates pass the H1 bar** (score ≥ 80, 0 critical flags) — below the ≥12 threshold, so **H1 is falsified in exp_01** (`h1_pass=false`). exp_02 reports a different audited pool (**14 audited, 12 passing**, `h1_pass=true`) with **12 listed arm-A scores** and an arm-A CI of n=14, mean **82.2371**, CI [67.4493, 92.0586]; the two experiments use different arm definitions/pools and are **not reconciled**. The exp_01 arm-B aggregate is mean **52.7825** (n=12, CI [28.835, 78.12], std 47.4972). **H2 is not met** in either experiment (exp_01: arm A n=0, paired_n=0, permutation p=null; exp_02: arm B empty, `paired_permutation_p_H2=null`, `h2_pass=false`). The publish gate **pushed SFT** (`RenaissanceLabsEU/eu-frontier-sft`, score **89.25**, grade B, verdict ready, 0 critical flags) but **blocked DPO and RL** (0 rows each, below min_rows=100). **H3 is not met** (`h3_pass=false`, exp_02). The exp_03 ablation (auto vs. explicit dtype) is **not significant** (mean Δ explicit−auto = **−8.1687**, paired permutation p=1.0, n=8) and the explicit-dtype hypothesis is **falsified** (`h_ablation_pass=false`). **No model-judged rows were produced** (n_llm_calls=0; preference_judge n=0; rl_judge n=0; spot_check_n=0), and the exp_03 judge model `naiss-se/hemma-gemma-4-12b-v0.8-flow` was **never invoked**. All evaluated models are treated strictly as released black-box endpoints.",
       "status": "published",
       "exps_ok": 3,
       "figures": [
@@ -899,11 +899,11 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "66.5",
-      "updated_at": "2026-12-19 23:54 UTC",
-      "quality_score": 73.8,
+      "elapsed_min": "49.2",
+      "updated_at": "2026-12-20 00:44 UTC",
+      "quality_score": 65.8,
       "is_living": true,
-      "iterations": 13,
+      "iterations": 14,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/paper.pdf"
     },
