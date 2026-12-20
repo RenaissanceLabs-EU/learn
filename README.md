@@ -20,3 +20,9 @@ python3 tools/serve.py 8791       # http://localhost:8791
 ```
 
 Videos are not stored in this repository (about 2 GB). The player reads `<media_base>/<film-id>.mp4`; set `media_base` in `data/site.json` to wherever the files are hosted.
+
+## Open Research
+
+The interactive training loop lives at `/research/`. Learn builds the page with its own navigation and indexes each question for site search. The checked-in reader and data work without a second checkout.
+
+To refresh from a built [Open Research export](https://github.com/RenaissanceLabs-EU/open-research), run `python3 tools/research.py ../open-problems` from the Learn root, then rebuild Learn. The importer refreshes the reader, briefs and template. Keep Learn-specific links and styles in `tools/research.py`, `research/learn.js` and `research/learn.css`. Check the generated diff before committing, since the full site builder recreates directories including notes.

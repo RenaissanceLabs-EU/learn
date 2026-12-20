@@ -10,6 +10,8 @@ Usage: python3 tools/build.py
 """
 import datetime, glob, html, json, os, random, re, shutil, sys
 
+import research
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 os.chdir(ROOT)
 SITE = "https://learn.renaissancelabs.eu"
@@ -525,7 +527,7 @@ def home(films, lessons, notes=None):
 <section class="wrap block">
   <header class="sec-h"><p class="eyebrow">The course</p><h2>From tokens to frontier runs</h2><p class="lede">Sixteen short lessons in four parts. Each one ends with the film chapters that cover the same ground.</p></header>
   <div class="lgrid">{path_cards}</div>
-  <p class="more"><a href="/models/">See the full course map</a></p>
+  <p class="more"><a href="/models/">See the full course map</a> · <a href="/research/">Try the Open Research experiments</a></p>
 </section>
 <section class="wrap block">
   <header class="sec-h"><p class="eyebrow">Minds</p><h2>The human side of intelligence</h2><p class="lede">Memory is rebuilt every time we use it. Fear and shame are signals, not verdicts. These films take the research seriously and the viewer gently.</p></header>
@@ -579,7 +581,7 @@ def lessons_page(lessons):
 <section class="head-band models"><div class="wrap">
   <p class="eyebrow">Course</p><h1>All lessons</h1>
   <p class="lede">{len(lessons)} written lessons on how large language models are built and trained, about {total_min // 60} hours of reading in total. Read them in order or jump to what you need. Each one links to the films that cover the same ground.</p>
-  <p class="cta"><a class="btn" href="/lessons/{first["id"]}/">Start with lesson 1</a><a class="btn ghost" href="/models/">Course map and films</a></p>
+  <p class="cta"><a class="btn" href="/lessons/{first["id"]}/">Start with lesson 1</a><a class="btn ghost" href="/models/">Course map and films</a><a class="btn ghost" href="/research/">Open Research</a></p>
 </div></section>
 <div class="wrap">{"".join(parts)}</div>"""
     page("/lessons/", "All lessons · a course on training LLMs · Learn", f"{len(lessons)} lessons on how large language models are trained, from tokens and attention to pre-training, post-training and GPUs.", c, image="models")
@@ -654,7 +656,7 @@ def lesson_page(l, lessons, films):
   <p class="meta"><span>{esc(l["level"])}</span><span>{l["minutes"]} min read</span>{f"<span>{len(rf)} film chapters</span>" if rf else ""}</p>
 </div></header>
 <div class="wrap lesson-grid">
-  <div class="prose">{l["html"]}{watch}{src}</div>
+  <div class="prose">{l["html"]}{research.related(l["id"])}{watch}{src}</div>
   <aside class="toc" aria-label="On this page"><p>On this page</p><ol>{toc}</ol></aside>
 </div>
 <div class="wrap">{relhtml}{nav}</div>
@@ -989,13 +991,13 @@ def recipes_page(recipes):
     cards = "".join(
 recipe_card(r) for r in recipes.values())
     c = f"""<section class="wrap block"><header class="sec-h"><p class="eyebrow">Recipes</p><h1>Training runs you can reproduce</h1>
-<p class="lede">Each recipe is a card: the data, the compute, the settings and the launch script, with what you should see along the way. Run one, change one, and report what happened.</p></header>
+<p class="lede">Each recipe is a card: the data, the compute, the settings and the launch script, with what you should see along the way. Run one, change one, and report what happened.</p><p><a href="/research/">Find an experiment in Open Research →</a></p></header>
 {topic_strip(recipes.values())}<div class="ngrid">{cards}</div></section>"""
     page("/recipes/", "Recipes · Reproducible training runs · Renaissance Labs", "Reproducible training runs as cards: data, compute, settings, launch scripts and expected results.", c, image="home")
 
 
 def machine_files(films, lessons, gloss, notes, recipes=None, tags=()):
-    urls = ["/capabilities/"] + [f"/capabilities/{c['id']}/" for c in CAPS] + ["/", "/models/", "/lessons/", "/minds/", "/films/", "/glossary/", "/about/", "/notes/"] + [f"/notes/{i}/" for i in notes] + ["/recipes/"] + [f"/recipes/{i}/" for i in (recipes or {})] + ["/tags/"] + [f"/tags/{t}/" for t in tags] + [f"/lessons/{i}/" for i in lessons] + [f"/films/{i}/" for i in films]
+    urls = ["/research/", "/capabilities/"] + [f"/capabilities/{c['id']}/" for c in CAPS] + ["/", "/models/", "/lessons/", "/minds/", "/films/", "/glossary/", "/about/", "/notes/"] + [f"/notes/{i}/" for i in notes] + ["/recipes/"] + [f"/recipes/{i}/" for i in (recipes or {})] + ["/tags/"] + [f"/tags/{t}/" for t in tags] + [f"/lessons/{i}/" for i in lessons] + [f"/films/{i}/" for i in films]
     write("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
           "".join(f"<url><loc>{SITE}{u}</loc><lastmod>{BUILD}</lastmod></url>\n" for u in urls) + "</urlset>\n")
     write("robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITE}/sitemap.xml\n")
@@ -1004,6 +1006,7 @@ def machine_files(films, lessons, gloss, notes, recipes=None, tags=()):
     lines = ["# Renaissance Labs · Learn", "", "> Films and lessons on how language models are trained and how human minds work. Free, sourced, in plain language.", "", "## Course"]
     lines += [f"- [{l['title']}]({SITE}/lessons/{i}/): {l['summary']}" for i, l in lessons.items()]
     lines += ["", "## Notes"] + [f"- [{n['title']}]({SITE}/notes/{i}/): {n['summary']}" for i, n in notes.items()]
+    lines += ["", "## Open Research", f"- [Interactive experiments]({SITE}/research/)"]
     lines += ["", "## Recipes"] + [f"- [{r['title']}]({SITE}/recipes/{i}/): {r['lede']}" for i, r in (recipes or {}).items()]
     lines += ["", "## Capabilities"] + [f"- [{c['name']}]({SITE}/capabilities/{c['id']}/): {c['one']}" for c in CAPS]
     lines += ["", "## Topics"] + [f"- [{tag_label(t)}]({SITE}/tags/{t}/): {TAGS.get(t, ('', ''))[1]}" for t in tags]
@@ -1019,6 +1022,7 @@ def machine_files(films, lessons, gloss, notes, recipes=None, tags=()):
     for c in CAPS: idx.append({"t": "Capability", "title": c["name"], "url": f"/capabilities/{c['id']}/", "s": c["one"], "x": (c["name"] + " " + c["one"] + " " + " ".join(m[0] for m in c["measure"])).lower()})
     for t in tags: idx.append({"t": "Topic", "title": tag_label(t), "url": f"/tags/{t}/", "s": TAGS.get(t, ("", ""))[1], "x": tag_label(t).lower()})
     for term, sent, lid in gloss: idx.append({"t": "Term", "title": term, "url": f"/glossary/#{slugify(term)}", "s": sent[:160], "x": sent.lower()})
+    idx.extend(research.entries())
     write("search.json", json.dumps(idx, ensure_ascii=False, separators=(",", ":")))
 
 
@@ -1048,6 +1052,7 @@ def main():
     global STAGES, CAPS
     STAGES, CAPS = CG.load()
     for d in ("lessons", "films", "notes", "recipes", "tags", "capabilities"): shutil.rmtree(d, ignore_errors=True)
+    research.build(page, lessons)
     home(films, lessons, notes); models_page(films, lessons); lessons_page(lessons); minds_page(films); films_page(films)
     for l in lessons.values(): lesson_page(l, lessons, films)
     for f in films.values(): film_page(f, films, lessons)
