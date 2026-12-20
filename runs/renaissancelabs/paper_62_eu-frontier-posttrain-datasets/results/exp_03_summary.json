@@ -1,183 +1,164 @@
 {
-  "experiment": "exp_03_ablation",
-  "models": [
-    "hemma-gemma-4-12b-v0.8-flow",
-    "hemma-gemma-4-12b-v0.7"
+  "experiment": "exp_03_spotcheck_ablation",
+  "hypothesis": "Exp 2 audit scores (SFT 94.9 / DPO 81.7 / RL 94.9, 'ready') may overstate row-level completeness: spot checks by the local judge flagged truncated/incomplete rows. Test whether the target hub judge (gemma-4-12b-v0.8-flow) and the local judge (hemma-inkling-2-mini-v0.7) agree on row-level quality, and whether truncation heuristics predict low ratings.",
+  "judge_models": [
+    "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+    "hemma-inkling-2-mini-v0.7"
   ],
-  "n_llm_records": 40,
-  "n_unparsed": 0,
-  "n_errors": 0,
-  "unparsed_rate": 0.0,
-  "error_rate": 0.0,
-  "candidates": [
-    {
-      "repo": "BSC-LT/ALIA-2606-SFT",
-      "kind": "sft",
+  "n_llm_calls": 36,
+  "n_rows_per_dataset": 6,
+  "per_dataset": {
+    "sft": {
+      "repo": "RenaissanceLabsEU/eu-frontier-sft",
       "audit": {
-        "kind": "sft",
-        "score": 96.6,
+        "repo": "RenaissanceLabsEU/eu-frontier-sft",
+        "error": null,
+        "score": 97.77,
         "grade": "A",
         "verdict": "ready",
         "critical_flags": 0
       },
-      "n_rows_used": 2
-    },
-    {
-      "repo": "nassimjp/Bilingual-SFT-Dataset",
-      "kind": "sft",
-      "audit": {
-        "kind": "sft",
-        "score": 98.68,
-        "grade": "A",
-        "verdict": "ready",
-        "critical_flags": 0
-      },
-      "n_rows_used": 2
-    },
-    {
-      "repo": "openeurollm/EuroMultiSynth-Instruct",
-      "kind": "sft",
-      "audit": {
-        "kind": "sft",
-        "score": 98.05,
-        "grade": "A",
-        "verdict": "ready",
-        "critical_flags": 0
-      },
-      "n_rows_used": 2
-    },
-    {
-      "repo": "DebasishDhal99/German_Names_Central_And_Eastern_Europe",
-      "kind": "dpo",
-      "audit": {
-        "kind": "dpo",
-        "score": 93.0,
-        "grade": "A",
-        "verdict": "ready",
-        "critical_flags": 0
-      },
-      "n_rows_used": 2
-    },
-    {
-      "repo": "gustawdaniel/ngram-google-2012",
-      "kind": "dpo",
-      "audit": {
-        "kind": "dpo",
-        "score": 81.8,
-        "grade": "B",
-        "verdict": "ready",
-        "critical_flags": 0
-      },
-      "n_rows_used": 2
-    }
-  ],
-  "per_model": {
-    "hemma-gemma-4-12b-v0.8-flow": {
-      "n_no_content": 10,
-      "n_with_content": 10,
-      "unparsed_no_content": 0,
-      "unparsed_with_content": 0,
-      "errors_no_content": 0,
-      "errors_with_content": 0,
-      "no_content_yes_ci": {
-        "n": 10,
-        "mean": 0.6,
-        "std": 0.5164,
-        "ci_low": 0.3,
-        "ci_high": 0.9
-      },
-      "with_content_yes_ci": {
-        "n": 10,
-        "mean": 0.6,
-        "std": 0.5164,
-        "ci_low": 0.3,
-        "ci_high": 0.9
-      },
-      "paired_diff_with_minus_no": {
+      "n_rows_used": 6,
+      "n_paired": 6,
+      "truncation_rate": 1.0,
+      "mean_words": 42.0,
+      "flow_mean": 0.0,
+      "flow_ci": {
+        "n": 6,
         "mean": 0.0,
-        "ci95": [
-          0.0,
-          0.0
-        ],
-        "permutation_p": 1.0,
-        "n_pairs": 10
+        "std": 0.0,
+        "ci_low": 0.0,
+        "ci_high": 0.0
       },
-      "mean_latency_s_with_content": 1.7510999999999999,
-      "mean_sem_velocity_with_content": 0.36184,
-      "text_metric_means_with_content": {
-        "words": 17.4,
-        "sentences": 1.0,
-        "lix": 53.021,
-        "ttr": 0.95096,
-        "burstiness": 0.0,
-        "sv_diacritics_per_100w": 0.0,
-        "kanslisvenska_count": 0.0,
-        "kanslisvenska_per_100w": 0.0
-      }
+      "inkling_mean": 4.833333333333333,
+      "inkling_ci": {
+        "n": 6,
+        "mean": 4.8333,
+        "std": 0.7528,
+        "ci_low": 4.3333,
+        "ci_high": 5.3333
+      },
+      "paired_diff_mean": -4.833333333333333,
+      "paired_diff_ci": {
+        "n": 6,
+        "mean": -4.8333,
+        "std": 0.7528,
+        "ci_low": -5.3333,
+        "ci_high": -4.3333
+      },
+      "paired_p": 0.02759,
+      "pearson_flow_vs_inkling": null
     },
-    "hemma-gemma-4-12b-v0.7": {
-      "n_no_content": 10,
-      "n_with_content": 10,
-      "unparsed_no_content": 0,
-      "unparsed_with_content": 0,
-      "errors_no_content": 0,
-      "errors_with_content": 0,
-      "no_content_yes_ci": {
-        "n": 10,
-        "mean": 0.6,
-        "std": 0.5164,
-        "ci_low": 0.3,
-        "ci_high": 0.9
+    "dpo": {
+      "repo": "RenaissanceLabsEU/eu-frontier-dpo",
+      "audit": {
+        "repo": "RenaissanceLabsEU/eu-frontier-dpo",
+        "error": null,
+        "score": 99.9,
+        "grade": "A",
+        "verdict": "ready",
+        "critical_flags": 0
       },
-      "with_content_yes_ci": {
-        "n": 10,
-        "mean": 0.6,
-        "std": 0.5164,
-        "ci_low": 0.3,
-        "ci_high": 0.9
+      "n_rows_used": 6,
+      "n_paired": 6,
+      "truncation_rate": 1.0,
+      "mean_words": 260.0,
+      "flow_mean": 0.16666666666666666,
+      "flow_ci": {
+        "n": 6,
+        "mean": 0.1667,
+        "std": 0.4082,
+        "ci_low": 0.0,
+        "ci_high": 0.5
       },
-      "paired_diff_with_minus_no": {
-        "mean": 0.0,
-        "ci95": [
-          0.0,
-          0.0
-        ],
-        "permutation_p": 1.0,
-        "n_pairs": 10
+      "inkling_mean": 6.333333333333333,
+      "inkling_ci": {
+        "n": 6,
+        "mean": 6.3333,
+        "std": 1.3663,
+        "ci_low": 5.3333,
+        "ci_high": 7.1667
       },
-      "mean_latency_s_with_content": 1.7499000000000002,
-      "mean_sem_velocity_with_content": 0.37636,
-      "text_metric_means_with_content": {
-        "words": 17.4,
-        "sentences": 1.0,
-        "lix": 53.974000000000004,
-        "ttr": 0.9388000000000002,
-        "burstiness": 0.0,
-        "sv_diacritics_per_100w": 0.0,
-        "kanslisvenska_count": 0.0,
-        "kanslisvenska_per_100w": 0.0
-      }
+      "paired_diff_mean": -6.166666666666667,
+      "paired_diff_ci": {
+        "n": 6,
+        "mean": -6.1667,
+        "std": 1.3292,
+        "ci_low": -7.1667,
+        "ci_high": -5.3333
+      },
+      "paired_p": 0.02759,
+      "pearson_flow_vs_inkling": 0.23904572186687875
+    },
+    "rl": {
+      "repo": "RenaissanceLabsEU/eu-frontier-rl",
+      "audit": {
+        "repo": "RenaissanceLabsEU/eu-frontier-rl",
+        "error": null,
+        "score": 64.65,
+        "grade": "D",
+        "verdict": "needs_cleaning",
+        "critical_flags": 0
+      },
+      "n_rows_used": 6,
+      "n_paired": 5,
+      "truncation_rate": 1.0,
+      "mean_words": 100.83333333333333,
+      "flow_mean": 2.0,
+      "flow_ci": {
+        "n": 5,
+        "mean": 2.0,
+        "std": 4.4721,
+        "ci_low": 0.0,
+        "ci_high": 6.0
+      },
+      "inkling_mean": 4.0,
+      "inkling_ci": {
+        "n": 5,
+        "mean": 4.0,
+        "std": 1.8708,
+        "ci_low": 2.8,
+        "ci_high": 5.6
+      },
+      "paired_diff_mean": -2.0,
+      "paired_diff_ci": {
+        "n": 5,
+        "mean": -2.0,
+        "std": 5.7879,
+        "ci_low": -5.6,
+        "ci_high": 3.2
+      },
+      "paired_p": 0.56689,
+      "pearson_flow_vs_inkling": -0.5976143046671968
     }
   },
-  "model_comparison_with_content": {
-    "condition": "with_content",
-    "yes_diff_v08_minus_v07": {
-      "mean": 0.0,
-      "ci95": [
-        0.0,
-        0.0
-      ],
-      "permutation_p": 1.0,
-      "n_pairs": 10
+  "pooled": {
+    "n_paired": 17,
+    "flow_mean": 0.6470588235294118,
+    "flow_ci": {
+      "n": 17,
+      "mean": 0.6471,
+      "std": 2.4223,
+      "ci_low": 0.0,
+      "ci_high": 1.8235
     },
-    "flow_diff_v08_minus_v07": {
-      "mean": -0.01452,
-      "ci95": [
-        -0.0424,
-        0.0037
-      ],
-      "permutation_p": 0.4981,
-      "n_pairs": 10
-    }
+    "inkling_mean": 5.117647058823529,
+    "inkling_ci": {
+      "n": 17,
+      "mean": 5.1176,
+      "std": 1.6156,
+      "ci_low": 4.4118,
+      "ci_high": 5.8824
+    },
+    "paired_diff_mean": -4.470588235294118,
+    "paired_diff_ci": {
+      "n": 17,
+      "mean": -4.4706,
+      "std": 3.4842,
+      "ci_low": -5.7647,
+      "ci_high": -2.6471
+    },
+    "paired_p": 0.0006,
+    "pearson_flow_vs_inkling": -0.467825321686115
   }
 }
