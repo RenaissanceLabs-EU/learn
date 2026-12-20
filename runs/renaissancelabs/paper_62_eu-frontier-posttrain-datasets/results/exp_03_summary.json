@@ -1,39 +1,127 @@
 {
-  "experiment": "exp_03_targeted_ablation_schema_dedup",
-  "fallback_used": false,
-  "n_raw_rows": 400,
-  "n_normalized": 400,
-  "n_clean": 400,
-  "raw_audit_score": null,
-  "clean_audit_score": null,
-  "audit_score_delta": null,
-  "raw_audit_grade": "D",
-  "clean_audit_grade": "B",
-  "raw_audit_critical_flags": 0,
-  "clean_audit_critical_flags": 0,
-  "judge": {
-    "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-    "n_raw": 6,
-    "raw_valid_rate": 0.3333333333333333,
-    "n_clean": 6,
-    "clean_valid_rate": 0.0,
-    "paired_permutation_p_clean_vs_raw": 0.4877,
-    "clean_ci": {
-      "n": 6,
-      "mean": 0.0,
-      "std": 0.0,
-      "ci_low": 0.0,
-      "ci_high": 0.0
-    },
-    "raw_ci": {
-      "n": 6,
-      "mean": 0.3333,
-      "std": 0.5164,
-      "ci_low": 0.0,
-      "ci_high": 0.6667
-    },
-    "mean_sem_velocity_judge_text": 0.27792500000000003
+  "experiment": "exp_03_targeted_ablation",
+  "elapsed_s": 44.0,
+  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
+  "n_llm_calls": 0,
+  "discovery": {
+    "pref_hits": [
+      "FormlessAI/dpo-gradients",
+      "simplecloud/VidChain-Data",
+      "flammenai/Date-DPO-NoAsterisks",
+      "HanningZhang/OpenGenAlign",
+      "schneewolflabs/Mauerfall-DPO",
+      "Bojian92/tldr_preference_decomposed"
+    ],
+    "rl_hits": [
+      "Raviteja546/reasoning-rlvr-samples",
+      "sungyub/big-math-rl-verl",
+      "wflying/code-rlvr-15k",
+      "Ringo1110/VeriEvol-RL",
+      "jepetolee/Polaris-12K-RLVR",
+      "jaival17/MATH"
+    ]
   },
-  "h_ablation": "cleaning (normalize+dedup) lifts suite quality and model-judged validity",
-  "verdict": "fail"
+  "ablation_auto_vs_explicit": {
+    "n_paired": 8,
+    "auto_scores": [
+      98.52,
+      98.63,
+      92.72,
+      85.7,
+      0.0,
+      0.0,
+      0.0,
+      65.35
+    ],
+    "explicit_scores": [
+      98.52,
+      98.63,
+      92.72,
+      85.7,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "mean_delta_explicit_minus_auto": -8.16875,
+    "paired_permutation_p": 1.0,
+    "per_dataset": {
+      "FormlessAI/dpo-gradients": {
+        "auto_score": 98.52,
+        "explicit_score": 98.52,
+        "auto_rows": 100,
+        "explicit_rows": 100,
+        "auto_flags": 0,
+        "explicit_flags": 0
+      },
+      "HanningZhang/OpenGenAlign": {
+        "auto_score": 98.63,
+        "explicit_score": 98.63,
+        "auto_rows": 100,
+        "explicit_rows": 100,
+        "auto_flags": 0,
+        "explicit_flags": 0
+      },
+      "flammenai/Date-DPO-NoAsterisks": {
+        "auto_score": 92.72,
+        "explicit_score": 92.72,
+        "auto_rows": 100,
+        "explicit_rows": 100,
+        "auto_flags": 0,
+        "explicit_flags": 0
+      },
+      "simplecloud/VidChain-Data": {
+        "auto_score": 85.7,
+        "explicit_score": 85.7,
+        "auto_rows": 100,
+        "explicit_rows": 100,
+        "auto_flags": 0,
+        "explicit_flags": 0
+      },
+      "Raviteja546/reasoning-rlvr-samples": {
+        "auto_score": 0.0,
+        "explicit_score": 0.0,
+        "auto_rows": 0,
+        "explicit_rows": 0,
+        "auto_flags": null,
+        "explicit_flags": null
+      },
+      "Ringo1110/VeriEvol-RL": {
+        "auto_score": 0.0,
+        "explicit_score": 0.0,
+        "auto_rows": 100,
+        "explicit_rows": 100,
+        "auto_flags": 0,
+        "explicit_flags": 0
+      },
+      "sungyub/big-math-rl-verl": {
+        "auto_score": 0.0,
+        "explicit_score": 0.0,
+        "auto_rows": 0,
+        "explicit_rows": 0,
+        "auto_flags": null,
+        "explicit_flags": null
+      },
+      "wflying/code-rlvr-15k": {
+        "auto_score": 65.35,
+        "explicit_score": 0.0,
+        "auto_rows": 150,
+        "explicit_rows": 150,
+        "auto_flags": 0,
+        "explicit_flags": 0
+      }
+    }
+  },
+  "preference_judge": {
+    "dataset": "HanningZhang/OpenGenAlign",
+    "n": 0,
+    "agreement_ci": null
+  },
+  "rl_judge": {
+    "dataset": "Raviteja546/reasoning-rlvr-samples",
+    "n": 0,
+    "correct_rate_ci": null
+  },
+  "h_ablation": "explicit dtype recovers rows/scores lost under auto-detection",
+  "h_ablation_pass": false
 }
