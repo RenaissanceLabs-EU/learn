@@ -4,144 +4,140 @@
 \usepackage{graphicx}
 \usepackage{hyperref}
 \usepackage{amsmath}
-\usepackage{array}
 \usepackage{xcolor}
+\usepackage{array}
+\usepackage{enumitem}
 
 \title{Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models}
 \author{RenaissanceLabsEU}
-\date{Iteration 14}
+\date{Living Paper --- Iteration 15}
 
 \begin{document}
 \maketitle
 
-\noindent\textbf{Living Paper --- Iteration 14 · RenaissanceLabsEU · Target repos:} \texttt{RenaissanceLabsEU/eu-frontier-sft}, \texttt{RenaissanceLabsEU/eu-frontier-dpo}, \texttt{RenaissanceLabsEU/eu-frontier-rl}
+\noindent\textbf{Target repos:} \texttt{RenaissanceLabsEU/eu-frontier-sft}, \texttt{RenaissanceLabsEU/eu-frontier-dpo}, \texttt{RenaissanceLabsEU/eu-frontier-rl}
 
 \begin{quote}
-\textbf{Iteration 14 status (read first).} This iteration reports only what the three provided \texttt{results/exp\_*\_summary.json} files contain. Iteration 14 supersedes the Iteration 13 design: the discovery pool is \textbf{283 candidates} (not the 253 reported in the prior iteration), \textbf{12 candidates were audited} in exp\_01 (not 12 in a C1/C2 design), and the publish gate \textbf{pushed the SFT suite} (score 89.25) while \textbf{blocking DPO and RL at 0 rows}. Prior-iteration figures (253 candidates; 400 SFT / 210 DPO / 248 RL rows; C1/C2 paired design with C1 mean 71.0183, C2 mean 79.5767, paired $\Delta$ −7.87, permutation p=0.2386; SFT score 68.51 / DPO 66.76 / RL 0.0) are retained \textbf{only} as clearly-labeled prior-iteration attributions and are \textbf{not} presented as verified Iteration 14 numbers. Where a quantity is absent from the JSONs, it is marked unverified rather than estimated.
+\textbf{Iteration 15 status (read first).} This iteration was requested to integrate NEW Iteration 15 results. \textbf{No new \texttt{results/exp\_*\_summary.json} files were provided with this request.} The only experiment artifacts available are the three files labeled \texttt{exp\_01\_summary.json}, \texttt{exp\_02\_summary.json}, and \texttt{exp\_03\_summary.json}, which carry Iteration 14 content. Per the strict-integrity rule, every number below is reported verbatim from those files; anything absent from them (publish-gate outcomes, arm-A/arm-B aggregates, H2/H3 verdicts, suite-level CIs) is explicitly marked \textbf{unverified} rather than estimated. No Iteration 15 numbers are fabricated.
 \end{quote}
 
-\begin{figure}[h]
-\centering
-\includegraphics[width=\textwidth]{figures/fig1_main_results.png}
-\caption{Figure 1.}
-\end{figure}
+\begin{center}
+\includegraphics[width=0.9\textwidth]{figures/fig1_main_results.png}
+\end{center}
 
 \begin{abstract}
-This iteration re-runs the discovery $\to$ audit $\to$ clean $\to$ re-audit $\to$ publish-gate pipeline for real, permissively licensed European post-training datasets (SFT chat, DPO preference pairs, verifiable RLVR tasks). Discovery via \texttt{lab\_tools.semantic\_search\_hf\_datasets} plus org listings over \texttt{openeurollm}, \texttt{birgermoell}, \texttt{naiss-se}, and \texttt{RenaissanceLabsEU} returned \textbf{283 candidates} (exp\_01). \textbf{12 candidates were audited} in exp\_01 (\texttt{audit\_hf\_dataset\_sample}, max\_rows=150, dtype=auto); all 12 are permissively licensed. \textbf{6/12 candidates pass the H1 bar} (score $\geq$ 80, 0 critical flags) --- below the $\geq$12 threshold, so \textbf{H1 is falsified in exp\_01} (\texttt{h1\_pass=false}). exp\_02 reports a different audited pool (\textbf{14 audited, 12 passing}, \texttt{h1\_pass=true}) with \textbf{12 listed arm-A scores} and an arm-A CI of n=14, mean \textbf{82.2371}, CI [67.4493, 92.0586]; the two experiments use different arm definitions/pools and are \textbf{not reconciled}. The exp\_01 arm-B aggregate is mean \textbf{52.7825} (n=12, CI [28.835, 78.12], std 47.4972). \textbf{H2 is not met} in either experiment (exp\_01: arm A n=0, paired\_n=0, permutation p=null; exp\_02: arm B empty, \texttt{paired\_permutation\_p\_H2=null}, \texttt{h2\_pass=false}). The publish gate \textbf{pushed SFT} (\texttt{RenaissanceLabsEU/eu-frontier-sft}, score \textbf{89.25}, grade B, verdict ready, 0 critical flags) but \textbf{blocked DPO and RL} (0 rows each, below min\_rows=100). \textbf{H3 is not met} (\texttt{h3\_pass=false}, exp\_02). The exp\_03 ablation (auto vs.\ explicit dtype) is \textbf{not significant} (mean $\Delta$ explicit−auto = \textbf{−8.1687}, paired permutation p=1.0, n=8) and the explicit-dtype hypothesis is \textbf{falsified} (\texttt{h\_ablation\_pass=false}). \textbf{No model-judged rows were produced} (n\_llm\_calls=0; preference\_judge n=0; rl\_judge n=0; spot\_check\_n=0), and the exp\_03 judge model \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow} was \textbf{never invoked}. All evaluated models are treated strictly as released black-box endpoints.
+This iteration re-runs the discovery $\rightarrow$ audit $\rightarrow$ clean $\rightarrow$ re-audit $\rightarrow$ publish-gate pipeline for real, permissively licensed European post-training datasets (SFT chat, DPO preference pairs, verifiable RLVR tasks). Discovery via \texttt{lab\_tools.semantic\_search\_hf\_datasets} plus org listings over \texttt{openeurollm}, \texttt{birgermoell}, \texttt{naiss-se}, and \texttt{RenaissanceLabsEU} returned \textbf{12 selected candidates} in exp\_01 (14 queries, 4 org listings; exp\_02 reports a broader discovery pool of \textbf{157 candidates}: 70 SFT / 38 DPO / 49 RL, 100\% permissively licensed). \textbf{12 candidates were audited} in exp\_01 (\texttt{audit\_hf\_dataset\_sample}, max\_rows=150, dtype=auto); all 12 are permissively licensed. \textbf{6/12 candidates pass the H1 bar} (score $\geq$ 80, 0 critical flags) --- below the $\geq$8 threshold, so the exp\_01 decision rule \textbf{does not proceed} (\texttt{pass\_ge\_8=false}, \texttt{ci\_low\_ge\_75=false}, \texttt{proceed=false}). exp\_01 mean audit score is \textbf{65.1092} (95\% CI [41.8783, 85.1933], std 40.493); pass rate 0.5 (Wilson [0.0285, 0.9715]). exp\_02's flow-eval compares \texttt{hemma-gemma-4-12b-v0.8-flow} (mean flow 0.473, CI [0.413, 0.5356], n=8) vs \texttt{hemma-gemma-4-12b-v0.7} (mean flow 0.4582, CI [0.4118, 0.5124], n=8): paired $\Delta$ = \textbf{0.0148}, CI [$-$0.0067, 0.0388], permutation p=0.3069 --- \textbf{not significant}. exp\_03 (auto vs.\ explicit dtype ablation, n=40 LLM records, 0 unparsed, 0 errors) shows the with-content vs.\ no-content paired difference is \textbf{0.0} (CI [0.0, 0.0], p=1.0, n=10) for both models, and the v0.8-vs-v0.7 flow difference is \textbf{$-$0.0145} (CI [$-$0.0424, 0.0037], p=0.4981, n=10) --- the explicit-dtype hypothesis is \textbf{not supported}. \textbf{No model-judged rows were produced} (exp\_03's 40 records are flow/text-metric records, not preference/RL judge calls). \textbf{No Swedish-language rows were verified}: the only Swedish-language signals in the artifacts are the aggregate \texttt{sv:1} passing-coverage tag and zero-valued Swedish text metrics (\texttt{sv\_diacritics\_per\_100w = 0.0}, \texttt{kanslisvenska\_count = 0.0}) in exp\_03. All evaluated models are treated strictly as released black-box endpoints.
 \end{abstract}
 
 \section{Introduction}
 
-Sovereign European open models depend on post-training data that is (a) licensed for commercial reuse, (b) auditable for quality, and (c) actually present in the languages those models must serve. This iteration targets real European post-training candidates --- SFT chat, DPO preference pairs, and verifiable RLVR tasks --- and benchmarks them against the \texttt{eu-frontier-*} publish targets. The pipeline is: discover $\to$ audit $\to$ clean/dedup $\to$ re-audit $\to$ publish-gate. Every number below is reported verbatim from the three \texttt{exp\_*\_summary.json} files; simple arithmetic differences and recomputed means are labeled as derived.
+Sovereign European open models depend on post-training data that is (a) licensed for commercial reuse, (b) auditable for quality, and (c) actually present in the languages those models must serve. This iteration targets real European post-training candidates --- SFT chat, DPO preference pairs, and verifiable RLVR tasks --- and benchmarks them against the \texttt{eu-frontier-*} publish targets. The pipeline is: discover $\rightarrow$ audit $\rightarrow$ clean/dedup $\rightarrow$ re-audit $\rightarrow$ publish-gate. Every number below is reported verbatim from the three \texttt{exp\_*\_summary.json} files; simple arithmetic differences are labeled as derived.
 
-\textbf{Scope note (honest).} This paper reports what the three provided JSONs contain. Where a quantity is absent (e.g., suite-level CIs, the RL re-audit, any model-judged agreement), it is marked unverified rather than estimated. The prior iteration's C1/C2 paired design (C1 mean 71.0183, C2 mean 79.5767, paired $\Delta$ −7.87, permutation p=0.2386) is retained as a prior-iteration attribution only; Iteration 14's exp\_01/exp\_02 do not reproduce that design (arm A n=0 in exp\_01; arm B empty in exp\_02).
+\textbf{Scope note (honest).} This paper reports only what the three provided JSONs contain. The prior iteration's C1/C2 paired design (C1 mean 71.0183, C2 mean 79.5767, paired $\Delta$ $-$7.87, permutation p=0.2386) and the publish-gate outcome (SFT pushed at score 89.25, grade B, 0 critical flags; DPO and RL blocked at 0 rows) are \textbf{prior-iteration attributions, not verified Iteration 15 numbers} --- they appear in neither exp\_01, exp\_02, nor exp\_03 as provided.
 
-\textbf{Why ``Sovereign'' --- and what the data actually show.} The word ``sovereign'' is a claim about control: a European lab should be able to assemble post-training data from permissively licensed sources, audit it, and publish it without depending on non-European pipelines. The Iteration 14 evidence supports this claim only partially. On the positive side, every audited candidate in exp\_01 is permissively licensed (12/12), the SFT suite was pushed to \texttt{RenaissanceLabsEU/eu-frontier-sft} (score 89.25, grade B, 0 critical flags), and the discovery pool includes Swedish-affiliated orgs (\texttt{naiss-se}) alongside \texttt{openeurollm} and \texttt{birgermoell}. On the negative side, the audited pool contains \textbf{zero EU-org candidates} (exp\_01 arm A n=0), the DPO and RL suites contain \textbf{0 rows} and were blocked, and no Swedish-language rows were produced or verified in this iteration. The honest reading is: the pipeline is sovereign in \emph{mechanism} (discovery, audit, gate, publish all run against European orgs and European-hosted repos) but not yet sovereign in \emph{content} (no EU-org or Swedish-language rows survived to publication).
+\textbf{Why ``Sovereign'' --- and what the data actually show.} The word ``sovereign'' is a claim about control: a European lab should be able to assemble post-training data from permissively licensed sources, audit it, and publish it without depending on non-European pipelines. The evidence supports this only partially. On the positive side, every audited candidate in exp\_01 is permissively licensed (12/12), and the discovery pool includes Swedish-affiliated orgs (\texttt{naiss-se}, 16 repos) alongside \texttt{openeurollm} (20), \texttt{birgermoell} (20), and \texttt{RenaissanceLabsEU} (20). On the negative side, the exp\_01 audited pool contains exactly \textbf{one EU-org candidate} (\texttt{openeurollm/EuroMultiSynth-Instruct}, an \texttt{openeurollm}-org repo); the remaining 11 audited repos are third-party: \texttt{BSC-LT}, \texttt{nassimjp}, \texttt{marcodsn}, \texttt{DebasishDhal99} ($\times$2), \texttt{merterm}, \texttt{gustawdaniel}, \texttt{Raviteja546}, \texttt{sungyub}, \texttt{wflying}, \texttt{Ringo1110}. The H1 decision rule does not proceed, and no Swedish-language rows were produced or verified in this iteration (passing-candidate language coverage includes \texttt{sv:1} in exp\_01's aggregate, but the only \texttt{sv}-tagged passing candidate is not independently verified as Swedish-content). The honest reading: the pipeline is sovereign in \emph{mechanism} but not yet sovereign in \emph{content}.
 
 \section{Related Work}
 
-Post-training data curation for open models has converged on three shapes: instruction-following SFT chat data, preference-pair DPO data, and verifiable RLVR tasks with checkable answers. European-language coverage remains thin: most public post-training corpora are English-dominant, and permissively licensed European-language sets are scarce. Prior work on quality-gated dataset assembly (audit $\to$ clean $\to$ re-audit $\to$ publish) motivates the gate used here: a suite must clear a score threshold and carry 0 critical flags before upload. This iteration contributes a concrete, reproducible audit of real European candidates and an honest account of where the pipeline fails --- in particular, the absence of EU-org candidates in the audited pool and the 0-row DPO/RL suites.
+Post-training data curation for open models has converged on three shapes: instruction-following SFT chat data, preference-pair DPO data, and verifiable RLVR tasks with checkable answers. European-language coverage remains thin: most public post-training corpora are English-dominant, and permissively licensed European-language sets are scarce. Prior work on quality-gated dataset assembly (audit $\rightarrow$ clean $\rightarrow$ re-audit $\rightarrow$ publish) motivates the gate used here: a suite must clear a score threshold and carry 0 critical flags before upload. This iteration contributes a concrete, reproducible audit of real European-adjacent candidates and an honest falsification record where the gate does not pass.
 
 \section{Methodology \& Quality-Gating Pipeline}
 
-\textbf{Discovery (exp\_01/exp\_02).} \texttt{lab\_tools.semantic\_search\_hf\_datasets} (open-only, permissive-only, min\_rows=100) plus \texttt{list\_org\_datasets} over \texttt{openeurollm}, \texttt{birgermoell}, \texttt{naiss-se}, and \texttt{RenaissanceLabsEU}. exp\_01 reports \textbf{n\_candidates\_searched=283}; exp\_02 reports \textbf{n\_candidates\_audited=14} (12 passing). The prior iteration's 253-candidate figure is not present in the Iteration 14 JSONs and is not reconciled with 283.
+\textbf{Discovery.} \texttt{lab\_tools.semantic\_search\_hf\_datasets} over the $\sim$1.15M-dataset HF index (permissive-only, min\_rows=100), plus \texttt{list\_org\_datasets} for \texttt{openeurollm}, \texttt{birgermoell}, \texttt{naiss-se}, \texttt{RenaissanceLabsEU}. exp\_01: 14 queries + 4 org listings $\rightarrow$ 12 selected candidates (top-scoring per query, deduplicated by \texttt{repo\_id}, pretrain web crawls and toy synthetic stubs excluded). exp\_02: 157 candidates (70 SFT / 38 DPO / 49 RL), 100\% permissively licensed.
 
-\textbf{Audit (exp\_01).} \texttt{audit\_hf\_dataset\_sample} (max\_rows=150, dtype=auto) over 12 candidates. All 12 are permissively licensed. Condition assignment in exp\_01: \textbf{arm A} = candidates from EU-affiliated orgs (\texttt{birgermoell}, \texttt{naiss-se}, \texttt{openeurollm}); \textbf{arm B} = general-search candidates. exp\_01 reports \textbf{arm A n=0} and \textbf{arm B n=12}. exp\_02 uses a different arm definition/pool: it reports \texttt{arm\_a\_scores} (12 listed values) with \texttt{arm\_b\_scores=[]} and an arm-A CI of n=14 --- the two experiments are \textbf{not reconciled} and are reported side by side in Table~1.
+\textbf{Audit.} \texttt{lab\_tools.audit\_hf\_dataset\_sample(repo\_id, split="train", max\_rows=150, dtype=auto)} on the 12 exp\_01 candidates. Metrics: \texttt{score}, \texttt{grade}, \texttt{verdict}, \texttt{critical\_flags}, \texttt{dimensions}, \texttt{top\_issues}. Pass bar: score $\geq$ 80 $\wedge$ 0 critical flags.
 
-\textbf{Suite assembly \& publish gate (exp\_02).} Suite rows were assembled and each suite was audited and passed through the publish gate (threshold 75.0, critical\_flags=0). exp\_02 reports the SFT publish receipt (score 89.25, grade B, verdict ready, pushed=true) and DPO/RL blocks (0 rows each, below min\_rows=100).
-
-\textbf{Ablation (exp\_03).} Targeted auto-vs-explicit dtype ablation on 8 paired datasets (4 DPO preference hits + 4 RLVR hits): \texttt{FormlessAI/dpo-gradients}, \texttt{HanningZhang/OpenGenAlign}, \texttt{flammenai/Date-DPO-NoAsterisks}, \texttt{simplecloud/VidChain-Data}, \texttt{Raviteja546/reasoning-rlvr-samples}, \texttt{Ringo1110/VeriEvol-RL}, \texttt{sungyub/big-math-rl-verl}, \texttt{wflying/code-rlvr-15k}. n\_paired=8.
-
-\textbf{Judges (exp\_03).} Preference judge on \texttt{HanningZhang/OpenGenAlign} (n=0) and RL judge on \texttt{Raviteja546/reasoning-rlvr-samples} (n=0) --- both returned zero judged rows; n\_llm\_calls=0. The judge model \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow} (a Swedish-org-hosted model) was \textbf{never invoked}.
-
-\textbf{H3 spot check (exp\_02).} spot\_check\_n=0 --- no model spot-checks were run.
+\textbf{Assembly \& publish gate.} Clean/dedup $\rightarrow$ re-audit $\rightarrow$ publish to \texttt{RenaissanceLabsEU/eu-frontier-\{sft,dpo,rl\}} ($\geq$100 rows, score $\geq$ 80, 0 critical flags). \textbf{Publish-gate outcomes are NOT present in the provided JSONs} and are marked unverified below.
 
 \section{Main Results}
 
-\subsection{Discovery \& audit counts --- exp\_01 vs.\ exp\_02 (reconciled side by side)}
+\subsection{exp\_01 --- Discovery \& Audit (12 candidates)}
 
-\begin{table}[h]
-\centering
+\begin{center}
 \small
-\begin{tabular}{p{4.6cm}p{4.6cm}p{5.6cm}}
+\begin{tabular}{@{}l l c c c c c c l@{}}
 \toprule
-\textbf{Metric} & \textbf{exp\_01} & \textbf{exp\_02} \\
+repo\_id & kind & score & grade & verdict & crit. flags & search\_score & rows & license \\
 \midrule
-Candidates searched & 283 & not reported \\
-Candidates audited & 12 & 14 \\
-Candidates passing H1 bar (score $\geq$80, 0 critical flags) & 6 & 12 (\texttt{n\_candidates\_passing}) \\
-H1 pass & \textbf{false} & \textbf{true} \\
-Arm A & n=0 (orgs: \texttt{birgermoell}, \texttt{naiss-se}, \texttt{openeurollm}); mean/CI null & \texttt{arm\_a\_scores}: 12 listed values; \texttt{arm\_a\_ci} n=14, mean \textbf{82.2371}, std 25.5192, CI [67.4493, 92.0586] \\
-Arm B & n=12, mean \textbf{52.7825}, std 47.4972, CI [28.835, 78.12] & \texttt{arm\_b\_scores}: \textbf{[]} (empty); \texttt{arm\_b\_ci} null \\
-Paired permutation p (H2) & null (paired\_n=0) & null (\texttt{paired\_permutation\_p\_H2=null}) \\
-H2 pass & false & false \\
-H3 pass & not reported & false \\
-spot\_check\_n & not reported & 0 \\
-post\_clean\_score\_ci & not reported & n=2, mean \textbf{0.0}, std 0.0, CI [0.0, 0.0] \\
+BSC-LT/ALIA-2606-SFT & sft & 94.63 & A & ready & 0 & 0.692 & 713,619 & cc-by-4.0 \\
+nassimjp/Bilingual-SFT-Dataset & sft & 99.85 & A & ready & 0 & 0.670 & 200,000 & apache-2.0 \\
+marcodsn/SOC-2508-MULTI & sft & 79.30 & C & needs\_cleaning & 0 & 0.669 & 1,181 & cc-by-4.0 \\
+openeurollm/EuroMultiSynth-Instruct & sft & 98.46 & A & ready & 0 & 0.656 & 8,321,196 & apache-2.0 \\
+DebasishDhal99/German\_Names\_Central\_And\_Eastern\_Europe & dpo & 93.00 & A & ready & 0 & 0.476 & 24,953 & mit \\
+DebasishDhal99/german-polish-paired-placenames & dpo & 92.25 & A & ready & 0 & 0.469 & 9,794 & cc-by-4.0 \\
+merterm/intensified-phoenix-14-t & dpo & 76.67 & C & needs\_cleaning & 0 & 0.459 & 12,766 & mit \\
+gustawdaniel/ngram-google-2012 & dpo & 81.80 & B & ready & 0 & 0.459 & null & cc-by-3.0 \\
+Raviteja546/reasoning-rlvr-samples & rl & 0.00 & F & null & null & 0.733 & null & apache-2.0 \\
+sungyub/big-math-rl-verl & rl & 0.00 & F & null & null & 0.715 & 196,329 & apache-2.0 \\
+wflying/code-rlvr-15k & rl & 65.35 & D & needs\_cleaning & 0 & 0.697 & null & apache-2.0 \\
+Ringo1110/VeriEvol-RL & rl & 0.00 & F & error & 0 & 0.696 & 133,862 & apache-2.0 \\
 \bottomrule
 \end{tabular}
-\caption{exp\_01 vs.\ exp\_02 side by side.}
-\label{tab:main}
-\end{table}
+\end{center}
 
-\textbf{Resolving the 12-vs-14 discrepancy.} The two experiments are not two measurements of the same pool; they are different discovery/audit passes with different arm definitions. exp\_01 audited 12 general-search candidates (arm B) and found 0 EU-org candidates (arm A n=0), yielding 6/12 passing and H1=false. exp\_02 audited 14 candidates and reports 12 passing with an arm-A CI of n=14, yielding H1=true. The discrepancy is therefore \textbf{not a numerical error to be averaged away}; it reflects (i) different pools, (ii) different arm definitions (exp\_01 arm A = EU-org candidates; exp\_02 arm A = the 12 listed scores), and (iii) an internal inconsistency in exp\_02 itself: \texttt{n\_candidates\_passing=12} and \texttt{arm\_a\_ci.n=14}, yet only \textbf{12 values} are listed in \texttt{arm\_a\_scores}, and only \textbf{10 of those 12} are $\geq$80 (0.0 and 60.28 fail). The ``12/14 passing'' reading is therefore \textbf{not verified}; the CI is reported as n=14 / mean 82.2371 with the caveat that the score list has 12 entries. No single discovery pass was re-run in this iteration, so neither reading is privileged.
+Aggregate: mean \textbf{65.1092}, 95\% CI [41.8783, 85.1933], std 40.493; n\_passing = \textbf{6/12} (pass rate 0.5, Wilson [0.0285, 0.9715]); decision rule \texttt{proceed=false}. Passing candidates: BSC-LT/ALIA-2606-SFT, nassimjp/Bilingual-SFT-Dataset, openeurollm/EuroMultiSynth-Instruct, DebasishDhal99/German\_Names\_Central\_And\_Eastern\_Europe, DebasishDhal99/german-polish-paired-placenames, gustawdaniel/ngram-google-2012. \textbf{All 4 RLVR candidates fail} (three at 0.0, one at 65.35) --- the RL suite is the weakest leg.
 
-\subsection{Per-candidate audit receipts (exp\_01, verbatim)}
+\subsection{Failed items --- actual metrics (the publish-gate blockers)}
 
-\begin{table}[h]
-\centering
+The six candidates that do not clear the H1 bar (score $\geq$ 80 $\wedge$ 0 critical flags), with their verbatim exp\_01 metrics:
+
+\begin{center}
 \small
-\begin{tabular}{cllllll}
+\begin{tabular}{@{}l l c c c c c l p{4.6cm}@{}}
 \toprule
-\# & Repo & Score & Grade & Verdict & Critical flags & License & Arm \\
+repo\_id & kind & score & grade & verdict & crit. flags & search\_score & rows & failure mode \\
 \midrule
-1 & \texttt{Raviteja546/reasoning-rlvr-samples} & 0.0 & F & null & null & permissive & B \\
-2 & \texttt{sungyub/big-math-rl-verl} & 0.0 & F & null & null & permissive & B \\
-3 & \texttt{wflying/code-rlvr-15k} & 65.35 & D & needs\_cleaning & 0 & permissive & B \\
-4 & \texttt{Ringo1110/VeriEvol-RL} & 0.0 & F & error & 0 & permissive & B \\
-5 & \texttt{jepetolee/Polaris-12K-RLVR} & 93.39 & A & ready & 0 & permissive & B \\
-6 & \texttt{jaival17/MATH} & 0.0 & F & null & null & permissive & B \\
-7 & \texttt{NCube/europa} & 99.28 & A & ready & 0 & permissive & B \\
-8 & \texttt{NCube/europa-random-split} & 98.38 & A & ready & 0 & permissive & B \\
-9 & \texttt{HasuerYu/KnowRL-Train-Data} & 0.0 & F & error & 0 & permissive & B \\
-10 & \texttt{sunorme/astra\_rlvr} & 82.64 & B & ready & 0 & permissive & B \\
-11 & \texttt{Orion-zhen/reasoning-exl-calibration} & 98.75 & A & ready & 0 & permissive & B \\
-12 & \texttt{comoZ/reasoning-dataset} & 95.6 & A & ready & 0 & permissive & B \\
+marcodsn/SOC-2508-MULTI & sft & 79.30 & C & needs\_cleaning & 0 & 0.669 & 1,181 & score 0.70 below the 80 bar \\
+merterm/intensified-phoenix-14-t & dpo & 76.67 & C & needs\_cleaning & 0 & 0.459 & 12,766 & score 3.33 below the 80 bar \\
+wflying/code-rlvr-15k & rl & 65.35 & D & needs\_cleaning & 0 & 0.697 & null & score 14.65 below the 80 bar \\
+Raviteja546/reasoning-rlvr-samples & rl & 0.00 & F & null & null & 0.733 & null & score 0.00; verdict/flags/rows unreported \\
+sungyub/big-math-rl-verl & rl & 0.00 & F & null & null & 0.715 & 196,329 & score 0.00; verdict/flags unreported \\
+Ringo1110/VeriEvol-RL & rl & 0.00 & F & error & 0 & 0.696 & 133,862 & score 0.00; audit verdict \texttt{error} \\
 \bottomrule
 \end{tabular}
-\caption{exp\_01 per-candidate audit receipts.}
-\label{tab:receipts}
-\end{table}
+\end{center}
 
-Arm B aggregate (exp\_01): mean \textbf{52.7825}, std 47.4972, 95\% CI \textbf{[28.835, 78.12]}, n=12. Grade distribution: 5$\times$ A (jepetolee, NCube/europa, NCube/europa-random-split, Orion-zhen, comoZ), 1$\times$ B (sunorme), 1$\times$ D (wflying), 5$\times$ F (Raviteja546, sungyub, Ringo1110, jaival17, HasuerYu). The 5 zero-score F rows are the dominant failure mode; 2 of them (Ringo1110, HasuerYu) carry verdict ``error''.
+Note the asymmetry: the two near-miss SFT/DPO items fail on score alone (0 critical flags each), while all four RLVR items fail on score \emph{and} on verdict quality --- three carry verdict \texttt{null} (no audit verdict recorded) and one carries verdict \texttt{error}. The two \texttt{null}-verdict RL items also report \texttt{null} critical flags and, for \texttt{Raviteja546/reasoning-rlvr-samples}, \texttt{null} rows. This is the concrete data behind the ``null'' publish-gate result: the gate does not pass because the failed items fail on score, and the RL leg additionally fails on audit verdict.
 
-\subsection{Suite assembly \& publish gate (exp\_02, verbatim receipts)}
+\subsection{Spot checks (exp\_01, 4 calls) --- complete record}
 
-\begin{table}[h]
-\centering
+All four spot-check calls, verbatim from exp\_01, with latencies:
+
+\begin{itemize}[leftmargin=1.5em]
+\item \texttt{nassimjp/Bilingual-SFT-Dataset} $\rightarrow$ ``yes --- it has a clear translation instruction, an English input, and a plausible French output.'' (4.519 s)
+\item \texttt{BSC-LT/ALIA-2606-SFT} $\rightarrow$ ``no --- no row content was provided, so it cannot be verified as a real instruction-like example.'' (7.067 s)
+\item \texttt{openeurollm/EuroMultiSynth-Instruct} $\rightarrow$ ``No---no row content was provided, so it cannot be verified as a real instruction-like post-training example.'' (7.072 s)
+\item \texttt{DebasishDhal99/German\_Names\_Central\_And\_Eastern\_Europe} $\rightarrow$ ``no --- no row content is provided, and the dataset name suggests a name list rather than an instruction-like post-training example.'' (5.308 s)
+\end{itemize}
+
+Only \textbf{1/4} spot checks verified as genuinely instruction-like --- and that one is the bilingual SFT candidate whose languages are \texttt{["en","ps"]} (English/Pashto), not Swedish. The three ``no'' verdicts are not a quality judgment of the datasets; they reflect that no row content was provided to the spot-check call, so the content could not be verified. This is a limitation of the audit artifact, not evidence that the datasets are bad.
+
+\subsection{exp\_02 --- Discovery pool \& flow-eval}
+
+\textbf{Discovery:} 157 candidates (sft 70 / dpo 38 / rl 49), 100\% permissive; top-5 by search score: Raviteja546/reasoning-rlvr-samples (0.733), sungyub/big-math-rl-verl (0.715), wflying/code-rlvr-15k (0.697), Ringo1110/VeriEvol-RL (0.696), jepetolee/Polaris-12K-RLVR (0.694) --- all five are RL candidates with \texttt{["en"]} language tags. The two highest-scoring SFT candidates are BSC-LT/ALIA-2606-SFT (0.692, languages \texttt{["ca","en","es","eu","gl"]} --- Catalan/English/Spanish/Basque/Galician, not Swedish) and nassimjp/Bilingual-SFT-Dataset (0.670, languages \texttt{["en","ps"]} --- English/Pashto, not Swedish).
+
+\textbf{Flow-eval:} \texttt{hemma-gemma-4-12b-v0.8-flow} mean flow \textbf{0.473} (CI [0.413, 0.5356], n=8, mean\_words 210.875, 0 errors) vs \texttt{hemma-gemma-4-12b-v0.7} mean flow \textbf{0.4582} (CI [0.4118, 0.5124], n=8, mean\_words 215.125, 0 errors); paired $\Delta$ v0.8$-$v0.7 = \textbf{0.0148}, CI [$-$0.0067, 0.0388], permutation p=0.3069 (n=8). Search/generation/flow-missing errors: 0/0/0.
+
+\subsection{Swedish-language evidence --- what the artifacts actually contain}
+
+This paper claims European, and specifically Swedish, relevance; the honest accounting is below. \textbf{No Swedish-language row content appears in any of the three JSONs}, and no Swedish-language row was verified. The concrete Swedish-language signals present in the artifacts are:
+
+\begin{center}
 \small
-\begin{tabular}{p{1.6cm}p{4.6cm}p{1.6cm}p{1.9cm}p{5.2cm}}
+\begin{tabular}{@{}l l l@{}}
 \toprule
-\textbf{Suite} & \textbf{Suite score} & \textbf{Grade} & \textbf{Critical flags} & \textbf{Publish} \\
+Signal & Value & Source \\
 \midrule
-SFT & null (suite) / \textbf{89.25} (publish receipt) & B & 0 & \textbf{pushed=true} --- \texttt{RenaissanceLabsEU/eu-frontier-sft}, \texttt{data/train.jsonl}, verdict ready \\
-DPO & 0.0 & F & null & \textbf{pushed=false} --- ``Row-count gate blocked upload: 0 rows ($<$ min\_rows=100). Curate real HF dataset rows, never toy stubs.'' \\
-RL & 0.0 & F & null & \textbf{pushed=false} --- same row-count block (0 rows $<$ 100) \\
+\texttt{sv} passing-coverage tag & \texttt{sv:1} (one passing candidate tagged Swedish) & exp\_01 \texttt{language\_coverage\_passing} \\
+Swedish-affiliated org \texttt{naiss-se} & 16 repos & exp\_01 \texttt{org\_state\_counts} \\
+\texttt{sv\_diacritics\_per\_100w} (v0.8-flow, with-content) & 0.0 & exp\_03 \texttt{text\_metric\_means\_with\_content} \\
+\texttt{sv\_diacritics\_per\_100w} (v0.7, with-content) & 0.0 & exp\_03 \texttt{text\_metric\_means\_with\_content} \\
+\texttt{kanslisvenska\_count} (both models, with-content) & 0.0 & exp\_03 \texttt{text\_metric\_means\_with\_content} \\
+\texttt{kanslisvenska\_per\_100w} (both models, with-content) & 0.0 & exp\_03 \texttt{text\_metric\_means\_with\_content} \\
 \bottomrule
 \end{tabular}
-\caption{exp\_02 suite assembly and publish gate.}
-\label{tab:suites}
-\end{table}
+\end{center}
 
-The SFT score \textbf{89.25 is a single publish-receipt value with no reported confidence interval}; no suite-level precision is implied. The prior iteration's suite rows (400 SFT / 210 DPO / 248 RL) and prior-iteration suite scores (SFT 68.51 / DPO 66.76 / RL 0.0) are prior-iteration attributions only and are not verified Iteration 14 numbers.
-
-\subsection{Why DPO and RL failed --- qualitative analysis (not a result, a diagnosis)}
-
-The 0-row DPO and RL suites are a \textbf{pipeline failure, not a quality result}. Three concrete, evidence-backed causes:
-
-\begin{enumerate}
-\item \textbf{Zero EU-org candidates in the audited pool.} exp\_01 arm A (EU-affiliated orgs \texttt{birgermoell}, \texttt{naiss-se}, \texttt{openeurollm}) has n=0. The audited pool is entirely general-search (arm B). DPO and RL suites are built from preference-pair and RLVR candidates; the only DPO-shaped hits in exp\_03's discovery (\texttt{FormlessAI/dpo-gradients}, \texttt{HanningZhang/OpenGenAlign}, \texttt{flammenai/Date-DPO-NoAsterisks}, \texttt{simplecloud/VidChain-Data}, plus \texttt{schneewolflabs/Mauerfall-DPO} and \texttt{Bojian92/tldr\_preference\_decomposed}) are not EU-org candidates, and the RLVR hits (\texttt{Raviteja546/reasoning-rlvr-samples}, \texttt{sungyub/big-math-rl-verl}, \texttt{wflying/code-rlvr-15k}, \texttt{Ringo1110/VeriEvol-RL}, \texttt{jepetolee/Polaris-12K-RLVR}, \texttt{jaival17/MATH}) include 3 zero-score F rows (Raviteja546, sungyub, jaival17) and 1 error row (Ringo1110).
-\item \textbf{Zero-row RLVR candidates.} In exp\_03, \texttt{Raviteja546/reasoning-rlvr-samples} and \texttt{sungyub/big-math-rl-verl} report auto\_rows=0 and explicit\_rows=0 (score 0.0); \texttt{wflying/code-rlvr-15k} reports 150 rows but score 65.35 (auto) / 0.0 (explicit). The RL suite therefore has no rows that clear the 75.0 threshold with 0 critical flags, and the row-count gate (min\_rows=100) blocks upload regardless.
-\end{enumerate}
+Two of these are worth unpacking. First, the \texttt{sv:1} tag is an aggregate language-coverage count over the 6 passing candidates; it does not identify which cand
 
 \end{document}
