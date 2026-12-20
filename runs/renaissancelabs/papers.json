@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20 05:42 UTC",
+  "updated_at": "2026-12-20 05:46 UTC",
   "papers": [
     {
       "paper_id": "paper_01_sv-inference-scaling-structure-flow",
@@ -891,7 +891,7 @@
     {
       "paper_id": "paper_62_eu-frontier-posttrain-datasets",
       "title": "Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models",
-      "abstract": "This iteration re-runs the discovery → audit → clean → re-audit → publish-gate pipeline for permissively licensed European post-training datasets (SFT chat, DPO preference pairs, verifiable RLVR tasks). Discovery via `lab_tools.semantic_search_hf_datasets` (12 queries, `open_only=True, permissive_only=True, min_rows=100`) returned **245 unique candidates** (exp_01); **8 candidates were audited** (`audit_hf_dataset_sample`, 0 audit failures), of which only **2 passed** (score ≥ 80, 0 critical flags) — a **25.0% pass rate** (Wilson 95% CI [7.2%, 59.0%]; Clopper–Pearson 95% CI [3.1%, 64.3%], derived from 2/8). Audit scores: mean **32.4587** (95% CI [8.1687, 64.285], n=8, std 45.8803); all 8 audited candidates are permissively licensed; language coverage is `en:5, ca:1, es:1, eu:1, gl:1`. The EU-vs-English H3 test (n_eu=1, n_en_only=4) gives eu_mean **94.63** vs en_only_mean **16.3375** (mean diff **78.2925**) but permutation p = **0.2026** (n_perm=5000, seed=0) — **not significant**. Assembly (exp_02, model `hemma-gemma-4-12b-v0.8-flow`, seed 17, llm_calls: audits=8, generations=5) considered **200** candidates (of the 245 discovered; the exact filtering rule is not recorded in the JSONs) and produced an SFT suite of **5 rows** (semantic-flow mean 0.4542, 95% CI [0.4001, 0.5077]) from sources `BSC-LT/ALIA-2606-SFT` and `Yxanul/yxanul-instruct-small`, and **0 rows each for DPO and RL** (`pairwise_diffs: []`). The RL-format ablation (exp_03, model `naiss-se/hemma-gemma-4-12b-v0.8-flow`, seed 17, llm_calls: 0) has **0 prompts** and **0 candidates found**, so its plain-vs-boxed comparison is untestable. No publish gate was run. The core experimental claims of this iteration are therefore **not verified**; this paper reports the negative result honestly rather than papering over it.",
+      "abstract": "",
       "status": "published",
       "exps_ok": 3,
       "figures": [
@@ -899,11 +899,11 @@
         "fig2_ablation.png"
       ],
       "has_pdf": true,
-      "elapsed_min": "88.2",
-      "updated_at": "2026-12-20 05:00 UTC",
-      "quality_score": 60.0,
+      "elapsed_min": "45.8",
+      "updated_at": "2026-12-20 05:46 UTC",
+      "quality_score": 80.2,
       "is_living": true,
-      "iterations": 17,
+      "iterations": 18,
       "url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/",
       "pdf_url": "https://learn.renaissancelabs.eu/runs/renaissancelabs/paper_62_eu-frontier-posttrain-datasets/paper.pdf"
     },

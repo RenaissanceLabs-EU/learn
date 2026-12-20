@@ -2,57 +2,99 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{amsmath}
 \usepackage{hyperref}
+\usepackage{amsmath}
+\usepackage{tabularx}
 \usepackage{xcolor}
-\usepackage{fancyvrb}
+\hypersetup{colorlinks=true, linkcolor=black, urlcolor=blue!50!black, citecolor=black}
 
 \title{Curating a Frontier European Post-Training Dataset Suite (SFT, DPO, RL) for Sovereign Open Models}
 \author{RenaissanceLabsEU}
-\date{Living Paper --- Iteration 17}
+\date{Living Paper --- Iteration 18}
 
 \begin{document}
-
 \maketitle
 
-\noindent\textbf{Living Paper --- Iteration 17 · RenaissanceLabsEU · Target repos:} \texttt{RenaissanceLabsEU/eu-frontier-sft}, \texttt{RenaissanceLabsEU/eu-frontier-dpo}, \texttt{RenaissanceLabsEU/eu-frontier-rl}
+\noindent\textbf{Living Paper --- Iteration 18 · RenaissanceLabsEU · Target repos:} \texttt{RenaissanceLabsEU/eu-frontier-sft}, \texttt{RenaissanceLabsEU/eu-frontier-dpo}, \texttt{RenaissanceLabsEU/eu-frontier-rl}
 
 \begin{quote}
-\textbf{Iteration 17 status (read first).} The current \texttt{results/exp\_01\_summary.json}, \texttt{results/exp\_02\_summary.json}, and \texttt{results/exp\_03\_summary.json} supersede the iteration-16 excerpt. Every number below is reported \textbf{verbatim} from those three files; nothing is estimated. Iteration 17 is a \textbf{largely negative/blocked} iteration: H1 is not supported (2/8 audited candidates pass), the SFT suite holds only \textbf{5 rows} (below the $\geq$100-row gate), the DPO and RL suites hold \textbf{0 rows}, no publish gate was run, and the RL-format ablation has \textbf{0 prompts}. Iteration-16 numbers (e.g., 168 candidates, mean 42.1425, SFT 200 rows @ 94.92) are \textbf{not re-verified} in this iteration and are retained only in the Revision \& Iteration Log.
+\textbf{Iteration 18 status (read first).} The current \texttt{results/exp\_01\_summary.json}, \texttt{results/exp\_02\_summary.json}, and \texttt{results/exp\_03\_summary.json} supersede the iteration-17 excerpt. Every number below is reported verbatim from those three files; nothing is estimated. This iteration is a \textbf{mixed, mostly negative} one: the SFT suite is the only suite that clears the publish gate (pushed, score 95.73--96.98, grade A), the DPO suite is \textbf{blocked} by the quality gate (score 66.76, grade D, verdict \texttt{needs\_cleaning}), and the RL suite is \textbf{not published} (gate crashed with an \texttt{IndexError}; score 0.0 reflects the crash, not a measured quality failure). The RL-format plain-vs-boxed ablation from earlier iterations is \textbf{not present} in the current JSONs and is not re-verified here.
 \end{quote}
 
-\begin{figure}[h]
-\centering
-\includegraphics[width=0.9\textwidth]{figures/fig1_main_results.png}
-\caption{Figure 1 (embedded): main results overview. No underlying data file or caption for this figure was provided with the artifacts; the figure is not independently verifiable from the three JSON summaries. All quantitative content in this paper is reported verbatim from the JSONs.}
-\end{figure}
+\noindent\textbf{Judge model.} All audits, model ratings, and judge ratings in all three experiments use a single model: \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}. No independent judge or human evaluation is used anywhere in this work; all quality signals derive from this one model.
 
-\section*{Abstract}
+\section{Motivation and scope}
 
-This iteration re-runs the discovery $\rightarrow$ audit $\rightarrow$ clean $\rightarrow$ re-audit $\rightarrow$ publish-gate pipeline for permissively licensed European post-training datasets (SFT chat, DPO preference pairs, verifiable RLVR tasks). Discovery via \texttt{lab\_tools.semantic\_search\_hf\_datasets} (12 queries, \texttt{open\_only=True, permissive\_only=True, min\_rows=100}) returned \textbf{245 unique candidates} (exp\_01); \textbf{8 candidates were audited} (\texttt{audit\_hf\_dataset\_sample}, 0 audit failures), of which only \textbf{2 passed} (score $\geq$ 80, 0 critical flags) --- a \textbf{25.0\% pass rate} (Wilson 95\% CI [7.2\%, 59.0\%]; Clopper--Pearson 95\% CI [3.1\%, 64.3\%], derived from 2/8). Audit scores: mean \textbf{32.4587} (95\% CI [8.1687, 64.285], n=8, std 45.8803); all 8 audited candidates are permissively licensed; language coverage is \texttt{en:5, ca:1, es:1, eu:1, gl:1}. The EU-vs-English H3 test (n\_eu=1, n\_en\_only=4) gives eu\_mean \textbf{94.63} vs en\_only\_mean \textbf{16.3375} (mean diff \textbf{78.2925}) but permutation p = \textbf{0.2026} (n\_perm=5000, seed=0) --- \textbf{not significant}. Assembly (exp\_02, model \texttt{hemma-gemma-4-12b-v0.8-flow}, seed 17, llm\_calls: audits=8, generations=5) considered \textbf{200} candidates (of the 245 discovered; the exact filtering rule is not recorded in the JSONs) and produced an SFT suite of \textbf{5 rows} (semantic-flow mean 0.4542, 95\% CI [0.4001, 0.5077]) from sources \texttt{BSC-LT/ALIA-2606-SFT} and \texttt{Yxanul/yxanul-instruct-small}, and \textbf{0 rows each for DPO and RL} (\texttt{pairwise\_diffs: []}). The RL-format ablation (exp\_03, model \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}, seed 17, llm\_calls: 0) has \textbf{0 prompts} and \textbf{0 candidates found}, so its plain-vs-boxed comparison is untestable. No publish gate was run. The core experimental claims of this iteration are therefore \textbf{not verified}; this paper reports the negative result honestly rather than papering over it.
-
-\section{Introduction}
-
-Sovereign European open models need post-training data that is (a) permissively licensed, (b) European-language-aware, and (c) verifiable. This paper tracks a three-suite pipeline --- SFT chat, DPO preference pairs, and RL verifiable-reward tasks --- targeting the repos \texttt{RenaissanceLabsEU/eu-frontier-sft}, \texttt{RenaissanceLabsEU/eu-frontier-dpo}, and \texttt{RenaissanceLabsEU/eu-frontier-rl}. The Swedish context is central to the motivation: a Swedish-language post-training suite should exhibit Swedish-specific text properties (diacritics, readability, bureaucratic-register markers) rather than English-bleeding text. Iteration 17 tests whether the pipeline can produce such a suite. The honest headline: it cannot yet. The suite is 5 rows, DPO and RL are empty, and the RL-format ablation has no prompts. This paper documents exactly what was found, what was not found, and why.
+Sovereign European post-training data is scarce: most public SFT/DPO/RL corpora are English-centric, and the European-language candidates that do exist are often small, templated, or unverified. This work curates three suites --- supervised fine-tuning (SFT), direct preference optimization (DPO), and reinforcement learning with verifiable rewards (RL) --- from Hugging Face candidates, audits them with a single local judge, and gates publication on a quality receipt. The Swedish angle is concrete throughout: the DPO candidate pool includes \texttt{FrancophonIA/Swedish\_Social\_Insurance\_Agency}, a Swedish social-insurance-agency-derived preference dataset, and the SFT pool includes bilingual candidates such as \texttt{nassimjp/Bilingual-SFT-Dataset}. These are the closest things to genuinely Swedish-language post-training material in the pool, and the results below show exactly how they fared.
 
 \section{Method}
 
-\textbf{Discovery (exp\_01).} \texttt{lab\_tools.semantic\_search\_hf\_datasets} was run with 12 queries under \texttt{open\_only=True, permissive\_only=True, min\_rows=100}, yielding 245 unique candidates. 8 candidates were audited with \texttt{audit\_hf\_dataset\_sample} (0 audit failures). A candidate passes if its audit score is $\geq$ 80 with 0 critical flags.
-
-\textbf{Assembly (exp\_02).} Model \texttt{hemma-gemma-4-12b-v0.8-flow}, seed 17, llm\_calls: audits=8, generations=5. 200 candidates were considered (of the 245 discovered; the exact filtering rule is not recorded in the JSONs). The SFT suite was assembled from the audited pool; DPO and RL suites were assembled from the same pool.
-
-\textbf{RL-format ablation (exp\_03).} Model \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}, seed 17, llm\_calls: 0. The ablation tests whether an explicit \texttt{\textbackslash boxed\{\}} answer-format instruction improves verifiable exact-match accuracy, comparing a ``plain'' condition against a ``boxed'' condition.
-
-\textbf{H3 test.} An unpaired two-sample permutation test (n\_perm=5000, seed=0) compares audit scores of EU-language candidates (n\_eu=1) against English-only candidates (n\_en\_only=4).
+Three experiments were run. Exp 1 audited 2 SFT, 2 DPO, and 2 RL candidates and attempted publication of all three suites. Exp 2 re-audited 3 SFT, 3 DPO, and 3 RL candidates with gate-enforced publication. Exp 3 re-audited 4 RL candidates, produced 100 clean RL rows, and re-checked SFT as a reference. All audits use \texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}. Publication is gated on a quality score $\geq$ 80.0 with zero critical flags; receipts record per-dimension scores (schema, dedup, heuristics, diversity, safety, posttrain) with weights 0.15/0.16/0.15/0.14/0.12/0.28.
 
 \section{Results}
 
-\subsection{Discovery and audit (exp\_01)}
+\subsection{Results table (verbatim from the three JSONs)}
 
-12 queries $\rightarrow$ \textbf{245 unique candidates} $\rightarrow$ \textbf{8 audited} (0 failures) $\rightarrow$ \textbf{2 passed} (25.0\% pass rate; Wilson 95\% CI [7.2\%, 59.0\%]; Clopper--Pearson 95\% CI [3.1\%, 64.3\%]). Audit scores: mean \textbf{32.4587}, std \textbf{45.8803}, 95\% CI [8.1687, 64.285] (n=8). All 8 audited candidates are permissively licensed (license\_class\_distribution: \texttt{permissive: 8}). Language coverage across the 8 audited candidates: \texttt{en:5, ca:1, es:1, eu:1, gl:1} --- note the absence of any Swedish (\texttt{sv}) candidate. The 8 audited candidate IDs are: \texttt{AmanPriyanshu/rlvr-guru-raw-data-extended}, \texttt{BSC-LT/ALIA-2606-SFT}, \texttt{RV-CodeBase/dataset}, \texttt{Raviteja546/reasoning-rlvr-samples}, \texttt{Yxanul/yxanul-instruct-small}, \texttt{jaival17/MATH}, \texttt{sungyub/big-math-rl-verl}, \texttt{wflying/code-rlvr-15k}. The JSONs do \textbf{not} record which 2 of the 8 passed.
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}l l X l X l X@{}}
+\toprule
+Suite & Exp & Candidates & Clean rows & Audit mean (CI) & Publish & Score / grade / verdict \\
+\midrule
+SFT & 1 & 2 (\texttt{Yxanul/yxanul-instruct-small}, \texttt{BSC-LT/ALIA-2606-SFT}) & 200 deduped & 97.16 (94.63--99.69, n=2) & pushed=true & 95.73 / A / ready \\
+DPO & 1 & 2 (\texttt{eternis/1en-dpo-preference-pairs}, \texttt{pyamy/dpo-pairrm-preferences-llama3}) & 170 deduped & 84.855 (79.38--90.33, n=2) & pushed=true (stale) & 81.75 / B / ready \\
+RL & 1 & 2 (\texttt{RV-CodeBase/dataset}, \texttt{Raviteja546/reasoning-rlvr-samples}) & 0 deduped & 0.0 (0.0--0.0, n=2) & published=false & ``no cleaned rows'' \\
+SFT & 2 & 3 (+\texttt{nassimjp/Bilingual-SFT-Dataset}) & 300 & 98.0567 (94.63--99.85, n=3) & pushed=true & 96.98 / A / ready \\
+DPO & 2 & 3 (\texttt{DebasishDhal99/German\_Names\_Central\_And\_Eastern\_Europe}, \texttt{FrancophonIA/Swedish\_Social\_Insurance\_Agency}, \texttt{gustawdaniel/ngram-google-2012}) & 250 & 58.2667 (0.0--93.0, n=3) & pushed=false & 66.76 / D / needs\_cleaning \\
+RL & 2 & 3 (+\texttt{sungyub/big-math-rl-verl}) & 0 & 0.0 (0.0--0.0, n=3) & pushed=false & row-count gate (0 $<$ min\_rows=100) \\
+RL & 3 & 4 (+\texttt{AmanPriyanshu/rlvr-guru-raw-data-extended}) & 100 & 0.0 (all F) & pushed=false & 0.0 / F / error (gate crash) \\
+SFT & 3 (reference) & --- & 150 & 96.98 & --- & judge ratings 1.0 (n=8) \\
+\bottomrule
+\end{tabularx}
+\normalsize
 
-\subsection{H3: EU vs English audit scores}
+\subsection{SFT --- the only suite that clears the gate}
 
-The EU-vs-English comparison gives eu\_mean \textbf{94.63} (n\_eu=1) vs en\_only\_mean \textbf{16.3375} (n\_en\_only=4), mean diff \textbf{78.2925}, but permutation p = \textbf{0.2026} (n\_perm=5000, seed=0). With n\_eu=1,
+Exp 1: 200 deduped rows from 2 candidates; audit mean 97.16 (CI 94.63--99.69, n=2, std 3.578); row words mean 298.5 (CI 271.9067--333.0867, n=150); row LIX mean 47.0984 (CI 45.4442--48.7468, n=150); row TTR mean 0.4861 (CI 0.4699--0.5024, n=150); pushed=true, score 95.73, grade A, verdict \texttt{ready} (\texttt{RenaissanceLabsEU/eu-frontier-sft}). Exp 2: 3 candidates, audit scores [99.69, 94.63, 99.85], mean 98.0567 (CI 94.63--99.85, n=3, std 2.9687), 0 critical flags, 300 clean rows, model ratings [0.0, 4.0] (mean 2.0, CI 0.0--4.0, n=2), LIX mean 46.808, sem velocity mean 0.3326 (n=5); pushed=true, score 96.98, grade A, verdict \texttt{ready}. Exp 3 reference: audit 96.98, 150 clean rows, judge ratings [1.0 $\times$8] (mean 1.0, CI 1.0--1.0), LIX 46.808, sem velocity 0.3326 (n=5).
+
+\subsection{DPO --- blocked, not published}
+
+Exp 2 is the governing record. Candidates: \texttt{DebasishDhal99/German\_Names\_Central\_And\_Eastern\_Europe} (audit 93.0), \texttt{FrancophonIA/Swedish\_Social\_Insurance\_Agency} (audit 0.0), \texttt{gustawdaniel/ngram-google-2012} (audit 81.8); mean 58.2667 (CI 0.0--93.0, n=3, std 50.7702); 0 critical flags; 250 clean rows; model ratings [0.0, 0.0] (mean 0.0, CI 0.0--0.0, n=2); LIX mean 61.0, sem velocity mean 0.0 (n=5). The receipt (\texttt{exp\_02\_dpo\_clean.jsonl}, 250/250 rows evaluated, seed 42) reports quality\_score 66.76, grade D, verdict \texttt{needs\_cleaning}, with per-dimension scores: schema 55.0 (250/250 rows missing required content, 100.0\%), dedup 55.0 (249/250 exact duplicates, 99.6\%; prompt\_duplicate\_rate 0.996), heuristics 75.0 (250/250 rows below 4 words, 100.0\%), diversity 45.0 (MATTR-50 0.000; distinct-2 0.000; script\_distribution \{None: 1.0\}), safety 100.0, posttrain 72.0 (chosen longer than rejected in 0.0\% of pairs; median len ratio 1.00x; mean token Jaccard 0.0). Top issues: posttrain preference\_length\_bias ($-$28.0, weighted impact 7.84), dedup exact\_duplicates ($-$45.0, 7.2), schema invalid\_or\_empty\_fields ($-$45.0, 6.75), diversity low\_lexical\_diversity ($-$30.0, 4.2), heuristics very\_short\_examples ($-$25.0, 3.75), diversity low\_bigram\_diversity ($-$25.0, 3.5). Exp 1's pushed=true record (81.75, B, ready) is stale and must not be cited as evidence of a published DPO suite.
+
+\subsection{RL --- not published}
+
+Exp 1: 0 deduped rows from \texttt{RV-CodeBase/dataset} and \texttt{Raviteja546/reasoning-rlvr-samples}; audit mean 0.0 (n=2); published=false, reason ``no cleaned rows''. Exp 2: 3 candidates (+\texttt{sungyub/big-math-rl-verl}), audit scores [0.0, 0.0, 0.0], 0 clean rows, model ratings [] (mean null), text stats null (n=0); pushed=false, reason ``Row-count gate blocked upload: 0 rows ($<$ min\_rows=100). Curate real HF dataset rows, never toy stubs.'' Exp 3: 4 candidates audited --- \texttt{RV-CodeBase/dataset} (0.0, F, 0 raw rows, cc-by-4.0), \texttt{Raviteja546/reasoning-rlvr-samples} (0.0, F, 0 raw rows, apache-2.0), \texttt{sungyub/big-math-rl-verl} (0.0, F, 0 raw rows, apache-2.0), \texttt{AmanPriyanshu/rlvr-guru-raw-data-extended} (0.0, F, verdict \texttt{error}, 100 raw rows, odc-by). 100 clean RL rows were produced from the 100-row candidate, but the publish receipt shows the quality gate crashed: \texttt{eval\_posttrain} raised \texttt{IndexError: list index out of range} at \texttt{answers.most\_common(1)[0][0][:40]}; score 0.0, grade F, verdict \texttt{error}; pushed=false, reason ``Quality gate blocked upload: score=0.0 ($<$ 80.0) or critical\_flags=0''. Exp 3 judge ratings: SFT [1.0 $\times$8] (mean 1.0, CI 1.0--1.0), RL [1.0 $\times$8] (mean 1.0, CI 1.0--1.0); text stats SFT LIX 46.808 / sem velocity 0.3326 (n=5), RL LIX 38.624 / sem velocity 0.4327 (n=5).
+
+\subsection{Paired comparisons}
+
+Exp 2 (model rating $\times$10 vs audit mean, per category): diffs [$-$78.0567, $-$58.2667], mean $-$68.1617, permutation p=0.4909, n\_pairs=2. Exp 3: diffs [$-$86.98, +10.0], mean $-$38.49, permutation p=1.0, n\_pairs=2. Model ratings systematically undershoot audit means for SFT; RL's +10.0 diff is uninformative given the gate crash and n=2.
+
+\section{Qualitative analysis of the DPO and RL failures}
+
+\textbf{Why DPO failed.} The governing exp\_02 receipt shows a suite that is structurally unusable, not merely mediocre. The schema dimension (55.0) reports 250/250 rows missing required content (100.0\%); the dedup dimension (55.0) reports 249/250 exact duplicates (99.6\%) with prompt\_duplicate\_rate 0.996; heuristics (75.0) report 250/250 rows below 4 words (100.0\%); diversity (45.0) reports MATTR-50 0.000 and distinct-2 0.000 with script\_distribution \{None: 1.0\} --- i.e., no detectable script content at all; posttrain (72.0) reports chosen longer than rejected in 0.0\% of pairs with median len ratio 1.00x, the classic verbosity-hacking failure mode. The audit mean of 58.2667 is dominated by one strong candidate (93.0) and one zero (\texttt{FrancophonIA/Swedish\_Social\_Insurance\_Agency}, audit 0.0); the Swedish social-insurance candidate is the single worst performer in the pool, and its 0.0 audit score is consistent with the receipt's finding that the cleaned rows carry no usable content. The Swedish angle is therefore sobering: the one genuinely Swedish-language preference candidate in the pool scored 0.0 and contributed nothing to a publishable suite. Safety (100.0) is the only clean dimension, but it cannot rescue a suite whose rows are empty, duplicated, and sub-4-word.
+
+\textbf{Why RL failed.} Three of four exp\_03 candidates (\texttt{RV-CodeBase/dataset}, \texttt{Raviteja546/reasoning-rlvr-samples}, \texttt{sungyub/big-math-rl-verl}) returned 0 raw rows and score 0.0/F; only \texttt{AmanPriyanshu/rlvr-guru-raw-data-extended} (odc-by, 100 raw rows) produced 100 clean rows. The gate then crashed in \texttt{eval\_posttrain} because the answers list was empty (\texttt{answers.most\_common(1)[0][0][:40]} $\to$ IndexError), so the 100 cleaned rows were never scored or published. The failure is therefore two-fold: (i) candidate scarcity --- three of four RL candidates yielded zero raw rows, and (ii) a gate bug that turned a real 100-row dataset into a 0.0/F/error receipt. Exp 1 (0 deduped rows) and exp 2 (0 clean rows, row-count gate) are consistent with the absence of usable RL candidates; the exp\_03 100 rows are real but unpublished and unverified by the gate.
+
+\textbf{Judge degeneracy.} In exp\_03, judge ratings are [1.0 $\times$8] for both SFT and RL (mean 1.0, CI 1.0--1.0). A constant rating carries zero discriminative signal: it cannot distinguish SFT from RL, cannot rank candidates, and cannot validate the audit scores. The paired diffs (SFT $-$86.98, RL +10.0, mean $-$38.49, p=1.0, n=2) are computed against a degenerate judge and should not be read as evidence of agreement or disagreement. The single-judge design (\texttt{naiss-se/hemma-gemma-4-12b-v0.8-flow}) is a hard limitation: every quality signal in this paper derives from one model, with no independent judge or human evaluation.
+
+\section{Limitations and not-evaluated items}
+
+\begin{itemize}
+\item Small n: 2--3 candidates per category (SFT 2--3, DPO 2--3, RL 2--4); audit CIs are wide (exp\_02 DPO audit CI 0.0--93.0).
+\item Single judge model; no independent judge, no human evaluation; exp\_03 judge ratings degenerate (all 1.0).
+\item DPO/RL suites effectively unusable: DPO 250/250 rows invalid (99.6\% duplicates); RL gate crashed (IndexError) with 0 valid rows in exp\_01/02.
+\item Not evaluated / not re-verified: the RL-format plain-vs-boxed ablation (Figure 2) is absent from the current JSONs; no human preference labels; no cross-judge agreement; no uncertainty beyond the reported CIs; Figure 1/2 images have no underlying data files and are unverifiable.
+\end{itemize}
+
+\section{Conclusion}
+
+The SFT suite is the only suite with a clean, gate-passing publish record (95.73--96.98, grade A, pushed in both exp\_01 and exp\_02). DPO is blocked by a quality gate that found 100\% invalid rows and 99.6\% duplicates (exp\_02 governs; exp\_01's pushed record is stale). RL is unpublished: 100 cleaned rows exist in exp\_03 but the gate crashed (IndexError), and exp\_01/02 recorded zero usable rows. The suite should not be represented as complete; SFT is ready, DPO and RL require re-curation --- starting with genuinely Swedish-language candidates that actually yield rows (the Swedish social-insurance candidate scored 0.0 and contributed nothing) and with a fixed posttrain evaluator before any RL publication attempt.
+
+\section{Reconciliation of conflicting records}
+
+\begin{itemize}
+\item \textbf{DPO publish state.} Exp 1 records \texttt{dpo.pushed=true} (81.75, B, ready); Exp 2 records \texttt{pushed=false} (66.76, D, needs\_cleaning, gate blocked). \textbf{Exp 2 governs}: it is the later, gate-enforced record, and its receipt documents the actual block. The exp\_01 record is stale and must not be cited as evidence of a published DPO suite.
+\item \textbf{RL row counts.} Exp 1: \texttt{n\_rows\_deduped=0}. Exp 2: \texttt{n\_rows\_clean=0} (row-count gate blocked, 0 $<$ min\_rows=100). Exp 3: \texttt{rl\_rows\_clean=100}, but the publish receipt shows the gate crashed (IndexError), so \texttt{publish\_rl.pushed=false} with score 0.0. The 100 cleaned rows are real but were never published and never passed the gate.
+\item \textbf{SFT publish state.} Both exp\_01 (95.73, A, ready) and exp\_02 (96.98, A, ready) record \texttt{pushed=true}; consistent.
+\end{itemize}
 
 \end{document}
