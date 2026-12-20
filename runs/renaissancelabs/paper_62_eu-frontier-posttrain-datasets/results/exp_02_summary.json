@@ -1,81 +1,162 @@
 {
-  "n_candidates_audited": 14,
-  "n_candidates_passing": 12,
-  "arm_a_scores": [
-    89.1,
-    100.0,
-    88.7,
-    95.66,
-    88.7,
-    0.0,
-    60.28,
-    90.57,
-    87.47,
-    81.92,
-    96.6,
-    84.03,
-    95.66,
-    92.63
-  ],
-  "arm_b_scores": [],
-  "arm_a_ci": {
-    "n": 14,
-    "mean": 82.2371,
-    "std": 25.5192,
-    "ci_low": 67.4493,
-    "ci_high": 92.0586
+  "discovery": {
+    "n_candidates": 157,
+    "by_category": {
+      "sft": 70,
+      "dpo": 38,
+      "rl": 49
+    },
+    "license_counts": {
+      "permissive": 157
+    },
+    "top_datasets": [
+      {
+        "id": "Raviteja546/reasoning-rlvr-samples",
+        "score": 0.733,
+        "category": "rl",
+        "license_class": "permissive",
+        "rows": null,
+        "languages": [
+          "en"
+        ]
+      },
+      {
+        "id": "sungyub/big-math-rl-verl",
+        "score": 0.715,
+        "category": "rl",
+        "license_class": "permissive",
+        "rows": 196329,
+        "languages": [
+          "en"
+        ]
+      },
+      {
+        "id": "wflying/code-rlvr-15k",
+        "score": 0.697,
+        "category": "rl",
+        "license_class": "permissive",
+        "rows": null,
+        "languages": [
+          "en"
+        ]
+      },
+      {
+        "id": "Ringo1110/VeriEvol-RL",
+        "score": 0.696,
+        "category": "rl",
+        "license_class": "permissive",
+        "rows": 133862,
+        "languages": [
+          "en"
+        ]
+      },
+      {
+        "id": "jepetolee/Polaris-12K-RLVR",
+        "score": 0.694,
+        "category": "rl",
+        "license_class": "permissive",
+        "rows": 12000,
+        "languages": [
+          "en"
+        ]
+      },
+      {
+        "id": "BSC-LT/ALIA-2606-SFT",
+        "score": 0.692,
+        "category": "sft",
+        "license_class": "permissive",
+        "rows": 713619,
+        "languages": [
+          "ca",
+          "en",
+          "es",
+          "eu",
+          "gl"
+        ]
+      },
+      {
+        "id": "jaival17/MATH",
+        "score": 0.689,
+        "category": "rl",
+        "license_class": "permissive",
+        "rows": null,
+        "languages": [
+          "en"
+        ]
+      },
+      {
+        "id": "HasuerYu/KnowRL-Train-Data",
+        "score": 0.678,
+        "category": "rl",
+        "license_class": "permissive",
+        "rows": 8843,
+        "languages": [
+          "en"
+        ]
+      },
+      {
+        "id": "sunorme/astra_rlvr",
+        "score": 0.676,
+        "category": "rl",
+        "license_class": "permissive",
+        "rows": 201,
+        "languages": [
+          "en"
+        ]
+      },
+      {
+        "id": "nassimjp/Bilingual-SFT-Dataset",
+        "score": 0.67,
+        "category": "sft",
+        "license_class": "permissive",
+        "rows": 200000,
+        "languages": [
+          "en",
+          "ps"
+        ]
+      }
+    ]
   },
-  "arm_b_ci": null,
-  "paired_permutation_p_H2": null,
-  "effect_size_mean_delta": null,
-  "suites": {
-    "sft": {
-      "rows": 515,
-      "score": null,
-      "grade": "B",
-      "critical_flags": 0,
-      "publish": {
-        "pushed": true,
-        "repo_id": "RenaissanceLabsEU/eu-frontier-sft",
-        "url": "https://huggingface.co/datasets/RenaissanceLabsEU/eu-frontier-sft",
-        "filename": "data/train.jsonl",
-        "score": 89.25,
-        "grade": "B",
-        "verdict": "ready"
+  "flow_eval": {
+    "models": {
+      "hemma-gemma-4-12b-v0.8-flow": {
+        "n_prompts": 8,
+        "n_scored": 8,
+        "mean_flow": 0.47297500000000003,
+        "flow_ci95": [
+          0.4130375,
+          0.5355625
+        ],
+        "mean_words": 210.875,
+        "n_errors": 0
+      },
+      "hemma-gemma-4-12b-v0.7": {
+        "n_prompts": 8,
+        "n_scored": 8,
+        "mean_flow": 0.4581875,
+        "flow_ci95": [
+          0.41185,
+          0.5123624999999999
+        ],
+        "mean_words": 215.125,
+        "n_errors": 0
       }
     },
-    "dpo": {
-      "rows": 0,
-      "score": 0.0,
-      "grade": "F",
-      "critical_flags": null,
-      "publish": {
-        "pushed": false,
-        "repo_id": "RenaissanceLabsEU/eu-frontier-dpo",
-        "reason": "Row-count gate blocked upload: 0 rows (< min_rows=100). Curate real HF dataset rows, never toy stubs."
-      }
+    "paired_diff_v08_minus_v07": {
+      "mean_diff": 0.014787500000000016,
+      "ci95": [
+        -0.006675000000000007,
+        0.038837500000000025
+      ],
+      "n_pairs": 8,
+      "permutation_p": 0.30686931306869314
     },
-    "rl": {
-      "rows": 0,
-      "score": 0.0,
-      "grade": "F",
-      "critical_flags": null,
-      "publish": {
-        "pushed": false,
-        "repo_id": "RenaissanceLabsEU/eu-frontier-rl",
-        "reason": "Row-count gate blocked upload: 0 rows (< min_rows=100). Curate real HF dataset rows, never toy stubs."
-      }
-    }
+    "n_prompts": 8
   },
-  "post_clean_score_ci": {
-    "n": 2,
-    "mean": 0.0,
-    "std": 0.0,
-    "ci_low": 0.0,
-    "ci_high": 0.0
-  },
-  "spot_check_n": 0,
-  "h1_pass": true,
-  "h2_pass": false,
-  "h3_pass": false
+  "counts": {
+    "raw_rows": 30,
+    "search_errors": 0,
+    "generation_errors": 0,
+    "flow_missing": 0
+  }
 }

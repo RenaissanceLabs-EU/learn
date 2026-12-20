@@ -1,127 +1,183 @@
 {
-  "experiment": "exp_03_targeted_ablation",
-  "elapsed_s": 44.0,
-  "model": "naiss-se/hemma-gemma-4-12b-v0.8-flow",
-  "n_llm_calls": 0,
-  "discovery": {
-    "pref_hits": [
-      "FormlessAI/dpo-gradients",
-      "simplecloud/VidChain-Data",
-      "flammenai/Date-DPO-NoAsterisks",
-      "HanningZhang/OpenGenAlign",
-      "schneewolflabs/Mauerfall-DPO",
-      "Bojian92/tldr_preference_decomposed"
-    ],
-    "rl_hits": [
-      "Raviteja546/reasoning-rlvr-samples",
-      "sungyub/big-math-rl-verl",
-      "wflying/code-rlvr-15k",
-      "Ringo1110/VeriEvol-RL",
-      "jepetolee/Polaris-12K-RLVR",
-      "jaival17/MATH"
-    ]
-  },
-  "ablation_auto_vs_explicit": {
-    "n_paired": 8,
-    "auto_scores": [
-      98.52,
-      98.63,
-      92.72,
-      85.7,
-      0.0,
-      0.0,
-      0.0,
-      65.35
-    ],
-    "explicit_scores": [
-      98.52,
-      98.63,
-      92.72,
-      85.7,
-      0.0,
-      0.0,
-      0.0,
-      0.0
-    ],
-    "mean_delta_explicit_minus_auto": -8.16875,
-    "paired_permutation_p": 1.0,
-    "per_dataset": {
-      "FormlessAI/dpo-gradients": {
-        "auto_score": 98.52,
-        "explicit_score": 98.52,
-        "auto_rows": 100,
-        "explicit_rows": 100,
-        "auto_flags": 0,
-        "explicit_flags": 0
+  "experiment": "exp_03_ablation",
+  "models": [
+    "hemma-gemma-4-12b-v0.8-flow",
+    "hemma-gemma-4-12b-v0.7"
+  ],
+  "n_llm_records": 40,
+  "n_unparsed": 0,
+  "n_errors": 0,
+  "unparsed_rate": 0.0,
+  "error_rate": 0.0,
+  "candidates": [
+    {
+      "repo": "BSC-LT/ALIA-2606-SFT",
+      "kind": "sft",
+      "audit": {
+        "kind": "sft",
+        "score": 96.6,
+        "grade": "A",
+        "verdict": "ready",
+        "critical_flags": 0
       },
-      "HanningZhang/OpenGenAlign": {
-        "auto_score": 98.63,
-        "explicit_score": 98.63,
-        "auto_rows": 100,
-        "explicit_rows": 100,
-        "auto_flags": 0,
-        "explicit_flags": 0
+      "n_rows_used": 2
+    },
+    {
+      "repo": "nassimjp/Bilingual-SFT-Dataset",
+      "kind": "sft",
+      "audit": {
+        "kind": "sft",
+        "score": 98.68,
+        "grade": "A",
+        "verdict": "ready",
+        "critical_flags": 0
       },
-      "flammenai/Date-DPO-NoAsterisks": {
-        "auto_score": 92.72,
-        "explicit_score": 92.72,
-        "auto_rows": 100,
-        "explicit_rows": 100,
-        "auto_flags": 0,
-        "explicit_flags": 0
+      "n_rows_used": 2
+    },
+    {
+      "repo": "openeurollm/EuroMultiSynth-Instruct",
+      "kind": "sft",
+      "audit": {
+        "kind": "sft",
+        "score": 98.05,
+        "grade": "A",
+        "verdict": "ready",
+        "critical_flags": 0
       },
-      "simplecloud/VidChain-Data": {
-        "auto_score": 85.7,
-        "explicit_score": 85.7,
-        "auto_rows": 100,
-        "explicit_rows": 100,
-        "auto_flags": 0,
-        "explicit_flags": 0
+      "n_rows_used": 2
+    },
+    {
+      "repo": "DebasishDhal99/German_Names_Central_And_Eastern_Europe",
+      "kind": "dpo",
+      "audit": {
+        "kind": "dpo",
+        "score": 93.0,
+        "grade": "A",
+        "verdict": "ready",
+        "critical_flags": 0
       },
-      "Raviteja546/reasoning-rlvr-samples": {
-        "auto_score": 0.0,
-        "explicit_score": 0.0,
-        "auto_rows": 0,
-        "explicit_rows": 0,
-        "auto_flags": null,
-        "explicit_flags": null
+      "n_rows_used": 2
+    },
+    {
+      "repo": "gustawdaniel/ngram-google-2012",
+      "kind": "dpo",
+      "audit": {
+        "kind": "dpo",
+        "score": 81.8,
+        "grade": "B",
+        "verdict": "ready",
+        "critical_flags": 0
       },
-      "Ringo1110/VeriEvol-RL": {
-        "auto_score": 0.0,
-        "explicit_score": 0.0,
-        "auto_rows": 100,
-        "explicit_rows": 100,
-        "auto_flags": 0,
-        "explicit_flags": 0
+      "n_rows_used": 2
+    }
+  ],
+  "per_model": {
+    "hemma-gemma-4-12b-v0.8-flow": {
+      "n_no_content": 10,
+      "n_with_content": 10,
+      "unparsed_no_content": 0,
+      "unparsed_with_content": 0,
+      "errors_no_content": 0,
+      "errors_with_content": 0,
+      "no_content_yes_ci": {
+        "n": 10,
+        "mean": 0.6,
+        "std": 0.5164,
+        "ci_low": 0.3,
+        "ci_high": 0.9
       },
-      "sungyub/big-math-rl-verl": {
-        "auto_score": 0.0,
-        "explicit_score": 0.0,
-        "auto_rows": 0,
-        "explicit_rows": 0,
-        "auto_flags": null,
-        "explicit_flags": null
+      "with_content_yes_ci": {
+        "n": 10,
+        "mean": 0.6,
+        "std": 0.5164,
+        "ci_low": 0.3,
+        "ci_high": 0.9
       },
-      "wflying/code-rlvr-15k": {
-        "auto_score": 65.35,
-        "explicit_score": 0.0,
-        "auto_rows": 150,
-        "explicit_rows": 150,
-        "auto_flags": 0,
-        "explicit_flags": 0
+      "paired_diff_with_minus_no": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "permutation_p": 1.0,
+        "n_pairs": 10
+      },
+      "mean_latency_s_with_content": 1.7510999999999999,
+      "mean_sem_velocity_with_content": 0.36184,
+      "text_metric_means_with_content": {
+        "words": 17.4,
+        "sentences": 1.0,
+        "lix": 53.021,
+        "ttr": 0.95096,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "kanslisvenska_count": 0.0,
+        "kanslisvenska_per_100w": 0.0
+      }
+    },
+    "hemma-gemma-4-12b-v0.7": {
+      "n_no_content": 10,
+      "n_with_content": 10,
+      "unparsed_no_content": 0,
+      "unparsed_with_content": 0,
+      "errors_no_content": 0,
+      "errors_with_content": 0,
+      "no_content_yes_ci": {
+        "n": 10,
+        "mean": 0.6,
+        "std": 0.5164,
+        "ci_low": 0.3,
+        "ci_high": 0.9
+      },
+      "with_content_yes_ci": {
+        "n": 10,
+        "mean": 0.6,
+        "std": 0.5164,
+        "ci_low": 0.3,
+        "ci_high": 0.9
+      },
+      "paired_diff_with_minus_no": {
+        "mean": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "permutation_p": 1.0,
+        "n_pairs": 10
+      },
+      "mean_latency_s_with_content": 1.7499000000000002,
+      "mean_sem_velocity_with_content": 0.37636,
+      "text_metric_means_with_content": {
+        "words": 17.4,
+        "sentences": 1.0,
+        "lix": 53.974000000000004,
+        "ttr": 0.9388000000000002,
+        "burstiness": 0.0,
+        "sv_diacritics_per_100w": 0.0,
+        "kanslisvenska_count": 0.0,
+        "kanslisvenska_per_100w": 0.0
       }
     }
   },
-  "preference_judge": {
-    "dataset": "HanningZhang/OpenGenAlign",
-    "n": 0,
-    "agreement_ci": null
-  },
-  "rl_judge": {
-    "dataset": "Raviteja546/reasoning-rlvr-samples",
-    "n": 0,
-    "correct_rate_ci": null
-  },
-  "h_ablation": "explicit dtype recovers rows/scores lost under auto-detection",
-  "h_ablation_pass": false
+  "model_comparison_with_content": {
+    "condition": "with_content",
+    "yes_diff_v08_minus_v07": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "permutation_p": 1.0,
+      "n_pairs": 10
+    },
+    "flow_diff_v08_minus_v07": {
+      "mean": -0.01452,
+      "ci95": [
+        -0.0424,
+        0.0037
+      ],
+      "permutation_p": 0.4981,
+      "n_pairs": 10
+    }
+  }
 }
