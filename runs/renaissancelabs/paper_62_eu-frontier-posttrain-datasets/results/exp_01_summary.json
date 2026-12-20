@@ -1,181 +1,222 @@
 {
   "experiment": "exp_01_discovery_audit",
-  "elapsed_s": 69.3,
-  "n_candidates_searched": 283,
-  "n_audited": 12,
-  "n_pass_h1": 6,
-  "h1_pass": false,
-  "arm_a": {
-    "orgs": [
-      "birgermoell",
-      "naiss-se",
-      "openeurollm"
-    ],
-    "n": 0,
-    "mean": null,
-    "ci": null
+  "n_candidates_selected": 12,
+  "n_queries": 14,
+  "n_org_listings": 4,
+  "mean_score": 65.1092,
+  "score_ci_low": 41.8783,
+  "score_ci_high": 85.1933,
+  "score_std": 40.493,
+  "n_passing": 6,
+  "pass_rate": 0.5,
+  "pass_rate_wilson_low": 0.028466981865529126,
+  "pass_rate_wilson_high": 0.9715330181344709,
+  "language_coverage_passing": {
+    "ca": 2,
+    "en": 3,
+    "es": 3,
+    "eu": 2,
+    "gl": 2,
+    "ps": 1,
+    "bg": 1,
+    "bs": 1,
+    "cs": 2,
+    "da": 1,
+    "de": 4,
+    "el": 1,
+    "et": 2,
+    "fi": 1,
+    "fr": 2,
+    "ga": 1,
+    "hr": 1,
+    "hu": 1,
+    "is": 1,
+    "it": 1,
+    "ka": 1,
+    "lt": 2,
+    "lv": 2,
+    "mk": 1,
+    "mt": 1,
+    "nl": 1,
+    "no": 1,
+    "pl": 3,
+    "pt": 2,
+    "ro": 1,
+    "sk": 2,
+    "sl": 2,
+    "sq": 1,
+    "sr": 1,
+    "sv": 1,
+    "tr": 1,
+    "uk": 1,
+    "ar": 1,
+    "ru": 1
   },
-  "arm_b": {
-    "n": 12,
-    "mean": 52.7825,
-    "ci": {
-      "n": 12,
-      "mean": 52.7825,
-      "std": 47.4972,
-      "ci_low": 28.835,
-      "ci_high": 78.12
-    }
+  "decision_rule": {
+    "pass_ge_8": false,
+    "ci_low_ge_75": false,
+    "proceed": false
   },
-  "paired_n": 0,
-  "paired_permutation_p": null,
-  "mean_delta_a_minus_b": null,
-  "h2_pass": false,
   "per_candidate": [
     {
-      "id": "Raviteja546/reasoning-rlvr-samples",
-      "org": "Raviteja546",
+      "repo_id": "BSC-LT/ALIA-2606-SFT",
+      "kind": "sft",
+      "score": 94.63,
+      "grade": "A",
+      "verdict": "ready",
+      "critical_flags": 0,
+      "search_score": 0.692,
+      "search_rows": 713619,
+      "search_license": "cc-by-4.0"
+    },
+    {
+      "repo_id": "nassimjp/Bilingual-SFT-Dataset",
+      "kind": "sft",
+      "score": 99.85,
+      "grade": "A",
+      "verdict": "ready",
+      "critical_flags": 0,
+      "search_score": 0.67,
+      "search_rows": 200000,
+      "search_license": "apache-2.0"
+    },
+    {
+      "repo_id": "marcodsn/SOC-2508-MULTI",
+      "kind": "sft",
+      "score": 79.3,
+      "grade": "C",
+      "verdict": "needs_cleaning",
+      "critical_flags": 0,
+      "search_score": 0.669,
+      "search_rows": 1181,
+      "search_license": "cc-by-4.0"
+    },
+    {
+      "repo_id": "openeurollm/EuroMultiSynth-Instruct",
+      "kind": "sft",
+      "score": 98.46,
+      "grade": "A",
+      "verdict": "ready",
+      "critical_flags": 0,
+      "search_score": 0.656,
+      "search_rows": 8321196,
+      "search_license": "apache-2.0"
+    },
+    {
+      "repo_id": "DebasishDhal99/German_Names_Central_And_Eastern_Europe",
+      "kind": "dpo",
+      "score": 93.0,
+      "grade": "A",
+      "verdict": "ready",
+      "critical_flags": 0,
+      "search_score": 0.476,
+      "search_rows": 24953,
+      "search_license": "mit"
+    },
+    {
+      "repo_id": "DebasishDhal99/german-polish-paired-placenames",
+      "kind": "dpo",
+      "score": 92.25,
+      "grade": "A",
+      "verdict": "ready",
+      "critical_flags": 0,
+      "search_score": 0.469,
+      "search_rows": 9794,
+      "search_license": "cc-by-4.0"
+    },
+    {
+      "repo_id": "merterm/intensified-phoenix-14-t",
+      "kind": "dpo",
+      "score": 76.67,
+      "grade": "C",
+      "verdict": "needs_cleaning",
+      "critical_flags": 0,
+      "search_score": 0.459,
+      "search_rows": 12766,
+      "search_license": "mit"
+    },
+    {
+      "repo_id": "gustawdaniel/ngram-google-2012",
+      "kind": "dpo",
+      "score": 81.8,
+      "grade": "B",
+      "verdict": "ready",
+      "critical_flags": 0,
+      "search_score": 0.459,
+      "search_rows": null,
+      "search_license": "cc-by-3.0"
+    },
+    {
+      "repo_id": "Raviteja546/reasoning-rlvr-samples",
+      "kind": "rl",
       "score": 0.0,
       "grade": "F",
       "verdict": null,
       "critical_flags": null,
-      "rows": null,
-      "license_class": "permissive",
-      "shapes": [],
-      "arm": "B"
+      "search_score": 0.733,
+      "search_rows": null,
+      "search_license": "apache-2.0"
     },
     {
-      "id": "sungyub/big-math-rl-verl",
-      "org": "sungyub",
+      "repo_id": "sungyub/big-math-rl-verl",
+      "kind": "rl",
       "score": 0.0,
       "grade": "F",
       "verdict": null,
       "critical_flags": null,
-      "rows": 196329,
-      "license_class": "permissive",
-      "shapes": [],
-      "arm": "B"
+      "search_score": 0.715,
+      "search_rows": 196329,
+      "search_license": "apache-2.0"
     },
     {
-      "id": "wflying/code-rlvr-15k",
-      "org": "wflying",
+      "repo_id": "wflying/code-rlvr-15k",
+      "kind": "rl",
       "score": 65.35,
       "grade": "D",
       "verdict": "needs_cleaning",
       "critical_flags": 0,
-      "rows": null,
-      "license_class": "permissive",
-      "shapes": [],
-      "arm": "B"
+      "search_score": 0.697,
+      "search_rows": null,
+      "search_license": "apache-2.0"
     },
     {
-      "id": "Ringo1110/VeriEvol-RL",
-      "org": "Ringo1110",
+      "repo_id": "Ringo1110/VeriEvol-RL",
+      "kind": "rl",
       "score": 0.0,
       "grade": "F",
       "verdict": "error",
       "critical_flags": 0,
-      "rows": 133862,
-      "license_class": "permissive",
-      "shapes": [],
-      "arm": "B"
-    },
-    {
-      "id": "jepetolee/Polaris-12K-RLVR",
-      "org": "jepetolee",
-      "score": 93.39,
-      "grade": "A",
-      "verdict": "ready",
-      "critical_flags": 0,
-      "rows": 12000,
-      "license_class": "permissive",
-      "shapes": [],
-      "arm": "B"
-    },
-    {
-      "id": "jaival17/MATH",
-      "org": "jaival17",
-      "score": 0.0,
-      "grade": "F",
-      "verdict": null,
-      "critical_flags": null,
-      "rows": null,
-      "license_class": "permissive",
-      "shapes": [],
-      "arm": "B"
-    },
-    {
-      "id": "NCube/europa",
-      "org": "NCube",
-      "score": 99.28,
-      "grade": "A",
-      "verdict": "ready",
-      "critical_flags": 0,
-      "rows": 284957,
-      "license_class": "permissive",
-      "shapes": [],
-      "arm": "B"
-    },
-    {
-      "id": "NCube/europa-random-split",
-      "org": "NCube",
-      "score": 98.38,
-      "grade": "A",
-      "verdict": "ready",
-      "critical_flags": 0,
-      "rows": 284957,
-      "license_class": "permissive",
-      "shapes": [],
-      "arm": "B"
-    },
-    {
-      "id": "HasuerYu/KnowRL-Train-Data",
-      "org": "HasuerYu",
-      "score": 0.0,
-      "grade": "F",
-      "verdict": "error",
-      "critical_flags": 0,
-      "rows": 8843,
-      "license_class": "permissive",
-      "shapes": [],
-      "arm": "B"
-    },
-    {
-      "id": "sunorme/astra_rlvr",
-      "org": "sunorme",
-      "score": 82.64,
-      "grade": "B",
-      "verdict": "ready",
-      "critical_flags": 0,
-      "rows": 201,
-      "license_class": "permissive",
-      "shapes": [
-        "text"
-      ],
-      "arm": "B"
-    },
-    {
-      "id": "Orion-zhen/reasoning-exl-calibration",
-      "org": "Orion-zhen",
-      "score": 98.75,
-      "grade": "A",
-      "verdict": "ready",
-      "critical_flags": 0,
-      "rows": 213458,
-      "license_class": "permissive",
-      "shapes": [],
-      "arm": "B"
-    },
-    {
-      "id": "comoZ/reasoning-dataset",
-      "org": "comoZ",
-      "score": 95.6,
-      "grade": "A",
-      "verdict": "ready",
-      "critical_flags": 0,
-      "rows": 70710,
-      "license_class": "permissive",
-      "shapes": [],
-      "arm": "B"
+      "search_score": 0.696,
+      "search_rows": 133862,
+      "search_license": "apache-2.0"
     }
-  ]
+  ],
+  "spot_checks": [
+    {
+      "repo_id": "BSC-LT/ALIA-2606-SFT",
+      "content": "no — no row content was provided, so it cannot be verified as a real instruction-like example.",
+      "latency_s": 7.067
+    },
+    {
+      "repo_id": "nassimjp/Bilingual-SFT-Dataset",
+      "content": "yes — it has a clear translation instruction, an English input, and a plausible French output.",
+      "latency_s": 4.519
+    },
+    {
+      "repo_id": "openeurollm/EuroMultiSynth-Instruct",
+      "content": "No—no row content was provided, so it cannot be verified as a real instruction-like post-training example.",
+      "latency_s": 7.072
+    },
+    {
+      "repo_id": "DebasishDhal99/German_Names_Central_And_Eastern_Europe",
+      "content": "no — no row content is provided, and the dataset name suggests a name list rather than an instruction-like post-training example.",
+      "latency_s": 5.308
+    }
+  ],
+  "org_state_counts": {
+    "openeurollm": 20,
+    "birgermoell": 20,
+    "naiss-se": 16,
+    "RenaissanceLabsEU": 20
+  }
 }
