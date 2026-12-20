@@ -1,17 +1,19 @@
-1. **Discovery count unreconciled (still).** Paper reports "253 candidates" from the prior iteration but `exp_02_summary.json` reports discovery counts sft=19, dpo=13, rl=15 (=47). The paper flags this but never reconciles it; the 253 figure should be removed or explicitly attributed to a prior iteration with its own receipt.
+1. **Arm A inconsistency across exp_01/exp_02 (unflagged):** exp_01 reports arm A n=0 (paired_n=0, p=null), while exp_02 reports `arm_a_scores` with 12 values and `arm_a_ci.n=14`. The paper flags the 12-vs-14 audited/passing conflict but never reconciles the arm-A n=0 vs. 12-score discrepancy. Fix: state explicitly that exp_01 and exp_02 use different arm definitions/pools, or re-run a single discovery pass.
 
-2. **LLM-call count unsupported.** Abstract claims "5 LLM calls (Phase B only)". No JSON field supports this; `exp_03` judge uses `naiss-se/hemma-gemma-4-12b-v0.8-flow` with n_raw=6 and n_clean=6 (12 judged rows). Either report the actual count or delete the "5".
+2. **exp_02 passing-count arithmetic does not match:** `n_candidates_passing=12`, but the 12 listed `arm_a_scores` contain only 10 values ≥80 (0.0 and 60.28 fail). Fix: recompute or quote the raw receipt; do not present "12/14 passing" as verified.
 
-3. **Exp 3 ablation contradicts its own hypothesis.** `exp_03` states `h_ablation: "cleaning lifts suite quality and model-judged validity"` but `verdict: "fail"`, clean valid rate 0.0 (CI [0,0]) vs raw 0.3333 (CI [0,0.6667]), paired p=0.4877, and raw/clean audit scores are both null (grades D→B only). Do not present cleaning as lifting quality; report the fail verdict and the null scores.
+3. **`arm_a_ci.n=14` vs. 12 scores listed** in exp_02 — internal inconsistency in the JSON itself; the paper should report the CI as n=14/mean 82.2371 with the caveat that the score list has 12 entries.
 
-4. **Suite audit score inconsistency.** `exp_02` `suite_audit.sft.score` and `suite_audit.dpo.score` are `null` (grade D), while the publish receipts report 68.51 (SFT) and 66.76 (DPO). Paper uses the receipt values — fine — but should note the null suite_audit scores and that SFT/DPO gate reasons quote "68.5"/"66.8" (rounded) vs receipt 68.51/66.76.
+4. **Missing post-clean CI:** exp_02 reports `post_clean_score_ci` (n=2, mean 0.0, CI [0.0, 0.0]) — absent from the paper. Either report it or mark it unverified; a 0-row post-clean suite with n=2 is a material limitation.
 
-5. **RL suite audit is an error, not a measurement.** RL score 0.0 / grade F comes from an `IndexError` in `eval_posttrain` (`answers.most_common(1)` on empty list), not from a genuine quality assessment. Do not interpret RL=0.0 as "RL suite is terrible"; report it as a pipeline failure and fix the empty-answers path before re-running.
+5. **No limitations/failure-mode section:** the paper never states that DPO/RL suites are empty (0 rows), that H1/H2/H3 all fail, or that no model-judged rows exist, as an explicit limitations block. Fix: add a Limitations subsection; do not let the abstract's "pushed SFT" headline imply overall success.
 
-6. **Derived paired CI not verifiable.** The derived 95% CI ≈ [−22.95, +7.21] for the C1−C2 difference (−7.87, n=5) is not in any JSON; only the point estimate and p=0.2386 are. Either recompute and show the formula or drop the CI.
+6. **Unsupported causal claim risk:** the ablation section frames explicit-vs-auto dtype as a hypothesis ("explicit dtype recovers rows/scores") and reports h_ablation_pass=false — fine — but the paper never states the direction/magnitude of the failure (wflying drops 65.35→0.0; others unchanged). Report per-dataset deltas, not just the mean Δ=−8.1687.
 
-7. **Missing CIs / limitations.** Suite-level SFT/DPO scores (68.51/66.76) have no CIs; RL audit CI [0.0, 49.0125] (n=4) is reported in `audit_scores` but not propagated to the suite-level claim. The 12-candidate audit (n=6/6) and 5-pair paired design are small; the paper should state this and avoid causal language ("cleaning lifts quality") given p=0.4877 and null scores.
+7. **No confidence intervals for suite-level SFT score 89.25** (single receipt, no CI) and no CI for the exp_02 arm-A mean beyond the reported [67.4493, 92.0586]; paper should not imply suite-level precision.
 
-8. **H3 evidence underused.** `exp_02` reports `h3_rlvr_flow_vs_base_p = 1.0` and spot-check accuracy 1.0 for `naiss-se/hemma-gemma-4-12b-v0.8-flow`, `gemma-4-12b-base`, and `naiss-se/hemma-gemma-4-12b-v0.7` (n=9 each). The paper says H3 is not met but never cites these numbers; add them and note the three-model spot check is not a paired comparison.
+8. **Prior-iteration numbers (253 candidates; 400/210/248 rows; C1/C2 design; 68.51/66.76/0.0)** are retained as attributions — acceptable — but the abstract still lists "400 SFT / 210 DPO / 248 RL rows" in a sentence that reads as current results; re-label strictly as prior-iteration.
 
-9. **Fixes:** (a) remove/re-attribute the 253 figure; (b) replace "5 LLM calls" with the actual judged-row count; (c) re-run RL audit after fixing the empty-answers crash; (d) report exp_03 as a failed ablation with null scores, not a quality lift; (e) add CIs or explicitly mark derived quantities; (f) state n and small-sample limits throughout.
+9. **Judge/spot-check claims are accurate** (n_llm_calls=0, preference_judge n=0, rl_judge n=0, spot_check_n=0) — keep, but add that the exp_03 judge model `naiss-se/hemma-gemma-4-12b-v0.8-flow` was never invoked, so no model-judged agreement exists.
+
+10. **Fixes:** (a) reconcile exp_01 vs exp_02 counts in one table; (b) add post_clean_score_ci and per-dataset ablation deltas; (c) add explicit Limitations + negative-result summary; (d) remove any implication that the suite is publishable beyond SFT.
