@@ -41,7 +41,7 @@ function showResults(parent,q,batch){
       const pick=html(fig,'div','pick')
       const src=html(pick,'select','')
       src.setAttribute('aria-label','Study or run')
-      items.forEach((s,i)=>src.add(new Option(s.source,i)))
+      items.forEach((s,i)=>src.add(new Option(s.source+(s.related?' · Related':''),i)))
       if(items.length===1){src.hidden=true;html(pick,'strong','',items[0].source)}
       const body=html(fig,'div','')
       src.onchange=()=>renderStudy(body,items[+src.value])
@@ -65,7 +65,7 @@ function renderStudy(parent,study){
   const chart=html(parent,'div','reportedChart')
   html(parent,'figcaption','',study.limit)
   const links=html(parent,'div','studyLinks')
-  html(links,'a','','View source ↗').href=study.url
+  html(links,'a','',study.url.endsWith('.py')?'Experiment code ↗':'View source ↗').href=study.url
   if(study.raw)html(links,'a','','Source data ↗').href=study.raw
   const csv=html(links,'a','','Download CSV ↓')
   select.onchange=()=>{
@@ -97,7 +97,7 @@ function plotBars(parent,{labels,values,unit,intervals,se}){
   function compare(i){
     const j=i===0?1:0
     buttons.forEach((b,k)=>b.setAttribute('aria-pressed',k===i))
-    const delta=+(values[i]-values[j]).toFixed(4)
+    const delta=+(values[i]-values[j]).toFixed(5)
     const interval=intervals?'Reported interval '+intervals[i].join('–')+unit+' for '+labels[i]+'. ':se?'Standard error for '+labels[i]+' is '+se[i]+' points. ':''
     note.textContent=interval+labels[i]+' vs '+labels[j]+'  ·  '+(delta>0?'+':'')+delta+(unit==='%'?' percentage points':'')+'  ·  Select a row to compare.'
   }

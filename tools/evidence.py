@@ -2,9 +2,9 @@
 import json
 import math
 if __package__:
-    from . import field_results, pythia_results
+    from . import controlled_results, field_results, pythia_results
 else:
-    import field_results, pythia_results
+    import controlled_results, field_results, pythia_results
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -266,6 +266,9 @@ def collect():
         chart['se']=error
     field_results.extend(add,series)
     pythia_results.attach(add,series)
+    controlled_results.attach(add,series,read)
+    for studies in results.values():
+        studies.sort(key=lambda study:bool(study.get('related')))
     return results
 
 

@@ -235,7 +235,7 @@ function refresh(id,push){
   stageButtons.forEach((b,i)=>b.setAttribute('aria-pressed',i===0?!route.length:route.includes(keys[i-1])))
   const words=search.value.toLowerCase().trim().split(/\s+/)
   results=rows.filter(q=>inStage(q)&&(!area.value||area.value===q.areaSlug)&&(!source.value||q.collection===source.value||(source.value==='results'&&q.measured)||
-    (source.value==='related'&&q.related)||(source.value==='unmeasured'&&!q.measured))&&words.every(w=>q.text.includes(w)))
+    (source.value==='direct'&&q.measured&&!q.related)||(source.value==='related'&&q.related)||(source.value==='unmeasured'&&!q.measured))&&words.every(w=>q.text.includes(w)))
   const idx=Math.max(0,results.findIndex(q=>q.id===id))
   page=Math.floor(idx/pageSize)
   $('[role=status]').textContent=results.length+' question'+(results.length===1?'':'s')
@@ -471,8 +471,9 @@ async function start(){
   $('#stats').textContent=rows.length.toLocaleString()+' questions · '+new Set(rows.map(q=>q.area)).size+' research areas'
   const measured=rows.filter(q=>q.measured).length
   source.add(new Option('With results ('+measured+')','results'),1)
-  source.add(new Option('Related evidence only ('+related.size+')','related'),2)
-  source.add(new Option('Practice only ('+(rows.length-measured)+')','unmeasured'),3)
+  source.add(new Option('Direct comparisons ('+(measured-related.size)+')','direct'),2)
+  source.add(new Option('Related evidence only ('+related.size+')','related'),3)
+  if(rows.length>measured)source.add(new Option('Practice only ('+(rows.length-measured)+')','unmeasured'),4)
   const filter=html($('#stats'),'button','measuredLink',measured+' with results')
   filter.onclick=()=>{
     route=[]

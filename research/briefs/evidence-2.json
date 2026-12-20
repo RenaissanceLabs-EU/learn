@@ -1,6 +1,67 @@
 {
   "stopping": [
     {
+      "source": "LearnStop · Table 4",
+      "url": "https://arxiv.org/pdf/2606.30852#page=13",
+      "design": "Qwen3-8B with a learned early exit, averaged across 50 splits using a KV-cache fork. Compare accuracy with the fraction of total tokens saved.",
+      "limit": "Both benchmarks lost accuracy. A mean can hide mistakes concentrated on the hardest items. Inspect those separately before deploying.",
+      "charts": [
+        {
+          "metric": "MATH-500 · accuracy",
+          "labels": [
+            "Full reasoning",
+            "LearnStop"
+          ],
+          "values": [
+            92.2,
+            89.7
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "MATH-500 · tokens saved",
+          "labels": [
+            "Full reasoning",
+            "LearnStop"
+          ],
+          "values": [
+            0,
+            25.2
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "GSM8K · accuracy",
+          "labels": [
+            "Full reasoning",
+            "LearnStop"
+          ],
+          "values": [
+            96,
+            93.2
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "GSM8K · tokens saved",
+          "labels": [
+            "Full reasoning",
+            "LearnStop"
+          ],
+          "values": [
+            0,
+            45.7
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    },
+    {
       "source": "Decide Early and Explain Later · Table 1",
       "url": "https://arxiv.org/pdf/2604.22266#page=6",
       "design": "Multiple-choice tasks · Fraction of reasoning tokens after the last detected answer change under two detection rules.",
@@ -709,6 +770,67 @@
   ],
   "image-budget": [
     {
+      "source": "Semantic prominence-aware budgeting · Table 4",
+      "url": "https://arxiv.org/pdf/2603.14892#page=12",
+      "design": "LLaVA-1.5 7B keeps 64 visual tokens. Split them between salient regions and broader coverage using the benchmark average or an image-specific allocation.",
+      "limit": "Adaptive allocation improves GQA here but slightly lowers TextVQA. The budget stays at 64 tokens throughout.",
+      "charts": [
+        {
+          "metric": "GQA",
+          "labels": [
+            "Fixed split",
+            "Adaptive split"
+          ],
+          "values": [
+            54.6,
+            57.2
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "TextVQA",
+          "labels": [
+            "Fixed split",
+            "Adaptive split"
+          ],
+          "values": [
+            55.4,
+            55.3
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "POPE",
+          "labels": [
+            "Fixed split",
+            "Adaptive split"
+          ],
+          "values": [
+            80.7,
+            85.1
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "MMBench",
+          "labels": [
+            "Fixed split",
+            "Adaptive split"
+          ],
+          "values": [
+            58.8,
+            60.7
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null
+    },
+    {
       "source": "Google DeepMind · Gemma 4 · Tables 6 and 12",
       "url": "https://arxiv.org/pdf/2607.02770#page=6",
       "design": "Gemma 4 12B in thinking mode. Compare the same benchmark at two visual token budgets. The lower-budget table is on page 17.",
@@ -793,6 +915,37 @@
         }
       ],
       "raw": null
+    }
+  ],
+  "persona-drift": [
+    {
+      "source": "PERSIST · Table 2",
+      "url": "https://arxiv.org/pdf/2609.12373#page=9",
+      "design": "Compare drift in personalized dialogue under the PERSIST stress test. Lower scores indicate better preservation of the original persona.",
+      "limit": "These scores summarize conversations. They cannot tell you the exact turn when a requested writing style disappears after a task switch.",
+      "charts": [
+        {
+          "metric": "Drift score",
+          "labels": [
+            "SFT",
+            "DPO",
+            "MemBank",
+            "RLPA",
+            "CORE"
+          ],
+          "values": [
+            18.6,
+            16.4,
+            13.8,
+            12.6,
+            10.1
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
     }
   ],
   "retrieval": [
@@ -1190,6 +1343,63 @@
         }
       ],
       "raw": "/data/runs.json"
+    }
+  ],
+  "audit-budget": [
+    {
+      "source": "Selective Annotation · Table 3",
+      "url": "https://arxiv.org/pdf/2405.12081#page=15",
+      "design": "Tagging task. Compare random selection, maximum entropy and SANT, which combines active learning with targeted expert review. Change the expert budget to see how overall annotation quality responds.",
+      "limit": "These are benchmark labels with expert decisions represented by the reference labels. Testing free-form answers also requires measuring reviewer time and disagreement.",
+      "charts": [
+        {
+          "metric": "30% budget · quality",
+          "labels": [
+            "Random",
+            "Max entropy",
+            "SANT"
+          ],
+          "values": [
+            65.2,
+            63.88,
+            66.57
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "50% budget · quality",
+          "labels": [
+            "Random",
+            "Max entropy",
+            "SANT"
+          ],
+          "values": [
+            74.79,
+            74.24,
+            77.63
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "70% budget · quality",
+          "labels": [
+            "Random",
+            "Max entropy",
+            "SANT"
+          ],
+          "values": [
+            84.96,
+            84.77,
+            88.34
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
     }
   ],
   "cross-modal-judge": [

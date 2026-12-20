@@ -42,3 +42,19 @@ The Learn reader in `research/app.js` owns filtering and the exercise switch. Im
 Paper comparisons in `tools/field_results.py` include the PDF page and the measured conditions. Use `related=True` when a comparison only informs part of a decision. A question with exclusively related studies appears in the related evidence filter. Questions with no matched observations keep the practice exercise alone.
 
 To reproduce the EleutherAI subset, run `python3 tools/pythia_results.py` with internet access and inspect the diff in `data/research-pythia.json` before rebuilding. The extractor reads five-shot PIQA and ARC-Easy accuracy from 30 checkpoint logs pinned to one Pythia revision. The coarser series subsamples the same observations. The two batch sizes are compared at a 1:4 update ratio for equal nominal token counts.
+
+### Learn CPU experiments
+
+The small experiments behind the research preview are controlled measurements on a byte GRU or an exact string lookup. These establish what happened under the stated conditions. Treat the results as teaching examples, especially for checkpoint timing and instability thresholds. The fictional station codes test memorization under controlled exposure.
+
+Run from the repository root in an environment with PyTorch (tested with CPU PyTorch 2.15.0). Keep the four scripts together. The lookup test uses only Python's standard library.
+
+```sh
+python3 data/research_replay.py
+python3 data/research_controls.py
+python3 data/research_directory.py
+python3 data/research_lookup.py
+python3 tools/evidence.py
+```
+
+The scripts replace their corresponding JSON observations in data/. Check input hashes and transcript changes when comparing runs. File timing depends on hardware and filesystem. The restart test reloads serialized state within one process. The directory uses fictional entries and supervised next-digit loss. For the warning test, the first five seeds calibrate a threshold and the remaining five evaluate it. The next-byte GRU loss uses natural logs. Rebuild the research page after reviewing any changed observations.

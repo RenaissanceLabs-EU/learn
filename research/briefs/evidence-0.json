@@ -187,6 +187,33 @@
       "related": true
     }
   ],
+  "filter-age": [
+    {
+      "source": "Time Waits for No One! · Table 2",
+      "url": "https://arxiv.org/pdf/2111.07408#page=6",
+      "design": "Temporal degradation scores for classifiers evaluated on text from other periods. Larger scores indicate faster deterioration.",
+      "limit": "Periods vary by dataset. These are publisher, framing and review labels. To estimate a quality filter’s lifetime, repeat the test on human-rated web samples by crawl date.",
+      "charts": [
+        {
+          "metric": "Temporal degradation · F1 points per period",
+          "labels": [
+            "News publisher",
+            "Media framing",
+            "Yelp rating"
+          ],
+          "values": [
+            5.46,
+            0.98,
+            0.26
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
   "audio-sync": [
     {
       "source": "AV-SyncBench · Table 2",
@@ -1312,6 +1339,35 @@
       "raw": null
     }
   ],
+  "lookup-edits": [
+    {
+      "source": "Learn · Character lookup test",
+      "url": "/data/research_lookup.py",
+      "design": "Delete one letter at every possible position in 2,986 distinct English-alphabet words from Learn transcripts. Count the original distinct lookup keys still present, averaging first by word.",
+      "limit": "Exact character sequences of length 2–5 stand in for memory keys. This measures key survival only. A model could recover the answer through other paths.",
+      "charts": [
+        {
+          "metric": "Keys retained",
+          "labels": [
+            "2 letters",
+            "3 letters",
+            "4 letters",
+            "5 letters"
+          ],
+          "values": [
+            74.79,
+            61.46,
+            48.16,
+            34.92
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": "/data/research-lookup.json",
+      "related": true
+    }
+  ],
   "hybrid-layers": [
     {
       "source": "NLL-guided layer selection · Table 1",
@@ -1549,6 +1605,48 @@
       "raw": null
     }
   ],
+  "sound-patches": [
+    {
+      "source": "ReFrame · Table 2",
+      "url": "https://arxiv.org/pdf/2611.01835#page=7",
+      "design": "Moshiko on 1,225 recordings. Compare speculation during mutual silence, skipping work while listening, and enabling both. All changes are relative to dense inference.",
+      "limit": "This changes decoding work in a speech model. It leaves the optimal number of input audio patches open.",
+      "charts": [
+        {
+          "metric": "GPU cost saved",
+          "labels": [
+            "Mutual silence",
+            "Listening",
+            "Both"
+          ],
+          "values": [
+            18.33,
+            7.47,
+            26.43
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Frames with audio-codebook differences",
+          "labels": [
+            "Mutual silence",
+            "Listening",
+            "Both"
+          ],
+          "values": [
+            0.518,
+            0.046,
+            0.552
+          ],
+          "unit": "%",
+          "steps": false
+        }
+      ],
+      "raw": null,
+      "related": true
+    }
+  ],
   "long-routing": [
     {
       "source": "DeepSeek · Engram · Table 2",
@@ -1654,6 +1752,83 @@
   ],
   "checkpoint-health": [
     {
+      "source": "Learn · CPU restart test",
+      "url": "/data/research_replay.py",
+      "design": "Deliberately omit the optimizer state on resume. Compare against a full restore and an uninterrupted reference after another 64 updates. Means across five seeds on Learn transcripts.",
+      "limit": "All 17,344 final parameters matched on exact resume. A plausible loss can hide a divergent trajectory. This checks missing state on one CPU, leaving shard corruption and distributed replay untested.",
+      "charts": [
+        {
+          "metric": "Parameters changed vs continuous",
+          "labels": [
+            "Continuous",
+            "Exact resume",
+            "Reshuffled",
+            "Reset optimizer"
+          ],
+          "values": [
+            0,
+            0,
+            14393.6,
+            14406.4
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Weight distance · L2",
+          "labels": [
+            "Continuous",
+            "Exact resume",
+            "Reshuffled",
+            "Reset optimizer"
+          ],
+          "values": [
+            0.0,
+            0.0,
+            1.65339,
+            20.6846
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Inkling · loss in nats per byte",
+          "labels": [
+            "Continuous",
+            "Exact resume",
+            "Reshuffled",
+            "Reset optimizer"
+          ],
+          "values": [
+            2.51882,
+            2.51882,
+            2.51825,
+            2.41976
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Burnout · loss in nats per byte",
+          "labels": [
+            "Continuous",
+            "Exact resume",
+            "Reshuffled",
+            "Reset optimizer"
+          ],
+          "values": [
+            2.50058,
+            2.50058,
+            2.4991,
+            2.40228
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": "/data/research-replay.json"
+    },
+    {
       "source": "Silent Data Corruption · Table I",
       "url": "https://arxiv.org/pdf/2604.00726#page=9",
       "design": "Controlled training faults in matrix multiplication. Compare mean evaluation loss across baseline, injected faults and recomputation. Lower is better.",
@@ -1711,6 +1886,45 @@
   ],
   "save-frequency": [
     {
+      "source": "Learn · Blocking checkpoint test",
+      "url": "/data/research_controls.py",
+      "design": "Run 64 more GRU updates after warmup. Change the interval between synchronous saves of weights, AdamW state and step. Each file is flushed and synced. Medians across five seeds.",
+      "limit": "This tiny local CPU run measures blocking time. It excludes network storage and failure rates. More frequent saves reduce potential replay work.",
+      "charts": [
+        {
+          "metric": "Time blocked on saves · ms",
+          "labels": [
+            "Every 4 steps",
+            "Every 16 steps",
+            "Every 64 steps"
+          ],
+          "values": [
+            11.62,
+            3.29,
+            0.85
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Elapsed time · ms",
+          "labels": [
+            "Every 4 steps",
+            "Every 16 steps",
+            "Every 64 steps"
+          ],
+          "values": [
+            181.09,
+            168.98,
+            172.93
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": "/data/research-controls.json"
+    },
+    {
       "source": "DataStates-LLM · Figures 11–12 and discussion",
       "url": "https://arxiv.org/pdf/2406.10707#page=12",
       "design": "The authors varied checkpoint frequency over 50 training iterations. Compare the reported lower bounds on checkpoint throughput speedup for DataStates-LLM over the alternatives.",
@@ -1735,6 +1949,138 @@
     }
   ],
   "loss-spike": [
+    {
+      "source": "Learn · Controlled replay",
+      "url": "/data/research_controls.py",
+      "design": "Restart a GRU after 96 updates. Reverse the bytes in just the second batch or raise the learning rate from 0.008 to 0.8 throughout. Inspect the next 16 training losses averaged over five seeds.",
+      "limit": "Deliberate stress tests on Learn transcripts. A transient jump and persistent divergence are clues for replay, not universal restart thresholds.",
+      "charts": [
+        {
+          "metric": "Normal · nats per byte",
+          "labels": [
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112
+          ],
+          "values": [
+            2.5943,
+            2.6185,
+            2.6153,
+            2.5998,
+            2.6075,
+            2.6204,
+            2.5839,
+            2.5951,
+            2.5853,
+            2.589,
+            2.5586,
+            2.6084,
+            2.5764,
+            2.5349,
+            2.6085,
+            2.5594
+          ],
+          "unit": "",
+          "steps": true
+        },
+        {
+          "metric": "One reversed batch · nats per byte",
+          "labels": [
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112
+          ],
+          "values": [
+            2.5943,
+            3.3446,
+            2.616,
+            2.6026,
+            2.61,
+            2.6238,
+            2.5885,
+            2.6005,
+            2.5894,
+            2.5935,
+            2.5633,
+            2.6116,
+            2.5788,
+            2.5378,
+            2.6123,
+            2.5636
+          ],
+          "unit": "",
+          "steps": true
+        },
+        {
+          "metric": "High learning rate · nats per byte",
+          "labels": [
+            97,
+            98,
+            99,
+            100,
+            101,
+            102,
+            103,
+            104,
+            105,
+            106,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112
+          ],
+          "values": [
+            2.5943,
+            7.4239,
+            7.528,
+            8.3714,
+            10.3882,
+            10.1406,
+            9.9832,
+            10.9792,
+            11.0643,
+            11.7573,
+            12.6714,
+            12.738,
+            12.5119,
+            12.5309,
+            13.0182,
+            12.9666
+          ],
+          "unit": "",
+          "steps": true
+        }
+      ],
+      "raw": "/data/research-controls.json"
+    },
     {
       "source": "ZClip · Table 2",
       "url": "https://arxiv.org/pdf/2504.02507#page=8",
@@ -1883,6 +2229,41 @@
   ],
   "clip-trigger": [
     {
+      "source": "Learn · Update size warning test",
+      "url": "/data/research_directory.py",
+      "design": "After 64 GRU updates, try six learning rates. Flag an update when its L2 size reaches 22.55% of the previous weight norm. Test whether loss exceeds twice its initial value within seven more steps.",
+      "limit": "Fit on five seeds, evaluate on five new seeds at the same six rates. Branches share starting states within a seed. This threshold is specific to induced learning-rate shocks.",
+      "charts": [
+        {
+          "metric": "Spike followed · held-out branches",
+          "labels": [
+            "Flagged",
+            "Unflagged"
+          ],
+          "values": [
+            10,
+            2
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "No spike followed · held-out branches",
+          "labels": [
+            "Flagged",
+            "Unflagged"
+          ],
+          "values": [
+            0,
+            18
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": "/data/research-directory.json"
+    },
+    {
       "source": "AWS · HLAT 70B · Figure 2",
       "url": "https://arxiv.org/pdf/2404.10630#page=5",
       "design": "Gradient spike events by duration. The team compared the norm against a running average over 20 steps.",
@@ -1941,7 +2322,197 @@
       "related": true
     }
   ],
+  "resume-order": [
+    {
+      "source": "Learn · CPU restart test",
+      "url": "/data/research_replay.py",
+      "design": "At step 64, save a byte-level GRU and AdamW. Restore and finish the same 64 batches in their original order or shuffled. Means across five seeds on Learn transcripts.",
+      "limit": "All 17,344 final parameters matched on exact resume. A plausible loss can hide a divergent trajectory. This checks missing state on one CPU, leaving shard corruption and distributed replay untested.",
+      "charts": [
+        {
+          "metric": "Parameters changed vs continuous",
+          "labels": [
+            "Continuous",
+            "Exact resume",
+            "Reshuffled",
+            "Reset optimizer"
+          ],
+          "values": [
+            0,
+            0,
+            14393.6,
+            14406.4
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Weight distance · L2",
+          "labels": [
+            "Continuous",
+            "Exact resume",
+            "Reshuffled",
+            "Reset optimizer"
+          ],
+          "values": [
+            0.0,
+            0.0,
+            1.65339,
+            20.6846
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Inkling · loss in nats per byte",
+          "labels": [
+            "Continuous",
+            "Exact resume",
+            "Reshuffled",
+            "Reset optimizer"
+          ],
+          "values": [
+            2.51882,
+            2.51882,
+            2.51825,
+            2.41976
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Burnout · loss in nats per byte",
+          "labels": [
+            "Continuous",
+            "Exact resume",
+            "Reshuffled",
+            "Reset optimizer"
+          ],
+          "values": [
+            2.50058,
+            2.50058,
+            2.4991,
+            2.40228
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": "/data/research-replay.json"
+    }
+  ],
   "forget-window": [
+    {
+      "source": "Learn · Spaced recall experiment",
+      "url": "/data/research_controls.py",
+      "design": "Teach a byte-level GRU eight fictional station codes in eight supervised updates. Vary their spacing while keeping the final exposure and background text fixed. Check recall after more transcript training.",
+      "limit": "Five seeds with eight codes each. Exact next-byte accuracy is coarse. Inspect target loss for smaller changes. The station codes are synthetic and the training measurements are real.",
+      "charts": [
+        {
+          "metric": "Exact recall · 1 step spacing",
+          "labels": [
+            "Immediate",
+            "+8 steps",
+            "+32 steps",
+            "+64 steps"
+          ],
+          "values": [
+            50.0,
+            82.5,
+            35.0,
+            25.0
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Exact recall · 4 step spacing",
+          "labels": [
+            "Immediate",
+            "+8 steps",
+            "+32 steps",
+            "+64 steps"
+          ],
+          "values": [
+            95.0,
+            85.0,
+            47.5,
+            40.0
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Exact recall · 8 step spacing",
+          "labels": [
+            "Immediate",
+            "+8 steps",
+            "+32 steps",
+            "+64 steps"
+          ],
+          "values": [
+            95.0,
+            95.0,
+            77.5,
+            42.5
+          ],
+          "unit": "%",
+          "steps": false
+        },
+        {
+          "metric": "Target loss · nats · 1 step spacing",
+          "labels": [
+            "Immediate",
+            "+8 steps",
+            "+32 steps",
+            "+64 steps"
+          ],
+          "values": [
+            2.2483,
+            1.353,
+            3.0373,
+            3.4859
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Target loss · nats · 4 step spacing",
+          "labels": [
+            "Immediate",
+            "+8 steps",
+            "+32 steps",
+            "+64 steps"
+          ],
+          "values": [
+            1.2427,
+            1.2542,
+            2.1413,
+            2.7025
+          ],
+          "unit": "",
+          "steps": false
+        },
+        {
+          "metric": "Target loss · nats · 8 step spacing",
+          "labels": [
+            "Immediate",
+            "+8 steps",
+            "+32 steps",
+            "+64 steps"
+          ],
+          "values": [
+            1.2742,
+            1.1099,
+            1.5938,
+            2.2072
+          ],
+          "unit": "",
+          "steps": false
+        }
+      ],
+      "raw": "/data/research-controls.json"
+    },
     {
       "source": "Continual Memorization of Factoids · Table 1",
       "url": "https://arxiv.org/pdf/2411.07175#page=5",

@@ -232,3 +232,57 @@ def extend(add, series):
           'The authors varied checkpoint frequency over 50 training iterations. Compare the reported lower bounds on checkpoint throughput speedup for DataStates-LLM over the alternatives.',
           'These are bounds across comparisons. To choose a save interval, measure blocking time on your own storage and estimate lost work between failures.',
           '7B model|13B model',('Minimum reported throughput speedup · ×',[3,4.2],''),related=True)
+
+    study('filter-age','Time Waits for No One! · Table 2','2111.07408',6,
+          'Temporal degradation scores for classifiers evaluated on text from other periods. Larger scores indicate faster deterioration.',
+          'Periods vary by dataset. These are publisher, framing and review labels. To estimate a quality filter’s lifetime, repeat the test on human-rated web samples by crawl date.',
+          'News publisher|Media framing|Yelp rating',('Temporal degradation · F1 points per period',[5.46,.98,.26],''),related=True)
+    study('sound-patches','ReFrame · Table 2','2611.01835',7,
+          'Moshiko on 1,225 recordings. Compare speculation during mutual silence, skipping work while listening, and enabling both. All changes are relative to dense inference.',
+          'This changes decoding work in a speech model. It leaves the optimal number of input audio patches open.',
+          'Mutual silence|Listening|Both',('GPU cost saved',[18.33,7.47,26.43]),('Frames with audio-codebook differences',[.518,.046,.552]),related=True)
+    study('vision-retain','ViFT · Table 3','2502.11427',6,
+          'Remove the text instruction component of ViFT while retaining caption training. Compare against the complete system on two visual tasks.',
+          'Text instructions helped in this setup. Caption training and ability fusion are still present. The study does not track forgetting over a long text-only run.',
+          'Without text instructions|Full ViFT',('MathVista',[43.9,49.2]),('LLaVA-Bench · score',[65.7,82.2],''),related=True)
+    study('teacher-style','Subliminal Learning in Vision-Language Models · Table 1','2611.08538',8,
+          'Qwen2.5-VL-3B students in the panda experiment. Compare similarity to the biased teacher across 1,200 panels after removing animal names and answer letters.',
+          'Words can overlap even when choices differ. The paper reports paired differences from unrounded scores, so displayed values can differ by 0.01.',
+          'Control student|Biased condition',('Token F1 · points',[4.92,8.14],''),('ROUGE-L · points',[20.75,23.1],''),('Jaccard · points',[3.14,5.26],''))
+    study('local-style','Preferences for Idiomatic Language · Table 1','2602.03484',9,
+          'Swedish minimal pairs before and after instruction tuning on translated data. The test rewards assigning higher likelihood to the more natural expression.',
+          'Compare within a model. These tests measure sentence preference. A native-speaker study of generated answers would test register more directly.',
+          'Before tuning|After tuning',('AI Sweden Llama · idioms',[94.14,88.91]),('AI Sweden Llama · filtered translationese',[82.08,59.7]),
+          ('SmolLM continued · idioms',[81.79,68.41]),('SmolLM from scratch · idioms',[63.17,48.53]),related=True)
+    study('panel-mix','M-RewardBench · Table 5','2410.15522',8,
+          'Human agreement with the original benchmark preference before and after translation refinement, broken down by language.',
+          'An agreement gap can reflect translation quality. The experiment does not pool these annotators into a majority vote.',
+          'Hindi|Indonesian|Spanish',('Before refinement',[84.1,86.7,80]),('After refinement',[94.2,95.3,98]),related=True)
+    study('task-order','Continually Learning LLMs · Table 8','2404.09339',18,
+          'Advanced arithmetic benchmark with oracle tools. OPT-125M learns sequentially, either moving on entirely or replaying older examples. Means across ten seeds.',
+          'Replay changes exposure to earlier tools. Final accuracy and forgetting measure retention here. Transfer to unseen tools needs a separate test.',
+          'Sequential|With replay',('Final accuracy',[38.4,96.1]),('Forgetting · lower is better',[70.8,1]),('Learning accuracy',[95.1,92.8]),related=True)
+    study('persona-drift','PERSIST · Table 2','2609.12373',9,
+          'Compare drift in personalized dialogue under the PERSIST stress test. Lower scores indicate better preservation of the original persona.',
+          'These scores summarize conversations. They cannot tell you the exact turn when a requested writing style disappears after a task switch.',
+          'SFT|DPO|MemBank|RLPA|CORE',('Drift score',[18.6,16.4,13.8,12.6,10.1],''),related=True)
+    study('audit-budget','Selective Annotation · Table 3','2405.12081',15,
+          'Tagging task. Compare random selection, maximum entropy and SANT, which combines active learning with targeted expert review. Change the expert budget to see how overall annotation quality responds.',
+          'These are benchmark labels with expert decisions represented by the reference labels. Testing free-form answers also requires measuring reviewer time and disagreement.',
+          'Random|Max entropy|SANT',('30% budget · quality',[65.2,63.88,66.57]),('50% budget · quality',[74.79,74.24,77.63]),('70% budget · quality',[84.96,84.77,88.34]),related=True)
+    study('image-budget','Semantic prominence-aware budgeting · Table 4','2603.14892',12,
+          'LLaVA-1.5 7B keeps 64 visual tokens. Split them between salient regions and broader coverage using the benchmark average or an image-specific allocation.',
+          'Adaptive allocation improves GQA here but slightly lowers TextVQA. The budget stays at 64 tokens throughout.',
+          'Fixed split|Adaptive split',('GQA',[54.6,57.2]),('TextVQA',[55.4,55.3]),('POPE',[80.7,85.1]),('MMBench',[58.8,60.7]))
+    study('rollout-mix','HeaPA · Table 4','2601.22448',18,
+          'Qwen2.5-7B-Instruct with GRPO. Compare uniform prompt sampling, adaptive sampling and a difficulty curriculum against HeaPA, which adds new prompts.',
+          'HeaPA changes both the sampler and the training pool. The fixed-pool arms isolate alternative ways of choosing prompts. A single next rollout can still go either way.',
+          'Uniform|Reinforce-Ada|Curriculum|HeaPA + PathAgg',('DAPO-Math · Avg@16',[46.5,50.3,50.3,51.1]),('OpenR1-Math · Avg@16',[39.9,43.8,43.5,44]))
+    study('self-repair','LeMa · Table 2','2310.20689',7,
+          'Hold training volume at 5.8 million tokens. Compare correct worked solutions with training that includes mistakes and their corrections.',
+          'Best saved checkpoint on GSM8K with greedy decoding. Selecting the best checkpoint may overstate gains. This tests mathematics rather than tool execution.',
+          'Worked solutions|With corrections',('Llama 2 13B · accuracy',[64.2,65.7]),('Llama 2 70B · accuracy',[82.1,83.5]))
+    study('stopping','LearnStop · Table 4','2606.30852',13,
+          'Qwen3-8B with a learned early exit, averaged across 50 splits using a KV-cache fork. Compare accuracy with the fraction of total tokens saved.',
+          'Both benchmarks lost accuracy. A mean can hide mistakes concentrated on the hardest items. Inspect those separately before deploying.',
+          'Full reasoning|LearnStop',('MATH-500 · accuracy',[92.2,89.7]),('MATH-500 · tokens saved',[0,25.2]),('GSM8K · accuracy',[96,93.2]),('GSM8K · tokens saved',[0,45.7]))
