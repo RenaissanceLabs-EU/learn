@@ -7,7 +7,7 @@
   "nsc_status": "operational",
   "nsc_last_modified": "2026-12-18T14:29:31Z",
   "headline": "Some Berzelius login nodes unreachable",
-  "status_note": "No active outage is listed on nsc.liu.se/systemstatus, but only Ampere 3/3 and Hopper 7/8 login nodes responded on SSH.",
+  "status_note": "No active outage is listed on nsc.liu.se/systemstatus, but only Ampere 3/3 and Hopper 6/8 login nodes responded on SSH.",
   "partitions": {
     "ampere": {
       "label": "Berzelius Ampere (A100)",
@@ -21,7 +21,7 @@
       "label": "Berzelius Hopper (H100)",
       "status": "degraded",
       "nsc_status": "operational",
-      "ssh_reachable": 7,
+      "ssh_reachable": 6,
       "ssh_total": 8,
       "ssh_status": "partial"
     }
@@ -53,7 +53,7 @@
       ]
     },
     "hopper": {
-      "reachable": 7,
+      "reachable": 6,
       "total": 8,
       "status": "partial",
       "nodes": [
@@ -69,8 +69,9 @@
         },
         {
           "host": "berzelius-hopper2.nsc.liu.se",
-          "reachable": true,
-          "banner": "SSH-2.0-OpenSSH_9.9"
+          "reachable": false,
+          "banner": null,
+          "error": "OSError"
         },
         {
           "host": "berzelius-hopper3.nsc.liu.se",
@@ -120,8 +121,8 @@
     "2026-11-04 15:00-16:00: Planned downtime to apply a Linux kernel security update."
   ],
   "other_nsc_alerts_count": 1,
-  "checked_at": "2026-12-26T05:45:58Z",
-  "last_changed_at": "2026-12-21T09:00:58Z",
+  "checked_at": "2026-12-26T08:15:56Z",
+  "last_changed_at": "2026-12-26T08:15:56Z",
   "history": [
     {
       "at": "2026-12-21T09:00:58Z",
